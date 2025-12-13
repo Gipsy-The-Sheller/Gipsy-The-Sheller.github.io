@@ -25,5 +25,14 @@
     "lit_id": "LIT-d0047eba-0af0-4069-9b04-ebaabf13206c",
     "parent_tax_id": "TAX-23b2f8ab-42af-45fa-8c6c-24c465290dbe",
     "description": "Shell medium in size, sinistral, thick, obesely fusiform and yellowish-brown in color. Surface with faint traces of fine striation and dull. Diameter about 2 times height and widest at the penultimate whorl. Body whorl abruptly constricted, tortuous, forming a narrow neck with somewhat irregular axial ribs, wrinkled behind the outer lip of aperture. Whorls 8 1/2 in number, convex, with shallow suture. Protoconch with 2 whorls, smooth, lustrous, pale yellowish and mamillated. Aperture nearly circular in outline and peristome continuous, well expanded, whitish glossy at the edge. Superior, inferior and subcolumellar lamellae visible in front view of the aperture. Superior lamella vertical, thin, rather strong and continuous with the spiral lamella. Inferior lamella developed, conspicuous and greatly spiral within. Subcolumellar lamella weakly emerging, but not reaching the peristome. Principal plica lateral, running from the middle of the right side nearly to the lip, where its inner end closely contiguous to the upper end of the lunella. Lunella dorso-lateral, well developed and strongly arched. Clausilium occupies the whole space between lunella and subcolumellar lamella. Subcolumellar lamella narrow, spindle-shaped, parallel-sided, acute at the distal end and not excised on the columellar side of the filament. Radula was reported by Chen & Gao (1982). Genitalia are unknown."
+  },
+  {
+    "id": "TAX-131eebea-19dc-40e2-a011-1b7e675d708d",
+    "name": "Macrophaedusella",
+    "level": "Genus",
+    "type": "new taxon",
+    "lit_id": "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
+    "parent_tax_id": "",
+    "description": "Inferior lamella steeply ascending; principal plica short; upper palatal plica present, below it many short palatal plicae united by a lunella somewhat curved below. Development of the inner lamellae endings unknown."
   }
 ]
