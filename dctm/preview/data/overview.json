@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-15T20:08:59",
+  "generated_at": "2026-12-15T21:42:06",
   "source_dir": "E:\\Codes\\DCTM-work\\out\\literature_2019_2024",
   "counts": {
-    "papers": 97,
-    "unique_documents": 97,
+    "papers": 95,
+    "unique_documents": 95,
     "papers_with_doi": 60,
     "papers_matched_dctm": 19,
     "supplements": 9,
@@ -23,7 +23,7 @@
     "vouchers_typed": 683,
     "descriptions": 951,
     "description_taxa": 223,
-    "review_items": 5339
+    "review_items": 5337
   },
   "papers_by_year": [
     {
@@ -32,11 +32,11 @@
     },
     {
       "year": "2020",
-      "count": 11
+      "count": 10
     },
     {
       "year": "2021",
-      "count": 27
+      "count": 26
     },
     {
       "year": "2022",
@@ -469,11 +469,11 @@
       },
       {
         "year": "2020",
-        "count": 11
+        "count": 10
       },
       {
         "year": "2021",
-        "count": 27
+        "count": 26
       },
       {
         "year": "2022",
