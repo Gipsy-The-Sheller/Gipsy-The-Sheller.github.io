@@ -73,7 +73,7 @@
             </div>
             <ul class="detail-list">
               <li>{{ L('似然框架发育重建（最大似然法与贝叶斯推断）', 'Phylogenetic reconstruction in a likelihood framework (maximum likelihood and Bayesian inference)') }}</li>
-              <li>{{ L('多物种聚合模型下的物种树推断算法与应用', 'Species-tree inference algorithms and applications under the multispecies coalescent model') }}</li>
+              <li>{{ L('多物种聚合模型（Multispecies Coalescent）下的物种树推断算法与应用', 'Species-tree inference algorithms and applications under the multispecies coalescent model (MSC)') }}</li>
               <li>{{ L('比较线粒体基因组学', 'Comparative mitogenomics') }}</li>
               <li>{{ L('陆生贝类整合分类学', 'Integrative taxonomy of terrestrial molluscs') }}</li>
               <li>{{ L('生物信息学流程与图形化软件开发', 'Bioinformatics workflows and graphical software development') }}</li>
@@ -86,7 +86,7 @@
               <span class="panel-latin">Skills</span>
             </div>
             <ul class="detail-list">
-              <li>{{ L('程序设计语言：Python 3.10（YRTools / YR-MPE）；C++23（WASTER-Lite）', 'Programming languages: Python 3.10 (YRTools / YR-MPE); C++23 (WASTER-Lite)') }}</li>
+              <li>{{ L('程序设计语言：Python 3.10（YRTools / YR-MPE）；C++23', 'Programming languages: Python 3.10 (YRTools / YR-MPE); C++23') }}</li>
               <li>{{ L('程序设计工具链：MSYS2；Conda；venv', 'Toolchains: MSYS2; Conda; venv') }}</li>
               <li>{{ L('操作系统：Ubuntu 20.04 LTS', 'Operating system: Ubuntu 20.04 LTS') }}</li>
               <li>{{ L('语言：CET-4 (608)', 'Language: CET-4 (608)') }}</li>
@@ -163,7 +163,7 @@
               <span class="panel-latin">Code</span>
             </div>
             <div class="software-list">
-              <div class="software-item" v-for="item in software" :key="item.name">
+              <div class="software-item" v-for="item in visibleSoftware" :key="item.name">
                 <div class="software-head">
                   <h3>{{ item.name }}</h3>
                   <a class="icon-btn sm" :href="item.url" target="_blank" rel="noopener" :aria-label="'GitHub · ' + item.name" :title="'GitHub · ' + item.name">
@@ -184,7 +184,6 @@
             <p class="poster-title">Recent Progress in ASTER Project</p>
             <p class="poster-authors">Chen Zui-Zi, Hu Chang-Tai, Jiang Xin, Yang Qi-Yi, Xiong Ying-Xiang, Xu Zhi-Jie, Zhang Chao. (2026)</p>
             <div class="poster-meta">
-              <span class="tag">{{ L('章节：WASTER-Lite', 'Section: WASTER-Lite') }}</span>
               <a class="icon-btn sm" href="https://asterlab-web.github.io/images/poster.svg" target="_blank" rel="noopener" :aria-label="L('查看海报', 'View poster')" :title="L('查看海报', 'View poster')">
                 <svg class="icon icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14L19 5"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
                 <span class="sr-only">{{ L('查看海报', 'View poster') }}</span>
@@ -223,6 +222,7 @@
           software: [
             {
               name: 'WASTER-Lite',
+              hidden: true,
               url: 'https://github.com/Gipsy-The-Sheller/aster2-dev',
               desc: {
                 zh: '基于 WASTER 的省内存、免比对系统树推断算法',
@@ -244,9 +244,24 @@
                 zh: '图形化系统发育分析工具插件包',
                 en: 'A graphical phylogenetics analysis plugin suite'
               }
+            },
+            {
+              name: 'CYAN',
+              url: 'https://github.com/Gipsy-The-Sheller/CYAN',
+              desc: {
+                zh: 'YRTools / YR-MPE 的跨平台分析工具二进制库，集中构建并发布 Windows、Linux 与 macOS 工具包',
+                en: 'A cross-platform binary build library for YRTools / YR-MPE analysis tools, packaging builds for Windows, Linux, and macOS'
+              }
             }
           ]
         };
+      },
+      computed: {
+        visibleSoftware() {
+          return this.software.filter(function (item) {
+            return !item.hidden;
+          });
+        }
       },
       mounted() {
         this.loadOrcidWorks();

@@ -1,0 +1,2952 @@
+{
+  "meta": {
+    "schema": 1,
+    "next_number": 204,
+    "key": {
+      "kdf": "PBKDF2-SHA256",
+      "iterations": 200000,
+      "salt": "DpeTsXgWMNib/92LK6CL0w=="
+    },
+    "verifier": {
+      "v": 1,
+      "iv": "cARmjNIhtoSG8Mei",
+      "ct": "Jzynol+EQugEIn2oTs4ebSFinXnfyVE+3Nvm5vw7t04YdY9Y192z"
+    }
+  },
+  "specimens": [
+    {
+      "id": "ZJXC-20261215-000000",
+      "number": 1,
+      "species": "Macrophaedusa veruta",
+      "species_zh": "标枪长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "mB0kzvj3JSAH/QJz",
+        "ct": "0T5jfvLfCxbmQb82BO495GMdyDCQ4dhzP4hQXCIJpg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "7EKRFRjCRYb3KEJJ",
+        "ct": "S5t6QUlxAbeqyTAnAsYLkPZZjiHJfznc4Q=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000001",
+      "number": 3,
+      "species": "Hemiphaedusa n.sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "jKlXQQAGcVGs219/",
+        "ct": "kJVbLr613SPAZsnJIr3ydRXddusEcW5KlA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "MCXxEieusuY1oPra",
+        "ct": "f/9gwqY5/BRbNsLZm0HJGn92ua0rrMLYNQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000002",
+      "number": 5,
+      "species": "Formosana pacifica",
+      "species_zh": "太平丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "mXfLOZS4uwkpDV6R",
+        "ct": "8jjbt0GwpVSzzKiuz5ZkAMUGIeojF+80J9JOxaFeeg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "hHQpmhZgRBRpnIio",
+        "ct": "lZxpTA7SKx5Du2Pd/4VEpFqhePurug=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000003",
+      "number": 7,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": "斯氏长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "Ean7b/O0ouNIAeUG",
+        "ct": "yo6bpw6WCgB27expFmsaoIDtEATAv99p59pyGkmCV1KbHdKb1MbfMaOgS5CVIMuiZg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "oXDzI5KQn2SPk46N",
+        "ct": "1PUBt9iLb0HJ8yaUe5AnXT+GYKYpZQR03g=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000004",
+      "number": 9,
+      "species": "Formosana pacifica cf.",
+      "species_zh": "太平丽管螺（近似）",
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "pjOPU3NFIScsMJG2",
+        "ct": "rBAHEHIkA3V8XyWaMZ5n26Zcxl8rWmbgDw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000005",
+      "number": 11,
+      "species": "Hemiphaedusa labyrinthoides",
+      "species_zh": "迷路拟管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "Em9xOeRsUinJokgq",
+        "ct": "+LaELWrWooS8vUZ5tafDtOUJ5ILhILj8B2slieaRYA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "Gwqj6+9Vzw0gOS2w",
+        "ct": "OTvfCIJvi7OQaBoA9iU4pNWleS77tpUvZw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000006",
+      "number": 12,
+      "species": "Macrophaedusa veruta",
+      "species_zh": "标枪长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "AgsMiSqUFLE9Rd7A",
+        "ct": "JA814K4YpDYZMEkG7hMzutHJ7HMhXmBZU1Ny4jeBc+hoSA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "t0v2J/zp9NAzidAS",
+        "ct": "iRdpTJVa5K95e5+j8OZ2UVIwfRjGIg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000007",
+      "number": 14,
+      "species": "Paraformosana indurata",
+      "species_zh": "坚固副丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "vO2m/hPZioFpMe4U",
+        "ct": "pTneG/dGLKZvOdAkLNJQg1whgMjU99PjvQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "phMlt67nyGBP1Cc7",
+        "ct": "I1L/krYe2MKoxxxLTaLMwRyH6eRdtTC6VQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000008",
+      "number": 15,
+      "species": "Formosana ruianensis",
+      "species_zh": "瑞安丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "N6YvkJ0RO778lwUV",
+        "ct": "C7h5EcjvSsMluBj/G6zGlD5itCh+IFl8/SjzD7LHx4dRsBn2hQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "SchJIduZFuml99KS",
+        "ct": "drDpcSiKI3HkoZeDDJNHSr9e9OnOohB6pA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000009",
+      "number": 16,
+      "species": "Formosana malleolata",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "MXTc+3H1JOs9mltv",
+        "ct": "9M6HB1QZOdkYsctgDLQ8Ua2Py80J3JE26DTozw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "v3E9ad8RhCyQUtr4",
+        "ct": "Ik6OidbvczhxZYiVKJb9ni04+QE68e1gOQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000010",
+      "number": 18,
+      "species": "Papilliphaedusa porphyrea",
+      "species_zh": "红棕色乳突管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "z1l2x2AtvCeq9+LL",
+        "ct": "Hbk2ZOlD/SSFT8fbBeV+qpzL9MQ4KOGb2d+/uMvWfg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "wzUXS/VKBed5XpOy",
+        "ct": "fNDMrenRPe7MCI9Jq2MHx6IkFGqRNi+5Dg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000011",
+      "number": 20,
+      "species": "Formosanella bensoni",
+      "species_zh": "白氏小丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "NEzXcwAiHx0ame1R",
+        "ct": "zxnsuiPEw/DhjymGP1h2Ns2uVqweeYD4dhGUVg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "0ewtrLwEqMbSZM0J",
+        "ct": "/dkcOsweJpMX5JH522U31XaX8DIJQ4I0Ow=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000012",
+      "number": 21,
+      "species": "Formosana recedens",
+      "species_zh": "缩短小丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "Y6p4wnQdZBZjAvbs",
+        "ct": "ct6SE9F4IrhiH+cP/KtyEpd50j9aMQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "UY0JYyregbgyV0hv",
+        "ct": "+yoh+Bhri7FPwItj3wTjJESlaeP7Eby29w=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000013",
+      "number": 22,
+      "species": "Formosana bensoni",
+      "species_zh": "白氏小丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "u0PwtvGepi8dAOwl",
+        "ct": "dKMj6M23ZtEgr5OP+/ml1+4AFG2MLw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "gIgzB/RJYbST/y0p",
+        "ct": "e3bsT4MpyQeNlq8KOFkvEB1i9WjR38tEbw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000014",
+      "number": 23,
+      "species": "Hemiphaedusa mollendorffia",
+      "species_zh": "麦氏拟管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "NuVTtUERYLmK7NVO",
+        "ct": "9UeH/BZg1W9EQ+cEItmm+5Z+K8fVO9GbQmaV4DU="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "ImFFXSYEq/bK81Gw",
+        "ct": "PxokcigL6l/41hx8uF3HyO41xC3yH34RMg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000015",
+      "number": 24,
+      "species": "Paraformosana indurata",
+      "species_zh": "坚固副丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "zi1d4/QgAU5FhbHj",
+        "ct": "c/QqmW0H+R0jJWWKQCfc5gH82Ovr/g=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "2sIzPImBPtS4KqQa",
+        "ct": "jbFVCBSID4Vu4dSXRz00sCE2Qzhe0z5xFA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000016",
+      "number": 25,
+      "species": "Formosana ruianensis",
+      "species_zh": "瑞安丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "HmuZDtCrKrCArdb6",
+        "ct": "AYRNEDlaEBRHMxYCIxHaM0B8C8l75IXAoYJp2m0="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "ZzimKiBYaGKzReYA",
+        "ct": "4fX43OvHQhgo0Af5zofgo5J2qqiob2TIow=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000017",
+      "number": 26,
+      "species": "Macrophaedusa frankei",
+      "species_zh": "福克长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "GvDUWbr376Cg758U",
+        "ct": "aQkJdr/EYlM0f0xt4AzFiaUPZPZpWGqKEo2aIXU="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "8Wax3GjoKXKmCH6p",
+        "ct": "lIeUTT8DdAsDA/5Rcqi4vamFqWaFcyB6Rw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000018",
+      "number": 27,
+      "species": "Zaptyx sp.",
+      "species_zh": "褶管螺待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "pRQgkDBbld9d8boM",
+        "ct": "1bsjf3GIOXID/0dlyUZWgvEaSKI/EeZVN8fy1fU="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "/nMUmnZRxoOyoo8X",
+        "ct": "GjLstK4Tb2iROKdmK1SP/qaoOEdDfc/P1g=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000019",
+      "number": 28,
+      "species": "Formosana bensoni",
+      "species_zh": "白氏小丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "xGeLibBVqydB2Yam",
+        "ct": "lPPEWtCfJXlfynvadi1wdJI/cUzcEA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "j4CRexQtk1F64JXA",
+        "ct": "onfoIS/D88S7WH3NvY1t95Mqsw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000020",
+      "number": 29,
+      "species": "Macrophaedusa frankei",
+      "species_zh": "福克长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "0gfNRhUmWnimSRAO",
+        "ct": "iqAU+3GwFTsuRH/TDyRU0DRLAGu55SWhz1VBMwA="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "SJZrrFwTY0RhdjpM",
+        "ct": "M1Wtn91Ns0v/py0w23PWNwAuhbVcEzBbJw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000021",
+      "number": 30,
+      "species": "Euphaedusa aculus",
+      "species_zh": "尖真管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "2kIi8w1mRofIak/o",
+        "ct": "k0XUw1ofp9PeUhCSmI6tJt6APQV+o1O2KWKqp3A="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "EEtRfVoYg4TgsDci",
+        "ct": "YEF3AgwKWCvgh85/L1+3uFLkXkV/sUdvfg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000022",
+      "number": 31,
+      "species": "Formosana recedens",
+      "species_zh": "缩短小丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "eXNv4odQMquS5ol/",
+        "ct": "BCMpMyCOfD7nXfvm76dP13/zjIg2Pw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "VOlPrduhIcNkZfbz",
+        "ct": "IxNnhRUQRPTIsxlOCh1yFXPqMAWAbcGFCg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000023",
+      "number": 32,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": "斯氏长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "308H5Miabi5XSHFD",
+        "ct": "pI/XktUnme0Ct7RiqTqaPoRR4N+OLSu2CkqPegYTFULBvVe/"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "IoEj7LPqbqk7gmTt",
+        "ct": "nj1IbzljHJuWo3sWQ1CiYQCOEQz5IPbnDQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000024",
+      "number": 33,
+      "species": null,
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "HteJNWIUS2GvnuJp",
+        "ct": "+gMwwhg03viZ0s8v4q/haLJWsvqG26OuVg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000025",
+      "number": 34,
+      "species": null,
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "UXni4lzqpsfNg5u7",
+        "ct": "Lq/03c+Wd8/ANzT0RRNhIe2vm7jVMuP49Q=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000026",
+      "number": 35,
+      "species": "Synprosphyma lyra",
+      "species_zh": "似琴瘤管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "9pbnhEHVyolpOca5",
+        "ct": "HzAWmVMimHQjN2mK4dIEUEYUzVnAKcRlTP1nMNc="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "ukUS1ugYzcBUhm4i",
+        "ct": "dfu6qIzLYCcOr1xpX3Mhw0iiDZ9wOQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000027",
+      "number": 36,
+      "species": "Formosana cf. renzhigangi",
+      "species_zh": "任氏丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "LPtvMmw9Y6vDLx7S",
+        "ct": "KqiTAWxtw4srRu3+aHPV9X3QfMBdLzfEmk0OMjA="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "HOk/AiNciOgOUF5j",
+        "ct": "oviW7WGzRHs+y2lW7SKdVRTwlFVC+Q=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000028",
+      "number": 37,
+      "species": "Margaritiphaedusa sp.",
+      "species_zh": "珠管螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "YOjXNWQxxmYIkbqk",
+        "ct": "jPQI06I0/f/erZqrUYhKdkc1jVe4SfoaWVoEzi4="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "+t42buztsykg5WrV",
+        "ct": "vcyWGEyZvCcaUd9B2In4M20q55pXiA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000029",
+      "number": 38,
+      "species": "Selenophaedusa sp.",
+      "species_zh": "月管螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "glvBDevtY5ek3VlA",
+        "ct": "5HV0vlIMqQwp8kcJv2heUmV2qz+NFrufMjsXNJg="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "Pe2zVRrB1Qr24/FW",
+        "ct": "Dpcp5bEYpsELaYxkMyHtDC/dhCbL7Q=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000030",
+      "number": 39,
+      "species": "Selenophaedusa sp.",
+      "species_zh": "月管螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "OxeB70e9PgANWVy3",
+        "ct": "J+TI35qaRRrXP/KnBJywoPA8izCmQS8NiX9zPT4="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "VYn/fPoQtQggRScS",
+        "ct": "/w72O0gy+Md4GAZsot+R3bpBsdMIFA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000031",
+      "number": 40,
+      "species": "Formosanella friniana",
+      "species_zh": "主教小丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "YVV77/UDGBMAKPYh",
+        "ct": "o5MO9h7xzMu47M+BRhAO+p/AHhCb/tmLv5YWVCw="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "NRhGicfueCQLyw3h",
+        "ct": "tvfItN1iZdv9QLqj45GaVJnSx3b5ew=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000032",
+      "number": 41,
+      "species": "Hemiphaedusa pluviatilis",
+      "species_zh": "雨拟管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "EiZE3r9/aA/iTrKP",
+        "ct": "EsaBddIV1VXclpoC+VlRlQXsM+vhSZGvpmqPte4="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "IvDMnDyp3BhARI3n",
+        "ct": "JlS1+f4qTkiubDdR0yTtsYygd3c8Gg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000033",
+      "number": 42,
+      "species": "Selenophaedusa sp.",
+      "species_zh": "月管螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "cDu5mSmm6GL6Pb74",
+        "ct": "ygJhydluMhmIDs/Alu5uyVoREqkQeTKYcqaU9x0="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "ZiprBMZI9SEvA53H",
+        "ct": "QOLcgEPFqvcYHoaHmxH2sPsmE7z5gw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000034",
+      "number": 43,
+      "species": "Hemiphaedusa sp.",
+      "species_zh": "拟管螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "JyEVcsvADsUTXPnE",
+        "ct": "b42xcDf8LeLW6rc8I69Liz4+JGxHB1CvC2UvJJ0="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "5wDVv68723wAX9r2",
+        "ct": "Ric1BL5TY/I0pnrLc/2H+s3qKU6MxWkG9A=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000035",
+      "number": 44,
+      "species": "Formosana sp.",
+      "species_zh": "丽管螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "IPS/AocbtpE65TBy",
+        "ct": "mxMXvMSQI3ToU2uMMPTVISt6J63GVAr/pYk1vMw="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "ik5JyPPovStdrNOG",
+        "ct": "XOl1riOW9xcIetImwf2VhnUSo8POc6/wPQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000036",
+      "number": 45,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": "斯氏长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "J5wrnjLTP826MdAI",
+        "ct": "eWV+oiSxQL/x6RdZ9REf8ca6D6HgvpzA/m/I3iqG4mrIJzAB"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "n4CL8lnLPL5ht+FB",
+        "ct": "m3+qB/TEbkiZKeEkxQDJv2ihNhGZhue8Kg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000037",
+      "number": 46,
+      "species": "Synprosphyma suilla",
+      "species_zh": "苏伊拉瘤管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "uatVsN6u35MB2TN9",
+        "ct": "ORh4q5Mmv2W1FqylScA4eicBK3mb5Q=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "AHN5ydU48ncxk6qb",
+        "ct": "ifBYz0ZRkZocclPjMyLe6P5XOPWkEvMz3A=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000038",
+      "number": 47,
+      "species": "Zaptyx minuta",
+      "species_zh": "微小褶管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "74ZOflok8znN/Ec1",
+        "ct": "a917OcVfiZ0gcmNMG+RvkqHoZfaol9EIdnH/FWw="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "hPwUYHpOtfj0Pfo3",
+        "ct": "2GEEkL3sHfrC5Wkq9r2lygaqeCQrZBnDtg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000039",
+      "number": 48,
+      "species": "Macrophaedusa frankei",
+      "species_zh": "福克长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "2tZD+IQcjMGTGm7R",
+        "ct": "ghZ5qoeNT+aJv8r8vZJzJbCQAluJg4UK7+XuVag="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "pXDfPOTLj27xy+Hn",
+        "ct": "QqZPrSXyiO+tnczmg4dCmcn3vzqK7g=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000040",
+      "number": 49,
+      "species": "Synprosphyma sp.",
+      "species_zh": "瘤管螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "vwlMPisJgKJFKKt9",
+        "ct": "OL83byddxy09dy6iwzvxOztCnFsmTk0xeNQvqkU="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "HJ/6f8FBtbQ5TmUB",
+        "ct": "rY2SKZh4tnWGrA57YYr2x2qL+SrQlg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000041",
+      "number": 50,
+      "species": "Selenophaedusa thatkheana",
+      "species_zh": "xx月管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "QudbFEPjfC0aTdp4",
+        "ct": "Ulzom5mwwz8H8xPhRhuwo1lfMGtA70Wgy0/Gbr0="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "0RAZiSghZMfYUOuz",
+        "ct": "XAuLrAIVW8sfAG0XrsXoWU3TZNeBEg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000042",
+      "number": 51,
+      "species": "Bathyptychia sp.",
+      "species_zh": "深褶螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "AHhfVtfRLjEYOJvt",
+        "ct": "T5ddWGbhwiZqpX02TSi0UjvEO+Yfa+hB7rAYIS8="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "NHQdRbwKFJycgVZa",
+        "ct": "CrL471SYTICHVl/WCz54SUbqm2YiWg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000043",
+      "number": 52,
+      "species": "Siphonophaedusa grangeri",
+      "species_zh": "格氏虹管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "TrDIwbunG4053fSC",
+        "ct": "+IPAy7Hohh6HrqbqOlzhFLrbZU5kzb1UCle/98k="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "6MJSeqsIA5E+Svjh",
+        "ct": "CHlxNhBC5G1fCklQAbyxumph3STsQQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000044",
+      "number": 53,
+      "species": "Synprosphyma suilla",
+      "species_zh": "苏伊拉瘤管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "J4oTqK7/4pgmvJRN",
+        "ct": "3N/E3/OjZXVxIlA21JWP8ohL3Ix3jxCaXdOGb4k="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "G3iGUucXpGLc5GE7",
+        "ct": "RDvFRMI2N7Pg+HPkQOERIJ5W9jNM7Q=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000045",
+      "number": 54,
+      "species": "Selenophaedusa sp.",
+      "species_zh": "月管螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "5UXULtYjmF3HcxX7",
+        "ct": "xkZ3BSaTBo47kCCqF1Y2gL1izWrTOA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "6FZxCrsbkfKkLaMc",
+        "ct": "A9m1CWD6TyxJxeRoliXPgclphU1fyJjVRw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000046",
+      "number": 55,
+      "species": "Formosana goniostoma",
+      "species_zh": "二褶丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "ITwb2sWZfNQu2rQY",
+        "ct": "EZifMcr03XcEJlzZW135xowxINDf3Q=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "ipSW9ePagGooa+om",
+        "ct": "UNcUWsGz0mpkPSmHiQiMOTb3DT0yvv9yqw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000047",
+      "number": 56,
+      "species": "Bathyptychia sp.",
+      "species_zh": "深褶螺属待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "x3qdJxaMz5l2Mqgf",
+        "ct": "6HLN44rxq5Ca4d8vPRN6rAPuELL+Mw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "9xGgs9eorDhSuQAe",
+        "ct": "x3ivLfthq9XbkMsgeyInZds9yfPPKBo30Q=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000048",
+      "number": 57,
+      "species": "Phaedusa bocki",
+      "species_zh": "包氏管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "R9Bu1IaAcKqwDuhV",
+        "ct": "wIhWXfjtAqmv0gq1EzIZiaKwFkncjQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "MdVCqWgLjS5QnJ6q",
+        "ct": "ssAaKJZdEzPqvPOjAf4rqA+NlM4qJAekMg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000049",
+      "number": 58,
+      "species": "Oospira sp.",
+      "species_zh": "卵旋螺待定种",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "ep1YGcO0R4pnQrb1",
+        "ct": "tXtQM18emrK/XOlzNS0/6+j1dIn1Sg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "vYFv8IIsEVruTCys",
+        "ct": "5biCfsPJJqbN54ogKlLyGZt2kPD1LzUCwA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000050",
+      "number": 59,
+      "species": "Formosana splendens",
+      "species_zh": "壮丽丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "i1mcSOSBtRm/qqxf",
+        "ct": "Gy1bXhal9cgthT7m2N7UtqwwMpm5qg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "2U6egX2eWl979XGQ",
+        "ct": "QDzlGsqUDLqQmzMpbiSM8AbQA28o"
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000051",
+      "number": 60,
+      "species": "Formosanella friniana",
+      "species_zh": "主教小丽管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "F3g//SeXS4iElBJj",
+        "ct": "y2lE085Xo/BicdlXNNWDepeaIghpIA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "Xe1cWEa2FmFIGBjH",
+        "ct": "OYCLNnD8NCNjG0kLKZ83GUlqkHal5TJMEA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000052",
+      "number": 61,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": "斯氏长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "OaiCvhQrflMXMbCC",
+        "ct": "u42PO/cqDe3IgyqnDwUWsGNz5EyeJA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "KvPuLNUMubA0SCP1",
+        "ct": "TR0U3gvychAjoOjVOf9+lFKTAD351rtubgtgVw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000053",
+      "number": 62,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": "斯氏长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "GvXViCjq89hCkRUv",
+        "ct": "tobkuExkNiImovVAH8jwaAarK5W8QQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "rRc2Ln/oOAiBJLOj",
+        "ct": "tZoRIwVjEMbYPqcm5peF/tXhpsVTUG7Qpg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000054",
+      "number": 63,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": "斯氏长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "6GdweXgx635xGU63",
+        "ct": "hHGw2JofxxFeuEM1xkV9yjpniXtjtA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "sXErtf9kD77F9RWa",
+        "ct": "fdCrf6GabP+VxAvP1yHeTMT/SlAPDD7q+A=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000055",
+      "number": 64,
+      "species": "Macrophaedusa veruta",
+      "species_zh": "标枪长管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "fdUjmcz7fIiP4Cr8",
+        "ct": "kG880nXq7vVC5/TpGJM/LqNOrNOVlQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "MfOB8WoLb/kr+Xh8",
+        "ct": "pPG4puhm6GwzeD/uJggMRzc8f4PzJAM4Ew=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000056",
+      "number": 65,
+      "species": "Phaedusa bocki",
+      "species_zh": "包氏管螺",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "ks0J6/iy7jhIFlMs",
+        "ct": "ggHuoJY2FxfTNDe+ccnPTR01cc9CZg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "1Ld6Jv6S9b6/0U9A",
+        "ct": "kLXmyxc4SCqiwcGchTqMe0aAwMNwK1Z/pw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000057",
+      "number": 66,
+      "species": "Formosana cf. pacifica",
+      "species_zh": "太平丽管螺（近似）",
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "ZDKVrzVTBjDQ1K8L",
+        "ct": "ktKEN205Bd34fENIrLk5n1887EU3Ag=="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000058",
+      "number": 67,
+      "species": "Euphaedusa filippina?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000059",
+      "number": 68,
+      "species": "Synprosphyma suilla",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000100",
+      "number": 69,
+      "species": "Selenophaedusa sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000101",
+      "number": 70,
+      "species": "Selenophaedusa sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000102",
+      "number": 71,
+      "species": "Macrophaedusa veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "/mzWWZfOMzbZDT6Z",
+        "ct": "p0uE08AXuOMM8HCiSEStup668N9RQnHuw+l51Prxow0="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000103",
+      "number": 72,
+      "species": "Selenophaedusa sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000104",
+      "number": 73,
+      "species": "Euphaedusa filippina?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000105",
+      "number": 74,
+      "species": "Euphaedusa filippina?2",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000106",
+      "number": 75,
+      "species": "Phaedusa bocki",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "bh8T2XtOhZ0+nIwy",
+        "ct": "fBrG+41vqZoZCx1Fo8EykNwdGm5DSQ=="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000107",
+      "number": 76,
+      "species": "Formosana goniostoma",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "YgghbkdCcA3/xkmo",
+        "ct": "HGMCGQfyihXGDzYpD48vMwmwUfYGxw=="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000108",
+      "number": 77,
+      "species": "Macrophaedusa veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "DykTooCjuDCbhSny",
+        "ct": "Z8gTIMQUr199ufPdsAU4x6HmeTMAZBcbL70S7kyPiWw="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000109",
+      "number": 78,
+      "species": "Paraformosana plicilabris",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "182ME/FflT/YQlFX",
+        "ct": "Ag1R8mf+LEVZcdWQZATQ6oGB43bKjc1DvlomW3I="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000110",
+      "number": 79,
+      "species": "Macrophaedusa veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "TAqKxZhq2SAMpYVj",
+        "ct": "gUnz5yygbM0Tu3Y+QjQOie1h/SbmOgynl3ebkUVf20+cA0o="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "Qk1DGP+vPJ3RL+Pv",
+        "ct": "UKTSGFrxGcuWLhPplv6AZJKH0w=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000111",
+      "number": 83,
+      "species": "Macrophaedusa veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "ZDMo/MNnRFK+EaKS",
+        "ct": "fD+/QpBWMboiRTWrIG32FAJ9DOpLm+ckA921s0eyv1c="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "gxIY4n7s5PbVleP9",
+        "ct": "CXaniGHiALGlBeCk43vEM3ERVA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000112",
+      "number": 87,
+      "species": "Macrophaedusa veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "01r2Lx2+tdtbwXEW",
+        "ct": "pfu1Vv/us8zev3o1J5HvVYYj9c8Rt8eBIGwUhenii/E="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "8WBI0+LKhNZohJWm",
+        "ct": "SVtEaDLAp2vx86UIDZbfw3QsDg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000113",
+      "number": 88,
+      "species": "Papilliphaedusa porphyrea",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000114",
+      "number": 94,
+      "species": "Formosana artifina",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "mQzWPqlvlCdG0vEr",
+        "ct": "yDs2Rh1CVhO/3Mg2ESsOW2P0a5jD60wLGEHcQk2vJR8="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "qxdCc7y+guLXCycH",
+        "ct": "PMAA3OD3DM4b1YrjdBwC59mpPOA9sxqRj6w4Bg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000115",
+      "number": 116,
+      "species": "Macrophaedusa veruta veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "Yh5Ca6/PM238VrND",
+        "ct": "lfFQq1HjDF4zTnx58TV6OkOMB1X2JvR+FYcoRblxg+hO49XH0kJ5TUVAGlkN"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "M4jQnHPocxQXi5u/",
+        "ct": "zZ/nZnn1jiOLhA6DPQpRVfPqlg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000116",
+      "number": 117,
+      "species": "Phaedusa bocki",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "FdWrF9UHQRMAx/Cs",
+        "ct": "ELTMDGATRrQY/rlrDufdMZgQ+yo7k/QYCOTs3h8="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000117",
+      "number": 118,
+      "species": "Siphonophaedusa grangeri",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "ZYu6JYuOL+L6kMNl",
+        "ct": "nIvvEXoxBloOJzoGBrAPaM26SgJ/6u8WRFixh0c="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "cOsTCAvJVrirsE+n",
+        "ct": "XxbB2lC7HS2uJxjEySonISiw"
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000118",
+      "number": 119,
+      "species": "Formosana sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "kHWlTZIUwpUGOmKV",
+        "ct": "ABH41m2FpDEfjKe3eSIbdaqnKmQpuA=="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000119",
+      "number": 120,
+      "species": "Synprosphyma sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "bRmN2jos0wmSFd3I",
+        "ct": "HBnHLFwgvuinOqzOW8TXGFt7zf7ujQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "J96DOyc/Cqlf+wQt",
+        "ct": "3nAdq7vHQGD2HkLPcEliidbGiQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000120",
+      "number": 121,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "FxMpPmhp1YMLBIPy",
+        "ct": "NsN0TOb6z+hDd1glXBE/Wd20fJ4azQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "90vsCAFeCC1am4MB",
+        "ct": "+ANUn2ZXfRTxoRPhWPcXV6ZAQg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000121",
+      "number": 122,
+      "species": "Formosanella friniana",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "O1lJ2L3kJNifDJxx",
+        "ct": "WEWmWdAI6MLhmQE8USXjA4m1owGnmg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "29rSfaT9FfA+mJCg",
+        "ct": "Ejh/qD4w1beQZaF0HbpkeSnabQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000122",
+      "number": 123,
+      "species": "Macrophaedusa veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "/DbFDEfzGhbLHePT",
+        "ct": "dJfuzSYR3SQj4c2lLk5u/wp6O4O9qHmNyUjBQ8CjUmorl6TxPkw="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "sDiFZoUgn1sMuC1C",
+        "ct": "zwQWlw1ti5dTpCrnJKxTM+iw5g=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000123",
+      "number": 124,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "UqdLMGBT1OiGTEc0",
+        "ct": "LLzRzlOhY6utukH7cAePk7hEURe6hKW2EuLZNkk="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "7scFZv1lQmQEZyv2",
+        "ct": "4urnXHYZPiOCIprVZ2Fw6z62FQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000124",
+      "number": 125,
+      "species": "Hemiphaedusa pluviatilis zilchi",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "o4ORBvV2v/O4bfNX",
+        "ct": "xWgPp6bdW2zCBMpJVdXf/NYNYFI+JPaOvnMut6NWTyI="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000125",
+      "number": 126,
+      "species": "Macrophaedusa veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "yn+LAxbnu+Qqu1UG",
+        "ct": "KS1SkKnSLvdNfwup/dOx/BluoIy6S9fWHn9/2lLnDSk="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "T5ZwyjAFNtTGzbMH",
+        "ct": "V2yJWLBf6hHQx6d4PLMxeHmsYw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000126",
+      "number": 127,
+      "species": "Changphaedusa horrikawai",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "z62vH+k7A4iGTb0J",
+        "ct": "pA0pBOmIzNNVJZW5MRk0RyMDRTZgoG2iBUwT4vJGNm2e/Q=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "4aK8dQTE6e9Ia08E",
+        "ct": "ArxATHhIK7PJWD3JTyRcfIK+qQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000127",
+      "number": 128,
+      "species": "Changphaedusa horrikawai",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "xjU6+XpTTPoX6z+p",
+        "ct": "O28ttmX3qb2WA1vxUTicRO1iF9JJ5ZaC3o0BuhvjPQXO/Q=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "Oj3EPR7Rq62Alnrq",
+        "ct": "9t5+nnFn+FcRjQZLdm/imfRNgA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000128",
+      "number": 129,
+      "species": "Papilliphaedusa porphyrea",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "Zj2oSOnj+nLsCJJG",
+        "ct": "f895Z2zrA/YU3NaDwGrTcxYuNmOCqBmD+AlDi8Es1W/xQlQ4"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "d999/4w7HG7oEJHA",
+        "ct": "cJYsNw2aDYr5SgIzOocog9LeozEsOe5VAA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000129",
+      "number": 130,
+      "species": "Papilliphaedusa porphyrea",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "JAakBrfcoDJX8NdN",
+        "ct": "MIpQMAx/SgpkGDVHPUG6k++dyIcYJJcRHLtrKF4slgSyjYv5"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "29HqHxn677wvbv50",
+        "ct": "S10txyhFDrLkpb5Z6S2tDswHC40Hd6LdyQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000130",
+      "number": 131,
+      "species": "Macrophaedusa frankei",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "UhGUtaJbzt/jhve3",
+        "ct": "R0sN5e9W9SU5M6P+zNzUtEkLv7ex6cZHzpFgQA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "NyV33WGqAEuXw6iH",
+        "ct": "pYUIZT86u9RcJ0ADXabJB7AOOA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000131",
+      "number": 132,
+      "species": "Macrophaedusa frankei",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "2afXxHJU/sRZSlYj",
+        "ct": "JSbNWRVqZCxig0vaGbYnSPcqZffVD+LetvUjWw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "sEnLlLEzcot2/9vP",
+        "ct": "jL77cIHV8PB0drMwngmqZm72rg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000132",
+      "number": 133,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "Cd4JqsJAm4z9g8D1",
+        "ct": "VOHSHJgxcjifL8cZskcJ+tbqp+kW733MNCotXSarouw="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "B4LXnWdA8Plu1XGZ",
+        "ct": "pEETrzTjsx1GCvHksHwaR6wFgQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000133",
+      "number": 134,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "K8TWGEtdPT4aVEyF",
+        "ct": "vHD7kTdFwn2TzsDtcfYI7o16Y0U7uUc0kd0rsGJpFvE="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "0Nbt8RjpMMoUNj4S",
+        "ct": "JuyKqlXzAB/ZS7lguXR1nSlTgg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000134",
+      "number": 135,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "QiNcYxztuya5jRnX",
+        "ct": "YKH7Alc3Sak72D0DF+JSq3V0ga9cvOwhIpo9V7mRO0HrPFtlr+HplrZGBnYDWILDvDcI"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "nGTKIK33FRmx9U3m",
+        "ct": "T9SMxCbf+cl3RtIkuiobanEHVg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000135",
+      "number": 136,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "fmorHwZO/uN2Aoa3",
+        "ct": "2Su8y0oAxP8HUrsLpFJ8UQ389uHVOZ/Yx+P970smZKjwrMupq1g="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "Q706xugG0peXK6MR",
+        "ct": "VaTL9qEIUaOsP+/raq6XNr5lfA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000136",
+      "number": 137,
+      "species": "Macrophaedusa veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "P3vjQViAweHH6NF8",
+        "ct": "lDU6dFuU1OQjfiDpnYQyBzMbUaXpoFYnOvgxKd4="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "YoLeSzZipWNn0kNL",
+        "ct": "0EfT+I4o4IYb+9g6zzCh2wBqJQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000137",
+      "number": 160,
+      "species": "Macrophaedusa veruta veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "Vjg2j420Ni/p0+vp",
+        "ct": "AAW13pxrUnaJX2PnQzl4Fjdggx9hmQFL7b8WqQVUiK6cm25Eu2aS"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "8UNkmU3P3SxphTPE",
+        "ct": "jO5ewz+6wDKZomHfsZ37s6u96A=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000138",
+      "number": 161,
+      "species": "Macrophaedusa veruta veruta",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "6bLEZibTK02/Vnuv",
+        "ct": "HsaRosyq0b8bWf6TyDfflRKnvD6ZZ4WZDgndCqiAujnVB3FKA1L+JoH6"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "3fsRVEgb6GQKVN0N",
+        "ct": "s2NS9+ihK4lnqSAjSRc7YuL4oA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000139",
+      "number": 162,
+      "species": "Tauphaedusa tau",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "Ku451T5iKcuzHmoJ",
+        "ct": "VQRGurIIjuWnAU8zPSHVLkIPE2mqr3YTibUq/JriwqjghcURI1A="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "Ijux8TbH+sbzhuB4",
+        "ct": "JjgJo1h1x2uVX3h8djy73WJtgQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000140",
+      "number": 163,
+      "species": "Tauphaedusa cetivora",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "ediykaiQCRKxYktt",
+        "ct": "FlS4AaDqEJL5txMeB/a+bdjIOKXDjCSacDkcVPB0fjc="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "xU4GkJ87y5fcW6Cn",
+        "ct": "AIX4ThELGRFw6ws27jhsKOxtHXiYhHlDpg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000141",
+      "number": 164,
+      "species": "Formosana kiangsiensis",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "kVAcLrBV+Nqe0lDH",
+        "ct": "9SF4tB1qFudHgM3CMlUxnDgiCH+QB7bKksdcxlM="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "+fkcUkCVO+QNkIrR",
+        "ct": "8EfcVtLCVM8y0lhXahBSqpaw93PI"
+      },
+      "notes": "x2",
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000142",
+      "number": 165,
+      "species": "Macrophaedusa sp",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "9hK2EjxQ50Jet4Gs",
+        "ct": "QhOvOpmHU+F7GwoV8vdGwym3/cNWNw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "QdVNZE4rcf50/UBa",
+        "ct": "+dBvdRBkGjQos8v3u/3oX0o12jeM"
+      },
+      "notes": "x2",
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000143",
+      "number": 166,
+      "species": "Hemiphaedusoides ringens",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "d3FqUjmSFEQc4XZx",
+        "ct": "WR3NjtTCbUXmIcDB8B06NHkH79t2OdXW2+Ytyrib81sULFQ="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "zYNMl2oqOZVDPy7k",
+        "ct": "PHP5zr5dfrBJH3KDYbbO61xMvw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000144",
+      "number": 167,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "s3sIieRynX3z35EH",
+        "ct": "CoAQV41pTy5V2eaCaKg8UkD5dNAUxkwllC7evFE="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "wKjkfHa6v2pCyjLd",
+        "ct": "1eEBiMNgM2XMt2nziT50VnHf6w=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000145",
+      "number": 168,
+      "species": "-",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000146",
+      "number": 169,
+      "species": "-",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000147",
+      "number": 170,
+      "species": "-",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000148",
+      "number": 171,
+      "species": "-",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000149",
+      "number": 172,
+      "species": "Hemiphaedusa pluviatilis",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "sqC+27pFRD1yQ7Aq",
+        "ct": "Cx5u1bIWfmnWANbFtQTDtA8R/H7kc8hSXA=="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000150",
+      "number": 173,
+      "species": "Hemiphaedusa pluviatilis",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "S7OzOY6A5iqcfRYK",
+        "ct": "5CnLTope/yDVsYFCITh8+rFsFdX4JQ=="
+      },
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000151",
+      "number": 174,
+      "species": "Hemiphaedusoides mollendorffia?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "JWoQkOZFqJ5CbnRG",
+        "ct": "bB/KNBPagmcFeR4XxVGKj0ERstW3joN2JWf1GZ55XN8="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "ZBA+P2tqd7oeaO/u",
+        "ct": "F5zYooZE+Xc0QxmPIMA7cO/lUedMqgZzQDxZzw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000152",
+      "number": 175,
+      "species": "Formosana splendens?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "nDt+5FL3Em4or7yH",
+        "ct": "WRR0HVj1Tn/h28y0qlJ5gFlrlhJFGcwtwqORvg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "6MxQQpsw7+k2cBrX",
+        "ct": "IRzvnyLX/QOQRSXAm3U4a6tT23g0tw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000153",
+      "number": 176,
+      "species": "Tauphaedusa tau",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "8EA3lbIrGcfYQX7m",
+        "ct": "EAdn3eZuShkfk8aZVri/YQd68ROViuAG1T8AmwP3nvfb51EwNmbYIbHHaJgvtBI="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "kDGvIdeQ9gukHC5y",
+        "ct": "ZueOyYK7cJuHSR1Cs4bOSMm1ls8fhN4XrjkQ4AuxD08Dz2DDHghP1H8="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000154",
+      "number": 177,
+      "species": "Formosana sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "eTqY4aA6wtCA/cqP",
+        "ct": "2acvEoX2bcp0OtUvCsjc7mJcnyFgaA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "8DmwMfEzGpeUlABH",
+        "ct": "rUL0ja8nJH6uirtY3KGWmPe3KjFMzhDzvA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000155",
+      "number": 178,
+      "species": "Selenophaedusa sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "WgqBx2T/SImIVjxh",
+        "ct": "owB+pQjHjXYALa3bu24lt5PFNkDoPg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "UduOS0CajnfNv9DE",
+        "ct": "cEZDSkMgOvhrX/jgjWcXQwEBBlaAtuYEOw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000156",
+      "number": 179,
+      "species": "Euphaedusa sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "pIdGoiMPPLyh0BJR",
+        "ct": "TmcPsJBL3r1oX3p8EkGussQIgJxZGg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "gdavj0pu3fuEVtUR",
+        "ct": "uxMqrI7EJZGuWeoFHwfQIyTbEXXBZ9UMPg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000157",
+      "number": 180,
+      "species": "Papilliphaedusa sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "AoAuUTof7HmjRH4v",
+        "ct": "Oyp2fZ6e2fD+YFuYNWHjbilmrbUIbQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "JzyKGXAU4U3F7OUd",
+        "ct": "YmtyONfPPC4+ivPZo/fE+1NKbOFNVb/VLw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000158",
+      "number": 181,
+      "species": "Macrophaedusa cecillii",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "C7X9vLJqcPxJftQm",
+        "ct": "X6hqDejutv/BWORdqITXnfL0E2fdyg=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "/9uxx5f7S3i424ut",
+        "ct": "sonO3DgxqMYJ+mSI4rHvZ2yUeZGMdW+bFduysNNxjB0g"
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000159",
+      "number": 182,
+      "species": "Euphaedusa sp.",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "TrZzSxK8vhEF1dYJ",
+        "ct": "9JJviBMbgdmAFloBN7YgolLg5Go/MQmqyAL+iuvAzky8G1Jt7pujrOpE"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "O0SKBCc0j3B/EFJq",
+        "ct": "3CakHswH0p6uPQweOpQehwZ7V0a/DZ54SMMOTprc"
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000200",
+      "number": 183,
+      "species": "Formosana splendens",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "GiEmv9vm37XROJ4w",
+        "ct": "r+z1TqdiO8H6y52Ahc22QcaAmfPVXlVQYbTYQO3gL/I="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "F0SDjsidr9zmY2ij",
+        "ct": "e3sS1w5u2mCgZhCRD6JWvmQYqevo36KH6Uk="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000201",
+      "number": 184,
+      "species": "Formosanella friniana",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "fRTtzfJW0uqXmqfP",
+        "ct": "6LfEIbdWqxpZgHF6bAl/I/0/WMuLZncey876tx8Dm4YzzFOG9GA="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "iVkmQ/tXeekraXxC",
+        "ct": "PXOYgFYs4b/iAecH45BeEbDrS9LSkro9"
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000202",
+      "number": 185,
+      "species": "?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "MPKmdAJCEftDJnSI",
+        "ct": "mmkXUdgdX2lxIt0ERm2PpyAM+tGxxQ=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "b2I2lxfdLt24Zmkt",
+        "ct": "mEuWyZTUyGNVtBxKh/BR5Loi67bFtbXo"
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000203",
+      "number": 186,
+      "species": "?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "d5Oj4+6lqHN1sbkq",
+        "ct": "GZDjQKqb/ZGfrAktxYXjTuGeYwQQTfZc3fD5"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "vV+rQHDRrsEYaGlP",
+        "ct": "gR72jtjmDSk+pTKW3YwlwFWX7w=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000204",
+      "number": 187,
+      "species": "?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "AUsrNK6xgRvZIgyR",
+        "ct": "jGZ6Fw/HD+Zyrzf143aMunia5cbcs+EmGPcIxApLPDP8"
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "0wSia+IVCPhMnFBY",
+        "ct": "C2oc/Aviq9m92sxHPHOIFZ4Vmg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000205",
+      "number": 188,
+      "species": "Euphaedusa aculus",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "L5M2ds+xm+X70jYL",
+        "ct": "q24aMnJsQXcaGKlAFP6xdR8jCN3WVA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "InkYrWmZEdy9eW68",
+        "ct": "7o1t6C/dvaZ1d1ySt3ue8F9zsg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000206",
+      "number": 189,
+      "species": "Tauphaedusa ???",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "vGT/RGbs0V8cMHd7",
+        "ct": "L6eHqFHAG9LeY9Lx/he0hJDZIRvHNA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "1xxV+hSVr/BGooQG",
+        "ct": "Qj4lwrbdWjzciEQbNh1mPl31Gg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000207",
+      "number": 190,
+      "species": "Tauphaedusa tau?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "nwAYqQyccgqgcN7n",
+        "ct": "BGxZryu4gFNPE/qLRzvE+Y0PccZKQAE="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "/CO7ykrB9uVp+t3P",
+        "ct": "8uquCOoqbfLBFpL2jIEQEh321A=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000208",
+      "number": 191,
+      "species": "Zaptyx heudiana",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "BtRcc6l3E4eEg77+",
+        "ct": "hQlk5Ula9LrdjI9snrArBhufFokRrgU="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "IxYyQ28s8sJFspsD",
+        "ct": "esa/AourmBb4KkiHbgYQvNjcHA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000209",
+      "number": 192,
+      "species": "Euphaedusa planostriata?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "RmfHZCxoh8b7sAfi",
+        "ct": "5kn7hJQ75FgakgO6Ot41XJC+jFgorIQ="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "PXmkj4ZCu/ZvMVof",
+        "ct": "itlyWFPQFV9jj51CyfBq3OCLIQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000210",
+      "number": 193,
+      "species": "Tauphaedusa cetivora",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "IjnEH7bM6x0dH0R0",
+        "ct": "cmjoHH923EawBbdEzGeQ3lrN2bcqc68t14r/0omznLAhmaN+yHX794mJ78o="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "JNimCeqEV0wWFsLb",
+        "ct": "d5S9i3u3KpDAWDsX7MohuwBWkg=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000211",
+      "number": 194,
+      "species": "Tauphaedusa cetivora",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "wSYKd4FxCMfNf8dw",
+        "ct": "Dfj13aYCOQsfUrzmh5xEzv3WLfkgq8u4vwwvpj0ef40J8tK81+ztCXM="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "P6Wq52NRuTbieiEP",
+        "ct": "pVcgW1BioaVWtt6b7ED6lIo8yw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000212",
+      "number": 195,
+      "species": "Tauphaedusa tau",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "wr5wjAE8NiRQD37E",
+        "ct": "UE83lpLN0UER8b21xARdTo6TqQRyD1O1KEdOYMIyG2Y="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "+pDr+xko1qMlphHo",
+        "ct": "BwF5sY/4opsH7NGGDZ+en2F2/w=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000213",
+      "number": 196,
+      "species": "Paraformosana phyllostoma",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "3Cfdx4OvSek1C8Cr",
+        "ct": "5dbP6F1zEdqL9vqgMUzzqtWX/jFySRxaC64EVaFu5Q=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "kqfkC+pgHDwq7p8p",
+        "ct": "QxaJJx+rSIuPi6OmaPVHO3Qa0Q=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000214",
+      "number": 197,
+      "species": "'E. boysixxx'",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "LhgZYDvRkx5HGojO",
+        "ct": "83jhdCF9mw/Of3EyQbmiD5gW6w8CDisaut7BEPmjbw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "6uUkJTTLkPclOOAY",
+        "ct": "eCML1mFZz+nDGz7m9nne9iBX0Q=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000215",
+      "number": 198,
+      "species": "Tauphaedusa tau?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "DuvcUQp6jng7zzWI",
+        "ct": "QUs/TxEtNqPHOjJWafQ6zTHlnGc/JrDwoA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "EiMP77ecad3BNEoK",
+        "ct": "PwgX2Zwuy5YowUGZ/qvkvvYDZw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000216",
+      "number": 199,
+      "species": "Macrophaedusa frankei",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "CdV7l4ZtuJLdCtlg",
+        "ct": "Dn474PxwhbwY9paft5VpdyHCahfoIbIo3vyFKcgmB3RUgHfQIbw58Xs="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "dlgEb8BkKqPSvKjY",
+        "ct": "Tl3+V0vouvhU7dUVVhz/Pp/0zw=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000217",
+      "number": 200,
+      "species": "Formosana splendens?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000218",
+      "number": 201,
+      "species": "Formosana splendens?",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": null,
+      "time": null,
+      "collector": null,
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000219",
+      "number": 202,
+      "species": "Tauphaedusa cetivora",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "HcjcEmwjqFNt8Ew9",
+        "ct": "y0naRAN8k/r94iHhBK6Tup8csnn03rnFLw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "bLKqYx9iUZUP8J0q",
+        "ct": "8TVFGNkTNdaQ1M+rxsh1Q++34Q=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000220",
+      "number": 203,
+      "species": "Tauphaedusa tau",
+      "species_zh": null,
+      "tax_id": null,
+      "locality": {
+        "v": 1,
+        "iv": "rrPIdwSpGbSmgpQo",
+        "ct": "mllDTJVbLD4Mc/bLj5EvFHKR/rYiygXHBlYllXeckw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "Q5lJlRC9g4JoocuU",
+        "ct": "QvNMqEzevBAtbHMIAJa5oiunxA=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": null,
+      "legacy": true
+    }
+  ]
+}

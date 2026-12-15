@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+zjxc_key.local.txt
+.DS_Store

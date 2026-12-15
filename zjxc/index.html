@@ -10,6 +10,7 @@
   <script src="/assets/js/vendor/vue.global.prod.js"></script>
   <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/zjxc-crypto.js"></script>
 </head>
 <body>
   <div id="app" v-cloak>
@@ -25,45 +26,299 @@
         <div class="page-title-row">
           <div>
             <h1>{{ L('ZJXC 标本管理系统', 'ZJXC Specimen Management System') }}</h1>
-            <p class="page-lede">{{ L('面向陆生贝类标本档案、采集记录与分类归属管理的数据系统。本页当前为占位内容。', 'A system for managing terrestrial mollusc specimen records, collecting events, and taxonomic assignments. Placeholder page for now.') }}</p>
+            <p class="page-lede">{{ L('ZJXC 采集标本档案：静态展示编号、物种、采集地与采集者（默认密文遮蔽，需静态密钥解密）、时间与 DCTM 分类关联。', 'ZJXC specimen records: static display numbers, species, localities and collectors (masked ciphertext by default, decrypted with a static key), dates, and DCTM taxonomy links.') }}</p>
           </div>
-          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+          <span class="placeholder-chip">{{ L('Locality / Collector 密文存储', 'Locality & collector encrypted') }}</span>
         </div>
       </header>
 
-      <div class="card-grid cols-3">
-        <article class="entry-card is-placeholder">
-          <h3>{{ L('标本档案', 'Specimen records') }}</h3>
-          <p class="card-desc">{{ L('记录标本编号、采集信息、保存状态与影像资料。', 'Specimen identifiers, collecting details, storage status, and images.') }}</p>
-          <div class="card-meta">
-            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
-          </div>
-        </article>
+      <section class="panel acrylic">
+        <div class="panel-head">
+          <h2>{{ L('标本列表', 'Specimens') }}</h2>
+          <span class="panel-latin">{{ filteredSpecimens.length }} / {{ specimens.length }} {{ L('条记录', 'records') }}</span>
+        </div>
 
-        <article class="entry-card is-placeholder">
-          <h3>{{ L('采集与地理信息', 'Collecting & locality') }}</h3>
-          <p class="card-desc">{{ L('整理采集地点、坐标、采集时间与采集人信息。', 'Collecting localities, coordinates, dates, and collectors.') }}</p>
-          <div class="card-meta">
-            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
-          </div>
-        </article>
+        <div class="toolbar">
+          <input
+            class="input"
+            type="search"
+            v-model="search"
+            :placeholder="L('搜索编号、物种、采集者...', 'Search number, species, collector...')"
+          >
+          <div class="toolbar-spacer"></div>
 
-        <article class="entry-card is-placeholder">
-          <h3>{{ L('分类与数据联动', 'Taxonomy links') }}</h3>
-          <p class="card-desc">{{ L('与分类学数据库关联，维护标本的分类归属与修订记录。', 'Links to the taxonomy database to track identifications and revisions.') }}</p>
-          <div class="card-meta">
-            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+          <button v-if="!unlocked" class="btn btn-ghost" @click="showUnlock = !showUnlock">
+            {{ L('解密采集地与采集者', 'Unlock localities & collectors') }}
+          </button>
+          <button v-else class="btn btn-ghost" @click="lock">
+            {{ L('锁定采集地与采集者', 'Lock localities & collectors') }}
+          </button>
+
+          <a v-if="adminAvailable" class="btn btn-primary" href="/zjxc/admin">
+            {{ L('管理后台', 'Admin') }}
+          </a>
+        </div>
+
+        <div v-if="showUnlock && !unlocked" class="unlock-box">
+          <div class="field">
+            <label for="zjxcKey">{{ L('静态密钥', 'Static key') }}</label>
+            <input
+              id="zjxcKey"
+              class="input"
+              type="password"
+              v-model="passphrase"
+              @keyup.enter="unlock"
+              :placeholder="L('输入静态密钥以解密采集地', 'Enter the static key to decrypt localities')"
+            >
           </div>
-        </article>
-      </div>
+          <button class="btn btn-primary" :disabled="unlocking" @click="unlock">
+            {{ unlocking ? L('验证中...', 'Checking...') : L('解密', 'Decrypt') }}
+          </button>
+          <span v-if="unlockError" class="key-status err">{{ unlockError }}</span>
+        </div>
+
+        <p v-if="error" class="state-line">{{ error }}</p>
+        <p v-else-if="loading" class="state-line">{{ L('加载中...', 'Loading...') }}</p>
+        <p v-else-if="filteredSpecimens.length === 0" class="state-line">{{ L('没有匹配的标本', 'No matching specimens') }}</p>
+
+        <div v-else class="table-wrap">
+          <table class="zjxc-table">
+            <thead>
+              <tr>
+                <th>{{ L('编号', 'ID') }}</th>
+                <th>{{ L('物种', 'Species') }}</th>
+                <th>{{ L('采集地', 'Locality') }}</th>
+                <th>{{ L('时间', 'Time') }}</th>
+                <th>{{ L('采集者', 'Collector') }}</th>
+                <th>{{ L('DCTM 分类', 'DCTM taxonomy') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="specimen in filteredSpecimens" :key="specimen.id">
+                <td class="id-cell">{{ specimen.label }}</td>
+                <td>
+                  <div class="zjxc-species">{{ specimen.species || '—' }}</div>
+                  <div class="zjxc-zh" v-if="specimen.species_zh">{{ specimen.species_zh }}</div>
+                </td>
+                <td>
+                  <template v-if="hasCipher(specimen.locality)">
+                    <span v-if="!unlocked" class="masked-locality">{{ L('•••••• 已遮蔽', '•••••• Masked') }}</span>
+                    <span v-else class="unlocked-locality">{{ localities[specimen.id] || '…' }}</span>
+                  </template>
+                  <template v-else>—</template>
+                </td>
+                <td>{{ specimen.time || '—' }}</td>
+                <td>
+                  <template v-if="hasCipher(specimen.collector)">
+                    <span v-if="!unlocked" class="masked-locality">{{ L('•••••• 已遮蔽', '•••••• Masked') }}</span>
+                    <span v-else class="unlocked-locality">{{ collectors[specimen.id] || '…' }}</span>
+                  </template>
+                  <template v-else>—</template>
+                </td>
+                <td>
+                  <template v-if="specimen.taxonomy">
+                    <span class="tag">{{ specimen.taxonomy.name }}</span>
+                    <div class="zjxc-zh">{{ specimen.taxonomy.id }}</div>
+                  </template>
+                  <template v-else>—</template>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>{{ L('DCTM 分类关联', 'DCTM taxonomy links') }}</h2>
+          <span class="sub">Taxonomy</span>
+        </div>
+
+        <div v-if="taxonomyGroups.length" class="card-grid cols-3">
+          <article class="entry-card" v-for="group in taxonomyGroups" :key="group.taxonomy.id">
+            <h3>{{ group.taxonomy.name }}</h3>
+            <p class="card-desc">{{ group.taxonomy.id }} · {{ group.taxonomy.level }} · {{ group.taxonomy.type }}</p>
+            <div class="card-meta">
+              <span class="tag" v-for="specimen in group.specimens" :key="specimen.id">{{ specimen.label }}</span>
+            </div>
+          </article>
+        </div>
+
+        <div v-else class="notice-panel acrylic">
+          <p>{{ L('目前没有标本与 taxonomy.json 中的分类条目精确匹配；新增或补全 taxonomy 后会自动在此双向显示。', 'No specimens currently match a taxonomy entry by exact species name; linked pairs will appear here automatically once taxonomy.json includes the name.') }}</p>
+        </div>
+      </section>
     </main>
 
     <site-footer></site-footer>
   </div>
 
   <script>
+    let activeCryptoKey = null;
+
     Site.mount({
-      pageTitle: { zh: 'ZJXC 标本管理系统', en: 'ZJXC Specimen Management System' }
+      pageTitle: { zh: 'ZJXC 标本管理系统', en: 'ZJXC Specimen Management System' },
+      data() {
+        return {
+          loading: true,
+          error: '',
+          meta: null,
+          specimens: [],
+          search: '',
+          adminAvailable: false,
+          showUnlock: false,
+          passphrase: '',
+          unlockError: '',
+          unlocking: false,
+          unlocked: false,
+          localities: {},
+          collectors: {}
+        };
+      },
+      computed: {
+        filteredSpecimens() {
+          const q = (this.search || '').trim().toLowerCase();
+          if (!q) return this.specimens;
+          return this.specimens.filter((s) => {
+            const values = [
+              s.label,
+              s.id,
+              s.number,
+              s.species,
+              s.species_zh,
+              s.time,
+              s.taxonomy && s.taxonomy.name,
+              s.taxonomy && s.taxonomy.id,
+              this.localities[s.id],
+              this.collectors[s.id]
+            ];
+            return values.some((v) => v !== null && v !== undefined && String(v).toLowerCase().includes(q));
+          });
+        },
+        taxonomyGroups() {
+          const groups = {};
+          for (const s of this.specimens) {
+            const tax = s.taxonomy;
+            if (!tax || !tax.id) continue;
+            if (!groups[tax.id]) groups[tax.id] = { taxonomy: tax, specimens: [] };
+            groups[tax.id].specimens.push(s);
+          }
+          return Object.values(groups);
+        }
+      },
+      mounted() {
+        this.loadData();
+        this.checkAdmin();
+      },
+      methods: {
+        async loadData() {
+          try {
+            const [res, taxRes] = await Promise.all([
+              fetch('/zjxc.json', { cache: 'no-store' }),
+              fetch('/taxonomy.json', { cache: 'no-store' })
+            ]);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const taxa = taxRes.ok ? await taxRes.json() : [];
+            const byId = {};
+            const byName = {};
+            const norm = (value) => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            for (const tax of taxa) {
+              if (!tax || typeof tax !== 'object') continue;
+              if (tax.id) byId[tax.id] = tax;
+              if (tax.name) byName[norm(tax.name)] = tax;
+            }
+            this.meta = data.meta || null;
+            this.specimens = (data.specimens || []).map((spec) => {
+              const tax = (spec.tax_id && byId[spec.tax_id]) || byName[norm(spec.species)] || null;
+              return Object.assign({}, spec, {
+                label: spec.number !== null && spec.number !== undefined ? 'ZJXC' + spec.number : spec.id,
+                taxonomy: tax ? {
+                  id: tax.id,
+                  name: tax.name,
+                  level: tax.level,
+                  type: tax.type,
+                  lit_id: tax.lit_id
+                } : null
+              });
+            });
+          } catch (e) {
+            this.error = this.L('无法加载 zjxc.json：' + e.message, 'Could not load zjxc.json: ' + e.message);
+          } finally {
+            this.loading = false;
+          }
+        },
+        async checkAdmin() {
+          try {
+            const res = await fetch('/api/zjxc/status', { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            this.adminAvailable = !!data.local_admin;
+          } catch (e) {
+            this.adminAvailable = false;
+          }
+        },
+        hasCipher(value) {
+          return !!(value && typeof value === 'object' && value.iv && value.ct);
+        },
+        async unlock() {
+          this.unlockError = '';
+          if (!this.passphrase) {
+            this.unlockError = this.L('请输入静态密钥', 'Please enter the static key');
+            return;
+          }
+          if (!this.meta || !this.meta.key) {
+            this.unlockError = this.L('缺少密钥配置', 'Missing key configuration');
+            return;
+          }
+          this.unlocking = true;
+          try {
+            const key = await ZjxcCrypto.deriveKey(this.passphrase, this.meta.key);
+            const ok = await ZjxcCrypto.verifyKey(key, this.meta.verifier);
+            if (!ok) {
+              this.unlockError = this.L('密钥不正确', 'Incorrect key');
+              return;
+            }
+            const decryptedLoc = {};
+            const decryptedCol = {};
+            await Promise.all(this.specimens.map(async (specimen) => {
+              if (this.hasCipher(specimen.locality)) {
+                try {
+                  decryptedLoc[specimen.id] = await ZjxcCrypto.decryptText(key, specimen.locality);
+                } catch (e) {
+                  decryptedLoc[specimen.id] = null;
+                }
+              }
+              if (this.hasCipher(specimen.collector)) {
+                try {
+                  decryptedCol[specimen.id] = await ZjxcCrypto.decryptText(key, specimen.collector);
+                } catch (e) {
+                  decryptedCol[specimen.id] = null;
+                }
+              }
+            }));
+            activeCryptoKey = key;
+            this.localities = decryptedLoc;
+            this.collectors = decryptedCol;
+            this.unlocked = true;
+            this.passphrase = '';
+            this.showUnlock = false;
+          } catch (e) {
+            this.unlockError = this.L('解密失败：' + e.message, 'Decryption failed: ' + e.message);
+          } finally {
+            this.unlocking = false;
+          }
+        },
+        lock() {
+          activeCryptoKey = null;
+          this.localities = {};
+          this.collectors = {};
+          this.unlocked = false;
+          this.showUnlock = false;
+          this.passphrase = '';
+          this.unlockError = '';
+        }
+      }
     });
   </script>
 </body>

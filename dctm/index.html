@@ -24,48 +24,471 @@
         </nav>
         <div class="page-title-row">
           <div>
-            <h1>{{ L('中国陆贝数据库', 'DCTM Database') }}</h1>
-            <p class="page-lede">{{ L('DCTM —— 中国陆生贝类的文献、分类与标本信息整理平台，以 LITid / TAXid / SMPid 三级体系组织数据。', 'DCTM — an integrated record of literature, taxonomy, and specimens for Chinese terrestrial molluscs, organised around the LITid / TAXid / SMPid structure.') }}</p>
+            <h1>{{ L('中国陆贝数据库 · DCTM', 'DCTM Database') }}</h1>
+            <p class="page-lede">{{ L('以 LITid / TAXid / SMPid 三级体系组织中国陆生贝类数据：可在文献、分类、样本之间检索浏览，也可进入文献连接中心查看从最早文献开始构建的母级文献关联网络和分类变更时间线。', 'A LITid / TAXid / SMPid data system for Chinese terrestrial molluscs: browse literature, taxa, and specimens, or open the Literature Connection Center to explore the mother-literature network and taxonomic change timeline.') }}</p>
           </div>
-          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+          <span class="placeholder-chip">LITid · TAXid · SMPid</span>
         </div>
       </header>
 
-      <div class="card-grid cols-3">
-        <article class="entry-card is-placeholder">
-          <span class="card-sub">LITid</span>
-          <h3>{{ L('文献', 'Literature') }}</h3>
-          <p class="card-desc">{{ L('记录分类学研究相关文献的标题、作者、期刊、年份、DOI 与摘要。', 'Literature records with title, authors, journal, year, DOI, and abstract.') }}</p>
-          <div class="card-meta">
-            <span class="tag">LITid</span>
-          </div>
-        </article>
+      <p v-if="error" class="state-line">{{ error }}</p>
+      <p v-else-if="loading" class="state-line">{{ L('正在加载数据库数据...', 'Loading database data...') }}</p>
 
-        <article class="entry-card is-placeholder">
-          <span class="card-sub">TAXid</span>
-          <h3>{{ L('分类', 'Taxonomy') }}</h3>
-          <p class="card-desc">{{ L('维护各级分类单元及其分类学处理与文献关联。', 'Taxa at every rank, linked to taxonomic treatments and literature.') }}</p>
-          <div class="card-meta">
-            <span class="tag">TAXid</span>
-          </div>
-        </article>
+      <div v-else>
+        <nav class="dctm-tabs" aria-label="DCTM sections">
+          <button :class="{ active: activeTab === 'literature' }" @click="switchTab('literature')">{{ L('文献 (LITid)', 'Literature (LITid)') }}</button>
+          <button :class="{ active: activeTab === 'taxonomy' }" @click="switchTab('taxonomy')">{{ L('分类 (TAXid)', 'Taxa (TAXid)') }}</button>
+          <button :class="{ active: activeTab === 'samples' }" @click="switchTab('samples')">{{ L('样本 (SMPid)', 'Specimens (SMPid)') }}</button>
+          <button :class="{ active: activeTab === 'network' }" @click="switchTab('network')">{{ L('文献连接中心', 'Literature links') }}</button>
+          <button :class="{ active: activeTab === 'about' }" @click="switchTab('about')">{{ L('关于', 'About') }}</button>
+        </nav>
 
-        <article class="entry-card is-placeholder">
-          <span class="card-sub">SMPid</span>
-          <h3>{{ L('样本', 'Specimens') }}</h3>
-          <p class="card-desc">{{ L('记录采集标本的地理坐标、采集者与所属分类单元。', 'Specimen records with locality coordinates, collector, and taxon.') }}</p>
-          <div class="card-meta">
-            <span class="tag">SMPid</span>
-          </div>
-        </article>
-      </div>
+        <!-- 文献列表（legacy 控件迁移） -->
+        <div v-if="activeTab === 'literature'" class="dctm-layout">
+          <section class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('文献列表', 'Literature') }}</h2>
+              <span class="panel-latin">{{ legacyFilteredLiterature.length }} / {{ literature.length }}</span>
+            </div>
+            <div class="dctm-toolbar">
+              <input class="input" type="search" v-model="literatureSearch" :placeholder="L('搜索文献...', 'Search literature...')">
+            </div>
+            <p v-if="legacyFilteredLiterature.length === 0" class="state-line">{{ L('没有匹配的文献', 'No matching literature') }}</p>
+            <div v-else class="dctm-card-grid">
+              <article
+                class="entry-card dctm-card"
+                v-for="lit in legacyFilteredLiterature"
+                :key="lit.id"
+                :class="{ selected: selected_item && selected_item.id === lit.id }"
+                @click="selectItem(lit, 'literature')"
+              >
+                <div class="dctm-card-head">
+                  <span class="id-badge">LITid: {{ lit.id }}</span>
+                  <h3 class="card-title">
+                    <img v-if="lit.is_oa" src="/open-access.svg" alt="Open Access" class="oa-icon">{{ lit.title }}
+                  </h3>
+                </div>
+                <p class="card-desc"><strong>{{ L('作者', 'Authors') }}:</strong> {{ lit.authors }}</p>
+                <p class="card-desc"><strong>{{ L('期刊', 'Journal') }}:</strong> {{ lit.journal || '—' }}</p>
+                <p class="card-desc"><strong>{{ L('年份', 'Year') }}:</strong> {{ lit.year || '—' }}</p>
+              </article>
+            </div>
+          </section>
 
-      <section class="section">
-        <div class="notice-panel acrylic">
-          <p>{{ L('现有数据库查看器将迁移至本页并切换为新的墨蓝主题；迁移完成前，旧版页面保留在临时地址。', 'The existing database viewer will move to this page with the new ink-blue theme. Until migration is complete, the old version remains available at a temporary URL.') }}</p>
-          <a class="btn btn-primary" href="/dctm-v2.html">{{ L('打开旧版数据库', 'Open legacy database') }}</a>
+          <aside class="panel acrylic detail-panel">
+            <div class="panel-head">
+              <h2>{{ L('详细信息', 'Details') }}</h2>
+              <span class="panel-latin">LITid</span>
+            </div>
+            <div v-if="selected_item && selected_item_type === 'literature'">
+              <h3>{{ selected_item.title }}</h3>
+              <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
+              <div class="detail-item"><label>{{ L('作者', 'Authors') }}:</label><span>{{ selected_item.authors }}</span></div>
+              <div class="detail-item"><label>{{ L('期刊', 'Journal') }}:</label><span>{{ selected_item.journal || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('年份', 'Year') }}:</label><span>{{ selected_item.year || '—' }}</span></div>
+              <div v-if="selected_item.doi" class="detail-item">
+                <label>DOI:</label>
+                <span><a :href="doiHref(selected_item)" target="_blank" rel="noopener">{{ selected_item.doi }}</a></span>
+              </div>
+              <div v-if="selected_item.url" class="detail-item">
+                <label>URL:</label>
+                <span><a :href="selected_item.url" target="_blank" rel="noopener">{{ selected_item.url }}</a></span>
+              </div>
+              <div v-if="selected_item.abstract" class="detail-item">
+                <label>{{ L('摘要', 'Abstract') }}:</label>
+                <p>{{ selected_item.abstract }}</p>
+              </div>
+              <div v-if="litConnections(selected_item.id).taxa.length || litConnections(selected_item.id).mothers.length || litConnections(selected_item.id).children.length" class="detail-block">
+                <h3>{{ L('文献连接', 'Literature links') }}</h3>
+                <div class="detail-item">
+                  <label>{{ L('关联分类 / 母级 / 下延', 'Linked taxa / mother / children') }}:</label>
+                  <span>{{ litConnections(selected_item.id).taxa.length }} / {{ litConnections(selected_item.id).mothers.length }} / {{ litConnections(selected_item.id).children.length }}</span>
+                </div>
+                <button class="btn btn-ghost" @click="openLitInNetwork(selected_item.id)">{{ L('在文献连接中心查看', 'Open in Literature Connection Center') }}</button>
+              </div>
+            </div>
+            <div v-else>
+              <p class="panel-desc">{{ L('点击左侧文献卡片查看详细信息、DOI、URL、摘要与文献连接。', 'Select a literature card to view details, DOI, URL, abstract, and literature connections.') }}</p>
+            </div>
+          </aside>
         </div>
-      </section>
+
+        <!-- 分类列表（legacy 控件迁移） -->
+        <div v-if="activeTab === 'taxonomy'" class="dctm-layout">
+          <section class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('分类列表', 'Taxa') }}</h2>
+              <span class="panel-latin">{{ legacyFilteredTaxonomy.length }} / {{ taxonomy.length }}</span>
+            </div>
+            <div class="dctm-toolbar">
+              <input class="input" type="search" v-model="taxonomySearch" :placeholder="L('搜索分类...', 'Search taxa...')">
+            </div>
+            <p v-if="legacyFilteredTaxonomy.length === 0" class="state-line">{{ L('没有匹配的分类', 'No matching taxa') }}</p>
+            <div v-else class="dctm-card-grid">
+              <article
+                class="entry-card dctm-card"
+                v-for="taxon in legacyFilteredTaxonomy"
+                :key="taxon.id"
+                :class="{ selected: selected_item && selected_item.id === taxon.id }"
+                @click="selectItem(taxon, 'taxonomy')"
+              >
+                <div class="dctm-card-head">
+                  <span class="id-badge">TAXid: {{ taxon.id }}</span>
+                  <h3 class="card-title">{{ taxon.name }}<span v-if="taxon.chinese_name" class="zjxc-zh"> · {{ taxon.chinese_name }}</span></h3>
+                </div>
+                <p class="card-desc"><strong>{{ L('级别', 'Level') }}:</strong> {{ taxon.level }}</p>
+                <p class="card-desc"><strong>{{ L('类型', 'Type') }}:</strong> {{ taxon.type }}</p>
+                <p class="card-desc"><strong>{{ L('文献ID', 'Literature ID') }}:</strong> {{ taxon.lit_id || '—' }}</p>
+                <p v-if="taxon.parent_tax_id" class="card-desc"><strong>{{ L('继承TAXid', 'Parent TAXid') }}:</strong> {{ taxon.parent_tax_id }}</p>
+              </article>
+            </div>
+          </section>
+
+          <aside class="panel acrylic detail-panel">
+            <div class="panel-head">
+              <h2>{{ L('详细信息', 'Details') }}</h2>
+              <span class="panel-latin">TAXid</span>
+            </div>
+            <div v-if="selected_item && selected_item_type === 'taxonomy'">
+              <h3>{{ selected_item.name }}</h3>
+              <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
+              <div v-if="selected_item.chinese_name" class="detail-item"><label>{{ L('中文名', 'Chinese name') }}:</label><span>{{ selected_item.chinese_name }}</span></div>
+              <div class="detail-item"><label>{{ L('级别', 'Level') }}:</label><span>{{ selected_item.level }}</span></div>
+              <div class="detail-item"><label>{{ L('类型', 'Type') }}:</label><span>{{ selected_item.type || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('文献ID', 'Literature ID') }}:</label><span>{{ selected_item.lit_id || '—' }}</span></div>
+              <div v-if="selected_item.parent_tax_id" class="detail-item"><label>{{ L('继承TAXid', 'Parent TAXid') }}:</label><span>{{ selected_item.parent_tax_id }}</span></div>
+              <div v-if="selected_item.family" class="detail-item"><label>{{ L('科', 'Family') }}:</label><span>{{ selected_item.family }}</span></div>
+              <div v-if="selected_item.authority" class="detail-item"><label>{{ L('命名人/年份', 'Authority') }}:</label><span>{{ selected_item.authority }}</span></div>
+              <div v-if="selected_item.aphia_id" class="detail-item">
+                <label>MolluscaBase AphiaID:</label>
+                <span><a :href="selected_item.molluscabase_url || ('https://www.molluscabase.org/aphia.php?p=taxdetails&id=' + selected_item.aphia_id)" target="_blank" rel="noopener">{{ selected_item.aphia_id }}</a></span>
+              </div>
+              <div v-if="selected_item.description" class="detail-item">
+                <label>{{ L('描述', 'Description') }}:</label>
+                <p>{{ selected_item.description }}</p>
+              </div>
+              <div v-if="selected_item.legacy && selected_item.legacy.url" class="detail-item">
+                <label>{{ L('旧站遗产', 'Legacy post') }}:</label>
+                <span><a :href="selected_item.legacy.url" target="_blank" rel="noopener">{{ selected_item.legacy.title }}</a></span>
+              </div>
+            </div>
+            <div v-else>
+              <p class="panel-desc">{{ L('点击左侧分类卡片查看分类单元详情、命名信息、描述与文献关联。', 'Select a taxon card to view taxonomic details, authority, description, and literature links.') }}</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 样本列表（legacy 控件迁移） -->
+        <div v-if="activeTab === 'samples'" class="dctm-layout">
+          <section class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('样本列表', 'Specimens') }}</h2>
+              <span class="panel-latin">{{ legacyFilteredSamples.length }} / {{ samples.length }}</span>
+            </div>
+            <div class="dctm-toolbar">
+              <input class="input" type="search" v-model="sampleSearch" :placeholder="L('搜索样本...', 'Search specimens...')">
+            </div>
+            <p v-if="legacyFilteredSamples.length === 0" class="state-line">{{ L('没有匹配的样本', 'No matching specimens') }}</p>
+            <div v-else class="dctm-card-grid">
+              <article
+                class="entry-card dctm-card"
+                v-for="sample in legacyFilteredSamples"
+                :key="sample.id"
+                :class="{ selected: selected_item && selected_item.id === sample.id }"
+                @click="selectItem(sample, 'sample')"
+              >
+                <div class="dctm-card-head">
+                  <span class="id-badge">SMPid: {{ sample.id }}</span>
+                </div>
+                <p class="card-desc"><strong>{{ L('分类ID', 'Taxon ID') }}:</strong> {{ sample.tax_id }}</p>
+                <p class="card-desc"><strong>{{ L('采集者', 'Collector') }}:</strong> {{ sample.collector || '—' }}</p>
+                <p class="card-desc"><strong>{{ L('纬度', 'Latitude') }}:</strong> {{ sample.latitude }}</p>
+                <p class="card-desc"><strong>{{ L('经度', 'Longitude') }}:</strong> {{ sample.longitude }}</p>
+              </article>
+            </div>
+          </section>
+
+          <aside class="panel acrylic detail-panel">
+            <div class="panel-head">
+              <h2>{{ L('详细信息', 'Details') }}</h2>
+              <span class="panel-latin">SMPid</span>
+            </div>
+            <div v-if="selected_item && selected_item_type === 'sample'">
+              <h3>{{ L('样本', 'Specimen') }} {{ selected_item.id }}</h3>
+              <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
+              <div class="detail-item"><label>{{ L('分类ID', 'Taxon ID') }}:</label><span>{{ selected_item.tax_id }}</span></div>
+              <div class="detail-item"><label>{{ L('采集者', 'Collector') }}:</label><span>{{ selected_item.collector || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('纬度', 'Latitude') }}:</label><span>{{ selected_item.latitude }}</span></div>
+              <div class="detail-item"><label>{{ L('经度', 'Longitude') }}:</label><span>{{ selected_item.longitude }}</span></div>
+              <div v-if="selected_item.description" class="detail-item">
+                <label>{{ L('描述', 'Description') }}:</label>
+                <p>{{ selected_item.description }}</p>
+              </div>
+            </div>
+            <div v-else>
+              <p class="panel-desc">{{ L('点击左侧样本卡片查看标本详细字段。', 'Select a specimen card to view its details.') }}</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 文献连接中心 -->
+        <div v-if="activeTab === 'network'">
+          <div class="dctm-stats">
+            <div class="stat-card">
+              <div class="num">{{ literature.length }}</div>
+              <div class="label">{{ L('文献 LITid', 'Literature (LITid)') }}</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">{{ taxonomy.length }}</div>
+              <div class="label">{{ L('分类单元 TAXid', 'Taxa (TAXid)') }}</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">{{ motherLinkCount }}</div>
+              <div class="label">{{ L('母级文献连接', 'Mother-literature links') }}</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">{{ nameChanges.length }}</div>
+              <div class="label">{{ L('学名变更记录', 'Name-change events') }}</div>
+            </div>
+          </div>
+
+          <div class="dctm-layout">
+            <section class="panel acrylic">
+              <div class="panel-head">
+                <h2>{{ L('文献（从最早文献开始）', 'Literature (oldest first)') }}</h2>
+                <span class="panel-latin">{{ filteredLiterature.length }} / {{ literature.length }}</span>
+              </div>
+
+              <div class="dctm-toolbar">
+                <input
+                  class="input"
+                  type="search"
+                  v-model="search"
+                  :placeholder="L('搜索标题、作者、期刊、分类单元...', 'Search title, author, journal, taxon...')"
+                >
+                <button class="chip-btn" :class="{ active: familyFilter === 'all' }" @click="familyFilter = 'all'; page = 1">
+                  {{ L('全部', 'All') }}
+                </button>
+                <button class="chip-btn" :class="{ active: familyFilter === 'Clausiliidae' }" @click="familyFilter = 'Clausiliidae'; page = 1">
+                  {{ L('烟管螺科', 'Clausiliidae') }}
+                </button>
+                <button class="chip-btn" :class="{ active: familyFilter === 'Camaenidae' }" @click="familyFilter = 'Camaenidae'; page = 1">
+                  {{ L('坚螺科', 'Camaenidae') }}
+                </button>
+                <button class="chip-btn" :class="{ active: familyFilter === 'Enidae' }" @click="familyFilter = 'Enidae'; page = 1">
+                  {{ L('艾纳螺科', 'Enidae') }}
+                </button>
+              </div>
+
+              <p v-if="filteredLiterature.length === 0" class="state-line">{{ L('没有匹配的文献', 'No matching literature') }}</p>
+              <div v-else class="lit-list">
+                <article
+                  class="lit-card"
+                  v-for="lit in pagedLiterature"
+                  :key="lit.id"
+                  :class="{ selected: selectedLitId === lit.id }"
+                  @click="selectedLitId = lit.id"
+                >
+                  <div class="lit-year">{{ litYear(lit) }}</div>
+                  <div>
+                    <div class="lit-title">{{ lit.title }}</div>
+                    <div class="lit-meta">{{ lit.authors }}<span v-if="lit.journal"> · {{ lit.journal }}</span><span v-if="lit.year"> · {{ lit.year }}</span></div>
+                    <div class="lit-tags">
+                      <span class="tag sm" v-if="lit.molluscabase_source_id">MolluscaBase #{{ lit.molluscabase_source_id }}</span>
+                      <span class="tag sm" v-if="litConnections(lit.id).taxa.length">{{ litConnections(lit.id).taxa.length }} {{ L('分类关联', 'taxa') }}</span>
+                      <span class="tag sm accent" v-if="litConnections(lit.id).children.length">{{ litConnections(lit.id).children.length }} {{ L('下延文献', 'linked down') }}</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="pagination" v-if="filteredLiterature.length > pageSize">
+                <button class="btn btn-ghost" :disabled="page <= 1" @click="page--">{{ L('上一页', 'Prev') }}</button>
+                <span>{{ page }} / {{ totalPages }}</span>
+                <button class="btn btn-ghost" :disabled="page >= totalPages" @click="page++">{{ L('下一页', 'Next') }}</button>
+              </div>
+            </section>
+
+            <aside class="panel acrylic detail-panel">
+              <div class="panel-head">
+                <h2>{{ L('详情', 'Details') }}</h2>
+                <span class="panel-latin">LITid / TAXid</span>
+              </div>
+
+              <div v-if="selectedLiterature">
+                <h3>{{ selectedLiterature.title }}</h3>
+                <p class="lit-meta">{{ selectedLiterature.authors }}<span v-if="selectedLiterature.journal"> · {{ selectedLiterature.journal }}</span></p>
+                <p class="lit-meta">{{ selectedLiterature.year }}</p>
+
+                <div class="card-meta" style="margin-top: 10px; padding-top: 0;">
+                  <a class="tag sm" v-if="selectedLiterature.molluscabase_source_id" :href="'https://www.molluscabase.org/aphia.php?p=sourcedetails&id=' + selectedLiterature.molluscabase_source_id" target="_blank" rel="noopener" style="color: inherit;">MolluscaBase #{{ selectedLiterature.molluscabase_source_id }}</a>
+                  <span class="tag sm" v-if="selectedLiterature.doi || selectedLiterature.url">
+                    <a :href="doiHref(selectedLiterature)" target="_blank" rel="noopener" style="color: inherit;">DOI / URL</a>
+                  </span>
+                </div>
+
+                <div class="detail-block">
+                  <h3>LITid</h3>
+                  <p class="lit-id-code">{{ selectedLiterature.id }}</p>
+                  <p class="lit-id-code" v-if="selectedLiterature.reference">{{ selectedLiterature.reference }}</p>
+                </div>
+
+                <div class="detail-block" v-if="litConnections(selectedLiterature.id).taxa.length">
+                  <h3>{{ L('关联分类 TAXid', 'Linked taxa (TAXid)') }}</h3>
+                  <div class="link-list">
+                    <div class="link-row" v-for="taxon in litConnections(selectedLiterature.id).taxa" :key="taxon.id">
+                      <a :href="taxon.molluscabase_url || '#'" target="_blank" rel="noopener">{{ taxon.name }}</a>
+                      <span v-if="taxon.chinese_name"> · {{ taxon.chinese_name }}</span>
+                      <span class="tag sm" v-if="taxon.type">{{ taxon.type }}</span>
+                      <span class="tag sm accent" v-if="samplesByTaxId[taxon.id]">SMPid ×{{ samplesByTaxId[taxon.id].length }}</span>
+                      <div class="lit-id-code">{{ taxon.id }}<span v-if="taxon.aphia_id"> · AphiaID {{ taxon.aphia_id }}</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="detail-block" v-if="litSamples(selectedLiterature.id).length">
+                  <h3>{{ L('关联标本 SMPid', 'Linked specimens (SMPid)') }}</h3>
+                  <div class="link-list">
+                    <div class="link-row" v-for="sample in litSamples(selectedLiterature.id)" :key="sample.id">
+                      <strong>{{ sample.id }}</strong>
+                      <div class="lit-id-code">{{ sample.collector }}<span v-if="sample.description"> · {{ sample.description }}</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="detail-block" v-if="litConnections(selectedLiterature.id).mothers.length">
+                  <h3>{{ L('母级文献', 'Mother literature') }}</h3>
+                  <div class="link-list">
+                    <div class="link-row" v-for="link in litConnections(selectedLiterature.id).mothers" :key="link.child_lit_id + link.via_taxon_id">
+                      <a href="#" @click.prevent="selectedLitId = link.mother_lit_id">{{ litTitle(link.mother_lit_id) }}</a>
+                      <div class="lit-id-code">{{ link.via_taxon_name }} · {{ link.relation }}<span v-if="link.mother_year"> · {{ link.mother_year }}</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="detail-block" v-if="litConnections(selectedLiterature.id).children.length">
+                  <h3>{{ L('下延文献', 'Linked-down literature') }}</h3>
+                  <div class="link-list">
+                    <div class="link-row" v-for="link in litConnections(selectedLiterature.id).children" :key="link.child_lit_id + link.via_taxon_id">
+                      <a href="#" @click.prevent="selectedLitId = link.child_lit_id">{{ litTitle(link.child_lit_id) }}</a>
+                      <div class="lit-id-code">{{ link.via_taxon_name }} · {{ link.relation }}<span v-if="link.child_year"> · {{ link.child_year }}</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div v-else>
+                <p class="panel-desc">{{ L('点击左侧文献查看 LITid 详情、关联 TAXid 以及母级/下延文献连接。', 'Select a literature record to inspect its LITid, linked taxa, and mother/child literature connections.') }}</p>
+              </div>
+            </aside>
+          </div>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>{{ L('分类变更时间线', 'Taxonomic change timeline') }}</h2>
+              <span class="sub">Timeline</span>
+            </div>
+
+            <div class="panel acrylic">
+              <div class="dctm-toolbar">
+                <button class="chip-btn" :class="{ active: timelineMode === 'changes' }" @click="timelineMode = 'changes'; timelinePage = 1">
+                  {{ L('学名/分类变更', 'Name changes') }}
+                </button>
+                <button class="chip-btn" :class="{ active: timelineMode === 'all' }" @click="timelineMode = 'all'; timelinePage = 1">
+                  {{ L('全部文献关联', 'All literature links') }}
+                </button>
+                <span style="flex: 1;"></span>
+                <button class="chip-btn" :class="{ active: timelineFamily === 'all' }" @click="timelineFamily = 'all'; timelinePage = 1">{{ L('全部科', 'All families') }}</button>
+                <button class="chip-btn" :class="{ active: timelineFamily === 'Clausiliidae' }" @click="timelineFamily = 'Clausiliidae'; timelinePage = 1">{{ L('烟管螺科', 'Clausiliidae') }}</button>
+                <button class="chip-btn" :class="{ active: timelineFamily === 'Camaenidae' }" @click="timelineFamily = 'Camaenidae'; timelinePage = 1">{{ L('坚螺科', 'Camaenidae') }}</button>
+                <button class="chip-btn" :class="{ active: timelineFamily === 'Enidae' }" @click="timelineFamily = 'Enidae'; timelinePage = 1">{{ L('艾纳螺科', 'Enidae') }}</button>
+              </div>
+
+              <p v-if="filteredTimeline.length === 0" class="state-line">{{ L('暂无时间线事件', 'No timeline events') }}</p>
+              <div v-else class="timeline">
+                <div class="timeline-item" v-for="(event, index) in pagedTimeline" :key="index">
+                  <div class="timeline-year">{{ event.year || '—' }}</div>
+                  <div class="timeline-dot" :class="{ accent: event.isChange }"></div>
+                  <div class="timeline-card">
+                    <strong>{{ event.taxon_name }}</strong>
+                    <span class="tag sm" :class="{ accent: event.isChange }" style="margin-left: 6px;">{{ event.relation || event.use || 'link' }}</span>
+                    <div class="tl-meta" v-if="event.chain && event.chain.length > 1">
+                      <span class="tl-chain">{{ event.chain.join(' → ') }}</span>
+                    </div>
+                    <div class="tl-meta">
+                      <a href="#" @click.prevent="selectLiterature(event.lit_id)">{{ litTitle(event.lit_id) }}</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pagination" v-if="filteredTimeline.length > timelinePageSize">
+                <button class="btn btn-ghost" :disabled="timelinePage <= 1" @click="timelinePage--">{{ L('上一页', 'Prev') }}</button>
+                <span>{{ timelinePage }} / {{ timelineTotalPages }}</span>
+                <button class="btn btn-ghost" :disabled="timelinePage >= timelineTotalPages" @click="timelinePage++">{{ L('下一页', 'Next') }}</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 关于 -->
+        <div v-if="activeTab === 'about'">
+          <section class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('关于分类学管理系统', 'About the taxonomy system') }}</h2>
+              <span class="panel-latin">DCTM</span>
+            </div>
+
+            <div class="detail-block">
+              <h3>{{ L('系统概述', 'Overview') }}</h3>
+              <p class="panel-desc">{{ L('分类学管理系统是一个专门为生物分类学研究设计的数据管理工具。该系统参考了国际知名的生物多样性数据平台 EMBL-EBI Webin 和 GBIF 的设计理念，实现了文献（LITid）—分类（TAXid）—样本（SMPid）三级数据管理体系。', 'A data management system for taxonomic research, following design ideas from EMBL-EBI Webin and GBIF, built around a three-level LITid / TAXid / SMPid data model.') }}</p>
+            </div>
+
+            <div class="detail-block">
+              <h3>{{ L('核心功能', 'Core functions') }}</h3>
+              <div class="card-grid cols-2">
+                <article class="entry-card">
+                  <h3>{{ L('文献管理 (LITid)', 'Literature (LITid)') }}</h3>
+                  <p class="card-desc">{{ L('管理与分类学研究相关的学术文献，包括标题、作者、期刊、年份、DOI、URL 和摘要等信息。', 'Manage taxonomic literature with title, authors, journal, year, DOI, URL, abstract, and links to the literature connection network.') }}</p>
+                </article>
+                <article class="entry-card">
+                  <h3>{{ L('分类管理 (TAXid)', 'Taxa (TAXid)') }}</h3>
+                  <p class="card-desc">{{ L('维护生物分类体系，支持从门到种的各级分类单元，记录分类学处理类型和相关文献。', 'Maintain the taxonomic hierarchy from phylum to species, with treatment types and linked literature.') }}</p>
+                </article>
+                <article class="entry-card">
+                  <h3>{{ L('样本管理 (SMPid)', 'Specimens (SMPid)') }}</h3>
+                  <p class="card-desc">{{ L('记录实地采集的标本信息，包括地理位置坐标、采集者和所属分类单元。', 'Record field-collected specimens with locality coordinates, collectors, and taxon assignments.') }}</p>
+                </article>
+                <article class="entry-card">
+                  <h3>{{ L('数据关联', 'Data associations') }}</h3>
+                  <p class="card-desc">{{ L('建立文献、分类和样本之间的关联关系，形成完整的分类学研究数据链。', 'Link literature, taxa, and specimens into a connected taxonomic research data chain.') }}</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="detail-block">
+              <h3>{{ L('技术特色', 'Technical features') }}</h3>
+              <ul class="detail-list">
+                <li><strong>{{ L('唯一标识符：', 'Unique identifiers: ') }}</strong>{{ L('使用 UUID 技术为每条记录生成全局唯一标识符', 'UUIDs for every record') }}</li>
+                <li><strong>{{ L('响应式设计：', 'Responsive design: ') }}</strong>{{ L('适配桌面端和移动端等各种设备屏幕', 'works across desktop and mobile screens') }}</li>
+                <li><strong>{{ L('双界面操作：', 'Two interfaces: ') }}</strong>{{ L('提供桌面应用程序和网页界面两种操作方式', 'desktop application and web interface') }}</li>
+                <li><strong>{{ L('实时搜索：', 'Real-time search: ') }}</strong>{{ L('支持对所有字段的实时搜索和过滤', 'search and filter across all fields') }}</li>
+                <li><strong>{{ L('数据持久化：', 'Data persistence: ') }}</strong>{{ L('采用 JSON 格式存储数据，便于备份和迁移', 'JSON storage for backup and migration') }}</li>
+              </ul>
+            </div>
+
+            <div class="detail-block">
+              <h3>{{ L('使用场景', 'Use cases') }}</h3>
+              <p class="panel-desc">{{ L('本系统适用于各类生物分类学研究机构、自然历史博物馆、植物标本馆、动物标本馆等需要管理大量分类学数据的单位，也可供个人研究者用于整理和管理自己的分类学研究成果。', 'Suitable for taxonomy research institutions, natural history museums, herbaria, and zoological collections, and for individual researchers managing their taxonomic data.') }}</p>
+            </div>
+
+            <div class="detail-block">
+              <h3>{{ L('开发信息', 'Development') }}</h3>
+              <p class="panel-desc">{{ L('本系统采用现代化的前后端分离架构，前端使用 Vue3 框架，后端采用 Flask 框架，桌面应用程序基于 PyQt5 开发。整个系统具有良好的可扩展性和维护性。', 'Modern front/back-end separation: Vue 3 front end, Flask back end, and a PyQt5 desktop application.') }}</p>
+            </div>
+          </section>
+        </div>
+      </div>
     </main>
 
     <site-footer></site-footer>
@@ -73,7 +496,284 @@
 
   <script>
     Site.mount({
-      pageTitle: { zh: '中国陆贝数据库 · DCTM', en: 'DCTM Database · Zhi-Jie Xu' }
+      pageTitle: { zh: '中国陆贝数据库 · DCTM', en: 'DCTM Database · Literature Connection Center' },
+      data() {
+        return {
+          loading: true,
+          error: '',
+          activeTab: 'literature',
+          literature: [],
+          taxonomy: [],
+          samples: [],
+          network: null,
+          literatureSearch: '',
+          taxonomySearch: '',
+          sampleSearch: '',
+          selected_item: null,
+          selected_item_type: '',
+          search: '',
+          familyFilter: 'all',
+          page: 1,
+          pageSize: 30,
+          selectedLitId: null,
+          timelineMode: 'changes',
+          timelineFamily: 'all',
+          timelinePage: 1,
+          timelinePageSize: 30
+        };
+      },
+      computed: {
+        taxaById() {
+          const map = {};
+          for (const t of this.taxonomy) map[t.id] = t;
+          return map;
+        },
+        litById() {
+          const map = {};
+          for (const l of this.literature) map[l.id] = l;
+          return map;
+        },
+        samplesByTaxId() {
+          const map = {};
+          for (const sample of this.samples) {
+            if (!sample.tax_id) continue;
+            if (!map[sample.tax_id]) map[sample.tax_id] = [];
+            map[sample.tax_id].push(sample);
+          }
+          return map;
+        },
+        taxaByLitId() {
+          const map = {};
+          for (const t of this.taxonomy) {
+            const ids = new Set([t.lit_id].concat(t.lit_ids || []).filter(Boolean));
+            for (const lid of ids) {
+              if (!map[lid]) map[lid] = [];
+              map[lid].push(t);
+            }
+          }
+          return map;
+        },
+        motherLinksByChild() {
+          const map = {};
+          for (const link of (this.network && this.network.mother_links) || []) {
+            if (!map[link.child_lit_id]) map[link.child_lit_id] = [];
+            map[link.child_lit_id].push(link);
+          }
+          return map;
+        },
+        motherLinksByMother() {
+          const map = {};
+          for (const link of (this.network && this.network.mother_links) || []) {
+            if (!map[link.mother_lit_id]) map[link.mother_lit_id] = [];
+            map[link.mother_lit_id].push(link);
+          }
+          return map;
+        },
+        motherLinkCount() {
+          return this.network ? (this.network.mother_links || []).length : 0;
+        },
+        nameChanges() {
+          return this.network ? (this.network.name_changes || []) : [];
+        },
+        legacyFilteredLiterature() {
+          const term = (this.literatureSearch || '').trim().toLowerCase();
+          if (!term) return this.literature;
+          const fields = ['id', 'title', 'authors', 'journal', 'year', 'doi', 'abstract'];
+          return this.literature.filter((item) => fields.some((f) => String(item[f] || '').toLowerCase().includes(term)));
+        },
+        legacyFilteredTaxonomy() {
+          const term = (this.taxonomySearch || '').trim().toLowerCase();
+          if (!term) return this.taxonomy;
+          const fields = ['id', 'name', 'chinese_name', 'level', 'type', 'lit_id', 'description', 'family', 'authority'];
+          return this.taxonomy.filter((item) => fields.some((f) => String(item[f] || '').toLowerCase().includes(term)));
+        },
+        legacyFilteredSamples() {
+          const term = (this.sampleSearch || '').trim().toLowerCase();
+          if (!term) return this.samples;
+          const fields = ['id', 'tax_id', 'collector', 'latitude', 'longitude', 'description'];
+          return this.samples.filter((item) => fields.some((f) => String(item[f] || '').toLowerCase().includes(term)));
+        },
+        filteredLiterature() {
+          const q = (this.search || '').trim().toLowerCase();
+          const ff = this.familyFilter;
+          const list = this.literature.filter((lit) => {
+            if (ff !== 'all') {
+              const linked = this.taxaByLitId[lit.id] || [];
+              if (!linked.some((t) => t.family === ff)) return false;
+            }
+            if (!q) return true;
+            const linked = this.taxaByLitId[lit.id] || [];
+            const hay = [
+              lit.title, lit.authors, lit.journal, lit.year, lit.id,
+              lit.reference,
+              linked.map((t) => t.name).join(' '),
+              linked.map((t) => t.chinese_name || '').join(' ')
+            ].join(' ').toLowerCase();
+            return hay.includes(q);
+          });
+          return list.slice().sort((a, b) => {
+            const ya = this.litYearNumber(a);
+            const yb = this.litYearNumber(b);
+            return ya - yb || String(a.id).localeCompare(String(b.id));
+          });
+        },
+        totalPages() {
+          return Math.max(1, Math.ceil(this.filteredLiterature.length / this.pageSize));
+        },
+        pagedLiterature() {
+          const current = Math.min(Math.max(1, this.page), this.totalPages);
+          const start = (current - 1) * this.pageSize;
+          return this.filteredLiterature.slice(start, start + this.pageSize);
+        },
+        selectedLiterature() {
+          if (!this.selectedLitId) return null;
+          return this.litById[this.selectedLitId] || null;
+        },
+        allTimelineEvents() {
+          const events = [];
+          for (const nc of this.nameChanges) {
+            events.push({
+              year: nc.year,
+              taxon_id: nc.taxon_id,
+              taxon_name: nc.accepted_name || nc.taxon_name || '',
+              chain: (nc.chain_names || []).filter(Boolean),
+              relation: nc.use || 'taxonomic change',
+              lit_id: nc.lit_id,
+              source_id: nc.source_id,
+              isChange: true,
+              family: (this.taxaById[nc.taxon_id] || {}).family || ''
+            });
+          }
+          if (this.timelineMode === 'all' && this.network) {
+            for (const ev of this.network.timeline || []) {
+              events.push({
+                year: ev.year,
+                taxon_id: ev.taxon_id,
+                taxon_name: ev.taxon_name || '',
+                chain: [],
+                relation: ev.relation || 'literature link',
+                lit_id: ev.lit_id,
+                mother_lit_id: ev.mother_lit_id,
+                source_id: ev.source_id,
+                isChange: false,
+                family: (this.taxaById[ev.taxon_id] || {}).family || ''
+              });
+            }
+          }
+          return events;
+        },
+        filteredTimeline() {
+          const list = this.allTimelineEvents.filter((ev) => {
+            if (this.timelineFamily !== 'all' && ev.family !== this.timelineFamily) return false;
+            return true;
+          });
+          return list.sort((a, b) => (a.year || 9999) - (b.year || 9999) || String(a.taxon_name).localeCompare(String(b.taxon_name)));
+        },
+        timelineTotalPages() {
+          return Math.max(1, Math.ceil(this.filteredTimeline.length / this.timelinePageSize));
+        },
+        pagedTimeline() {
+          const current = Math.min(Math.max(1, this.timelinePage), this.timelineTotalPages);
+          const start = (current - 1) * this.timelinePageSize;
+          return this.filteredTimeline.slice(start, start + this.timelinePageSize);
+        }
+      },
+      mounted() {
+        this.loadAll();
+      },
+      methods: {
+        async loadAll() {
+          try {
+            const [litRes, taxRes, sampleRes, netRes] = await Promise.all([
+              fetch('/literature.json', { cache: 'no-store' }),
+              fetch('/taxonomy.json', { cache: 'no-store' }),
+              fetch('/sample.json', { cache: 'no-store' }),
+              fetch('/literature_network.json', { cache: 'no-store' })
+            ]);
+            if (!litRes.ok) throw new Error('literature.json HTTP ' + litRes.status);
+            if (!taxRes.ok) throw new Error('taxonomy.json HTTP ' + taxRes.status);
+            if (!sampleRes.ok) throw new Error('sample.json HTTP ' + sampleRes.status);
+            this.literature = await litRes.json();
+            this.taxonomy = await taxRes.json();
+            this.samples = await sampleRes.json();
+            this.network = netRes.ok ? await netRes.json() : null;
+            if (this.selected_item === null && this.literature.length) {
+              this.selectItem(this.literature[0], 'literature');
+            }
+          } catch (e) {
+            this.error = this.L('加载 DCTM 数据失败：' + e.message, 'Could not load DCTM data: ' + e.message);
+          } finally {
+            this.loading = false;
+          }
+        },
+        switchTab(tab) {
+          this.activeTab = tab;
+          this.selected_item = null;
+          this.selected_item_type = '';
+          if (tab === 'network' && !this.selectedLitId && this.filteredLiterature.length) {
+            this.selectedLitId = this.filteredLiterature[0].id;
+          }
+        },
+        selectItem(item, type) {
+          this.selected_item = item;
+          this.selected_item_type = type;
+        },
+        deselectItem() {
+          this.selected_item = null;
+          this.selected_item_type = '';
+        },
+        openLitInNetwork(litId) {
+          this.selectedLitId = litId;
+          this.search = '';
+          this.familyFilter = 'all';
+          this.page = 1;
+          this.activeTab = 'network';
+          try {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } catch (e) {
+            window.scrollTo(0, 0);
+          }
+        },
+        litYearNumber(lit) {
+          if (lit.year_int) return lit.year_int;
+          const m = String(lit.year || lit.reference || '').match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/);
+          return m ? parseInt(m[1], 10) : 9999;
+        },
+        litYear(lit) {
+          return lit.year ? String(lit.year).trim() : (lit.year_int || '—');
+        },
+        doiHref(lit) {
+          if (lit.doi) return lit.doi.startsWith('http') ? lit.doi : 'https://doi.org/' + lit.doi;
+          return lit.url || '#';
+        },
+        selectLiterature(litId) {
+          this.selectedLitId = litId;
+          try {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } catch (e) {
+            window.scrollTo(0, 0);
+          }
+        },
+        litTitle(litId) {
+          const lit = this.litById[litId];
+          if (!lit) return litId || '';
+          const year = this.litYear(lit);
+          return year + ' · ' + (lit.title || lit.authors || litId);
+        },
+        litSamples(litId) {
+          const taxa = this.taxaByLitId[litId] || [];
+          if (!taxa.length || !this.samples.length) return [];
+          const ids = new Set(taxa.map((t) => t.id));
+          return this.samples.filter((s) => ids.has(s.tax_id));
+        },
+        litConnections(litId) {
+          return {
+            taxa: this.taxaByLitId[litId] || [],
+            mothers: this.motherLinksByChild[litId] || [],
+            children: this.motherLinksByMother[litId] || []
+          };
+        }
+      }
     });
   </script>
 </body>
