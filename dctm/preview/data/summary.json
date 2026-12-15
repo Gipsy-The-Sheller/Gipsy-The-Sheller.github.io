@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-15T15:58:55",
+  "papers": 97,
+  "unique_documents": 97,
+  "duplicate_aliases": {
+    "0562948f142daff3d2e58b7efcea23642806d1c62ce893dd6619dc4a67b0e6de": [
+      "2020/Chen2020bPupopsishuangi.pdf"
+    ],
+    "cbd1c42a93c1c9319f0642d95ef303258b2aced54d2a3ab2c2f9ef1eba54bb80": [
+      "2020/ChenPall-Gergely2020Diapheralini.pdf"
+    ]
+  },
+  "supplements": [
+    "2021/11.CL-MMS-2021 SUP 2021 Mamos 1-s2.0-S1055790320303328-mmc1.pdf",
+    "2021/12.CL-MMS-2021 SUP 2021 Mamos 1-s2.0-S1055790320303328-mmc3.pdf",
+    "2021/13.CL-MMS-2021 SUP 2021 Mamos 1-s2.0-S1055790320303328-mmc4.pdf",
+    "2021/14.CL-MMS-2021 SUP 2021 Mamos 1-s2.0-S1055790320303328-mmc5.pdf",
+    "2021/15.CL-MMS-2021 SUP 2021 Mamos 1-s2.0-S1055790320303328-mmc6.pdf",
+    "2021/16.CL-MMS-2021 SUP 2021 Mamos 1-s2.0-S1055790320303328-mmc7.pdf",
+    "2021/17.CL-MMS-2021 SUP Mamos 1-s2.0-S1055790320303328-mmc8.pdf",
+    "2023/12-D-m8-Zhang-sup.pdf",
+    "2023/6-C-m2-Nord-Clausiliidae.pdf"
+  ],
+  "counts": {
+    "taxonomic_changes": 223,
+    "new_taxa": 199,
+    "molecular_resources": 2540,
+    "nucleotide": 2534,
+    "genome_assembly": 0,
+    "bioproject": 2,
+    "biosample": 2,
+    "sra": 2,
+    "bold": 0,
+    "vouchers": 1517,
+    "descriptions": 926
+  }
+}

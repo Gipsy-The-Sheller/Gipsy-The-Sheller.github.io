@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>DCTM 审核预览 Preview · 2019–2024 文献提取数据</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%234e699a%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27Segoe UI,Arial%27 font-size=%2732%27 font-weight=%27700%27 fill=%27white%27%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <div id="app" v-cloak>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#overview" @click.prevent="switchTab('overview')">
+          <span class="brand-copy">
+            <span class="brand-name">{{ L('DCTM 审核副本', 'DCTM Review Clone') }}</span>
+            <span class="brand-sub">{{ L('2019–2024 文献提取 · 众包审核 Preview', '2019–2024 extraction · Community review preview') }}</span>
+          </span>
+        </a>
+        <div class="review-header-tags">
+          <a class="review-back-link" href="../">{{ L('← 返回 DCTM', '← Back to DCTM') }}</a>
+          <span class="placeholder-chip">{{ L('公开预览 Preview', 'Public preview') }}</span>
+          <span class="tag sm">2019–2024</span>
+          <span class="tag sm" v-if="overviewData">{{ overviewData.counts.review_items.toLocaleString() }} {{ L('条数据', 'records') }}</span>
+        </div>
+        <div class="header-tools" style="margin-left: auto;">
+          <button type="button" class="btn btn-sm header-submit-btn" @click="openSubmit">{{ L('提交审核结果', 'Submit review') }}</button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" :class="{ active: lang === 'zh' }" @click="setLang('zh')" aria-label="中文">中</button>
+            <button type="button" :class="{ active: lang === 'en' }" @click="setLang('en')" aria-label="English">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../">{{ L('中国陆贝数据库 · DCTM', 'DCTM Database') }}</a>
+          <span class="sep">/</span>
+          <span>{{ L('审核预览 Preview', 'Review Preview') }}</span>
+          <span class="sep">/</span>
+          <span>2019–2024</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>{{ L('DCTM 文献提取审核 · 2019–2024', 'DCTM literature extraction review · 2019–2024') }}</h1>
+            <p class="page-lede">{{ L('公开预览版（Preview），仅加载从 2019–2024 文献 PDF 提取的 97 篇文献与四类结果，欢迎参与众包审核。无需注册登录：在本页对记录标记“通过 / 存疑 / 拒绝”并补充备注；审核标记只保存在你的浏览器 localStorage，完成后可导出 JSON 并发送至 zjxmolls@outlook.com。页面不收集账号信息，也不写入任何后端。', 'Public preview loaded exclusively with 97 papers and four extracted record sets from the 2019–2024 literature PDFs. Everyone is welcome to join the community review: no account needed — mark records Approve / Unsure / Reject with optional notes. Marks stay in your browser localStorage; when done, export the JSON and email it to zjxmolls@outlook.com. No account information is collected and nothing is written to a backend.') }}</p>
+          </div>
+          <div class="review-head-actions">
+            <button type="button" class="btn btn-primary" @click="openSubmit">{{ L('提交审核结果', 'Submit review results') }}</button>
+            <button type="button" class="btn btn-ghost" @click="exportReviews">{{ L('导出审核结果', 'Export review') }}</button>
+            <button type="button" class="btn btn-ghost" @click="triggerImport">{{ L('导入审核结果', 'Import review') }}</button>
+            <input ref="importInput" type="file" accept=".json,application/json" class="sr-only" @change="importReviews">
+          </div>
+        </div>
+      </header>
+
+      <p v-if="error" class="state-line">{{ error }}</p>
+      <p v-else-if="loading" class="state-line">{{ L('正在加载提取数据（约 9 MB）...', 'Loading extracted data (~9 MB)...') }}</p>
+
+      <div v-else>
+        <nav class="dctm-tabs" aria-label="Review sections">
+          <button type="button" :class="{ active: activeTab === 'overview' }" @click="switchTab('overview')">{{ L('概览', 'Overview') }}</button>
+          <button type="button" :class="{ active: activeTab === 'literature' }" @click="switchTab('literature')">{{ L('文献', 'Literature') }}<span class="tab-count">{{ papers.length }}</span></button>
+          <button type="button" :class="{ active: activeTab === 'changes' }" @click="switchTab('changes')">{{ L('分类变更', 'Tax. changes') }}<span class="tab-count">{{ changes.length }}</span></button>
+          <button type="button" :class="{ active: activeTab === 'molecular' }" @click="switchTab('molecular')">{{ L('分子资源', 'Molecular') }}<span class="tab-count">{{ molecular.length }}</span></button>
+          <button type="button" :class="{ active: activeTab === 'vouchers' }" @click="switchTab('vouchers')">{{ L('凭证标本', 'Vouchers') }}<span class="tab-count">{{ vouchers.length }}</span></button>
+          <button type="button" :class="{ active: activeTab === 'descriptions' }" @click="switchTab('descriptions')">{{ L('描述字段', 'Descriptions') }}<span class="tab-count">{{ descriptions.length }}</span></button>
+        </nav>
+
+        <!-- ============ Overview ============ -->
+        <div v-if="activeTab === 'overview'">
+          <section class="panel acrylic review-callout">
+            <div class="review-callout-copy">
+              <span class="placeholder-chip">{{ L('众包审核 · 公开预览', 'Community review · Public preview') }}</span>
+              <h2>{{ L('欢迎参与 2019–2024 文献提取数据的众包审核', 'Help review the 2019–2024 extracted literature data') }}</h2>
+              <p>{{ L('无需注册登录：浏览分类变更、分子资源、凭证标本与描述字段，对每条记录标记“通过 / 存疑 / 拒绝”并写备注。审核标记只保存在你的浏览器；完成后点击“提交审核结果”，导出 JSON 并发送至 zjxmolls@outlook.com。提交时可选择署名，感谢每一位参与完善中国陆贝数据库的审阅者。', 'No account needed: browse the extracted taxonomic changes, molecular resources, vouchers, and descriptions, then mark each record Approve / Unsure / Reject with optional notes. Marks stay in your browser; when done, click Submit review results, export the JSON, and email it to zjxmolls@outlook.com. Optional attribution is available; thank you for helping improve the DCTM database.') }}</p>
+              <div class="review-callout-actions">
+                <button type="button" class="btn btn-sm" @click="switchTab('changes')">{{ L('开始审核分类变更', 'Review taxonomic changes') }}</button>
+                <button type="button" class="btn btn-sm" @click="switchTab('literature')">{{ L('按文献审核', 'Review by paper') }}</button>
+                <button type="button" class="btn btn-sm" @click="switchTab('molecular')">{{ L('审核分子资源', 'Review molecular resources') }}</button>
+                <button type="button" class="btn btn-sm" @click="openSubmit">{{ L('提交审核结果', 'Submit review results') }}</button>
+              </div>
+            </div>
+            <div class="review-callout-side">
+              <div class="callout-label">{{ L('审核结果发送至', 'Send results to') }}</div>
+              <a class="callout-email" href="mailto:zjxmolls@outlook.com">zjxmolls@outlook.com</a>
+              <p class="callout-progress">{{ L('当前本机已标记', 'Marked in this browser') }}: <strong>{{ reviewEntryCount }}</strong> {{ L('条', 'records') }}</p>
+              <p class="callout-progress">{{ L('已审核状态', 'Status set') }}: <strong>{{ markedCount }}</strong> / {{ totalReviewItems.toLocaleString() }}</p>
+            </div>
+          </section>
+
+          <div class="review-stats">
+            <div class="stat-card">
+              <div class="num">{{ overviewData.counts.papers }}</div>
+              <div class="label">{{ L('文献文档', 'Papers') }}</div>
+              <div class="stat-sub">{{ overviewData.counts.papers_with_doi }} DOI · {{ overviewData.counts.papers_matched_dctm }} {{ L('匹配 DCTM', 'matched DCTM') }}</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">{{ overviewData.counts.changes }}</div>
+              <div class="label">{{ L('分类变更', 'Taxonomic changes') }}</div>
+              <div class="stat-sub">{{ overviewData.counts.new_taxa }} {{ L('个新分类单元', 'new taxa') }}</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">{{ overviewData.counts.molecular.toLocaleString() }}</div>
+              <div class="label">{{ L('分子资源', 'Molecular resources') }}</div>
+              <div class="stat-sub">{{ overviewData.counts.expanded }} {{ L('条区间展开', 'range-expanded') }}</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">{{ overviewData.counts.vouchers.toLocaleString() }}</div>
+              <div class="label">{{ L('凭证标本', 'Voucher specimens') }}</div>
+              <div class="stat-sub">{{ overviewData.counts.vouchers_typed }} {{ L('条标注模式状态', 'with type status') }}</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">{{ overviewData.counts.descriptions.toLocaleString() }}</div>
+              <div class="label">{{ L('描述字段', 'Description fields') }}</div>
+              <div class="stat-sub">{{ overviewData.counts.description_taxa }} {{ L('个分类单元', 'taxa') }}</div>
+            </div>
+            <div class="stat-card review-stat">
+              <div class="num">{{ markedCount }}<span style="font-size:.95rem; color:var(--text-muted); font-weight:500;"> / {{ totalReviewItems.toLocaleString() }}</span></div>
+              <div class="label">{{ L('已审核（有状态）', 'Reviewed (status set)') }}</div>
+              <div class="stat-sub">{{ L('审核标记仅保存在本浏览器', 'Marks stay in this browser') }}</div>
+            </div>
+          </div>
+
+          <div class="card-grid cols-2 review-charts">
+            <section class="panel acrylic">
+              <div class="panel-head">
+                <h2>{{ L('数据数量', 'Data counts') }}</h2>
+                <span class="panel-latin">D3</span>
+              </div>
+              <div id="d3-counts" class="d3-chart"></div>
+              <p class="form-hint">{{ L('点击条形可跳转到对应列表。', 'Click a bar to open the matching list.') }}</p>
+            </section>
+            <section class="panel acrylic">
+              <div class="panel-head">
+                <h2>{{ L('分类变更类型', 'Taxonomic change types') }}</h2>
+                <span class="panel-latin">D3</span>
+              </div>
+              <div id="d3-types" class="d3-chart"></div>
+              <p class="form-hint">{{ L('点击扇区或图例按类型筛选分类变更。', 'Click a slice or legend item to filter taxonomic changes by type.') }}</p>
+            </section>
+            <section class="panel acrylic">
+              <div class="panel-head">
+                <h2>{{ L('文献年份分布', 'Papers by year') }}</h2>
+                <span class="panel-latin">D3</span>
+              </div>
+              <div id="d3-years" class="d3-chart"></div>
+              <p class="form-hint">{{ L('点击年份可筛选该年的文献。', 'Click a year to filter papers from that year.') }}</p>
+            </section>
+            <section class="panel acrylic">
+              <div class="panel-head">
+                <h2>{{ L('分类变更最多的属', 'Top genera in taxonomic changes') }}</h2>
+                <span class="panel-latin">D3</span>
+              </div>
+              <div id="d3-genera" class="d3-chart"></div>
+              <p class="form-hint">{{ L('点击属名可跳到分类变更页并检索该属。', 'Click a genus to open taxonomic changes filtered by that genus.') }}</p>
+            </section>
+            <section class="panel acrylic">
+              <div class="panel-head">
+                <h2>{{ L('分子资源标记基因', 'Marker tags in molecular records') }}</h2>
+                <span class="panel-latin">D3</span>
+              </div>
+              <div id="d3-markers" class="d3-chart"></div>
+              <p class="form-hint">{{ L('一条序列记录可能同时带多个标记；点击可按标记筛选。', 'A sequence record can carry several markers; click to filter by marker.') }}</p>
+            </section>
+            <section class="panel acrylic">
+              <div class="panel-head">
+                <h2>{{ L('凭证标本馆藏分布', 'Top voucher repositories') }}</h2>
+                <span class="panel-latin">D3</span>
+              </div>
+              <div id="d3-repos" class="d3-chart"></div>
+              <p class="form-hint">{{ L('点击馆藏代码可筛选该机构的凭证记录。', 'Click a repository code to filter voucher records.') }}</p>
+            </section>
+          </div>
+
+          <div class="card-grid cols-2 section">
+            <section class="panel acrylic">
+              <div class="panel-head">
+                <h2>{{ L('审核进度', 'Review progress') }}</h2>
+                <span class="panel-latin">{{ markedCount }} / {{ totalReviewItems.toLocaleString() }}</span>
+              </div>
+              <div class="rp-legend">
+                <span><i class="legend-approved"></i>{{ L('通过', 'Approved') }}</span>
+                <span><i class="legend-unsure"></i>{{ L('存疑', 'Unsure') }}</span>
+                <span><i class="legend-rejected"></i>{{ L('拒绝', 'Rejected') }}</span>
+                <span><i class="legend-pending"></i>{{ L('待审核', 'Pending') }}</span>
+              </div>
+              <div class="review-progress-list">
+                <div class="review-progress-row" v-for="row in reviewProgressRows" :key="row.key">
+                  <div class="rp-label">{{ L(row.zh, row.en) }}</div>
+                  <div class="rp-bar">
+                    <span class="s-approved" :style="{ width: pct(row.approved, row.total) }"></span>
+                    <span class="s-unsure" :style="{ width: pct(row.unsure, row.total) }"></span>
+                    <span class="s-rejected" :style="{ width: pct(row.rejected, row.total) }"></span>
+                  </div>
+                  <div class="rp-counts">{{ row.approved }} / {{ row.unsure }} / {{ row.rejected }} / {{ row.pending }} · {{ row.total }}</div>
+                </div>
+              </div>
+              <div class="review-panel-actions">
+                <button type="button" class="btn btn-primary btn-sm" @click="openSubmit">{{ L('提交审核结果', 'Submit review results') }}</button>
+                <button type="button" class="btn btn-ghost btn-sm" @click="exportReviews">{{ L('导出审核结果 JSON', 'Export review JSON') }}</button>
+                <button type="button" class="btn btn-ghost btn-sm" @click="triggerImport">{{ L('导入审核结果 JSON', 'Import review JSON') }}</button>
+                <button type="button" class="btn btn-ghost btn-sm" :disabled="!hasReviewMarks" @click="clearAllReviews">{{ L('清除全部标记', 'Clear all marks') }}</button>
+              </div>
+              <p class="form-hint" style="margin-top: 10px;">{{ L('审核标记保存在当前浏览器 localStorage（key: dctm-review-clone-2019-2024-v1）；换浏览器或清理站点数据前请先导出 JSON。', 'Review marks are kept in this browser localStorage (key: dctm-review-clone-2019-2024-v1); export the JSON before switching browsers or clearing site data.') }}</p>
+            </section>
+
+            <section class="panel acrylic review-note-panel">
+              <div class="panel-head">
+                <h2>{{ L('提取方法与注意事项', 'Extraction notes & caveats') }}</h2>
+                <span class="panel-latin">{{ L('审核前请读', 'Read before review') }}</span>
+              </div>
+              <ul class="review-note-list">
+                <li>{{ L('数据仅来自 E:/文献/2019–2024：99 个 PDF 去重后 97 篇文档（2020 年有两组重复文件已合并），其中 9 个补充材料 / 扫描件已标记。', 'Data come only from E:/文献/2019–2024: 99 PDFs deduplicated to 97 documents (two duplicate pairs merged in 2020), with 9 supplements / scanned files flagged.') }}</li>
+                <li>{{ L('60 篇通过前 3 页与 Crossref 校验补全 DOI / 题名 / 作者 / 期刊；19 篇匹配到现有 DCTM LITid。', '60 papers have DOI / title / authors / journal enriched via Crossref with title-overlap validation; 19 match existing DCTM LITids.') }}</li>
+                <li>{{ L('分类变更 223 条、分子资源 2,540 条、凭证 1,517 条、描述字段 926 条均为规则提取候选，请重点查看每条记录的 context 与页码；比较句中的旧种名可能被误判为新种。', 'All 223 changes, 2,540 molecular records, 1,517 vouchers and 926 description fields are rule-based candidates; inspect each context and page, as old names in comparison sentences can be false positives.') }}</li>
+                <li>{{ L('分子资源中包含论文引用的系统发育数据表序列，不一定全是本研究新提交；862 条由登录号区间展开，带有“区间展开”标签。', 'Molecular records include sequences cited in phylogenetic tables, not only newly generated data; 862 entries are expanded from accession ranges and tagged as such.') }}</li>
+                <li>{{ L('凭证的 candidate_species 只取上下文中最近的物种名，仅供参考；描述字段来自 Description / Diagnosis / Etymology / Distribution / Type material 等标签抽取的片段。', 'Voucher candidate_species is a nearest-name hint only; description fields are snippets parsed around Description / Diagnosis / Etymology / Distribution / Type material labels.') }}</li>
+                <li>{{ L('图片型 PDF 2023/6-C-m2-Nord-Clausiliidae.pdf 仅提取到 57 个字符，需要 OCR 或人工补录。', 'Image-only PDF 2023/6-C-m2-Nord-Clausiliidae.pdf yielded only 57 characters and needs OCR or manual entry.') }}</li>
+                <li>{{ L('本页是公开预览版（Preview）：仅展示 2019–2024 提取数据，不连接生产数据，也不提供写接口；审核结论仅保存在本机浏览器，请导出后发送至 zjxmolls@outlook.com。', 'This page is a public preview: it displays only the 2019–2024 extracted data, loads no production data, and has no write API. Review decisions stay in this browser — export them and email zjxmolls@outlook.com.') }}</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <!-- ============ Literature ============ -->
+        <div v-if="activeTab === 'literature'" class="dctm-layout">
+          <section class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('文献列表', 'Literature') }}</h2>
+              <span class="panel-latin">{{ filteredPapers.length }} / {{ papers.length }}</span>
+            </div>
+            <div class="dctm-toolbar">
+              <input class="input" type="search" v-model="litSearch" :placeholder="L('搜索题名、作者、DOI、文件名、提取学名/登录号...', 'Search title, authors, DOI, filename, extracted names/accessions...')">
+              <select class="input compact" v-model="litYear" :aria-label="L('年份', 'Year')">
+                <option value="all">{{ L('全部年份', 'All years') }}</option>
+                <option v-for="o in paperYearOptions" :key="o.year" :value="o.year">{{ o.year }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="litPreset" :aria-label="L('筛选', 'Filter')">
+                <option value="all">{{ L('全部文献', 'All papers') }}</option>
+                <option value="with_results">{{ L('有提取结果', 'With extracted results') }}</option>
+                <option value="doi">{{ L('含 DOI', 'With DOI') }}</option>
+                <option value="nodoi">{{ L('无 DOI', 'Without DOI') }}</option>
+                <option value="dctm">{{ L('匹配 DCTM LITid', 'Matched DCTM LITid') }}</option>
+                <option value="supplement">{{ L('补充材料 / 扫描件', 'Supplements / scans') }}</option>
+                <option value="has_changes">{{ L('有分类变更', 'Has taxonomic changes') }}</option>
+                <option value="has_mol">{{ L('有分子资源', 'Has molecular records') }}</option>
+                <option value="has_vouchers">{{ L('有凭证标本', 'Has vouchers') }}</option>
+                <option value="has_desc">{{ L('有描述字段', 'Has descriptions') }}</option>
+              </select>
+              <select class="input compact" v-model="litStatus" :aria-label="L('审核状态', 'Review status')">
+                <option value="all">{{ L('全部审核状态', 'All review status') }}</option>
+                <option value="none">{{ L('待审核（无状态）', 'Unreviewed') }}</option>
+                <option value="approved">{{ L('已通过', 'Approved') }}</option>
+                <option value="unsure">{{ L('存疑', 'Unsure') }}</option>
+                <option value="rejected">{{ L('已拒绝', 'Rejected') }}</option>
+              </select>
+              <select class="input compact" v-model="litSort" :aria-label="L('排序', 'Sort')">
+                <option value="year_asc">{{ L('年份升序', 'Year ascending') }}</option>
+                <option value="year_desc">{{ L('年份降序', 'Year descending') }}</option>
+                <option value="path">{{ L('按文件路径', 'By file path') }}</option>
+              </select>
+              <button type="button" class="btn btn-ghost btn-sm" :disabled="filteredPapers.length === 0" @click="exportPapersRIS(filteredPapers)">{{ L('导出 RIS', 'Export RIS') }} ({{ filteredPapers.length }})</button>
+            </div>
+            <p class="form-hint">{{ L('单击卡片查看右侧摘要；双击卡片打开完整浮窗（含该文献的全部提取结果与证据上下文）。', 'Click a card for the side summary; double-click to open the full modal with all extracted records and evidence.') }}</p>
+            <p v-if="filteredPapers.length === 0" class="state-line">{{ L('没有匹配的文献。', 'No matching papers.') }}</p>
+            <div v-else class="dctm-card-grid" style="margin-top: 12px;">
+              <article
+                class="entry-card dctm-card"
+                v-for="p in pagedPapers"
+                :key="p.paper_id"
+                :class="{ selected: selected.lit && selected.lit.paper_id === p.paper_id }"
+                @click="select('lit', p)"
+                @dblclick="openModal(p, 'doc')"
+              >
+                <div class="dctm-card-head">
+                  <div class="record-card-top">
+                    <span class="id-badge">{{ p._doc_id }} · {{ p.year }}</span>
+                    <span v-if="getReview(p._doc_id).status" class="review-badge" :class="getReview(p._doc_id).status">{{ statusLabel(getReview(p._doc_id).status) }}</span>
+                  </div>
+                  <h3 class="card-title">{{ paperTitle(p) }}</h3>
+                </div>
+                <p class="card-desc"><strong>{{ L('作者', 'Authors') }}:</strong> {{ truncate(paperAuthors(p) || '—', 96) }}</p>
+                <p class="card-desc"><strong>{{ L('期刊', 'Journal') }}:</strong> {{ paperJournal(p) || '—' }}</p>
+                <div class="lit-tags">
+                  <span v-if="p.is_supplement" class="tag sm accent">{{ L('补充材料/扫描件', 'Supplement') }}</span>
+                  <span v-if="paperDoi(p)" class="tag sm">DOI</span>
+                  <span v-if="p.dctm_lit_id" class="tag sm">DCTM LITid</span>
+                  <span v-if="p._tax.length" class="tag sm">{{ L('分类变更', 'Changes') }} {{ p._tax.length }}</span>
+                  <span v-if="p._mol.length" class="tag sm">{{ L('分子', 'Mol') }} {{ p._mol.length }}</span>
+                  <span v-if="p._vch.length" class="tag sm">{{ L('凭证', 'Vouchers') }} {{ p._vch.length }}</span>
+                  <span v-if="p._desc.length" class="tag sm">{{ L('描述', 'Desc') }} {{ p._desc.length }}</span>
+                </div>
+              </article>
+            </div>
+            <div class="pagination" v-if="litTotalPages > 1">
+              <button class="btn btn-ghost btn-sm" :disabled="litCurrentPage === 1" @click="litPage = litCurrentPage - 1">{{ L('上一页', 'Prev') }}</button>
+              <span>{{ litCurrentPage }} / {{ litTotalPages }}</span>
+              <button class="btn btn-ghost btn-sm" :disabled="litCurrentPage === litTotalPages" @click="litPage = litCurrentPage + 1">{{ L('下一页', 'Next') }}</button>
+            </div>
+          </section>
+
+          <aside class="panel acrylic detail-panel">
+            <div class="panel-head">
+              <h2>{{ L('文献摘要', 'Paper summary') }}</h2>
+              <span class="panel-latin">DOC</span>
+            </div>
+            <div v-if="selected.lit">
+              <div class="record-card-top">
+                <span class="id-badge">{{ selected.lit._doc_id }} · {{ selected.lit.year }}</span>
+                <span v-if="getReview(selected.lit._doc_id).status" class="review-badge" :class="getReview(selected.lit._doc_id).status">{{ statusLabel(getReview(selected.lit._doc_id).status) }}</span>
+              </div>
+              <h3 style="margin-top: 8px;">{{ paperTitle(selected.lit) }}</h3>
+              <div class="detail-item"><label>{{ L('作者', 'Authors') }}:</label><span>{{ paperAuthors(selected.lit) || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('期刊', 'Journal') }}:</label><span>{{ paperJournal(selected.lit) || '—' }}</span></div>
+              <div class="detail-item"><label>DOI:</label><span><a v-if="paperDoi(selected.lit)" :href="paperUrl(selected.lit)" target="_blank" rel="noopener">{{ paperDoiLabel(selected.lit) }}</a><span v-else>—</span></span></div>
+              <div class="detail-item"><label>{{ L('匹配 DCTM LITid', 'Matched DCTM LITid') }}:</label><span>{{ selected.lit.dctm_lit_id || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('源 PDF', 'Source PDF') }}:</label><span>{{ selected.lit.rel_path }}</span></div>
+              <div class="detail-item"><label>{{ L('页数 / 字符数', 'Pages / characters') }}:</label><span>{{ selected.lit.pages }} · {{ selected.lit.chars.toLocaleString() }}</span></div>
+              <div class="review-tags" v-if="paperMarkers(selected.lit).length">
+                <span class="tag sm mono" v-for="m in paperMarkers(selected.lit)" :key="m">{{ m }}</span>
+              </div>
+              <review-box :rid="selected.lit._doc_id"></review-box>
+              <div class="detail-block">
+                <h3>{{ L('提取结果', 'Extracted records') }}</h3>
+                <div class="side-count-grid">
+                  <button type="button" class="side-count-btn" @click="goRecordTab('changes', selected.lit.paper_id)"><span>{{ L('分类变更', 'Taxonomic changes') }}</span><span class="n">{{ selected.lit._tax.length }}</span></button>
+                  <button type="button" class="side-count-btn" @click="goRecordTab('molecular', selected.lit.paper_id)"><span>{{ L('分子资源', 'Molecular') }}</span><span class="n">{{ selected.lit._mol.length }}</span></button>
+                  <button type="button" class="side-count-btn" @click="goRecordTab('vouchers', selected.lit.paper_id)"><span>{{ L('凭证标本', 'Vouchers') }}</span><span class="n">{{ selected.lit._vch.length }}</span></button>
+                  <button type="button" class="side-count-btn" @click="goRecordTab('descriptions', selected.lit.paper_id)"><span>{{ L('描述字段', 'Descriptions') }}</span><span class="n">{{ selected.lit._desc.length }}</span></button>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <button type="button" class="btn btn-primary btn-sm" @click="openModal(selected.lit, 'doc')">{{ L('打开完整详情浮窗', 'Open full details') }}</button>
+                <button type="button" class="btn btn-ghost btn-sm" @click="exportPaperRIS(selected.lit)">{{ L('导出 RIS', 'Export RIS') }}</button>
+              </div>
+              <p class="form-hint sidebar-hint">{{ L('双击左侧卡片也可打开完整浮窗。', 'Double-clicking a card also opens the full modal.') }}</p>
+            </div>
+            <p v-else class="panel-desc">{{ L('点击左侧文献卡片查看右侧摘要；双击卡片打开完整详情浮窗（含全部提取结果、证据上下文与原文段落）。', 'Select a paper on the left for a summary; double-click to open the full modal with all extracted records, evidence, and raw blocks.') }}</p>
+          </aside>
+        </div>
+
+        <!-- ============ Taxonomic changes ============ -->
+        <div v-if="activeTab === 'changes'" class="dctm-layout">
+          <section class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('分类变更候选', 'Taxonomic change candidates') }}</h2>
+              <span class="panel-latin">{{ filteredChanges.length }} / {{ changes.length }}</span>
+            </div>
+            <div class="dctm-toolbar">
+              <input class="input" type="search" v-model="tcSearch" :placeholder="L('搜索学名、marker、上下文、文件名...', 'Search taxon, marker, context, filename...')">
+              <select class="input compact" v-model="tcType" :aria-label="L('变更类型', 'Change type')">
+                <option value="all">{{ L('全部类型', 'All types') }} ({{ changes.length }})</option>
+                <option v-for="o in changeTypeOptions" :key="o.type" :value="o.type">{{ o.label }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="tcYear" :aria-label="L('年份', 'Year')">
+                <option value="all">{{ L('全部年份', 'All years') }}</option>
+                <option v-for="o in changeYearOptions" :key="o.year" :value="o.year">{{ o.year }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="tcStatus" :aria-label="L('审核状态', 'Review status')">
+                <option value="all">{{ L('全部审核状态', 'All review status') }}</option>
+                <option value="none">{{ L('待审核（无状态）', 'Unreviewed') }}</option>
+                <option value="approved">{{ L('已通过', 'Approved') }}</option>
+                <option value="unsure">{{ L('存疑', 'Unsure') }}</option>
+                <option value="rejected">{{ L('已拒绝', 'Rejected') }}</option>
+              </select>
+              <button type="button" class="chip-btn active" v-if="tcPaper" @click="tcPaper = ''">{{ L('仅文献', 'Paper only') }}: {{ paperDocId(tcPaper) }} ×</button>
+              <button type="button" class="btn btn-ghost btn-sm" @click="resetTcFilters">{{ L('重置筛选', 'Reset') }}</button>
+            </div>
+            <p class="form-hint">{{ L('规则提取候选：重点看 context 中 marker 附近是否确实为新分类单元；单击卡片在右侧看证据，双击打开完整浮窗。', 'Rule-based candidates: check whether the marker really names a new taxon in context; click for evidence in the sidebar, double-click for the full modal.') }}</p>
+            <p v-if="filteredChanges.length === 0" class="state-line">{{ L('没有匹配的分类变更记录。', 'No matching taxonomic change records.') }}</p>
+            <div v-else class="dctm-card-grid" style="margin-top: 12px;">
+              <article
+                class="entry-card dctm-card"
+                v-for="r in pagedChanges"
+                :key="r._rid"
+                :class="{ selected: selected.tc && selected.tc._rid === r._rid }"
+                @click="select('tc', r)"
+                @dblclick="openModal(r, 'tc')"
+              >
+                <div class="dctm-card-head">
+                  <div class="record-card-top">
+                    <span class="id-badge">{{ r._rid }}</span>
+                    <span v-if="getReview(r._rid).status" class="review-badge" :class="getReview(r._rid).status">{{ statusLabel(getReview(r._rid).status) }}</span>
+                  </div>
+                  <h3 class="card-title taxon-italic">{{ r.taxon_name }}</h3>
+                </div>
+                <div class="review-tags">
+                  <span class="tag sm accent">{{ changeLabel(r.change_type) }}</span>
+                  <span v-if="r.marker" class="tag sm mono">{{ r.marker }}</span>
+                  <span class="tag sm">{{ r.year }}</span>
+                  <span class="tag sm">p.{{ r.page }}</span>
+                </div>
+                <p class="card-desc" v-if="r.related_names"><strong>{{ L('相关名称', 'Related') }}:</strong> {{ truncate(r.related_names, 96) }}</p>
+                <p class="card-desc"><strong>{{ L('来源', 'Source') }}:</strong> {{ r._paper ? r._paper._doc_id + ' · ' + paperTitle(r._paper) : r.rel_path }}</p>
+              </article>
+            </div>
+            <div class="pagination" v-if="tcTotalPages > 1">
+              <button class="btn btn-ghost btn-sm" :disabled="tcCurrentPage === 1" @click="tcPage = tcCurrentPage - 1">{{ L('上一页', 'Prev') }}</button>
+              <span>{{ tcCurrentPage }} / {{ tcTotalPages }}</span>
+              <button class="btn btn-ghost btn-sm" :disabled="tcCurrentPage === tcTotalPages" @click="tcPage = tcCurrentPage + 1">{{ L('下一页', 'Next') }}</button>
+            </div>
+          </section>
+
+          <aside class="panel acrylic detail-panel">
+            <div class="panel-head">
+              <h2>{{ L('变更详情', 'Change details') }}</h2>
+              <span class="panel-latin">TC</span>
+            </div>
+            <div v-if="selected.tc">
+              <div class="record-card-top">
+                <span class="id-badge">{{ selected.tc._rid }}</span>
+                <span v-if="getReview(selected.tc._rid).status" class="review-badge" :class="getReview(selected.tc._rid).status">{{ statusLabel(getReview(selected.tc._rid).status) }}</span>
+              </div>
+              <h3 class="taxon-italic" style="margin-top: 8px;">{{ selected.tc.taxon_name }}</h3>
+              <div class="review-tags">
+                <span class="tag sm accent">{{ changeLabel(selected.tc.change_type) }}</span>
+                <span v-if="selected.tc.marker" class="tag sm mono">{{ selected.tc.marker }}</span>
+                <span class="tag sm">{{ selected.tc.year }}</span>
+                <span class="tag sm">p.{{ selected.tc.page }}</span>
+              </div>
+              <div class="detail-item"><label>{{ L('级别', 'Rank') }}:</label><span>{{ selected.tc.rank || '—' }}</span></div>
+              <div class="detail-item" v-if="selected.tc.related_names"><label>{{ L('相关名称', 'Related names') }}:</label><span>{{ selected.tc.related_names }}</span></div>
+              <div class="detail-item">
+                <label>{{ L('证据上下文', 'Evidence context') }}:</label>
+                <div class="context-block" v-html="highlightContext(selected.tc.context, [selected.tc.taxon_name, selected.tc.marker])"></div>
+              </div>
+              <review-box :rid="selected.tc._rid"></review-box>
+              <div class="stack-actions">
+                <button type="button" class="btn btn-primary btn-sm" @click="openModal(selected.tc, 'tc')">{{ L('打开完整详情浮窗', 'Open full details') }}</button>
+                <button type="button" class="btn btn-ghost btn-sm" v-if="selected.tc._paper" @click="openModal(selected.tc._paper, 'doc')">{{ L('来源文献', 'Source paper') }}</button>
+              </div>
+              <div class="sidebar-source" v-if="selected.tc._paper">
+                <div class="src-label">{{ L('来源文献', 'Source paper') }}</div>
+                <div class="src-title">{{ selected.tc._paper._doc_id }} · {{ paperTitle(selected.tc._paper) }}</div>
+                <div>{{ selected.tc._paper.rel_path }}</div>
+              </div>
+            </div>
+            <p v-else class="panel-desc">{{ L('点击左侧卡片查看证据上下文与审核工具；双击打开完整详情浮窗。', 'Click a card on the left for evidence and review controls; double-click for the full modal.') }}</p>
+          </aside>
+        </div>
+
+        <!-- ============ Molecular resources ============ -->
+        <div v-if="activeTab === 'molecular'" class="dctm-layout">
+          <section class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('分子资源候选', 'Molecular resource candidates') }}</h2>
+              <span class="panel-latin">{{ filteredMolecular.length }} / {{ molecular.length }}</span>
+            </div>
+            <div class="dctm-toolbar">
+              <input class="input" type="search" v-model="molSearch" :placeholder="L('搜索登录号、物种、凭证、上下文...', 'Search accession, species, voucher, context...')">
+              <select class="input compact" v-model="molKind" :aria-label="L('类型', 'Kind')">
+                <option value="all">{{ L('全部类型', 'All kinds') }} ({{ molecular.length }})</option>
+                <option v-for="o in molKindOptions" :key="o.kind" :value="o.kind">{{ o.label }}</option>
+              </select>
+              <select class="input compact" v-model="molMarker" :aria-label="L('标记基因', 'Marker')">
+                <option value="all">{{ L('全部标记基因', 'All markers') }}</option>
+                <option v-for="o in markerOptions" :key="o.marker" :value="o.marker">{{ o.marker }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="molOrigin" :aria-label="L('来源方式', 'Origin')">
+                <option value="all">{{ L('直接提及 + 区间展开', 'Direct + range-expanded') }}</option>
+                <option value="direct">{{ L('仅正文直接提及', 'Direct mentions only') }}</option>
+                <option value="expanded">{{ L('仅区间展开', 'Range-expanded only') }}</option>
+              </select>
+              <select class="input compact" v-model="molYear" :aria-label="L('年份', 'Year')">
+                <option value="all">{{ L('全部年份', 'All years') }}</option>
+                <option v-for="o in perTypeYears.molecular" :key="o.year" :value="o.year">{{ o.year }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="molStatus" :aria-label="L('审核状态', 'Review status')">
+                <option value="all">{{ L('全部审核状态', 'All review status') }}</option>
+                <option value="none">{{ L('待审核（无状态）', 'Unreviewed') }}</option>
+                <option value="approved">{{ L('已通过', 'Approved') }}</option>
+                <option value="unsure">{{ L('存疑', 'Unsure') }}</option>
+                <option value="rejected">{{ L('已拒绝', 'Rejected') }}</option>
+              </select>
+              <button type="button" class="chip-btn active" v-if="molPaper" @click="molPaper = ''">{{ L('仅文献', 'Paper only') }}: {{ paperDocId(molPaper) }} ×</button>
+              <button type="button" class="btn btn-ghost btn-sm" @click="resetMolFilters">{{ L('重置筛选', 'Reset') }}</button>
+            </div>
+            <p class="form-hint">{{ L('候选由正则识别并附上下文；一条记录可能来自正文直接提及或登录号区间展开。单击卡片在右侧查看证据，双击打开浮窗。', 'Candidates are regex-extracted with context; each record is either directly mentioned or expanded from an accession range. Click for evidence, double-click for the modal.') }}</p>
+            <p v-if="filteredMolecular.length === 0" class="state-line">{{ L('没有匹配的分子资源记录。', 'No matching molecular resources.') }}</p>
+            <div v-else class="dctm-card-grid" style="margin-top: 12px;">
+              <article
+                class="entry-card dctm-card"
+                v-for="r in pagedMolecular"
+                :key="r._rid"
+                :class="{ selected: selected.mol && selected.mol._rid === r._rid }"
+                @click="select('mol', r)"
+                @dblclick="openModal(r, 'mol')"
+              >
+                <div class="dctm-card-head">
+                  <div class="record-card-top">
+                    <span class="id-badge">{{ r._rid }}</span>
+                    <span v-if="getReview(r._rid).status" class="review-badge" :class="getReview(r._rid).status">{{ statusLabel(getReview(r._rid).status) }}</span>
+                  </div>
+                  <h3 class="card-title mono-title">{{ r.accession }}</h3>
+                </div>
+                <div class="review-tags">
+                  <span class="tag sm">{{ kindLabel(r.kind) }}</span>
+                  <span class="tag sm mono" v-for="m in molMarkers(r)" :key="m">{{ m }}</span>
+                  <span class="tag sm accent" v-if="isExpanded(r)">{{ L('区间展开', 'range-expanded') }}</span>
+                  <span class="tag sm">{{ r.year }}</span>
+                  <span class="tag sm">p.{{ r.page }}</span>
+                </div>
+                <p class="card-desc" v-if="r.candidate_species"><strong>{{ L('候选物种', 'Candidate species') }}:</strong> <em>{{ truncate(r.candidate_species, 64) }}</em></p>
+                <p class="card-desc" v-if="r.candidate_voucher"><strong>{{ L('候选凭证', 'Candidate voucher') }}:</strong> {{ r.candidate_voucher }}</p>
+                <p class="card-desc"><strong>{{ L('来源', 'Source') }}:</strong> {{ r._paper ? r._paper._doc_id + ' · ' + r.year + ' · ' + paperTitle(r._paper) : r.rel_path }}</p>
+              </article>
+            </div>
+            <div class="pagination" v-if="molTotalPages > 1">
+              <button class="btn btn-ghost btn-sm" :disabled="molCurrentPage === 1" @click="molPage = molCurrentPage - 1">{{ L('上一页', 'Prev') }}</button>
+              <span>{{ molCurrentPage }} / {{ molTotalPages }} · {{ filteredMolecular.length }} {{ L('条', 'records') }}</span>
+              <button class="btn btn-ghost btn-sm" :disabled="molCurrentPage === molTotalPages" @click="molPage = molCurrentPage + 1">{{ L('下一页', 'Next') }}</button>
+            </div>
+          </section>
+
+          <aside class="panel acrylic detail-panel">
+            <div class="panel-head">
+              <h2>{{ L('分子资源详情', 'Molecular details') }}</h2>
+              <span class="panel-latin">MOL</span>
+            </div>
+            <div v-if="selected.mol">
+              <div class="record-card-top">
+                <span class="id-badge">{{ selected.mol._rid }}</span>
+                <span v-if="getReview(selected.mol._rid).status" class="review-badge" :class="getReview(selected.mol._rid).status">{{ statusLabel(getReview(selected.mol._rid).status) }}</span>
+              </div>
+              <h3 class="mono-title" style="margin-top: 8px;">{{ selected.mol.accession }}</h3>
+              <div class="review-tags">
+                <span class="tag sm">{{ kindLabel(selected.mol.kind) }}</span>
+                <span class="tag sm mono" v-for="m in molMarkers(selected.mol)" :key="m">{{ m }}</span>
+                <span class="tag sm accent" v-if="isExpanded(selected.mol)">{{ L('区间展开', 'range-expanded') }}</span>
+                <span class="tag sm">{{ selected.mol.year }}</span>
+                <span class="tag sm">p.{{ selected.mol.page }}</span>
+              </div>
+              <div class="detail-item"><label>{{ L('数据库', 'Database') }}:</label><span>{{ selected.mol.database || '—' }}</span></div>
+              <div class="detail-item" v-if="selected.mol.candidate_species"><label>{{ L('候选物种', 'Candidate species') }}:</label><span>{{ selected.mol.candidate_species }}</span></div>
+              <div class="detail-item" v-if="selected.mol.candidate_voucher"><label>{{ L('候选凭证', 'Candidate voucher') }}:</label><span>{{ selected.mol.candidate_voucher }}</span></div>
+              <div class="detail-item" v-if="selected.mol.notes"><label>{{ L('备注', 'Notes') }}:</label><span>{{ selected.mol.notes }}</span></div>
+              <div class="detail-item">
+                <label>{{ L('证据上下文', 'Evidence context') }}:</label>
+                <div class="context-block" v-html="highlightContext(selected.mol.context, [selected.mol.accession])"></div>
+              </div>
+              <review-box :rid="selected.mol._rid"></review-box>
+              <div class="stack-actions">
+                <button type="button" class="btn btn-primary btn-sm" @click="openModal(selected.mol, 'mol')">{{ L('打开完整详情浮窗', 'Open full details') }}</button>
+                <a v-if="ncbiHref(selected.mol)" class="btn btn-ghost btn-sm" :href="ncbiHref(selected.mol)" target="_blank" rel="noopener">NCBI ↗</a>
+                <button type="button" class="btn btn-ghost btn-sm" v-if="selected.mol._paper" @click="openModal(selected.mol._paper, 'doc')">{{ L('来源文献', 'Source paper') }}</button>
+              </div>
+              <div class="sidebar-source" v-if="selected.mol._paper">
+                <div class="src-label">{{ L('来源文献', 'Source paper') }}</div>
+                <div class="src-title">{{ selected.mol._paper._doc_id }} · {{ paperTitle(selected.mol._paper) }}</div>
+                <div>{{ selected.mol._paper.rel_path }}</div>
+              </div>
+            </div>
+            <p v-else class="panel-desc">{{ L('点击左侧卡片查看 accession 上下文、候选物种与审核工具；双击打开完整详情浮窗。', 'Click a card on the left to inspect the accession context, candidate species, and review tools; double-click for the full modal.') }}</p>
+          </aside>
+        </div>
+
+        <!-- ============ Vouchers ============ -->
+        <div v-if="activeTab === 'vouchers'" class="dctm-layout">
+          <section class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('凭证标本候选', 'Voucher specimen candidates') }}</h2>
+              <span class="panel-latin">{{ filteredVouchers.length }} / {{ vouchers.length }}</span>
+            </div>
+            <div class="dctm-toolbar">
+              <input class="input" type="search" v-model="vchSearch" :placeholder="L('搜索凭证代码、物种、上下文、馆藏...', 'Search voucher code, species, context, repository...')">
+              <select class="input compact" v-model="vchRepo" :aria-label="L('馆藏', 'Repository')">
+                <option value="all">{{ L('全部馆藏', 'All repositories') }}</option>
+                <option v-for="o in repoOptions" :key="o.name" :value="o.name">{{ o.name }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="vchType" :aria-label="L('模式状态', 'Type status')">
+                <option value="all">{{ L('全部模式状态', 'All type status') }}</option>
+                <option v-for="o in vchTypeOptions" :key="o.type" :value="o.type">{{ voucherTypeLabel(o.type) }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="vchYear" :aria-label="L('年份', 'Year')">
+                <option value="all">{{ L('全部年份', 'All years') }}</option>
+                <option v-for="o in perTypeYears.vouchers" :key="o.year" :value="o.year">{{ o.year }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="vchStatus" :aria-label="L('审核状态', 'Review status')">
+                <option value="all">{{ L('全部审核状态', 'All review status') }}</option>
+                <option value="none">{{ L('待审核（无状态）', 'Unreviewed') }}</option>
+                <option value="approved">{{ L('已通过', 'Approved') }}</option>
+                <option value="unsure">{{ L('存疑', 'Unsure') }}</option>
+                <option value="rejected">{{ L('已拒绝', 'Rejected') }}</option>
+              </select>
+              <button type="button" class="chip-btn active" v-if="vchPaper" @click="vchPaper = ''">{{ L('仅文献', 'Paper only') }}: {{ paperDocId(vchPaper) }} ×</button>
+              <button type="button" class="btn btn-ghost btn-sm" @click="resetVchFilters">{{ L('重置筛选', 'Reset') }}</button>
+            </div>
+            <p class="form-hint">{{ L('凭证代码来自馆藏缩写 + 编号规则；candidate_species 只是上下文中最近的物种名提示，请以 context 为准。', 'Voucher codes come from repository abbreviations + number patterns; candidate_species is only a nearest-name hint, so trust the context.') }}</p>
+            <p v-if="filteredVouchers.length === 0" class="state-line">{{ L('没有匹配的凭证标本记录。', 'No matching voucher records.') }}</p>
+            <div v-else class="dctm-card-grid" style="margin-top: 12px;">
+              <article
+                class="entry-card dctm-card"
+                v-for="r in pagedVouchers"
+                :key="r._rid"
+                :class="{ selected: selected.vch && selected.vch._rid === r._rid }"
+                @click="select('vch', r)"
+                @dblclick="openModal(r, 'vch')"
+              >
+                <div class="dctm-card-head">
+                  <div class="record-card-top">
+                    <span class="id-badge">{{ r._rid }}</span>
+                    <span v-if="getReview(r._rid).status" class="review-badge" :class="getReview(r._rid).status">{{ statusLabel(getReview(r._rid).status) }}</span>
+                  </div>
+                  <h3 class="card-title mono-title">{{ r.voucher_code }}</h3>
+                </div>
+                <div class="review-tags">
+                  <span class="tag sm mono">{{ r.repository || '—' }}</span>
+                  <span class="tag sm accent" v-if="r.type_status">{{ voucherTypeLabel(r.type_status) }}</span>
+                  <span class="tag sm">{{ r.year }}</span>
+                  <span class="tag sm">p.{{ r.page }}</span>
+                </div>
+                <p class="card-desc" v-if="r.candidate_species"><strong>{{ L('候选物种', 'Candidate species') }}:</strong> <em>{{ truncate(r.candidate_species, 64) }}</em></p>
+                <p class="card-desc"><strong>{{ L('来源', 'Source') }}:</strong> {{ r._paper ? r._paper._doc_id + ' · ' + paperTitle(r._paper) : r.rel_path }}</p>
+              </article>
+            </div>
+            <div class="pagination" v-if="vchTotalPages > 1">
+              <button class="btn btn-ghost btn-sm" :disabled="vchCurrentPage === 1" @click="vchPage = vchCurrentPage - 1">{{ L('上一页', 'Prev') }}</button>
+              <span>{{ vchCurrentPage }} / {{ vchTotalPages }} · {{ filteredVouchers.length }} {{ L('条', 'records') }}</span>
+              <button class="btn btn-ghost btn-sm" :disabled="vchCurrentPage === vchTotalPages" @click="vchPage = vchCurrentPage + 1">{{ L('下一页', 'Next') }}</button>
+            </div>
+          </section>
+
+          <aside class="panel acrylic detail-panel">
+            <div class="panel-head">
+              <h2>{{ L('凭证详情', 'Voucher details') }}</h2>
+              <span class="panel-latin">VCH</span>
+            </div>
+            <div v-if="selected.vch">
+              <div class="record-card-top">
+                <span class="id-badge">{{ selected.vch._rid }}</span>
+                <span v-if="getReview(selected.vch._rid).status" class="review-badge" :class="getReview(selected.vch._rid).status">{{ statusLabel(getReview(selected.vch._rid).status) }}</span>
+              </div>
+              <h3 class="mono-title" style="margin-top: 8px;">{{ selected.vch.voucher_code }}</h3>
+              <div class="review-tags">
+                <span class="tag sm mono">{{ selected.vch.repository || '—' }}</span>
+                <span class="tag sm accent" v-if="selected.vch.type_status">{{ voucherTypeLabel(selected.vch.type_status) }}</span>
+                <span class="tag sm">{{ selected.vch.year }}</span>
+                <span class="tag sm">p.{{ selected.vch.page }}</span>
+              </div>
+              <div class="detail-item" v-if="selected.vch.candidate_species"><label>{{ L('候选物种', 'Candidate species') }}:</label><span>{{ selected.vch.candidate_species }}</span></div>
+              <div class="detail-item">
+                <label>{{ L('证据上下文', 'Evidence context') }}:</label>
+                <div class="context-block" v-html="highlightContext(selected.vch.context, [selected.vch.voucher_code, selected.vch.candidate_species])"></div>
+              </div>
+              <review-box :rid="selected.vch._rid"></review-box>
+              <div class="stack-actions">
+                <button type="button" class="btn btn-primary btn-sm" @click="openModal(selected.vch, 'vch')">{{ L('打开完整详情浮窗', 'Open full details') }}</button>
+                <button type="button" class="btn btn-ghost btn-sm" v-if="selected.vch._paper" @click="openModal(selected.vch._paper, 'doc')">{{ L('来源文献', 'Source paper') }}</button>
+              </div>
+              <div class="sidebar-source" v-if="selected.vch._paper">
+                <div class="src-label">{{ L('来源文献', 'Source paper') }}</div>
+                <div class="src-title">{{ selected.vch._paper._doc_id }} · {{ paperTitle(selected.vch._paper) }}</div>
+                <div>{{ selected.vch._paper.rel_path }}</div>
+              </div>
+            </div>
+            <p v-else class="panel-desc">{{ L('点击左侧卡片查看凭证上下文与审核工具；双击打开完整详情浮窗。', 'Click a card on the left to inspect the voucher context and review tools; double-click for the full modal.') }}</p>
+          </aside>
+        </div>
+
+        <!-- ============ Descriptions ============ -->
+        <div v-if="activeTab === 'descriptions'" class="dctm-layout">
+          <section class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('描述字段候选', 'Description field candidates') }}</h2>
+              <span class="panel-latin">{{ filteredDescriptions.length }} / {{ descriptions.length }}</span>
+            </div>
+            <div class="dctm-toolbar">
+              <input class="input" type="search" v-model="descSearch" :placeholder="L('搜索学名、字段文本、文件名...', 'Search taxon, text, filename...')">
+              <select class="input compact" v-model="descField" :aria-label="L('字段', 'Field')">
+                <option value="all">{{ L('全部字段', 'All fields') }} ({{ descriptions.length }})</option>
+                <option v-for="o in descFieldOptions" :key="o.field" :value="o.field">{{ descFieldLabel(o.field) }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="descYear" :aria-label="L('年份', 'Year')">
+                <option value="all">{{ L('全部年份', 'All years') }}</option>
+                <option v-for="o in perTypeYears.descriptions" :key="o.year" :value="o.year">{{ o.year }} ({{ o.count }})</option>
+              </select>
+              <select class="input compact" v-model="descStatus" :aria-label="L('审核状态', 'Review status')">
+                <option value="all">{{ L('全部审核状态', 'All review status') }}</option>
+                <option value="none">{{ L('待审核（无状态）', 'Unreviewed') }}</option>
+                <option value="approved">{{ L('已通过', 'Approved') }}</option>
+                <option value="unsure">{{ L('存疑', 'Unsure') }}</option>
+                <option value="rejected">{{ L('已拒绝', 'Rejected') }}</option>
+              </select>
+              <button type="button" class="chip-btn active" v-if="descPaper" @click="descPaper = ''">{{ L('仅文献', 'Paper only') }}: {{ paperDocId(descPaper) }} ×</button>
+              <button type="button" class="btn btn-ghost btn-sm" @click="resetDescFilters">{{ L('重置筛选', 'Reset') }}</button>
+            </div>
+            <p class="form-hint">{{ L('按 Description / Diagnosis / Etymology / Distribution / Type material 等标签抽取；treatment_snippet 为分类处理片段。', 'Extracted around Description / Diagnosis / Etymology / Distribution / Type material labels; treatment_snippet is the full treatment excerpt.') }}</p>
+            <p v-if="filteredDescriptions.length === 0" class="state-line">{{ L('没有匹配的描述字段记录。', 'No matching description records.') }}</p>
+            <div v-else class="dctm-card-grid" style="margin-top: 12px;">
+              <article
+                class="entry-card dctm-card"
+                v-for="r in pagedDescriptions"
+                :key="r._rid"
+                :class="{ selected: selected.desc && selected.desc._rid === r._rid }"
+                @click="select('desc', r)"
+                @dblclick="openModal(r, 'desc')"
+              >
+                <div class="dctm-card-head">
+                  <div class="record-card-top">
+                    <span class="id-badge">{{ r._rid }}</span>
+                    <span v-if="getReview(r._rid).status" class="review-badge" :class="getReview(r._rid).status">{{ statusLabel(getReview(r._rid).status) }}</span>
+                  </div>
+                  <h3 class="card-title taxon-italic">{{ r.taxon_name || '—' }}</h3>
+                </div>
+                <div class="review-tags">
+                  <span class="tag sm accent">{{ descFieldLabel(r.field) }}</span>
+                  <span class="tag sm">{{ r.year }}</span>
+                  <span class="tag sm">p.{{ r.page }}</span>
+                </div>
+                <p class="card-desc">{{ truncate(r.text, 210) }}</p>
+                <p class="card-desc"><strong>{{ L('来源', 'Source') }}:</strong> {{ r._paper ? r._paper._doc_id + ' · ' + paperTitle(r._paper) : r.rel_path }}</p>
+              </article>
+            </div>
+            <div class="pagination" v-if="descTotalPages > 1">
+              <button class="btn btn-ghost btn-sm" :disabled="descCurrentPage === 1" @click="descPage = descCurrentPage - 1">{{ L('上一页', 'Prev') }}</button>
+              <span>{{ descCurrentPage }} / {{ descTotalPages }} · {{ filteredDescriptions.length }} {{ L('条', 'records') }}</span>
+              <button class="btn btn-ghost btn-sm" :disabled="descCurrentPage === descTotalPages" @click="descPage = descCurrentPage + 1">{{ L('下一页', 'Next') }}</button>
+            </div>
+          </section>
+
+          <aside class="panel acrylic detail-panel">
+            <div class="panel-head">
+              <h2>{{ L('字段详情', 'Field details') }}</h2>
+              <span class="panel-latin">DESC</span>
+            </div>
+            <div v-if="selected.desc">
+              <div class="record-card-top">
+                <span class="id-badge">{{ selected.desc._rid }}</span>
+                <span v-if="getReview(selected.desc._rid).status" class="review-badge" :class="getReview(selected.desc._rid).status">{{ statusLabel(getReview(selected.desc._rid).status) }}</span>
+              </div>
+              <h3 class="taxon-italic" style="margin-top: 8px;">{{ selected.desc.taxon_name || '—' }}</h3>
+              <div class="review-tags">
+                <span class="tag sm accent">{{ descFieldLabel(selected.desc.field) }}</span>
+                <span class="tag sm">{{ selected.desc.year }}</span>
+                <span class="tag sm">p.{{ selected.desc.page }}</span>
+              </div>
+              <div class="detail-item">
+                <label>{{ L('字段文本', 'Field text') }}:</label>
+                <div class="context-block">{{ selected.desc.text }}</div>
+              </div>
+              <review-box :rid="selected.desc._rid"></review-box>
+              <div class="stack-actions">
+                <button type="button" class="btn btn-primary btn-sm" @click="openModal(selected.desc, 'desc')">{{ L('打开完整详情浮窗', 'Open full details') }}</button>
+                <button type="button" class="btn btn-ghost btn-sm" v-if="selected.desc._paper" @click="openModal(selected.desc._paper, 'doc')">{{ L('来源文献', 'Source paper') }}</button>
+              </div>
+              <div class="sidebar-source" v-if="selected.desc._paper">
+                <div class="src-label">{{ L('来源文献', 'Source paper') }}</div>
+                <div class="src-title">{{ selected.desc._paper._doc_id }} · {{ paperTitle(selected.desc._paper) }}</div>
+                <div>{{ selected.desc._paper.rel_path }}</div>
+              </div>
+            </div>
+            <p v-else class="panel-desc">{{ L('点击左侧卡片查看完整字段文本与审核工具；双击打开完整详情浮窗。', 'Click a card on the left to inspect the full field text and review tools; double-click for the full modal.') }}</p>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <div class="review-toast" v-if="toast">{{ toast }}</div>
+
+    <!-- ============ Modal ============ -->
+    <div v-if="modalItem" class="modal-backdrop" @click.self="closeModal">
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div class="modal-head-left">
+            <button type="button" class="modal-back-btn" v-if="modalReturnPaper && modalKind !== 'doc'" @click="backToPaper">← {{ L('返回文献', 'Back to paper') }} {{ modalPaperDocId }}</button>
+            <h2>{{ modalTitle }}</h2>
+          </div>
+          <button type="button" class="modal-close" @click="closeModal" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <!-- Paper modal -->
+          <div v-if="modalKind === 'doc'">
+            <div class="modal-title-row">
+              <h3 class="modal-title">{{ paperTitle(modalItem) }}</h3>
+              <button type="button" class="btn btn-ghost btn-sm" style="flex: none;" @click="exportPaperRIS(modalItem)">{{ L('导出 RIS', 'Export RIS') }}</button>
+            </div>
+            <div class="modal-meta-grid">
+              <div class="detail-item"><label>{{ L('文档编号', 'Document ID') }}:</label><span>{{ modalItem._doc_id }} <span class="lit-id-code">(paper_id {{ modalItem.paper_id }})</span></span></div>
+              <div class="detail-item"><label>{{ L('匹配 DCTM LITid', 'Matched DCTM LITid') }}:</label><span>{{ modalItem.dctm_lit_id || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('年份', 'Year') }}:</label><span>{{ modalItem.year }}</span></div>
+              <div class="detail-item"><label>{{ L('期刊', 'Journal') }}:</label><span>{{ paperJournal(modalItem) || '—' }}</span></div>
+              <div class="detail-item" style="grid-column: 1 / -1;"><label>{{ L('作者', 'Authors') }}:</label><span>{{ paperAuthors(modalItem) || '—' }}</span></div>
+              <div class="detail-item" v-if="paperDoi(modalItem) || paperUrl(modalItem)"><label>DOI / URL:</label><span><a v-if="paperUrl(modalItem)" :href="paperUrl(modalItem)" target="_blank" rel="noopener">{{ paperDoiLabel(modalItem) || paperUrl(modalItem) }}</a><span v-else>—</span></span></div>
+              <div class="detail-item"><label>{{ L('页数 / 字符数', 'Pages / characters') }}:</label><span>{{ modalItem.pages }} · {{ modalItem.chars.toLocaleString() }}</span></div>
+              <div class="detail-item" style="grid-column: 1 / -1;"><label>{{ L('源 PDF', 'Source PDF') }}:</label><span>{{ modalItem.rel_path }}</span></div>
+              <div class="detail-item" v-if="modalItem.is_supplement || (modalItem.duplicate_files && modalItem.duplicate_files.length)"><label>{{ L('标记', 'Flags') }}:</label><span><span class="tag sm accent" v-if="modalItem.is_supplement">{{ L('补充材料 / 扫描件', 'Supplement / scan') }}</span> <span class="lit-id-code" v-if="modalItem.duplicate_files && modalItem.duplicate_files.length">{{ L('重复文件', 'Duplicate files') }}: {{ modalItem.duplicate_files.join('; ') }}</span></span></div>
+            </div>
+
+            <div class="review-tags" v-if="paperMarkers(modalItem).length">
+              <span class="tag sm mono" v-for="m in paperMarkers(modalItem)" :key="m">{{ m }}{{ modalItem.marker_counts && modalItem.marker_counts[m] ? ' ×' + modalItem.marker_counts[m] : '' }}</span>
+            </div>
+
+            <review-box :rid="modalItem._doc_id"></review-box>
+
+            <details class="modal-details" v-if="modalItem.metadata && modalItem.metadata.abstract">
+              <summary>{{ L('摘要（点击展开）', 'Abstract (click to expand)') }}</summary>
+              <p class="paper-abstract">{{ modalItem.metadata.abstract }}</p>
+            </details>
+
+            <div class="detail-block">
+              <h3>{{ L('分类变更', 'Taxonomic changes') }} <span class="tag sm">{{ modalItem._tax.length }}</span></h3>
+              <p v-if="modalItem._tax.length === 0" class="state-line">{{ L('无提取记录', 'No extracted records') }}</p>
+              <template v-else>
+                <div class="mini-record" v-for="r in modalItem._tax.slice(0, 40)" :key="r._rid" @click="openRecordFromPaper(r, 'tc')">
+                  <div class="mini-record-head">
+                    <span class="id-badge small">{{ r._rid }}</span>
+                    <span class="tag sm accent">{{ changeLabel(r.change_type) }}</span>
+                    <strong class="taxon-italic">{{ r.taxon_name }}</strong>
+                    <span class="form-hint">p.{{ r.page }} · {{ r.marker }}</span>
+                    <span v-if="getReview(r._rid).status" class="review-badge" :class="getReview(r._rid).status">{{ statusLabel(getReview(r._rid).status) }}</span>
+                  </div>
+                  <div class="context-snippet">{{ truncate(r.context, 300) }}</div>
+                </div>
+                <div class="modal-more">
+                  <button type="button" class="btn btn-ghost btn-sm" @click="goRecordTab('changes', modalItem.paper_id)">{{ L('在分类变更页查看全部', 'Open all in changes') }} {{ modalItem._tax.length }} {{ L('条', 'records') }}</button>
+                </div>
+              </template>
+            </div>
+
+            <div class="detail-block">
+              <h3>{{ L('分子资源', 'Molecular resources') }} <span class="tag sm">{{ modalItem._mol.length }}</span></h3>
+              <p v-if="modalItem._mol.length === 0" class="state-line">{{ L('无提取记录', 'No extracted records') }}</p>
+              <template v-else>
+                <div class="mini-record" v-for="r in modalItem._mol.slice(0, 40)" :key="r._rid" @click="openRecordFromPaper(r, 'mol')">
+                  <div class="mini-record-head">
+                    <span class="id-badge small">{{ r._rid }}</span>
+                    <strong class="mono-title" style="font-size:.86rem;">{{ r.accession }}</strong>
+                    <span class="tag sm">{{ kindLabel(r.kind) }}</span>
+                    <span class="tag sm mono" v-for="m in molMarkers(r)" :key="m">{{ m }}</span>
+                    <span class="tag sm accent" v-if="isExpanded(r)">{{ L('区间展开', 'range-expanded') }}</span>
+                    <span class="form-hint">p.{{ r.page }}</span>
+                    <span v-if="r.candidate_species" class="form-hint">· <em>{{ truncate(r.candidate_species, 48) }}</em></span>
+                    <span v-if="getReview(r._rid).status" class="review-badge" :class="getReview(r._rid).status">{{ statusLabel(getReview(r._rid).status) }}</span>
+                  </div>
+                  <div class="context-snippet">{{ truncate(r.context, 260) }}</div>
+                </div>
+                <div class="modal-more">
+                  <button type="button" class="btn btn-ghost btn-sm" @click="goRecordTab('molecular', modalItem.paper_id)">{{ L('在分子资源页查看全部', 'Open all in molecular') }} {{ modalItem._mol.length }} {{ L('条', 'records') }}</button>
+                </div>
+              </template>
+            </div>
+
+            <div class="detail-block">
+              <h3>{{ L('凭证标本', 'Voucher specimens') }} <span class="tag sm">{{ modalItem._vch.length }}</span></h3>
+              <p v-if="modalItem._vch.length === 0" class="state-line">{{ L('无提取记录', 'No extracted records') }}</p>
+              <template v-else>
+                <div class="mini-record" v-for="r in modalItem._vch.slice(0, 40)" :key="r._rid" @click="openRecordFromPaper(r, 'vch')">
+                  <div class="mini-record-head">
+                    <span class="id-badge small">{{ r._rid }}</span>
+                    <strong class="mono-title" style="font-size:.86rem;">{{ r.voucher_code }}</strong>
+                    <span class="tag sm mono">{{ r.repository || '—' }}</span>
+                    <span class="tag sm accent" v-if="r.type_status">{{ voucherTypeLabel(r.type_status) }}</span>
+                    <span class="form-hint">p.{{ r.page }}</span>
+                    <span v-if="r.candidate_species" class="form-hint">· <em>{{ truncate(r.candidate_species, 48) }}</em></span>
+                    <span v-if="getReview(r._rid).status" class="review-badge" :class="getReview(r._rid).status">{{ statusLabel(getReview(r._rid).status) }}</span>
+                  </div>
+                  <div class="context-snippet">{{ truncate(r.context, 260) }}</div>
+                </div>
+                <div class="modal-more">
+                  <button type="button" class="btn btn-ghost btn-sm" @click="goRecordTab('vouchers', modalItem.paper_id)">{{ L('在凭证标本页查看全部', 'Open all in vouchers') }} {{ modalItem._vch.length }} {{ L('条', 'records') }}</button>
+                </div>
+              </template>
+            </div>
+
+            <div class="detail-block">
+              <h3>{{ L('描述字段', 'Description fields') }} <span class="tag sm">{{ modalItem._desc.length }}</span></h3>
+              <p v-if="modalItem._desc.length === 0" class="state-line">{{ L('无提取记录', 'No extracted records') }}</p>
+              <template v-else>
+                <div class="mini-record" v-for="r in modalItem._desc.slice(0, 30)" :key="r._rid" @click="openRecordFromPaper(r, 'desc')">
+                  <div class="mini-record-head">
+                    <span class="id-badge small">{{ r._rid }}</span>
+                    <span class="tag sm accent">{{ descFieldLabel(r.field) }}</span>
+                    <strong class="taxon-italic">{{ r.taxon_name }}</strong>
+                    <span class="form-hint">p.{{ r.page }}</span>
+                    <span v-if="getReview(r._rid).status" class="review-badge" :class="getReview(r._rid).status">{{ statusLabel(getReview(r._rid).status) }}</span>
+                  </div>
+                  <div class="context-snippet">{{ truncate(r.text, 300) }}</div>
+                </div>
+                <div class="modal-more">
+                  <button type="button" class="btn btn-ghost btn-sm" @click="goRecordTab('descriptions', modalItem.paper_id)">{{ L('在描述字段页查看全部', 'Open all in descriptions') }} {{ modalItem._desc.length }} {{ L('条', 'records') }}</button>
+                </div>
+              </template>
+            </div>
+
+            <div class="detail-block" v-if="modalItem.type_material_statements && modalItem.type_material_statements.length">
+              <h3>{{ L('模式材料陈述原文', 'Type material statements') }} <span class="tag sm">{{ modalItem.type_material_statements.length }}</span></h3>
+              <div class="modal-raw-block" v-for="(b, i) in modalItem.type_material_statements.slice(0, 20)" :key="'tm' + i">
+                <span class="raw-page" v-if="rawBlockPage(b) !== ''">p.{{ rawBlockPage(b) }}</span>
+                <div>{{ rawBlockText(b) }}</div>
+              </div>
+              <p class="form-hint" v-if="modalItem.type_material_statements.length > 20">{{ L('已显示前 20 条，共', 'Showing first 20 of') }} {{ modalItem.type_material_statements.length }} {{ L('条', 'records') }}</p>
+            </div>
+
+            <div class="detail-block" v-if="modalItem.material_examined_blocks && modalItem.material_examined_blocks.length">
+              <h3>Material examined <span class="tag sm">{{ modalItem.material_examined_blocks.length }}</span></h3>
+              <div class="modal-raw-block" v-for="(b, i) in modalItem.material_examined_blocks.slice(0, 12)" :key="'me' + i">
+                <span class="raw-page" v-if="rawBlockPage(b) !== ''">p.{{ rawBlockPage(b) }}</span>
+                <div>{{ rawBlockText(b) }}</div>
+              </div>
+              <p class="form-hint" v-if="modalItem.material_examined_blocks.length > 12">{{ L('已显示前 12 条，共', 'Showing first 12 of') }} {{ modalItem.material_examined_blocks.length }} {{ L('条', 'records') }}</p>
+            </div>
+
+            <div class="detail-block" v-if="modalItem.generic_description_blocks && modalItem.generic_description_blocks.length">
+              <h3>{{ L('通用描述段落', 'Generic description blocks') }} <span class="tag sm">{{ modalItem.generic_description_blocks.length }}</span></h3>
+              <div class="modal-raw-block" v-for="(b, i) in modalItem.generic_description_blocks.slice(0, 12)" :key="'gd' + i">
+                <span class="raw-page" v-if="rawBlockPage(b) !== ''">p.{{ rawBlockPage(b) }}</span>
+                <div>{{ rawBlockText(b) }}</div>
+              </div>
+              <p class="form-hint" v-if="modalItem.generic_description_blocks.length > 12">{{ L('已显示前 12 条，共', 'Showing first 12 of') }} {{ modalItem.generic_description_blocks.length }} {{ L('条', 'records') }}</p>
+            </div>
+
+            <div class="detail-block" v-if="miscEntries(modalItem).length">
+              <h3>{{ L('其他元数据', 'Other metadata') }}</h3>
+              <div class="detail-item" v-for="entry in miscEntries(modalItem)" :key="entry.key">
+                <label>{{ entry.key }}:</label>
+                <p>{{ entry.text }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Taxonomic change modal -->
+          <div v-else-if="modalKind === 'tc'">
+            <div class="record-card-top">
+              <span class="id-badge">{{ modalItem._rid }}</span>
+              <span v-if="getReview(modalItem._rid).status" class="review-badge" :class="getReview(modalItem._rid).status">{{ statusLabel(getReview(modalItem._rid).status) }}</span>
+            </div>
+            <h3 class="modal-title taxon-italic" style="margin-top: 10px;">{{ modalItem.taxon_name }}</h3>
+            <div class="review-tags">
+              <span class="tag sm accent">{{ changeLabel(modalItem.change_type) }}</span>
+              <span v-if="modalItem.marker" class="tag sm mono">{{ modalItem.marker }}</span>
+              <span class="tag sm">{{ modalItem.year }}</span>
+              <span class="tag sm">p.{{ modalItem.page }}</span>
+            </div>
+            <div class="modal-meta-grid">
+              <div class="detail-item"><label>{{ L('变更类型', 'Change type') }}:</label><span>{{ changeLabel(modalItem.change_type) }} ({{ modalItem.change_type }})</span></div>
+              <div class="detail-item"><label>{{ L('级别', 'Rank') }}:</label><span>{{ modalItem.rank || '—' }}</span></div>
+              <div class="detail-item"><label>Marker:</label><span>{{ modalItem.marker || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('年份 / 页码', 'Year / page') }}:</label><span>{{ modalItem.year }} · p.{{ modalItem.page }}</span></div>
+              <div class="detail-item" v-if="modalItem.related_names" style="grid-column: 1 / -1;"><label>{{ L('相关名称', 'Related names') }}:</label><span>{{ modalItem.related_names }}</span></div>
+            </div>
+            <div class="detail-block">
+              <h3>{{ L('证据上下文', 'Evidence context') }}</h3>
+              <div class="context-block large" v-html="highlightContext(modalItem.context, [modalItem.taxon_name, modalItem.marker])"></div>
+            </div>
+            <review-box :rid="modalItem._rid"></review-box>
+            <div class="detail-block" v-if="modalItem._paper">
+              <h3>{{ L('来源文献', 'Source paper') }}</h3>
+              <div class="sidebar-source" style="margin-top: 0;">
+                <div class="src-title">{{ modalItem._paper._doc_id }} · {{ paperTitle(modalItem._paper) }}</div>
+                <div>{{ paperAuthors(modalItem._paper) || '—' }}</div>
+                <div>{{ paperJournal(modalItem._paper) || '—' }} · {{ modalItem._paper.year }} · {{ modalItem._paper.rel_path }}</div>
+                <div class="stack-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" @click="openModal(modalItem._paper, 'doc')">{{ L('打开来源文献详情', 'Open source paper') }}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Molecular modal -->
+          <div v-else-if="modalKind === 'mol'">
+            <div class="record-card-top">
+              <span class="id-badge">{{ modalItem._rid }}</span>
+              <span v-if="getReview(modalItem._rid).status" class="review-badge" :class="getReview(modalItem._rid).status">{{ statusLabel(getReview(modalItem._rid).status) }}</span>
+            </div>
+            <h3 class="modal-title mono-title" style="margin-top: 10px;">{{ modalItem.accession }}</h3>
+            <div class="review-tags">
+              <span class="tag sm">{{ kindLabel(modalItem.kind) }}</span>
+              <span class="tag sm mono" v-for="m in molMarkers(modalItem)" :key="m">{{ m }}</span>
+              <span class="tag sm accent" v-if="isExpanded(modalItem)">{{ L('区间展开', 'range-expanded') }}</span>
+              <span class="tag sm">{{ modalItem.year }}</span>
+              <span class="tag sm">p.{{ modalItem.page }}</span>
+            </div>
+            <div class="modal-meta-grid">
+              <div class="detail-item"><label>{{ L('登录号', 'Accession') }}:</label><span>{{ modalItem.accession }}</span></div>
+              <div class="detail-item"><label>{{ L('类型', 'Kind') }}:</label><span>{{ kindLabel(modalItem.kind) }} ({{ modalItem.kind }})</span></div>
+              <div class="detail-item"><label>{{ L('数据库', 'Database') }}:</label><span>{{ modalItem.database || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('标记基因', 'Markers') }}:</label><span>{{ modalItem.markers || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('候选物种', 'Candidate species') }}:</label><span>{{ modalItem.candidate_species || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('候选凭证', 'Candidate voucher') }}:</label><span>{{ modalItem.candidate_voucher || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('年份 / 页码', 'Year / page') }}:</label><span>{{ modalItem.year }} · p.{{ modalItem.page }}</span></div>
+              <div class="detail-item" v-if="modalItem.notes"><label>{{ L('备注', 'Notes') }}:</label><span>{{ modalItem.notes }}</span></div>
+              <div class="detail-item" v-if="ncbiHref(modalItem)"><label>{{ L('外部数据库', 'External database') }}:</label><span><a :href="ncbiHref(modalItem)" target="_blank" rel="noopener">NCBI ↗ {{ modalItem.accession }}</a></span></div>
+            </div>
+            <div class="detail-block">
+              <h3>{{ L('证据上下文', 'Evidence context') }}</h3>
+              <div class="context-block large" v-html="highlightContext(modalItem.context, [modalItem.accession])"></div>
+            </div>
+            <review-box :rid="modalItem._rid"></review-box>
+            <div class="detail-block" v-if="modalItem._paper">
+              <h3>{{ L('来源文献', 'Source paper') }}</h3>
+              <div class="sidebar-source" style="margin-top: 0;">
+                <div class="src-title">{{ modalItem._paper._doc_id }} · {{ paperTitle(modalItem._paper) }}</div>
+                <div>{{ paperAuthors(modalItem._paper) || '—' }}</div>
+                <div>{{ paperJournal(modalItem._paper) || '—' }} · {{ modalItem._paper.year }} · {{ modalItem._paper.rel_path }}</div>
+                <div class="stack-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" @click="openModal(modalItem._paper, 'doc')">{{ L('打开来源文献详情', 'Open source paper') }}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Voucher modal -->
+          <div v-else-if="modalKind === 'vch'">
+            <div class="record-card-top">
+              <span class="id-badge">{{ modalItem._rid }}</span>
+              <span v-if="getReview(modalItem._rid).status" class="review-badge" :class="getReview(modalItem._rid).status">{{ statusLabel(getReview(modalItem._rid).status) }}</span>
+            </div>
+            <h3 class="modal-title mono-title" style="margin-top: 10px;">{{ modalItem.voucher_code }}</h3>
+            <div class="review-tags">
+              <span class="tag sm mono">{{ modalItem.repository || '—' }}</span>
+              <span class="tag sm accent" v-if="modalItem.type_status">{{ voucherTypeLabel(modalItem.type_status) }}</span>
+              <span class="tag sm">{{ modalItem.year }}</span>
+              <span class="tag sm">p.{{ modalItem.page }}</span>
+            </div>
+            <div class="modal-meta-grid">
+              <div class="detail-item"><label>{{ L('凭证代码', 'Voucher code') }}:</label><span>{{ modalItem.voucher_code }}</span></div>
+              <div class="detail-item"><label>{{ L('馆藏', 'Repository') }}:</label><span>{{ modalItem.repository || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('模式状态', 'Type status') }}:</label><span>{{ modalItem.type_status ? voucherTypeLabel(modalItem.type_status) + ' (' + modalItem.type_status + ')' : '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('候选物种', 'Candidate species') }}:</label><span>{{ modalItem.candidate_species || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('年份 / 页码', 'Year / page') }}:</label><span>{{ modalItem.year }} · p.{{ modalItem.page }}</span></div>
+            </div>
+            <div class="detail-block">
+              <h3>{{ L('证据上下文', 'Evidence context') }}</h3>
+              <div class="context-block large" v-html="highlightContext(modalItem.context, [modalItem.voucher_code, modalItem.candidate_species])"></div>
+            </div>
+            <review-box :rid="modalItem._rid"></review-box>
+            <div class="detail-block" v-if="modalItem._paper">
+              <h3>{{ L('来源文献', 'Source paper') }}</h3>
+              <div class="sidebar-source" style="margin-top: 0;">
+                <div class="src-title">{{ modalItem._paper._doc_id }} · {{ paperTitle(modalItem._paper) }}</div>
+                <div>{{ paperAuthors(modalItem._paper) || '—' }}</div>
+                <div>{{ paperJournal(modalItem._paper) || '—' }} · {{ modalItem._paper.year }} · {{ modalItem._paper.rel_path }}</div>
+                <div class="stack-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" @click="openModal(modalItem._paper, 'doc')">{{ L('打开来源文献详情', 'Open source paper') }}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description modal -->
+          <div v-else-if="modalKind === 'desc'">
+            <div class="record-card-top">
+              <span class="id-badge">{{ modalItem._rid }}</span>
+              <span v-if="getReview(modalItem._rid).status" class="review-badge" :class="getReview(modalItem._rid).status">{{ statusLabel(getReview(modalItem._rid).status) }}</span>
+            </div>
+            <h3 class="modal-title taxon-italic" style="margin-top: 10px;">{{ modalItem.taxon_name || '—' }}</h3>
+            <div class="review-tags">
+              <span class="tag sm accent">{{ descFieldLabel(modalItem.field) }}</span>
+              <span class="tag sm">{{ modalItem.year }}</span>
+              <span class="tag sm">p.{{ modalItem.page }}</span>
+            </div>
+            <div class="modal-meta-grid">
+              <div class="detail-item"><label>{{ L('分类单元', 'Taxon') }}:</label><span>{{ modalItem.taxon_name || '—' }}</span></div>
+              <div class="detail-item"><label>{{ L('字段', 'Field') }}:</label><span>{{ descFieldLabel(modalItem.field) }} ({{ modalItem.field }})</span></div>
+              <div class="detail-item"><label>{{ L('年份 / 页码', 'Year / page') }}:</label><span>{{ modalItem.year }} · p.{{ modalItem.page }}</span></div>
+            </div>
+            <div class="detail-block">
+              <h3>{{ L('字段文本', 'Field text') }}</h3>
+              <div class="context-block large">{{ modalItem.text }}</div>
+            </div>
+            <review-box :rid="modalItem._rid"></review-box>
+            <div class="detail-block" v-if="modalItem._paper">
+              <h3>{{ L('来源文献', 'Source paper') }}</h3>
+              <div class="sidebar-source" style="margin-top: 0;">
+                <div class="src-title">{{ modalItem._paper._doc_id }} · {{ paperTitle(modalItem._paper) }}</div>
+                <div>{{ paperAuthors(modalItem._paper) || '—' }}</div>
+                <div>{{ paperJournal(modalItem._paper) || '—' }} · {{ modalItem._paper.year }} · {{ modalItem._paper.rel_path }}</div>
+                <div class="stack-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" @click="openModal(modalItem._paper, 'doc')">{{ L('打开来源文献详情', 'Open source paper') }}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Submit review modal ============ -->
+    <div v-if="submitOpen" class="modal-backdrop" @click.self="closeSubmit">
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div class="modal-head-left">
+            <h2>{{ L('提交审核结果 · 众包参与', 'Submit review · Community participation') }}</h2>
+          </div>
+          <button type="button" class="modal-close" @click="closeSubmit" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="submit-intro">
+            <p>{{ L('感谢参与 2019–2024 文献提取数据的众包审核。审核标记只保存在当前浏览器；完成后请把审核结果导出为 JSON，并发送至下方邮箱。你的意见会用于修正提取规则、复核分类变更 / 分子资源 / 凭证 / 描述字段，并决定哪些记录进入正式 DCTM 数据。', 'Thank you for joining the community review of the 2019–2024 extracted literature data. Review marks are stored in this browser only; when finished, export them as JSON and email the file to the address below. Your feedback will be used to fix extraction rules, verify records, and decide what enters the production DCTM database.') }}</p>
+          </div>
+
+          <div class="detail-block">
+            <h3>{{ L('1. 署名（可选）', '1. Attribution (optional)') }}</h3>
+            <div class="submit-inline-grid">
+              <div class="field">
+                <label for="reviewer-name">{{ L('姓名 / 昵称', 'Name / nickname') }}</label>
+                <input id="reviewer-name" class="input" type="text" v-model="reviewer.name" @input="persistReviewer" :placeholder="L('用于致谢，可留空', 'For acknowledgement, optional')" maxlength="80">
+              </div>
+              <div class="field">
+                <label for="reviewer-contact">{{ L('联系方式（可选）', 'Contact (optional)') }}</label>
+                <input id="reviewer-contact" class="input" type="text" v-model="reviewer.contact" @input="persistReviewer" :placeholder="L('邮箱 / ORCID / 单位', 'Email / ORCID / affiliation')" maxlength="120">
+              </div>
+            </div>
+            <p class="form-hint">{{ L('署名与联系方式仅随审核 JSON 和邮件正文发送给 zjxmolls@outlook.com，用于致谢或确认结果；页面不会上传。', 'Name and contact are only sent with your review JSON / email to zjxmolls@outlook.com for acknowledgement or follow-up; the page does not upload anything.') }}</p>
+          </div>
+
+          <div class="detail-block">
+            <h3>{{ L('2. 审核摘要', '2. Review summary') }}</h3>
+            <div class="submit-summary-grid">
+              <div class="submit-stat"><span class="n">{{ reviewEntryCount }}</span><span class="l">{{ L('已标记记录', 'Marked entries') }}</span></div>
+              <div class="submit-stat"><span class="n">{{ markedCount }}</span><span class="l">{{ L('已设置状态', 'Status set') }}</span></div>
+              <div class="submit-stat"><span class="n">{{ reviewNoteCount }}</span><span class="l">{{ L('含备注', 'With notes') }}</span></div>
+              <div class="submit-stat"><span class="n">{{ reviewOverall.approved }} / {{ reviewOverall.unsure }} / {{ reviewOverall.rejected }}</span><span class="l">{{ L('通过 / 存疑 / 拒绝', 'Approve / Unsure / Reject') }}</span></div>
+            </div>
+            <div class="submit-cat-list">
+              <span class="tag sm" v-for="row in reviewProgressRows" :key="'submit-' + row.key">{{ L(row.zh, row.en) }}: {{ row.approved + row.unsure + row.rejected }} / {{ row.total }}</span>
+            </div>
+            <p v-if="reviewEntryCount === 0" class="submit-warning">{{ L('当前还没有审核标记。可以先到分类变更、分子资源或文献页标记几条记录，再回来提交；也可以直接发送邮件反馈。', 'No review marks yet. Mark some records in taxonomic changes, molecular resources, or literature first, then come back; you can also email feedback directly.') }}</p>
+          </div>
+
+          <div class="detail-block">
+            <h3>{{ L('3. 导出并发送到邮箱', '3. Export and send to email') }}</h3>
+            <ol class="submit-steps">
+              <li>{{ L('点击“下载审核结果 JSON”，保存审核文件（文件名会包含你的署名与日期）。', 'Click “Download review JSON” and save the file (its name includes your attribution and today’s date).') }}</li>
+              <li>{{ L('点击“打开邮件客户端”，将预填收件人 zjxmolls@outlook.com、主题与审核摘要。', 'Click “Open email client” to prefill zjxmolls@outlook.com, the subject, and the review summary.') }}</li>
+              <li>{{ L('把下载的 JSON 文件作为附件添加后发送；若邮件客户端不支持附件，可点击“复制 JSON”并粘贴到邮件正文。', 'Attach the downloaded JSON file and send; if attachments are unavailable, click “Copy JSON” and paste it into the email body.') }}</li>
+            </ol>
+            <div class="submit-actions">
+              <button type="button" class="btn btn-primary" :disabled="!hasReviewMarks" @click="exportReviews">{{ L('下载审核结果 JSON', 'Download review JSON') }} ({{ reviewEntryCount }})</button>
+              <button type="button" class="btn btn-ghost" @click="openMail">{{ L('打开邮件客户端', 'Open email client') }}</button>
+              <button type="button" class="btn btn-ghost" :disabled="!hasReviewMarks" @click="copyReviewJSON">{{ L('复制 JSON', 'Copy JSON') }}</button>
+              <button type="button" class="btn btn-ghost" @click="copyEmail">{{ L('复制邮箱地址', 'Copy email address') }}</button>
+            </div>
+            <p class="submit-email-line">
+              {{ L('收件邮箱', 'Recipient') }}: <a :href="'mailto:' + reviewEmail">{{ reviewEmail }}</a>
+              <span class="form-hint"> · {{ L('如邮件客户端未弹出，请手动发送并附上导出的 JSON 文件。', 'If your mail client does not open, send manually with the exported JSON attached.') }}</span>
+            </p>
+          </div>
+
+          <div class="detail-block">
+            <h3>{{ L('导入已有审核结果', 'Import existing review results') }}</h3>
+            <p class="form-hint" style="margin-bottom: 8px;">{{ L('如果之前导出过审核 JSON，可在这里导入继续编辑（导入会替换当前浏览器中的审核标记）。', 'If you previously exported a review JSON, import it here to continue editing (importing replaces the marks currently stored in this browser).') }}</p>
+            <button type="button" class="btn btn-ghost btn-sm" @click="triggerImport">{{ L('导入审核结果 JSON', 'Import review JSON') }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="review-footer">
+      <div class="container">
+        DCTM 2019–2024 审核预览 Preview · {{ L('众包参与 · 审核标记仅保存在当前浏览器，请导出后发送至 zjxmolls@outlook.com', 'Community review · marks stay in this browser; export and email zjxmolls@outlook.com') }}
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../assets/js/vendor/vue.global.prod.js"></script>
+  <script src="../../assets/js/vendor/d3.v7.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
