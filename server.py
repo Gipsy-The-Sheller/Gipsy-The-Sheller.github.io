@@ -692,6 +692,14 @@ def dctm_admin_save(entity):
                 existing_ids = {str(x.get('id')) for x in records if isinstance(x, dict) and x.get('id')}
                 if parent_id == str(record.get('id') or '') or parent_id not in existing_ids:
                     return jsonify({'error': 'parent_tax_id must be an existing TAXid selected from suggestions'}), 400
+            lit_id = str(record.get('lit_id') or '').strip()
+            if lit_id:
+                literature_ids = {
+                    str(x.get('id')) for x in load_dctm_admin_entity('literature')
+                    if isinstance(x, dict) and x.get('id')
+                }
+                if lit_id not in literature_ids:
+                    return jsonify({'error': 'lit_id must be an existing LITid selected from suggestions'}), 400
         elif entity == 'samples':
             if not str(record.get('tax_id') or '').strip():
                 return jsonify({'error': 'tax_id is required'}), 400

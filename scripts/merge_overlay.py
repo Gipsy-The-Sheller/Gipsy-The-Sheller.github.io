@@ -240,6 +240,32 @@ class CurationStore:
                     fh.write(json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
+TAXONOMY_LEVEL_OPTIONS = {
+    "Species", "Subspecies", "Variety", "Genus", "Tribe",
+    "Subfamily", "Family", "Superfamily", "Order", "Subclass",
+}
+TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen"}
+RESTRICTED_TAXONOMY_FIELDS = {"parent_tax_id", "lit_id", "level", "type"}
+
+
+def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
+    if field == "parent_tax_id":
+        parent_val = str(value or "").strip()
+        if not parent_val or parent_val == str(record_id) or parent_val not in store.records.get("taxonomy", {}):
+            return "parent_tax_id must be an existing TAXid selected from options"
+    elif field == "lit_id":
+        lit_val = str(value or "").strip()
+        if not lit_val or lit_val not in store.records.get("literature", {}):
+            return "lit_id must be an existing LITid selected from options"
+    elif field == "level":
+        if str(value) not in TAXONOMY_LEVEL_OPTIONS:
+            return "level must be one of the allowed taxonomy levels"
+    elif field == "type":
+        if str(value) not in TAXONOMY_TYPE_OPTIONS:
+            return "type must be new taxon, new combination, new status or new nomen"
+    return None
+
+
 def normalize_edit_op(op: str) -> str:
     val = str(op or "set").strip()
     if val not in ("set", "add_field", "remove_field"):
@@ -311,9 +337,9 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                 exists = field in record
 
         if op == "remove_field":
-            if dataset == "taxonomy" and field == "parent_tax_id":
+            if dataset == "taxonomy" and field in RESTRICTED_TAXONOMY_FIELDS:
                 report["conflicts"].append({
-                    "type": "edit", "reason": "parent_tax_id must be an existing TAXid selected from options",
+                    "type": "edit", "reason": f"{field} cannot be removed; it must be selected from allowed options",
                     "dataset": dataset, "id": record_id, "field": field
                 })
                 continue
@@ -347,11 +373,11 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                         })
                         continue
                 value = edit.get("new_value") if edit.get("new_value") is not None else edit.get("value")
-                if dataset == "taxonomy" and field == "parent_tax_id":
-                    parent_val = str(value or "").strip()
-                    if not parent_val or parent_val == str(record_id) or parent_val not in store.records.get("taxonomy", {}):
+                if dataset == "taxonomy":
+                    err = taxonomy_edit_error(store, record_id, field, value)
+                    if err:
                         report["conflicts"].append({
-                            "type": "edit", "reason": "parent_tax_id must be an existing TAXid selected from options",
+                            "type": "edit", "reason": err,
                             "dataset": dataset, "id": record_id, "field": field, "value": value
                         })
                         continue
@@ -381,11 +407,11 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                     })
                     continue
                 value = edit.get("value") if edit.get("value") is not None else edit.get("new_value")
-                if dataset == "taxonomy" and field == "parent_tax_id":
-                    parent_val = str(value or "").strip()
-                    if not parent_val or parent_val == str(record_id) or parent_val not in store.records.get("taxonomy", {}):
+                if dataset == "taxonomy":
+                    err = taxonomy_edit_error(store, record_id, field, value)
+                    if err:
                         report["conflicts"].append({
-                            "type": "edit", "reason": "parent_tax_id must be an existing TAXid selected from options",
+                            "type": "edit", "reason": err,
                             "dataset": dataset, "id": record_id, "field": field, "value": value
                         })
                         continue

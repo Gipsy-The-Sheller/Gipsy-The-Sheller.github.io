@@ -509,6 +509,18 @@ textarea.curation-input {
   font-weight: 600;
 }
 
+.curation-lit-title {
+  color: var(--ink-800);
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.curation-taxon-current .curation-lit-current-title {
+  font-style: normal;
+  text-align: left;
+}
+
 .curation-taxon-zh {
   color: var(--ink-700);
 }

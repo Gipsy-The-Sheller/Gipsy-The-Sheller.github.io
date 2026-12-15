@@ -24,6 +24,14 @@
     zjxc: ['ZJXC 标本', 'ZJXC specimens']
   };
 
+  const TAXONOMY_LEVEL_OPTIONS = [
+    'Species', 'Subspecies', 'Variety', 'Genus', 'Tribe',
+    'Subfamily', 'Family', 'Superfamily', 'Order', 'Subclass'
+  ];
+  const TAXONOMY_TYPE_OPTIONS = [
+    'new taxon', 'new combination', 'new status', 'new nomen'
+  ];
+
   const FIELD_SCHEMAS = {
     literature: [
       { key: 'title', labelZh: '题名', labelEn: 'Title', type: 'textarea', full: true },
@@ -39,10 +47,8 @@
     taxonomy: [
       { key: 'name', labelZh: '学名', labelEn: 'Name', type: 'text' },
       { key: 'chinese_name', labelZh: '中文名', labelEn: 'Chinese name', type: 'text' },
-      { key: 'level', labelZh: '级别', labelEn: 'Level', type: 'text' },
-      { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'text' },
-      { key: 'family', labelZh: '科', labelEn: 'Family', type: 'text' },
-      { key: 'genus', labelZh: '属', labelEn: 'Genus', type: 'text' },
+      { key: 'level', labelZh: '级别', labelEn: 'Level', type: 'select', options: TAXONOMY_LEVEL_OPTIONS },
+      { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: TAXONOMY_TYPE_OPTIONS },
       { key: 'rank', labelZh: '阶元', labelEn: 'Rank', type: 'text' },
       { key: 'authority', labelZh: '命名人/年份', labelEn: 'Authority', type: 'text' },
       { key: 'status', labelZh: '状态', labelEn: 'Status', type: 'text' },
@@ -50,8 +56,8 @@
       { key: 'valid_aphia_id', labelZh: '有效 AphiaID', labelEn: 'Valid AphiaID', type: 'text' },
       { key: 'valid_tax_id', labelZh: '有效名称 TAXid', labelEn: 'Valid TAXid', type: 'text' },
       { key: 'molluscabase_url', labelZh: 'MolluscaBase URL', labelEn: 'MolluscaBase URL', type: 'url', full: true },
-      { key: 'lit_id', labelZh: '母级文献 LITid', labelEn: 'Mother literature LITid', type: 'text' },
-      { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref' },
+      { key: 'lit_id', labelZh: '母级文献（LITid）', labelEn: 'Mother literature (LITid)', type: 'lit_ref', full: true },
+      { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref', full: true },
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true }
     ],
     sample: [
@@ -635,11 +641,21 @@
         return editsEntry && editsEntry.fields ? Object.keys(editsEntry.fields).length : 0;
       },
       setFieldEdit(dataset, id, field, newValue) {
-        if (dataset === 'taxonomy' && field === 'parent_tax_id') {
-          // Only an existing TAXid selected from the picker may be saved as parent.
-          const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
-          const entryMap = this._curationEntries && this._curationEntries.taxonomy;
-          if (!value || !entryMap || !entryMap.has(value) || value === String(id)) return;
+        if (dataset === 'taxonomy') {
+          if (field === 'parent_tax_id') {
+            // Only an existing TAXid selected from the picker may be saved as parent.
+            const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
+            const entryMap = this._curationEntries && this._curationEntries.taxonomy;
+            if (!value || !entryMap || !entryMap.has(value) || value === String(id)) return;
+          } else if (field === 'lit_id') {
+            const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
+            const litMap = this._curationEntries && this._curationEntries.literature;
+            if (!value || !litMap || !litMap.has(value)) return;
+          } else if (field === 'level') {
+            if (TAXONOMY_LEVEL_OPTIONS.indexOf(String(newValue)) === -1) return;
+          } else if (field === 'type') {
+            if (TAXONOMY_TYPE_OPTIONS.indexOf(String(newValue)) === -1) return;
+          }
         }
         const baseMap = this._curationBase && this._curationBase[dataset];
         const base = baseMap && baseMap.get(String(id));
@@ -1159,7 +1175,9 @@
         newField: { key: '', label: '', type: 'text', value: '' },
         addError: '',
         taxonQuery: '',
-        taxonPickerOpen: false
+        taxonPickerOpen: false,
+        litQuery: '',
+        litPickerOpen: false
       };
     },
     computed: {
@@ -1195,6 +1213,29 @@
         }
         list = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
         return list.slice(0, 40);
+      },
+      litCatalog() {
+        const list = this.$root.literature;
+        return Array.isArray(list) ? list : [];
+      },
+      currentLitId() { return this.entry && this.entry.lit_id ? String(this.entry.lit_id) : ''; },
+      currentLit() {
+        const lid = this.currentLitId;
+        if (!lid) return null;
+        if (this.$root.litById && this.$root.litById[lid]) return this.$root.litById[lid];
+        return this.litCatalog.find((l) => String(l.id) === lid) || null;
+      },
+      litMatches() {
+        const q = String(this.litQuery || '').trim().toLowerCase();
+        let list = this.litCatalog.slice();
+        if (q) {
+          list = list.filter((l) => {
+            const hay = [l.id, l.title, l.authors, l.journal, l.year, l.doi].join(' ').toLowerCase();
+            return hay.includes(q);
+          });
+        }
+        list = list.slice().sort((a, b) => String(b.year || '').localeCompare(String(a.year || '')) || String(a.title || '').localeCompare(String(b.title || '')));
+        return list.slice(0, 40);
       }
     },
     watch: {
@@ -1203,6 +1244,8 @@
         this.addError = '';
         this.taxonQuery = '';
         this.taxonPickerOpen = false;
+        this.litQuery = '';
+        this.litPickerOpen = false;
       }
     },
     methods: {
@@ -1226,6 +1269,9 @@
       onBooleanChange(field, event) {
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, event.target.value === 'true');
       },
+      onSelectChange(field, event) {
+        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, event.target.value);
+      },
       resetField(field) { this.$root.clearFieldEdit(this.dataset, this.entry.id, field.key); },
       resetEntry() { this.$root.resetEntryEdits(this.dataset, this.entry.id); },
       openTaxonPicker() { this.taxonPickerOpen = true; },
@@ -1243,6 +1289,22 @@
         this.$root.setFieldEdit('taxonomy', this.entry.id, 'parent_tax_id', taxon.id);
         this.taxonQuery = '';
         this.taxonPickerOpen = false;
+      },
+      openLitPicker() { this.litPickerOpen = true; },
+      onLitQueryInput() { this.litPickerOpen = true; },
+      closeLitPicker() { this.litPickerOpen = false; },
+      onLitBlur() {
+        const self = this;
+        setTimeout(function () {
+          self.litPickerOpen = false;
+          self.litQuery = '';
+        }, 150);
+      },
+      selectLit(lit) {
+        if (!lit || !lit.id) return;
+        this.$root.setFieldEdit('taxonomy', this.entry.id, 'lit_id', lit.id);
+        this.litQuery = '';
+        this.litPickerOpen = false;
       },
       onCustomChange(cf, event) { this.$root.updateCustomFieldValue(this.dataset, this.entry.id, cf.key, event.target.value); },
       removeCustom(cf) { this.$root.removeCustomField(this.dataset, this.entry.id, cf.key); },
@@ -1311,6 +1373,43 @@
                 <option value="true">{{ $root.L('是', 'Yes') }}</option>
                 <option value="false">{{ $root.L('否', 'No') }}</option>
               </select>
+              <select v-else-if="field.type === 'select'" class="input curation-input" :value="fieldValue(field)" @change="onSelectChange(field, $event)">
+                <option v-if="field.options.indexOf(fieldValue(field)) === -1" :value="fieldValue(field)">{{ fieldValue(field) ? fieldValue(field) + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
+                <option v-for="opt in field.options" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+              <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
+                <input
+                  class="input curation-input"
+                  type="text"
+                  v-model="litQuery"
+                  autocomplete="off"
+                  @focus="openLitPicker"
+                  @input="onLitQueryInput"
+                  @keydown.esc="closeLitPicker"
+                  @blur="onLitBlur"
+                  :placeholder="$root.L('输入题名 / 作者 / 年份 / LITid 搜索并点选...', 'Type title / authors / year / LITid to search and select...')"
+                >
+                <div v-if="litPickerOpen" class="curation-taxon-menu" role="listbox">
+                  <button
+                    type="button"
+                    class="curation-taxon-option"
+                    v-for="l in litMatches"
+                    :key="l.id"
+                    @mousedown.prevent="selectLit(l)"
+                  >
+                    <span class="curation-lit-title">{{ l.title || l.id }}</span>
+                    <span class="curation-taxon-meta">{{ [l.authors, l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
+                  </button>
+                  <div v-if="litMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 LITid', 'No matching LITid') }}</div>
+                </div>
+                <div class="curation-taxon-current">
+                  <span class="curation-taxon-current-label">{{ $root.L('当前母级文献', 'Current mother literature') }}:</span>
+                  <template v-if="currentLit"><strong class="curation-lit-current-title">{{ currentLit.title }}</strong> <span class="lit-id-code">{{ currentLit.id }}</span></template>
+                  <span v-else-if="currentLitId" class="lit-id-code">{{ currentLitId }}</span>
+                  <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
+                </div>
+                <p class="form-hint">{{ $root.L('键入仅用于筛选；只有点选带 LITid 的选项才会保存修改。', 'Typing only filters; changes are saved only when a LITid option is clicked.') }}</p>
+              </div>
               <div v-else-if="field.type === 'taxon_ref'" class="curation-taxon-picker">
                 <input
                   class="input curation-input"

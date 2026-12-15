@@ -160,6 +160,10 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
       font-style: italic;
       font-weight: 600;
     }
+    .admin-taxon-option .littitle {
+      color: var(--ink-800);
+      font-weight: 600;
+    }
     .admin-taxon-option .tmeta {
       display: block;
       color: var(--text-muted);
@@ -354,12 +358,10 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'id', label: 'TAXid', hint: '留空自动生成 TAX-UUID' },
             { key: 'name', label: 'Name *', required: true },
             { key: 'chinese_name', label: '中文名' },
-            { key: 'level', label: 'Level' },
-            { key: 'type', label: 'Type' },
-            { key: 'family', label: 'Family' },
-            { key: 'genus', label: 'Genus' },
+            { key: 'level', label: 'Level', type: 'select', options: [['Species', 'Species'], ['Subspecies', 'Subspecies'], ['Variety', 'Variety'], ['Genus', 'Genus'], ['Tribe', 'Tribe'], ['Subfamily', 'Subfamily'], ['Family', 'Family'], ['Superfamily', 'Superfamily'], ['Order', 'Order'], ['Subclass', 'Subclass']] },
+            { key: 'type', label: 'Type', type: 'select', options: [['new taxon', 'new taxon'], ['new combination', 'new combination'], ['new status', 'new status'], ['new nomen', 'new nomen']] },
             { key: 'authority', label: 'Authority' },
-            { key: 'lit_id', label: 'LITid' },
+            { key: 'lit_id', label: 'Mother literature LITid', type: 'lit-ref', hint: '输入题名/作者/年份/LITid 搜索并点选；只有点选有效 LITid 才会保存' },
             { key: 'parent_tax_id', label: 'Parent TAXid', type: 'taxon-ref', hint: '输入学名/中文名/TAXid 搜索并点选；只有点选有效 TAXid 才会保存' },
             { key: 'description', label: 'Description', type: 'textarea' }
           ]
@@ -500,10 +502,13 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           return '<div class="field"><label>' + esc(field.label) + '</label><textarea class="input" data-field="' + field.key + '" rows="3"' + required + readonly + '>' + esc(value || '') + '</textarea>' + hint + '</div>';
         }
         if (field.type === 'select') {
+          const currentVal = value === null || value === undefined ? '' : String(value);
+          const hasCurrent = field.options.some(function (pair) { return String(pair[0]) === currentVal; });
+          const legacy = hasCurrent ? '' : '<option value="' + esc(currentVal) + '" selected>' + esc(currentVal ? currentVal + ' (当前值)' : '请选择...') + '</option>';
           const opts = field.options.map(function (pair) {
-            return '<option value="' + esc(pair[0]) + '"' + (String(value || '') === pair[0] ? ' selected' : '') + '>' + esc(pair[1]) + '</option>';
+            return '<option value="' + esc(pair[0]) + '"' + (currentVal === String(pair[0]) ? ' selected' : '') + '>' + esc(pair[1]) + '</option>';
           }).join('');
-          return '<div class="field"><label>' + esc(field.label) + '</label><select class="input" data-field="' + field.key + '">' + opts + '</select>' + hint + '</div>';
+          return '<div class="field"><label>' + esc(field.label) + '</label><select class="input" data-field="' + field.key + '">' + legacy + opts + '</select>' + hint + '</div>';
         }
         if (field.type === 'checkbox') {
           return '<div class="field"><label><input type="checkbox" data-field="' + field.key + '"' + (value ? ' checked' : '') + '> ' + esc(field.label) + '</label></div>';
@@ -522,6 +527,19 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             '</div>' +
             '<div class="form-hint admin-taxon-current" data-taxon-current="' + field.key + '">当前：' + esc(currentLabel) + '</div>' +
             '<div class="form-hint">键入仅用于筛选；只有点选带 TAXid 的选项才会保存修改。</div>' +
+            hint + '</div>';
+        }
+        if (field.type === 'lit-ref') {
+          const selected = (state.data.literature || []).find(function (l) { return String(l.id) === String(value || ''); });
+          const currentLabel = selected ? ((selected.title || selected.id) + ' · ' + selected.id) : (value || '未设置');
+          return '<div class="field"><label>' + esc(field.label) + '</label>' +
+            '<div class="admin-taxon-picker">' +
+            '<input class="input admin-lit-search" data-lit-picker="' + field.key + '" type="text" autocomplete="off" placeholder="输入题名 / 作者 / 年份 / LITid 搜索并点选...">' +
+            '<input type="hidden" data-field="' + field.key + '" value="' + esc(value || '') + '">' +
+            '<div class="admin-taxon-menu" hidden></div>' +
+            '</div>' +
+            '<div class="form-hint admin-taxon-current" data-lit-current="' + field.key + '">当前：' + esc(currentLabel) + '</div>' +
+            '<div class="form-hint">键入仅用于筛选；只有点选带 LITid 的选项才会保存修改。</div>' +
             hint + '</div>';
         }
         if (field.type === 'comma-list') {
@@ -567,6 +585,56 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         }
         bindFeatureRemove();
         bindTaxonRefPickers();
+        bindLitRefPickers();
+      }
+
+      function bindLitRefPickers() {
+        Array.prototype.forEach.call(document.querySelectorAll('.admin-lit-search'), function (inp) {
+          const key = inp.getAttribute('data-lit-picker');
+          const wrap = inp.closest('.admin-taxon-picker');
+          const menu = wrap ? wrap.querySelector('.admin-taxon-menu') : null;
+          const hidden = wrap ? wrap.querySelector('input[type="hidden"][data-field="' + key + '"]') : null;
+          const current = document.querySelector('[data-lit-current="' + key + '"]');
+          if (!menu || !hidden) return;
+          function renderMenu(q) {
+            const query = String(q || '').trim().toLowerCase();
+            let list = (state.data.literature || []).filter(function (l) { return l && l.id; });
+            if (query) {
+              list = list.filter(function (l) {
+                return [l.id, l.title, l.authors, l.journal, l.year, l.doi].join(' ').toLowerCase().indexOf(query) !== -1;
+              });
+            }
+            list = list.slice().sort(function (a, b) {
+              return String(b.year || '').localeCompare(String(a.year || '')) || String(a.title || '').localeCompare(String(b.title || ''));
+            }).slice(0, 40);
+            if (!list.length) {
+              menu.innerHTML = '<div style="padding:8px 9px;color:var(--text-muted);font-size:12px;">没有匹配的 LITid</div>';
+            } else {
+              menu.innerHTML = list.map(function (l) {
+                const label = l.title || l.id;
+                const meta = [l.authors, l.journal, l.year, l.id].filter(Boolean).join(' · ');
+                return '<button type="button" class="admin-taxon-option" data-litid="' + esc(l.id) + '" data-litlabel="' + esc(label) + '">' +
+                  '<span class="littitle">' + esc(label) + '</span>' +
+                  '<span class="tmeta">' + esc(meta) + '</span></button>';
+              }).join('');
+            }
+            menu.hidden = false;
+          }
+          inp.addEventListener('focus', function () { inp.value = ''; renderMenu(''); });
+          inp.addEventListener('input', function () { renderMenu(inp.value); });
+          inp.addEventListener('blur', function () {
+            setTimeout(function () { menu.hidden = true; inp.value = ''; }, 150);
+          });
+          menu.addEventListener('mousedown', function (ev) {
+            const btn = ev.target.closest('[data-litid]');
+            if (!btn) return;
+            ev.preventDefault();
+            hidden.value = btn.getAttribute('data-litid');
+            if (current) current.textContent = '当前：' + btn.getAttribute('data-litlabel') + ' · ' + hidden.value;
+            inp.value = '';
+            menu.hidden = true;
+          });
+        });
       }
 
       function bindTaxonRefPickers() {
@@ -716,6 +784,14 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             const valid = parentVal !== selfId && (state.data.taxonomy || []).some(function (t) { return String(t.id) === parentVal; });
             if (!valid) {
               setMsg('上一级分类必须从下拉列表点选有效的 TAXid', true);
+              return;
+            }
+          }
+          const litVal = String(payload.lit_id || '').trim();
+          if (litVal) {
+            const validLit = (state.data.literature || []).some(function (l) { return String(l.id) === litVal; });
+            if (!validLit) {
+              setMsg('母级文献必须从下拉列表点选有效的 LITid', true);
               return;
             }
           }
