@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YRplot · Placeholder</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script src="/assets/js/vendor/vue.global.prod.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="yrplot"></site-header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">{{ L('首页', 'Home') }}</a>
+          <span class="sep">/</span>
+          <span>YRplot</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>YRplot</h1>
+            <p class="page-lede">{{ L('跨语言交互式生物信息学绘图引擎 —— 将布局/几何内核与可视化编辑流程结合起来。', 'A cross-language interactive bioinformatics plotting engine combining a layout/geometry core with a visual editing workflow.') }}</p>
+          </div>
+          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+        </div>
+      </header>
+
+      <div class="card-grid cols-2">
+        <section class="panel acrylic">
+          <div class="panel-head">
+            <h2>{{ L('项目简介', 'Overview') }}</h2>
+          </div>
+          <p class="panel-desc">{{ L('YRplot 致力于提供统一的坐标系与组合布局模型，从数据关系（Rel）生成图形（Figure），并输出到不同设备。', 'YRplot aims to provide a unified coordinate-space and composition-layout model, turning relational data into figures and rendering them across devices.') }}</p>
+          <p class="panel-desc placeholder-text">{{ L('占位：更多介绍、截图与文档将在项目公开后补充。', 'Placeholder: further details, screenshots, and documentation will be added when the project is public.') }}</p>
+        </section>
+
+        <section class="panel acrylic">
+          <div class="panel-head">
+            <h2>{{ L('当前状态', 'Status') }}</h2>
+          </div>
+          <div class="tag-row" style="margin-top: 0;">
+            <span class="tag accent">{{ L('研发中', 'In development') }}</span>
+            <span class="tag">Python / Qt</span>
+            <span class="tag">Haxe core</span>
+            <span class="tag">D3 preview</span>
+          </div>
+          <p class="panel-desc">{{ L('Phase 1 MVP 已实现，Phase 2 核心与一致性测试进行中。', 'Phase 1 MVP is implemented; Phase 2 core work and parity tests are in progress.') }}</p>
+        </section>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: 'YRplot · 占位页面', en: 'YRplot · Placeholder' }
+    });
+  </script>
+</body>
+</html>

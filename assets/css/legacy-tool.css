@@ -1,0 +1,529 @@
+/* ============================================================
+   Legacy BioWASM tool pages (ARWEN / ARAGORN)
+   Restyles the old GBIF-style classes with the ink-blue design
+   system while keeping all existing markup and JS untouched.
+   ============================================================ */
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(78, 105, 154, 0.18), transparent 62%),
+    radial-gradient(700px 420px at -8% 24%, rgba(186, 62, 69, 0.05), transparent 60%),
+    linear-gradient(165deg, #f8fafd 0%, #eef2f8 40%, #dfe7f2 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -210px;
+  right: -170px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0 24px,
+    rgba(78, 105, 154, 0.075) 24px 25px
+  );
+  -webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 30%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 0;
+  background: linear-gradient(135deg, var(--ink-800) 0%, var(--ink-600) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 10px rgba(31, 44, 71, 0.18);
+}
+
+.header .container {
+  max-width: var(--container);
+  padding: 0 28px;
+}
+
+.header-inner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  min-height: 68px;
+  padding: 8px 0;
+}
+
+.legacy-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.legacy-header .brand:hover {
+  color: #fff;
+}
+
+.legacy-header .brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.legacy-header .brand-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.legacy-header .brand-sub {
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.68rem;
+}
+
+.header .navigation.legacy-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+}
+
+.legacy-nav button,
+.legacy-nav .navigation-link {
+  position: relative;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.87rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.legacy-nav button:hover,
+.legacy-nav .navigation-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.legacy-nav button.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.legacy-nav button.active::after {
+  content: "";
+  position: absolute;
+  right: 11px;
+  bottom: 2px;
+  left: 11px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.legacy-nav .language-switch {
+  display: inline-flex;
+  gap: 0;
+  margin: 0 6px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.legacy-nav .language-switch button {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.legacy-nav .language-switch button:hover:not(.active) {
+  background: transparent;
+  color: #fff;
+}
+
+.legacy-nav .language-switch button.active {
+  background: #fff;
+  color: var(--ink-800);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.legacy-nav .language-switch button.active::after {
+  display: none;
+}
+
+/* ---------- Main layout & acrylic containers ---------- */
+
+.main-content {
+  padding: 34px 0 46px;
+}
+
+.main-content > .container {
+  max-width: var(--container);
+  padding: 0 28px;
+}
+
+.arwen-container,
+.aragorn-container,
+.code-container {
+  padding: 26px 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(145%);
+  backdrop-filter: blur(var(--blur)) saturate(145%);
+  box-shadow: var(--shadow-1), var(--shadow-inset);
+}
+
+/* Blue title band inside the tool card */
+.arwen-header,
+.aragorn-header {
+  margin: -26px -28px 22px;
+  padding: 22px 28px;
+  border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0;
+  background: linear-gradient(135deg, var(--ink-800) 0%, var(--ink-600) 100%);
+  color: #fff;
+}
+
+.arwen-header h2,
+.aragorn-header h2 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.arwen-header p,
+.aragorn-header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84) !important;
+  font-size: 0.95rem;
+}
+
+.arwen-header .ad-banner,
+.aragorn-header .ad-banner {
+  margin-bottom: 16px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 4px solid var(--seal-600);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.86rem;
+}
+
+.arwen-header .ad-banner a,
+.aragorn-header .ad-banner a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---------- Upload & options ---------- */
+
+.upload-area {
+  margin-bottom: 24px;
+  padding: 34px 24px;
+  border: 2px dashed rgba(78, 105, 154, 0.45);
+  border-radius: 12px;
+  background: rgba(238, 242, 248, 0.7);
+  transition: all var(--ease);
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+  border-color: var(--ink-600);
+  background: rgba(78, 105, 154, 0.1);
+}
+
+.upload-text {
+  color: var(--ink-900);
+  font-weight: 600;
+}
+
+.upload-hint {
+  color: var(--text-soft);
+}
+
+.options-section h3 {
+  margin-bottom: 15px;
+  padding: 9px 15px;
+  border-bottom: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--ink-700), var(--ink-600));
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.option-group {
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.option-group h4 {
+  color: var(--ink-800);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.checkbox-group label,
+.radio-group label {
+  color: var(--text-soft);
+}
+
+.select-group select {
+  border-color: var(--line);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.select-group select:focus {
+  border-color: var(--ink-600);
+  box-shadow: 0 0 0 2px rgba(78, 105, 154, 0.2);
+}
+
+.run-button {
+  padding: 13px 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--ink-600), var(--ink-700));
+  box-shadow: 0 4px 14px rgba(78, 105, 154, 0.24);
+  font-size: 1.05em;
+}
+
+.run-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--ink-500), var(--ink-600));
+  transform: translateY(-1px);
+}
+
+/* ---------- Output & status ---------- */
+
+.output-section {
+  border: 1px solid rgba(78, 105, 154, 0.35);
+  border-radius: 10px;
+  background: #1c2433;
+}
+
+.output-title {
+  color: #aebfe0;
+}
+
+.output-header {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.copy-button {
+  border-radius: 6px;
+  background: var(--ink-600);
+}
+
+.copy-button:hover {
+  background: var(--ink-500);
+}
+
+.status-bar {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(238, 242, 248, 0.85);
+  color: var(--text-soft);
+}
+
+.file-info {
+  color: var(--text-soft);
+}
+
+.loading-spinner {
+  border-color: rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+}
+
+/* ---------- Source code tab ---------- */
+
+.code-header h2 {
+  color: var(--ink-800);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.code-actions button {
+  border-radius: 8px;
+  background: var(--ink-600);
+}
+
+.code-actions button:hover {
+  background: var(--ink-700);
+}
+
+.code-section h3 {
+  border-bottom-color: var(--ink-200);
+  color: var(--ink-800);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.code-block {
+  border-color: var(--line);
+  border-radius: 10px;
+  background: rgba(238, 242, 248, 0.7);
+}
+
+.compile-command {
+  border: 1px solid rgba(78, 105, 154, 0.35);
+  border-radius: 10px;
+  background: #1c2433;
+}
+
+/* ---------- About tab ---------- */
+
+.about-page {
+  padding: 26px 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(145%);
+  backdrop-filter: blur(var(--blur)) saturate(145%);
+  box-shadow: var(--shadow-1), var(--shadow-inset);
+}
+
+.business-card {
+  margin-bottom: 26px;
+  padding: 22px 24px;
+  border-left: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--ink-800) 0%, var(--ink-600) 100%);
+  color: #fff;
+  box-shadow: var(--shadow-1);
+}
+
+.business-card h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-family: var(--font-body);
+}
+
+.business-card .affiliation {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.business-card .links a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.business-card .tag {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.about-page h2 {
+  margin-bottom: 20px;
+  color: var(--ink-800);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.about-section h3 {
+  border-bottom-color: var(--ink-200);
+  color: var(--ink-800);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.about-section h4 {
+  color: var(--ink-700);
+}
+
+.feature-card {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink-600);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-1);
+}
+
+.feature-card h4 {
+  color: var(--ink-800);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: auto;
+  padding: 20px 0;
+  border-top: 0;
+  background: linear-gradient(135deg, var(--ink-800), var(--ink-700));
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer .container {
+  max-width: var(--container);
+  padding: 0 28px;
+}
+
+.footer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 720px) {
+  .header .container,
+  .main-content > .container,
+  .footer .container {
+    padding: 0 18px;
+  }
+
+  .arwen-container,
+  .aragorn-container,
+  .code-container,
+  .about-page {
+    padding: 20px;
+  }
+
+  .arwen-header,
+  .aragorn-header {
+    margin: -20px -20px 18px;
+    padding: 18px 20px;
+  }
+
+  .header-inner-row {
+    justify-content: center;
+  }
+
+  .legacy-nav {
+    justify-content: center;
+  }
+}

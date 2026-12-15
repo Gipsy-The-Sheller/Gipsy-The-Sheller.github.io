@@ -1,0 +1,72 @@
+/* ============================================================
+   Design tokens — ink blue & seal red
+   Primary ink blue:  #4e699a
+   Accent seal red:   #ba3e45
+   ============================================================ */
+
+:root {
+  /* Ink blue ramp */
+  --ink-950: #1f2c47;
+  --ink-900: #27365a;
+  --ink-800: #33466b;
+  --ink-700: #3f577f;
+  --ink-600: #4e699a; /* primary */
+  --ink-500: #6580ad;
+  --ink-400: #8ea2c4;
+  --ink-300: #b8c6dc;
+  --ink-200: #d8e0ec;
+  --ink-100: #e9eef5;
+  --ink-50: #f4f7fb;
+
+  /* Seal red accent — used sparingly */
+  --seal-700: #8f2e34;
+  --seal-600: #ba3e45; /* accent */
+  --seal-500: #c9575d;
+  --seal-100: rgba(186, 62, 69, 0.10);
+
+  /* Neutrals & text */
+  --text: #1e2a3d;
+  --text-soft: #4d5d76;
+  --text-muted: #78869c;
+
+  /* Acrylic surfaces */
+  --glass: linear-gradient(140deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.46));
+  --glass-strong: linear-gradient(140deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.64));
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --line: rgba(78, 105, 154, 0.16);
+  --line-strong: rgba(78, 105, 154, 0.28);
+
+  /* Elevation — used sparingly */
+  --shadow-1: 0 1px 2px rgba(31, 44, 71, 0.05), 0 8px 24px rgba(31, 44, 71, 0.07);
+  --shadow-2: 0 4px 12px rgba(31, 44, 71, 0.09), 0 18px 44px rgba(31, 44, 71, 0.12);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  /* Shape & motion */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --blur: 16px;
+  --container: 1180px;
+  --header-h: 72px;
+  --ease: 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* Typography — one sans-serif family across display and body */
+  --font-display: "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-body: "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono",
+    monospace;
+
+  /* Legacy aliases: existing GBIF-styled pages read these names */
+  --gbif-green: var(--ink-600);
+  --gbif-dark-green: var(--ink-800);
+  --gbif-light-gray: #eef1f7;
+  --gbif-medium-gray: var(--ink-200);
+  --gbif-dark-gray: var(--text-soft);
+  --gbif-text: var(--text);
+  --gbif-white: #ffffff;
+  --gbif-shadow: var(--shadow-1);
+  --gbif-shadow-hover: var(--shadow-2);
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Articles & Preprints · 徐志杰</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script src="/assets/js/vendor/vue.global.prod.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="articles"></site-header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">{{ L('首页', 'Home') }}</a>
+          <span class="sep">/</span>
+          <a href="/works/">Works</a>
+          <span class="sep">/</span>
+          <span>{{ L('文章与预印本', 'Articles & Preprints') }}</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>{{ L('文章与预印本', 'Articles & Preprints') }}</h1>
+            <p class="page-lede">{{ L('期刊论文、预印本与软件论文。列表内容整理中，以下为占位条目。', 'Journal articles, preprints, and software papers. The list is being prepared; entries below are placeholders.') }}</p>
+          </div>
+          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+        </div>
+      </header>
+
+      <div class="stack">
+        <article class="pub-card entry-card is-placeholder">
+          <div class="pub-year">20XX</div>
+          <div class="pub-body">
+            <h3>{{ L('论文标题占位（一）', 'Publication title placeholder (1)') }}</h3>
+            <p class="pub-meta">{{ L('作者列表 · 期刊 / 预印本 · 卷期页码', 'Author list · Journal / Preprint · Volume and pages') }}</p>
+            <div class="card-meta">
+              <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+              <span class="tag">PeerJ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-card entry-card is-placeholder">
+          <div class="pub-year">20XX</div>
+          <div class="pub-body">
+            <h3>{{ L('论文标题占位（二）', 'Publication title placeholder (2)') }}</h3>
+            <p class="pub-meta">{{ L('作者列表 · 期刊 / 预印本 · 卷期页码', 'Author list · Journal / Preprint · Volume and pages') }}</p>
+            <div class="card-meta">
+              <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+              <span class="tag">Preprint</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-card entry-card is-placeholder">
+          <div class="pub-year">20XX</div>
+          <div class="pub-body">
+            <h3>{{ L('论文标题占位（三）', 'Publication title placeholder (3)') }}</h3>
+            <p class="pub-meta">{{ L('作者列表 · 期刊 / 预印本 · 卷期页码', 'Author list · Journal / Preprint · Volume and pages') }}</p>
+            <div class="card-meta">
+              <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+              <span class="tag">Software paper</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: '文章与预印本 · 徐志杰', en: 'Articles & Preprints · Zhi-Jie Xu' }
+    });
+  </script>
+</body>
+</html>

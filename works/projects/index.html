@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Long-term Projects · 徐志杰</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script src="/assets/js/vendor/vue.global.prod.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="projects"></site-header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">{{ L('首页', 'Home') }}</a>
+          <span class="sep">/</span>
+          <a href="/works/">Works</a>
+          <span class="sep">/</span>
+          <span>{{ L('长期 Projects', 'Long-term Projects') }}</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>{{ L('长期 Projects', 'Long-term Projects') }}</h1>
+            <p class="page-lede">{{ L('持续更新的长期研究计划、数据整理与协作项目。以下为占位条目。', 'Ongoing research programmes, data curation efforts, and collaborative projects. Entries below are placeholders.') }}</p>
+          </div>
+          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+        </div>
+      </header>
+
+      <div class="card-grid cols-2">
+        <article class="entry-card is-placeholder">
+          <span class="card-sub">Project 01</span>
+          <h3>{{ L('长期项目标题占位（一）', 'Long-term project title placeholder (1)') }}</h3>
+          <p class="card-desc">{{ L('这里将展示项目的目标、研究内容、阶段进展与相关产出。', 'Project goals, research content, milestones, and related output will be described here.') }}</p>
+          <div class="card-meta">
+            <span class="tag">Ongoing</span>
+            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+          </div>
+        </article>
+
+        <article class="entry-card is-placeholder">
+          <span class="card-sub">Project 02</span>
+          <h3>{{ L('长期项目标题占位（二）', 'Long-term project title placeholder (2)') }}</h3>
+          <p class="card-desc">{{ L('这里将展示项目的目标、研究内容、阶段进展与相关产出。', 'Project goals, research content, milestones, and related output will be described here.') }}</p>
+          <div class="card-meta">
+            <span class="tag">Ongoing</span>
+            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+          </div>
+        </article>
+
+        <article class="entry-card is-placeholder">
+          <span class="card-sub">Project 03</span>
+          <h3>{{ L('长期项目标题占位（三）', 'Long-term project title placeholder (3)') }}</h3>
+          <p class="card-desc">{{ L('这里将展示项目的目标、研究内容、阶段进展与相关产出。', 'Project goals, research content, milestones, and related output will be described here.') }}</p>
+          <div class="card-meta">
+            <span class="tag">Ongoing</span>
+            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: '长期 Projects · 徐志杰', en: 'Long-term Projects · Zhi-Jie Xu' }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioWASM tools</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script src="/assets/js/vendor/vue.global.prod.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="biowasm"></site-header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">{{ L('首页', 'Home') }}</a>
+          <span class="sep">/</span>
+          <span>BioWASM tools</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>BioWASM tools</h1>
+            <p class="page-lede">{{ L('在浏览器中直接运行的 WebAssembly 生物信息学工具集，无需安装即可进行本地分析。', 'WebAssembly bioinformatics tools that run directly in the browser — no installation, all computation stays local.') }}</p>
+          </div>
+          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+        </div>
+      </header>
+
+      <div class="card-grid cols-3">
+        <a class="entry-card" href="/arwen.html">
+          <span class="card-sub">WebAssembly · v1.2</span>
+          <h3>ARWEN</h3>
+          <p class="card-desc">{{ L('检测后生动物线粒体 tRNA 基因，支持多种遗传密码表与拓扑设置。', 'Detects metazoan mitochondrial tRNA genes, with support for multiple genetic codes and topologies.') }}</p>
+          <div class="card-meta">
+            <span class="tag">tRNA detection</span>
+            <span class="tag accent">{{ L('在线可用', 'Live') }}</span>
+          </div>
+        </a>
+
+        <a class="entry-card" href="/aragorn.html">
+          <span class="card-sub">WebAssembly · v1.2.41</span>
+          <h3>ARAGORN</h3>
+          <p class="card-desc">{{ L('综合性 tRNA、mtRNA 与 tmRNA 基因检测工具，支持内含子检测与二级结构输出。', 'A general tRNA, mtRNA, and tmRNA gene finder with intron detection and secondary-structure output.') }}</p>
+          <div class="card-meta">
+            <span class="tag">tRNA / tmRNA</span>
+            <span class="tag accent">{{ L('在线可用', 'Live') }}</span>
+          </div>
+        </a>
+
+        <article class="entry-card is-placeholder">
+          <span class="card-sub">{{ L('计划中', 'Planned') }}</span>
+          <h3>{{ L('更多工具（占位）', 'More tools (placeholder)') }}</h3>
+          <p class="card-desc">{{ L('后续将在此加入更多在浏览器内运行的生物信息学工具。', 'Additional browser-based bioinformatics tools will be added here.') }}</p>
+          <div class="card-meta">
+            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: 'BioWASM tools', en: 'BioWASM tools' }
+    });
+  </script>
+</body>
+</html>

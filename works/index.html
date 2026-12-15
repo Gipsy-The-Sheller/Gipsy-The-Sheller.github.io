@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works · 徐志杰</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script src="/assets/js/vendor/vue.global.prod.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="works"></site-header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">{{ L('首页', 'Home') }}</a>
+          <span class="sep">/</span>
+          <span>Works</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>Works</h1>
+            <p class="page-lede">{{ L('研究成果与作品，分为文章与预印本、软件、长期项目三个部分。', 'Research output and work, organised into articles & preprints, software, and long-term projects.') }}</p>
+          </div>
+          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+        </div>
+      </header>
+
+      <div class="card-grid cols-3">
+        <a class="entry-card" href="/works/articles/">
+          <span class="card-sub">01</span>
+          <h3>{{ L('文章与预印本', 'Articles & Preprints') }}</h3>
+          <p class="card-desc">{{ L('期刊论文、预印本与软件论文列表。', 'Journal articles, preprints, and software papers.') }}</p>
+          <div class="card-meta">
+            <span class="tag">Articles</span>
+          </div>
+        </a>
+
+        <a class="entry-card" href="/works/software/">
+          <span class="card-sub">02</span>
+          <h3>{{ L('软件', 'Software') }}</h3>
+          <p class="card-desc">{{ L('系统发育分析、绘图与浏览器工具等软件项目。', 'Software projects for phylogenetics, plotting, and browser-based analysis.') }}</p>
+          <div class="card-meta">
+            <span class="tag">Software</span>
+          </div>
+        </a>
+
+        <a class="entry-card" href="/works/projects/">
+          <span class="card-sub">03</span>
+          <h3>{{ L('长期 Projects', 'Long-term Projects') }}</h3>
+          <p class="card-desc">{{ L('持续更新的长期研究计划与数据整理项目。', 'Ongoing long-term research programmes and data curation projects.') }}</p>
+          <div class="card-meta">
+            <span class="tag">Projects</span>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: 'Works · 徐志杰', en: 'Works · Zhi-Jie Xu' }
+    });
+  </script>
+</body>
+</html>

@@ -13,10 +13,12 @@ import uuid
 app = Flask(__name__)
 CORS(app)  # 允许跨域请求
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # 数据文件路径
-LITERATURE_FILE = 'literature.json'
-TAXONOMY_FILE = 'taxonomy.json'
-SAMPLE_FILE = 'sample.json'
+LITERATURE_FILE = os.path.join(BASE_DIR, 'literature.json')
+TAXONOMY_FILE = os.path.join(BASE_DIR, 'taxonomy.json')
+SAMPLE_FILE = os.path.join(BASE_DIR, 'sample.json')
 
 
 def load_json_data(file_path):
@@ -209,12 +211,19 @@ def get_stats():
 # 静态文件路由
 @app.route('/')
 def index():
-    return send_from_directory('.', 'index.html')
+    return send_from_directory(BASE_DIR, 'index.html')
 
 
 @app.route('/<path:path>')
 def serve_static(path):
-    return send_from_directory('.', path)
+    # 目录请求（如 /cv/、/works/articles/）返回其中的 index.html
+    target = os.path.realpath(os.path.join(BASE_DIR, path))
+    within_base = target == BASE_DIR or target.startswith(BASE_DIR + os.sep)
+    if within_base and os.path.isdir(target):
+        index_file = os.path.join(target, 'index.html')
+        if os.path.isfile(index_file):
+            return send_from_directory(target, 'index.html')
+    return send_from_directory(BASE_DIR, path)
 
 
 if __name__ == '__main__':

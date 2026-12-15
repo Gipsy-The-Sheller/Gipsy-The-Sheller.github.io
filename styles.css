@@ -1,14 +1,14 @@
 /* GBIF风格样式表 */
 :root {
-  --gbif-green: #9acc3d;
-  --gbif-dark-green: #7ab800;
-  --gbif-light-gray: #f5f5f5;
-  --gbif-medium-gray: #e0e0e0;
-  --gbif-dark-gray: #757575;
-  --gbif-text: #333333;
+  --gbif-green: #4e699a;
+  --gbif-dark-green: #3f577f;
+  --gbif-light-gray: #eef2f8;
+  --gbif-medium-gray: #d8e0ec;
+  --gbif-dark-gray: #4d5d76;
+  --gbif-text: #1e2a3d;
   --gbif-white: #ffffff;
-  --gbif-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  --gbif-shadow-hover: 0 4px 8px rgba(0,0,0,0.15);
+  --gbif-shadow: 0 1px 2px rgba(31,44,71,.05), 0 8px 24px rgba(31,44,71,.07);
+  --gbif-shadow-hover: 0 4px 12px rgba(31,44,71,.09), 0 18px 44px rgba(31,44,71,.12);
 }
 
 * {
@@ -226,7 +226,7 @@ body {
 .search-input:focus {
   outline: none;
   border-color: var(--gbif-green);
-  box-shadow: 0 0 0 2px rgba(154, 184, 0, 0.2);
+  box-shadow: 0 0 0 2px rgba(78, 105, 154, 0.2);
 }
 
 /* 加载状态 */

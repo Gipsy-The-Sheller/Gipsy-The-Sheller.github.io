@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国陆贝数据库 · DCTM</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script src="/assets/js/vendor/vue.global.prod.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="dctm"></site-header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">{{ L('首页', 'Home') }}</a>
+          <span class="sep">/</span>
+          <span>{{ L('中国陆贝数据库', 'DCTM Database') }}</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>{{ L('中国陆贝数据库', 'DCTM Database') }}</h1>
+            <p class="page-lede">{{ L('DCTM —— 中国陆生贝类的文献、分类与标本信息整理平台，以 LITid / TAXid / SMPid 三级体系组织数据。', 'DCTM — an integrated record of literature, taxonomy, and specimens for Chinese terrestrial molluscs, organised around the LITid / TAXid / SMPid structure.') }}</p>
+          </div>
+          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+        </div>
+      </header>
+
+      <div class="card-grid cols-3">
+        <article class="entry-card is-placeholder">
+          <span class="card-sub">LITid</span>
+          <h3>{{ L('文献', 'Literature') }}</h3>
+          <p class="card-desc">{{ L('记录分类学研究相关文献的标题、作者、期刊、年份、DOI 与摘要。', 'Literature records with title, authors, journal, year, DOI, and abstract.') }}</p>
+          <div class="card-meta">
+            <span class="tag">LITid</span>
+          </div>
+        </article>
+
+        <article class="entry-card is-placeholder">
+          <span class="card-sub">TAXid</span>
+          <h3>{{ L('分类', 'Taxonomy') }}</h3>
+          <p class="card-desc">{{ L('维护各级分类单元及其分类学处理与文献关联。', 'Taxa at every rank, linked to taxonomic treatments and literature.') }}</p>
+          <div class="card-meta">
+            <span class="tag">TAXid</span>
+          </div>
+        </article>
+
+        <article class="entry-card is-placeholder">
+          <span class="card-sub">SMPid</span>
+          <h3>{{ L('样本', 'Specimens') }}</h3>
+          <p class="card-desc">{{ L('记录采集标本的地理坐标、采集者与所属分类单元。', 'Specimen records with locality coordinates, collector, and taxon.') }}</p>
+          <div class="card-meta">
+            <span class="tag">SMPid</span>
+          </div>
+        </article>
+      </div>
+
+      <section class="section">
+        <div class="notice-panel acrylic">
+          <p>{{ L('现有数据库查看器将迁移至本页并切换为新的墨蓝主题；迁移完成前，旧版页面保留在临时地址。', 'The existing database viewer will move to this page with the new ink-blue theme. Until migration is complete, the old version remains available at a temporary URL.') }}</p>
+          <a class="btn btn-primary" href="/dctm-v2.html">{{ L('打开旧版数据库', 'Open legacy database') }}</a>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: '中国陆贝数据库 · DCTM', en: 'DCTM Database · Zhi-Jie Xu' }
+    });
+  </script>
+</body>
+</html>

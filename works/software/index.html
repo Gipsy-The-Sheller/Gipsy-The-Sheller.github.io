@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software · 徐志杰</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script src="/assets/js/vendor/vue.global.prod.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="software"></site-header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">{{ L('首页', 'Home') }}</a>
+          <span class="sep">/</span>
+          <a href="/works/">Works</a>
+          <span class="sep">/</span>
+          <span>{{ L('软件', 'Software') }}</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>{{ L('软件', 'Software') }}</h1>
+            <p class="page-lede">{{ L('面向系统发育分析、绘图与浏览器计算的软件项目。以下条目为占位内容，后续补充仓库链接与说明。', 'Software projects for phylogenetic analysis, plotting, and browser computing. Entries are placeholders for now.') }}</p>
+          </div>
+          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+        </div>
+      </header>
+
+      <div class="card-grid cols-3">
+        <a class="entry-card is-placeholder" href="https://github.com/Gipsy-The-Sheller/YR-MPE" target="_blank" rel="noopener">
+          <span class="card-sub">Desktop · Phylogenetics</span>
+          <h3>YR-MPE</h3>
+          <p class="card-desc">{{ L('面向系统发育分析的模块化桌面平台，集成建树、比对、模型检验与分析工具。', 'A modular desktop platform for phylogenetic analysis, integrating tree inference, alignment, model testing, and analysis tools.') }}</p>
+          <div class="card-meta">
+            <span class="tag">YR-MPE</span>
+            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+          </div>
+        </a>
+
+        <a class="entry-card" href="/biowasm/">
+          <span class="card-sub">WebAssembly · Browser</span>
+          <h3>BioWASM tools</h3>
+          <p class="card-desc">{{ L('在浏览器中直接运行的 WebAssembly 生物信息学工具集，目前包含 ARWEN 与 ARAGORN。', 'A WebAssembly bioinformatics toolkit that runs directly in the browser, currently including ARWEN and ARAGORN.') }}</p>
+          <div class="card-meta">
+            <span class="tag">WebAssembly</span>
+            <span class="tag accent">{{ L('在线可用', 'Live') }}</span>
+          </div>
+        </a>
+
+        <a class="entry-card is-placeholder" href="/yrplot/">
+          <span class="card-sub">Plotting · Engine</span>
+          <h3>YRplot</h3>
+          <p class="card-desc">{{ L('跨语言交互式生物信息学绘图引擎，统一布局/几何内核与可视化编辑流程。', 'A cross-language interactive bioinformatics plotting engine with a unified layout/geometry core and visual editing flow.') }}</p>
+          <div class="card-meta">
+            <span class="tag">YRplot</span>
+            <span class="tag accent">{{ L('筹备中', 'In progress') }}</span>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: '软件 · 徐志杰', en: 'Software · Zhi-Jie Xu' }
+    });
+  </script>
+</body>
+</html>

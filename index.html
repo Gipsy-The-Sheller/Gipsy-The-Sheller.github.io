@@ -1,336 +1,170 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>中国陆贝数据库2.0</title>
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <script src="data.js"></script>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>徐志杰 · Zhi-Jie Xu</title>
+  <meta name="description" content="Zhi-Jie Xu — bioinformatics, molluscan systematics, and phylogenetics tools.">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script src="/assets/js/vendor/vue.global.prod.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js"></script>
 </head>
 <body>
-    <div id="app">
-        <header class="header">
-            <div class="container">
-                <h1>中国陆贝数据库2.0 分类学查看器</h1>
-                <nav class="navigation">
-                    <button 
-                        v-for="(tab, index) in tabs" 
-                        :key="index"
-                        :class="{ active: activeTab === tab.id }"
-                        @click="activeTab = tab.id"
-                    >
-                        {{ tab.name }}
-                    </button>
-                    <a href="tools.html" class="navigation-link">WASMBioinfo工具集</a>
-                </nav>
+  <div id="app" v-cloak>
+    <site-header active="home"></site-header>
+
+    <main>
+      <section class="container hero">
+        <div class="hero-copy">
+          <p class="hero-affil">{{ L('东华大学 · 生物与医学工程学院 · 上海', 'College of Biological Science and Medical Engineering, Donghua University · Shanghai') }}</p>
+          <h1 class="hero-name">
+            <span>{{ L('徐志杰', 'Zhi-Jie Xu') }}</span>
+            <span class="hero-name-latin">{{ L('Zhi-Jie Xu', '徐志杰') }}</span>
+          </h1>
+          <p class="hero-bio">
+            {{ L('从事陆生贝类（尤其是烟管螺科 Clausiliidae）的系统分类、线粒体基因组与分子系统发生学研究，并开发面向系统发育分析的生信工具与数据平台。', 'Research on the systematics, mitogenomes, and molecular phylogenetics of terrestrial molluscs — especially door snails (Clausiliidae) — alongside open bioinformatics tools and data platforms for phylogenetic analysis.') }}
+          </p>
+
+          <div class="tag-row">
+            <span class="tag">{{ L('陆生贝类分类学', 'Molluscan systematics') }}</span>
+            <span class="tag">{{ L('分子系统发生学', 'Molecular phylogenetics') }}</span>
+            <span class="tag">{{ L('线粒体基因组学', 'Mitogenomics') }}</span>
+            <span class="tag">{{ L('生物信息学与工具开发', 'Bioinformatics & tooling') }}</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/cv/">{{ L('查看 CV', 'View CV') }}</a>
+            <a class="btn btn-ghost" href="/works/software/">{{ L('软件与工具', 'Software & tools') }}</a>
+            <a class="icon-btn" href="https://github.com/Gipsy-The-Sheller" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <span class="sr-only">GitHub</span>
+            </a>
+            <a class="icon-btn" href="https://orcid.org/0009-0003-3855-0921" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.92V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+              <span class="sr-only">ORCID</span>
+            </a>
+          </div>
+
+          <p class="hero-note">{{ L('新版网站正在建设中，当前各页均为占位预览。', 'The new site is under construction — every page is currently a placeholder preview.') }}</p>
+        </div>
+
+        <aside class="contents-panel acrylic" aria-label="Contents">
+          <div class="panel-head">
+            <h2>{{ L('目录', 'Contents') }}</h2>
+            <span class="panel-latin">Index</span>
+          </div>
+
+          <div class="toc">
+            <div class="toc-group">
+              <p class="toc-group-label">{{ L('履历', 'Profile') }}</p>
+              <a class="toc-row" href="/cv/">
+                <span class="toc-index">01</span>
+                <span>{{ L('CV · 学术履历', 'CV · Curriculum Vitae') }}</span>
+                <span class="toc-leader"></span>
+                <span class="toc-sub">CV</span>
+              </a>
             </div>
-        </header>
 
-        <main class="main-content">
-            <div class="container">
-                <div class="content-wrapper">
-                    <!-- 主内容区 -->
-                    <div class="main-panel" :class="{ 'with-sidebar': selected_item }">
-                        <!-- 文献列表 -->
-                        <div v-if="activeTab === 'literature'" class="tab-content">
-                            <div class="section-header">
-                                <h2>文献列表</h2>
-                                <div class="search-box">
-                                    <input 
-                                        type="text" 
-                                        placeholder="搜索文献..." 
-                                        v-model="literatureSearch"
-                                        @input="onLiteratureSearch"
-                                        class="search-input"
-                                    >
-                                </div>
-                            </div>
-                            
-                            <div v-if="loading" class="loading">加载中...</div>
-                            
-                            <div class="card-grid">
-                                <div 
-                                    v-for="literature in filteredLiterature" 
-                                    :key="literature.id"
-                                    class="card"
-                                    :class="{ 'selected': selected_item && selected_item.id === literature.id }"
-                                    @click="selectItem(literature, 'literature')"
-                                >
-                                    <div class="card-header">
-                                        <span class="id-badge">LITid: {{ literature.id }}</span>
-                                        <h3 class="card-title">
-                                            <img v-if="literature.is_oa" src="open-access.svg" alt="Open Access" class="oa-icon">
-                                            {{ literature.title }}
-                                        </h3>
-                                    </div>
-                                    <div class="card-body">
-                                        <p><strong>作者:</strong> {{ literature.authors }}</p>
-                                        <p><strong>期刊:</strong> {{ literature.journal }}</p>
-                                        <p><strong>年份:</strong> {{ literature.year }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 分类列表 -->
-                        <div v-if="activeTab === 'taxonomy'" class="tab-content">
-                            <div class="section-header">
-                                <h2>分类列表</h2>
-                                <div class="search-box">
-                                    <input 
-                                        type="text" 
-                                        placeholder="搜索分类..." 
-                                        v-model="taxonomySearch"
-                                        @input="onTaxonomySearch"
-                                        class="search-input"
-                                    >
-                                </div>
-                            </div>
-                            
-                            <div v-if="loading" class="loading">加载中...</div>
-                            
-                            <div class="card-grid">
-                                <div 
-                                    v-for="taxon in filteredTaxonomy" 
-                                    :key="taxon.id"
-                                    class="card"
-                                    :class="{ 'selected': selected_item && selected_item.id === taxon.id }"
-                                    @click="selectItem(taxon, 'taxonomy')"
-                                >
-                                    <div class="card-header">
-                                        <span class="id-badge">TAXid: {{ taxon.id }}</span>
-                                        <h3 class="card-title">{{ taxon.name }}</h3>
-                                    </div>
-                                    <div class="card-body">
-                                        <p><strong>级别:</strong> {{ taxon.level }}</p>
-                                        <p><strong>类型:</strong> {{ taxon.type }}</p>
-                                        <p><strong>文献ID:</strong> {{ taxon.lit_id }}</p>
-                                        <p v-if="taxon.parent_tax_id"><strong>继承TAXid:</strong> {{ taxon.parent_tax_id }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 样本列表 -->
-                        <div v-if="activeTab === 'samples'" class="tab-content">
-                            <div class="section-header">
-                                <h2>样本列表</h2>
-                                <div class="search-box">
-                                    <input 
-                                        type="text" 
-                                        placeholder="搜索样本..." 
-                                        v-model="sampleSearch"
-                                        @input="onSampleSearch"
-                                        class="search-input"
-                                    >
-                                </div>
-                            </div>
-                            
-                            <div v-if="loading" class="loading">加载中...</div>
-                            
-                            <div class="card-grid">
-                                <div 
-                                    v-for="sample in filteredSamples" 
-                                    :key="sample.id"
-                                    class="card"
-                                    :class="{ 'selected': selected_item && selected_item.id === sample.id }"
-                                    @click="selectItem(sample, 'sample')"
-                                >
-                                    <div class="card-header">
-                                        <span class="id-badge">SMPid: {{ sample.id }}</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <p><strong>分类ID:</strong> {{ sample.tax_id }}</p>
-                                        <p><strong>采集者:</strong> {{ sample.collector }}</p>
-                                        <p><strong>纬度:</strong> {{ sample.latitude }}</p>
-                                        <p><strong>经度:</strong> {{ sample.longitude }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 关于页面 -->
-                        <div v-if="activeTab === 'about'" class="tab-content">
-                            <div class="about-page">
-                                <div class="business-card">
-                                    <h1>徐志杰</h1>
-                                    <p class="affiliation">东华大学 生物与医学工程学院</p>
-                                    <p class="links">
-                                        <a href="https://github.com/Gipsy-The-Sheller" target="_blank">GitHub 主页</a>
-                                    </p>
-                                    <div class="tags">
-                                        <span class="tag">陆生贝类分类</span>
-                                        <span class="tag">分子系统发生学</span>
-                                        <span class="tag">生物信息学</span>
-                                        <span class="tag">计算生物学</span>
-                                    </div>
-                                </div>
-                                
-                                <h2>关于分类学管理系统</h2>
-                                
-                                <div class="about-section">
-                                    <h3>系统概述</h3>
-                                    <p>分类学管理系统是一个专门为生物分类学研究设计的数据管理工具。该系统参考了国际知名的生物多样性数据平台 EMBL-EBI Webin 和 GBIF 的设计理念，实现了文献（LITid）—分类（TAXid）—样本（SMPid）三级数据管理体系。</p>
-                                </div>
-                                
-                                <div class="about-section">
-                                    <h3>核心功能</h3>
-                                    <div class="feature-grid">
-                                        <div class="feature-card">
-                                            <h4>文献管理 (LITid)</h4>
-                                            <p>管理与分类学研究相关的学术文献，包括标题、作者、期刊、年份、DOI、URL 和摘要等信息。</p>
-                                        </div>
-                                        <div class="feature-card">
-                                            <h4>分类管理 (TAXid)</h4>
-                                            <p>维护生物分类体系，支持从门到种的各级分类单元，记录分类学处理类型和相关文献。</p>
-                                        </div>
-                                        <div class="feature-card">
-                                            <h4>样本管理 (SMPid)</h4>
-                                            <p>记录实地采集的标本信息，包括地理位置坐标、采集者和所属分类单元。</p>
-                                        </div>
-                                        <div class="feature-card">
-                                            <h4>数据关联</h4>
-                                            <p>建立文献、分类和样本之间的关联关系，形成完整的分类学研究数据链。</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="about-section">
-                                    <h3>技术特色</h3>
-                                    <ul>
-                                        <li><strong>唯一标识符：</strong>使用 UUID 技术为每条记录生成全局唯一标识符</li>
-                                        <li><strong>响应式设计：</strong>适配桌面端和移动端等各种设备屏幕</li>
-                                        <li><strong>双界面操作：</strong>提供桌面应用程序和网页界面两种操作方式</li>
-                                        <li><strong>实时搜索：</strong>支持对所有字段的实时搜索和过滤</li>
-                                        <li><strong>数据持久化：</strong>采用 JSON 格式存储数据，便于备份和迁移</li>
-                                    </ul>
-                                </div>
-                                
-                                <div class="about-section">
-                                    <h3>使用场景</h3>
-                                    <p>本系统适用于各类生物分类学研究机构、自然历史博物馆、植物标本馆、动物标本馆等需要管理大量分类学数据的单位，也可供个人研究者用于整理和管理自己的分类学研究成果。</p>
-                                </div>
-                                
-                                <div class="about-section">
-                                    <h3>开发信息</h3>
-                                    <p>本系统采用现代化的前后端分离架构，前端使用 Vue3 框架，后端采用 Flask 框架，桌面应用程序基于 PyQt5 开发。整个系统具有良好的可扩展性和维护性。</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 右侧详情面板 -->
-                    <div v-if="selected_item && activeTab !== 'about'" class="sidebar-panel">
-                        <div class="sidebar-header">
-                            <h2>详细信息</h2>
-                            <button class="close-btn" @click="deselectItem">×</button>
-                        </div>
-                        
-                        <div class="sidebar-content">
-                            <!-- 文献详情 -->
-                            <div v-if="selected_item_type === 'literature'">
-                                <h3>{{ selected_item.title }}</h3>
-                                <div class="detail-item">
-                                    <label>ID:</label>
-                                    <span>{{ selected_item.id }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>作者:</label>
-                                    <span>{{ selected_item.authors }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>期刊:</label>
-                                    <span>{{ selected_item.journal }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>年份:</label>
-                                    <span>{{ selected_item.year }}</span>
-                                </div>
-                                <div v-if="selected_item.doi" class="detail-item">
-                                    <label>DOI:</label>
-                                    <span><a :href="'https://doi.org/' + selected_item.doi" target="_blank">{{ selected_item.doi }}</a></span>
-                                </div>
-                                <div v-if="selected_item.url" class="detail-item">
-                                    <label>URL:</label>
-                                    <span><a :href="selected_item.url" target="_blank">{{ selected_item.url }}</a></span>
-                                </div>
-                                <div v-if="selected_item.abstract" class="detail-item">
-                                    <label>摘要:</label>
-                                    <p>{{ selected_item.abstract }}</p>
-                                </div>
-                            </div>
-
-                            <!-- 分类详情 -->
-                            <div v-if="selected_item_type === 'taxonomy'">
-                                <h3>{{ selected_item.name }}</h3>
-                                <div class="detail-item">
-                                    <label>ID:</label>
-                                    <span>{{ selected_item.id }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>级别:</label>
-                                    <span>{{ selected_item.level }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>类型:</label>
-                                    <span>{{ selected_item.type }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>文献ID:</label>
-                                    <span>{{ selected_item.lit_id }}</span>
-                                </div>
-                                <div v-if="selected_item.parent_tax_id" class="detail-item">
-                                    <label>继承TAXid:</label>
-                                    <span>{{ selected_item.parent_tax_id }}</span>
-                                </div>
-                                <div v-if="selected_item.description" class="detail-item">
-                                    <label>描述:</label>
-                                    <p>{{ selected_item.description }}</p>
-                                </div>
-                            </div>
-
-                            <!-- 样本详情 -->
-                            <div v-if="selected_item_type === 'sample'">
-                                <h3>样本 {{ selected_item.id }}</h3>
-                                <div class="detail-item">
-                                    <label>ID:</label>
-                                    <span>{{ selected_item.id }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>分类ID:</label>
-                                    <span>{{ selected_item.tax_id }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>采集者:</label>
-                                    <span>{{ selected_item.collector }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>纬度:</label>
-                                    <span>{{ selected_item.latitude }}</span>
-                                </div>
-                                <div class="detail-item">
-                                    <label>经度:</label>
-                                    <span>{{ selected_item.longitude }}</span>
-                                </div>
-                                <div v-if="selected_item.description" class="detail-item">
-                                    <label>描述:</label>
-                                    <p>{{ selected_item.description }}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="toc-group">
+              <p class="toc-group-label">{{ L('成果', 'Works') }}</p>
+              <a class="toc-row" href="/works/articles/">
+                <span class="toc-index">02</span>
+                <span>{{ L('文章与预印本', 'Articles & Preprints') }}</span>
+                <span class="toc-leader"></span>
+                <span class="toc-sub">Papers</span>
+              </a>
+              <a class="toc-row" href="/works/software/">
+                <span class="toc-index">03</span>
+                <span>{{ L('软件', 'Software') }}</span>
+                <span class="toc-leader"></span>
+                <span class="toc-sub">Code</span>
+              </a>
+              <a class="toc-row" href="/works/projects/">
+                <span class="toc-index">04</span>
+                <span>{{ L('长期 Projects', 'Long-term Projects') }}</span>
+                <span class="toc-leader"></span>
+                <span class="toc-sub">Projects</span>
+              </a>
             </div>
-        </main>
 
-        <footer class="footer">
-            <div class="container">
-                <p>&copy; 2025 中国陆贝数据库.</p>
+            <div class="toc-group">
+              <p class="toc-group-label">{{ L('平台与工具', 'Platforms & tools') }}</p>
+              <a class="toc-row" href="/dctm/">
+                <span class="toc-index">05</span>
+                <span>{{ L('中国陆贝数据库', 'DCTM Database') }}</span>
+                <span class="toc-leader"></span>
+                <span class="toc-sub">DCTM</span>
+              </a>
+              <a class="toc-row" href="/zjxc/">
+                <span class="toc-index">06</span>
+                <span>{{ L('ZJXC 标本管理系统', 'ZJXC Specimen Manager') }}</span>
+                <span class="toc-leader"></span>
+                <span class="toc-sub">ZJXC</span>
+              </a>
+              <a class="toc-row" href="/biowasm/">
+                <span class="toc-index">07</span>
+                <span>BioWASM tools</span>
+                <span class="toc-leader"></span>
+                <span class="toc-sub">WASM</span>
+              </a>
+              <a class="toc-row" href="/yrplot/">
+                <span class="toc-index">08</span>
+                <span>YRplot</span>
+                <span class="toc-leader"></span>
+                <span class="toc-sub">{{ L('筹备中', 'Soon') }}</span>
+              </a>
             </div>
-        </footer>
-    </div>
+          </div>
+        </aside>
+      </section>
 
-    <script src="app.js"></script>
+      <section class="container section">
+        <div class="section-head">
+          <h2>{{ L('研究方向', 'Research focus') }}</h2>
+          <span class="sub">Research</span>
+        </div>
+
+        <div class="card-grid cols-3">
+          <article class="entry-card">
+            <h3>{{ L('分类与多样性', 'Systematics & diversity') }}</h3>
+            <p class="card-desc">{{ L('陆生贝类的分类修订、新种描述与地理分布整理。', 'Taxonomic revisions, species descriptions, and distribution records of terrestrial snails.') }}</p>
+            <div class="card-meta">
+              <span class="tag">{{ L('系统分类', 'Systematics') }}</span>
+              <span class="tag">{{ L('生物多样性', 'Biodiversity') }}</span>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <h3>{{ L('线粒体基因组与演化', 'Mitogenomes & evolution') }}</h3>
+            <p class="card-desc">{{ L('比较线粒体基因组、基因重排与核质系统发育关系。', 'Comparative mitogenomics, gene rearrangements, and mitonuclear phylogenetic relationships.') }}</p>
+            <div class="card-meta">
+              <span class="tag">{{ L('线粒体基因组', 'Mitogenomics') }}</span>
+              <span class="tag">{{ L('系统发生学', 'Phylogenetics') }}</span>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <h3>{{ L('生信工具与数据平台', 'Tools & data platforms') }}</h3>
+            <p class="card-desc">{{ L('面向系统发育分析与分类学数据的软件、浏览器工具和数据库。', 'Software, browser tools, and databases for phylogenetic analysis and taxonomic data.') }}</p>
+            <div class="card-meta">
+              <span class="tag">{{ L('软件', 'Software') }}</span>
+              <span class="tag">{{ L('数据库', 'Databases') }}</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: '徐志杰 · 个人学术主页', en: 'Zhi-Jie Xu · Academic Homepage' }
+    });
+  </script>
 </body>
 </html>

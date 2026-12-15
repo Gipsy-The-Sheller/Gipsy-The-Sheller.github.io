@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZJXC 标本管理系统</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script src="/assets/js/vendor/vue.global.prod.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="zjxc"></site-header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">{{ L('首页', 'Home') }}</a>
+          <span class="sep">/</span>
+          <span>{{ L('ZJXC 标本管理系统', 'ZJXC Specimen Management System') }}</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>{{ L('ZJXC 标本管理系统', 'ZJXC Specimen Management System') }}</h1>
+            <p class="page-lede">{{ L('面向陆生贝类标本档案、采集记录与分类归属管理的数据系统。本页当前为占位内容。', 'A system for managing terrestrial mollusc specimen records, collecting events, and taxonomic assignments. Placeholder page for now.') }}</p>
+          </div>
+          <span class="placeholder-chip">{{ L('占位页面', 'Placeholder') }}</span>
+        </div>
+      </header>
+
+      <div class="card-grid cols-3">
+        <article class="entry-card is-placeholder">
+          <h3>{{ L('标本档案', 'Specimen records') }}</h3>
+          <p class="card-desc">{{ L('记录标本编号、采集信息、保存状态与影像资料。', 'Specimen identifiers, collecting details, storage status, and images.') }}</p>
+          <div class="card-meta">
+            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+          </div>
+        </article>
+
+        <article class="entry-card is-placeholder">
+          <h3>{{ L('采集与地理信息', 'Collecting & locality') }}</h3>
+          <p class="card-desc">{{ L('整理采集地点、坐标、采集时间与采集人信息。', 'Collecting localities, coordinates, dates, and collectors.') }}</p>
+          <div class="card-meta">
+            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+          </div>
+        </article>
+
+        <article class="entry-card is-placeholder">
+          <h3>{{ L('分类与数据联动', 'Taxonomy links') }}</h3>
+          <p class="card-desc">{{ L('与分类学数据库关联，维护标本的分类归属与修订记录。', 'Links to the taxonomy database to track identifications and revisions.') }}</p>
+          <div class="card-meta">
+            <span class="tag accent">{{ L('占位', 'Placeholder') }}</span>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: 'ZJXC 标本管理系统', en: 'ZJXC Specimen Management System' }
+    });
+  </script>
+</body>
+</html>

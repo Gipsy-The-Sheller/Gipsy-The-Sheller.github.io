@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ARWEN - tRNA 基因检测工具</title>
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="/assets/js/vendor/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="styles.css">
     <style>
         /* ARWEN 特定样式 */
@@ -29,7 +30,7 @@
         .upload-area:hover,
         .upload-area.dragover {
             border-color: var(--gbif-green);
-            background-color: rgba(154, 184, 61, 0.1);
+            background-color: rgba(78, 105, 154, 0.1);
         }
 
         .upload-icon {
@@ -135,7 +136,7 @@
         .select-group select:focus {
             outline: none;
             border-color: var(--gbif-green);
-            box-shadow: 0 0 0 2px rgba(154, 184, 61, 0.2);
+            box-shadow: 0 0 0 2px rgba(78, 105, 154, 0.2);
         }
 
         .run-button {
@@ -189,7 +190,7 @@
         }
 
         .output-title {
-            color: #9acc3d;
+            color: #4e699a;
             font-weight: bold;
             margin: 0;
         }
@@ -433,13 +434,19 @@
             transform: translateY(-1px);
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/legacy-tool.css">
 </head>
 <body>
     <div id="app">
-        <header class="header">
-            <div class="container">
-                <h1>ARWEN WebAssembly</h1>
-                <nav class="navigation">
+        <header class="header legacy-header">
+            <div class="container header-inner-row">
+                <a class="brand" href="/">
+                    <span class="brand-copy">
+                        <span class="brand-name">{{ language === 'zh' ? '徐志杰' : 'Zhi-Jie Xu' }}</span>
+                        <span class="brand-sub">BioWASM tools · ARWEN</span>
+                    </span>
+                </a>
+                <nav class="navigation legacy-nav">
                     <button :class="{ active: activeTab === 'main' }" @click="activeTab = 'main'">
                         {{ t('tabs.main') }}
                     </button>
@@ -450,10 +457,10 @@
                         {{ t('tabs.about') }}
                     </button>
                     <div class="language-switch">
-                        <button :class="{ active: language === 'zh' }" @click="language = 'zh'">中文</button>
-                        <button :class="{ active: language === 'en' }" @click="language = 'en'">English</button>
+                        <button :class="{ active: language === 'zh' }" @click="language = 'zh'">中</button>
+                        <button :class="{ active: language === 'en' }" @click="language = 'en'">EN</button>
                     </div>
-                    <a href="index.html" class="navigation-link">{{ t('tabs.home') }}</a>
+                    <a href="/biowasm/" class="navigation-link">{{ t('tabs.home') }}</a>
                 </nav>
             </div>
         </header>
@@ -731,7 +738,7 @@ emcc arwen.c -o arwen.js -s WASM=1 -s ALLOW_MEMORY_GROWTH=1 -s IMPORTED_MEMORY -
 
         <footer class="footer">
             <div class="container">
-                <p>&copy; 2025 徐志杰 | ARWEN WebAssembly {{ t('version') }}</p>
+                <p>&copy; 2026 徐志杰 | ARWEN WebAssembly {{ t('version') }}</p>
             </div>
         </footer>
 
@@ -792,7 +799,16 @@ emcc arwen.c -o arwen.js -s WASM=1 -s ALLOW_MEMORY_GROWTH=1 -s IMPORTED_MEMORY -
                     isProcessing: false,
                     statusText: '',
                     statusClass: '',
-                    language: 'zh',
+                    language: (function () {
+                        try {
+                            var q = new URLSearchParams(location.search).get('lang');
+                            if (q === 'zh' || q === 'en') return q;
+                            var saved = localStorage.getItem('gts-site-lang');
+                            return (saved === 'zh' || saved === 'en') ? saved : 'zh';
+                        } catch (e) {
+                            return 'zh';
+                        }
+                    })(),
                     sourceCodePreview: '',
                     options: {
                         topology: 'circular',
@@ -1290,12 +1306,17 @@ emcc arwen.c -o arwen.js -s WASM=1 -s ALLOW_MEMORY_GROWTH=1 -s IMPORTED_MEMORY -
             },
             mounted() {
                 window.app = this;
+                document.documentElement.lang = this.language === 'zh' ? 'zh-CN' : 'en';
                 this.statusText = this.t('output.waiting');
                 this.loadSourcePreview();
             },
             watch: {
-                language() {
+                language(val) {
                     this.statusText = this.moduleLoaded ? this.t('status.loaded') : this.t('output.waiting');
+                    document.documentElement.lang = val === 'zh' ? 'zh-CN' : 'en';
+                    try {
+                        localStorage.setItem('gts-site-lang', val);
+                    } catch (e) { /* storage unavailable */ }
                 }
             }
         }).mount('#app');
