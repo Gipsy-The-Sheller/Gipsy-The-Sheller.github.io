@@ -1,0 +1,47 @@
+[
+  {
+    "id": "GENE-0001",
+    "abbreviation": "COX1",
+    "full_name": "Cytochrome c oxidase subunit I",
+    "genetic_compartments": ["mitogenomic"],
+    "aliases": ["COI", "COX 1", "COX-1"],
+    "type": "protein_coding",
+    "description": "Mitochondrial cytochrome c oxidase subunit I; standard animal DNA barcode marker."
+  },
+  {
+    "id": "GENE-0002",
+    "abbreviation": "16S",
+    "full_name": "16S ribosomal RNA",
+    "genetic_compartments": ["mitogenomic"],
+    "aliases": ["16s", "16S rRNA", "rrnL", "mt-16S"],
+    "type": "rRNA",
+    "description": "Mitochondrial large-subunit ribosomal RNA gene."
+  },
+  {
+    "id": "GENE-0003",
+    "abbreviation": "28S",
+    "full_name": "28S ribosomal RNA",
+    "genetic_compartments": ["nuclear"],
+    "aliases": ["28s", "28S rRNA", "rrn28S"],
+    "type": "rRNA",
+    "description": "Nuclear large-subunit ribosomal RNA gene."
+  },
+  {
+    "id": "GENE-0004",
+    "abbreviation": "ITS1",
+    "full_name": "Internal transcribed spacer 1",
+    "genetic_compartments": ["nuclear"],
+    "aliases": ["ITS-1", "ITS 1", "internal transcribed spacer 1"],
+    "type": "non_coding",
+    "description": "Nuclear ribosomal internal transcribed spacer 1, between 18S and 5.8S rRNA."
+  },
+  {
+    "id": "GENE-0005",
+    "abbreviation": "H3",
+    "full_name": "Histone H3",
+    "genetic_compartments": ["nuclear"],
+    "aliases": ["Histone H3", "H3.3"],
+    "type": "protein_coding",
+    "description": "Nuclear histone H3 protein-coding gene."
+  }
+]
