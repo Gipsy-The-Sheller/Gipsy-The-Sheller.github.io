@@ -99,8 +99,8 @@
               <tr v-for="specimen in filteredSpecimens" :key="specimen.id" :id="'spec-' + specimen.id">
                 <td class="id-cell">{{ specimen.label }}</td>
                 <td>
-                  <div class="zjxc-species">{{ specimen.species || '—' }}</div>
-                  <div class="zjxc-zh" v-if="specimen.species_zh">{{ specimen.species_zh }}</div>
+                  <div class="zjxc-species">{{ (specimen.taxonomy && specimen.taxonomy.name) || specimen.species || '—' }}</div>
+                  <div class="zjxc-zh" v-if="(specimen.taxonomy && specimen.taxonomy.chinese_name) || specimen.species_zh">{{ (specimen.taxonomy && specimen.taxonomy.chinese_name) || specimen.species_zh }}</div>
                 </td>
                 <td>
                   <template v-if="specimen.biosample || specimen.bioproject">
@@ -209,6 +209,7 @@
               s.bioproject,
               s.time,
               s.taxonomy && s.taxonomy.name,
+              s.taxonomy && s.taxonomy.chinese_name,
               s.taxonomy && s.taxonomy.id,
               this.localities[s.id],
               this.collectors[s.id],
@@ -258,6 +259,7 @@
                 taxonomy: tax ? {
                   id: tax.id,
                   name: tax.name,
+                  chinese_name: tax.chinese_name || '',
                   level: tax.level,
                   type: tax.type,
                   lit_id: tax.lit_id

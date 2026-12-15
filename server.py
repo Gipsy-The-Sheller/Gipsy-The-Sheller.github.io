@@ -97,6 +97,7 @@ def taxonomy_brief(tax):
     return {
         'id': tax.get('id'),
         'name': tax.get('name'),
+        'chinese_name': tax.get('chinese_name'),
         'level': tax.get('level'),
         'type': tax.get('type'),
         'lit_id': tax.get('lit_id'),
@@ -380,8 +381,7 @@ def add_zjxc_specimen():
     """本机管理后台注册新标本：自动分配静态编号 + 时间戳内部 ID"""
     data = request.get_json(silent=True) or {}
     species = (data.get('species') or '').strip()
-    if not species:
-        return jsonify({'error': 'species is required'}), 400
+    tax_id_input = data.get('tax_id') or None
 
     locality = data.get('locality')
     if locality is not None:
@@ -405,13 +405,25 @@ def add_zjxc_specimen():
 
     taxa = load_json_data(TAXONOMY_FILE)
     by_id, by_name = build_taxonomy_index(taxa)
-    tax_id = data.get('tax_id') or None
-    if tax_id and tax_id not in by_id:
-        return jsonify({'error': 'unknown tax_id'}), 400
-    if not tax_id:
-        match = by_name.get(normalize_name(species))
-        if match:
-            tax_id = match.get('id')
+    tax = None
+    tax_id = tax_id_input
+    if tax_id:
+        if tax_id not in by_id:
+            return jsonify({'error': 'unknown tax_id'}), 400
+        tax = by_id[tax_id]
+        if not species:
+            species = tax.get('name') or ''
+    else:
+        if not species:
+            return jsonify({'error': 'species or tax_id is required'}), 400
+        tax = by_name.get(normalize_name(species))
+        if tax:
+            tax_id = tax.get('id')
+    if not species:
+        return jsonify({'error': 'species is required'}), 400
+    species_zh = (data.get('species_zh') or '').strip()
+    if not species_zh and tax:
+        species_zh = tax.get('chinese_name') or ''
 
     with ZJXC_LOCK:
         zjxc = load_zjxc_data()
@@ -442,7 +454,7 @@ def add_zjxc_specimen():
             'id': new_id,
             'number': number,
             'species': species,
-            'species_zh': (data.get('species_zh') or '').strip() or None,
+            'species_zh': species_zh or None,
             'tax_id': tax_id,
             'biosample': (data.get('biosample') or '').strip() or None,
             'bioproject': (data.get('bioproject') or '').strip() or None,
@@ -847,14 +859,19 @@ ADMIN_HTML = r"""<!DOCTYPE html>
 
         <form id="specimenForm" class="form-grid" autocomplete="off">
           <div class="field full">
-            <label for="species">Species *</label>
-            <input id="species" class="input" list="taxonomyList" required placeholder="e.g. Macrophaedusa veruta">
-            <div class="form-hint" id="taxonomyHint">自动匹配 DCTM taxonomy</div>
+            <label for="species">Species（从 DCTM taxonomy 选择）*</label>
+            <select id="species" class="input" required></select>
+            <div class="form-hint" id="taxonomyHint">从 DCTM taxonomy 选择物种，自动解析拉丁名与中文名</div>
           </div>
 
           <div class="field">
-            <label for="speciesZh">中文名</label>
-            <input id="speciesZh" class="input">
+            <label for="latinName">拉丁名（来自 DCTM）</label>
+            <input id="latinName" class="input" readonly>
+          </div>
+
+          <div class="field">
+            <label for="chineseName">中文名（来自 DCTM）</label>
+            <input id="chineseName" class="input" readonly>
           </div>
 
           <div class="field">
@@ -902,7 +919,6 @@ ADMIN_HTML = r"""<!DOCTYPE html>
           </div>
         </form>
 
-        <datalist id="taxonomyList"></datalist>
         <p id="formMessage" class="state-line"></p>
       </section>
 
@@ -1052,29 +1068,35 @@ ADMIN_HTML = r"""<!DOCTYPE html>
         el.className = 'key-status' + (cls ? ' ' + cls : '');
       }
 
-      function matchTaxon(species) {
-        const key = norm(species);
-        if (!key) return null;
-        return state.taxonomy.find(function (t) { return norm(t.name) === key; }) || null;
-      }
-
-      function updateTaxonomyHint() {
-        const species = $('species').value;
+      function updateTaxonSelection() {
+        const select = $('species');
+        const tax = state.taxonomy.find(function (t) { return t.id === select.value; }) || null;
+        $('latinName').value = tax ? (tax.name || '') : '';
+        $('chineseName').value = tax ? (tax.chinese_name || '') : '';
         const hint = $('taxonomyHint');
-        const tax = matchTaxon(species);
-        if (!species.trim()) {
-          hint.textContent = '自动匹配 DCTM taxonomy';
-        } else if (tax) {
-          hint.textContent = '匹配 DCTM taxonomy：' + tax.name + ' (' + tax.id + ')';
+        if (!tax) {
+          hint.textContent = '从 DCTM taxonomy 选择物种，自动解析拉丁名与中文名';
         } else {
-          hint.textContent = '未在 DCTM taxonomy 中找到同名条目（将按种名自动关联，不会新建 TAXid）';
+          hint.textContent = '已关联 DCTM taxonomy：' + tax.name + ' (' + tax.id + ')' +
+            (tax.chinese_name ? ' · ' + tax.chinese_name : ' · DCTM 暂无中文名');
         }
       }
 
       function renderTaxonomyOptions(list) {
-        $('taxonomyList').innerHTML = list.map(function (t) {
-          return '<option value="' + esc(t.name) + '">' + esc((t.level || '') + ' · ' + (t.id || '')) + '</option>';
+        const select = $('species');
+        const current = select.value;
+        const preferredLevels = ['Species', 'Subspecies', 'Variety'];
+        let rows = (list || []).filter(function (t) { return preferredLevels.includes(t.level); });
+        if (!rows.length) rows = (list || []).slice();
+        rows = rows.slice().sort(function (a, b) {
+          return String(a.name || '').localeCompare(String(b.name || ''));
+        });
+        select.innerHTML = '<option value="">-- 选择 DCTM taxonomy 物种 --</option>' + rows.map(function (t) {
+          const label = (t.name || '') + (t.chinese_name ? ' · ' + t.chinese_name : '') + ' [' + (t.level || '') + ']';
+          return '<option value="' + esc(t.id) + '">' + esc(label) + '</option>';
         }).join('');
+        if (current && rows.some(function (t) { return t.id === current; })) select.value = current;
+        updateTaxonSelection();
       }
 
       function specimenOptionsHtml(rows) {
@@ -1181,8 +1203,8 @@ ADMIN_HTML = r"""<!DOCTYPE html>
           }).join('') : '—';
           return '<tr>' +
             '<td class="id-cell">' + esc(s.label) + '</td>' +
-            '<td><div class="zjxc-species">' + esc(s.species || '—') + '</div>' +
-              (s.species_zh ? '<div class="zjxc-zh">' + esc(s.species_zh) + '</div>' : '') + '</td>' +
+            '<td><div class="zjxc-species">' + esc((s.taxonomy && s.taxonomy.name) || s.species || '—') + '</div>' +
+              (((s.taxonomy && s.taxonomy.chinese_name) || s.species_zh) ? '<div class="zjxc-zh">' + esc((s.taxonomy && s.taxonomy.chinese_name) || s.species_zh) + '</div>' : '') + '</td>' +
             '<td>' + esc(s.biosample || '—') + '</td>' +
             '<td>' + esc(s.bioproject || '—') + '</td>' +
             '<td>' + (s.locality ? '<span class="masked-locality">已加密</span>' : '—') + '</td>' +
@@ -1230,7 +1252,7 @@ ADMIN_HTML = r"""<!DOCTYPE html>
         $('nextNumberHint').textContent = '下一个自动编号：ZJXC' + data.meta.next_number;
       }
 
-      $('species').addEventListener('input', updateTaxonomyHint);
+      $('species').addEventListener('change', updateTaxonSelection);
 
       $('addMolFeatureBtn').addEventListener('click', function () {
         const wrap = $('molFeatureRows');
@@ -1274,9 +1296,14 @@ ADMIN_HTML = r"""<!DOCTYPE html>
         event.preventDefault();
         const msg = $('formMessage');
         msg.textContent = '';
-        const species = $('species').value.trim();
+        const selectedTaxon = state.taxonomy.find(function (t) { return t.id === $('species').value; }) || null;
+        if (!selectedTaxon) {
+          msg.textContent = '请选择 DCTM taxonomy 物种';
+          return;
+        }
+        const species = selectedTaxon.name || '';
         if (!species) {
-          msg.textContent = 'Species 不能为空';
+          msg.textContent = '所选 DCTM taxonomy 缺少拉丁名';
           return;
         }
         const localityText = $('locality').value.trim();
@@ -1298,7 +1325,8 @@ ADMIN_HTML = r"""<!DOCTYPE html>
         }
         const payload = {
           species: species,
-          species_zh: $('speciesZh').value.trim(),
+          species_zh: selectedTaxon.chinese_name || '',
+          tax_id: selectedTaxon.id,
           biosample: $('biosample').value.trim(),
           bioproject: $('bioproject').value.trim(),
           locality: locality,
@@ -1318,7 +1346,7 @@ ADMIN_HTML = r"""<!DOCTYPE html>
         }
         msg.textContent = '已注册：' + data.label + '（内部 ID：' + data.id + '）';
         $('specimenForm').reset();
-        updateTaxonomyHint();
+        renderTaxonomyOptions(state.taxonomy);
         if (state.keyVerified) setKeyStatus('密钥已验证（本次会话有效）', 'ok');
         await loadData();
       });
