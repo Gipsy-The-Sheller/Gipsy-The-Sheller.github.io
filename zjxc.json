@@ -68,9 +68,9 @@
     {
       "id": "ZJXC-20261215-000001",
       "number": 3,
-      "species": "Hemiphaedusa n.sp.",
+      "species": "Macrophaedusa lieque",
       "species_zh": null,
-      "tax_id": null,
+      "tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
       "locality": {
         "v": 1,
         "iv": "jKlXQQAGcVGs219/",
@@ -84,8 +84,59 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
+      "updated_at": "2026-12-15T15:43:47+08:00",
       "legacy": true
+    },
+    {
+      "id": "ZJXC-20261215-000221",
+      "number": 4,
+      "species": "Macrophaedusa lieque",
+      "species_zh": null,
+      "tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
+      "locality": {
+        "v": 1,
+        "iv": "jKlXQQAGcVGs219/",
+        "ct": "kJVbLr613SPAZsnJIr3ydRXddusEcW5KlA=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "MCXxEieusuY1oPra",
+        "ct": "f/9gwqY5/BRbNsLZm0HJGn92ua0rrMLYNQ=="
+      },
+      "notes": null,
+      "created_at": null,
+      "updated_at": "2026-12-15T15:43:47+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609364",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0026",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39035979",
+          "title": "genomic skimming of Macrophaedusa lieque",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609364; library_ID: ZJXC4; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC4_1.fq.gz, ZJXC4_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609364",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC4_1.fq.gz",
+            "ZJXC4_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:43:47+08:00",
+          "updated_at": "2026-12-15T15:43:47+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000002",
@@ -2760,6 +2811,126 @@
           "updated_at": "2026-12-15T15:35:09+08:00"
         }
       ]
+    },
+    {
+      "id": "ZJXC-20261215-000222",
+      "number": 150,
+      "species": "Formosana artifina",
+      "species_zh": null,
+      "tax_id": "TAX-07f38629-637e-4c5d-bc48-ac326cc86533",
+      "locality": {
+        "v": 1,
+        "iv": "8mTsrA0/k9aSDOJ+",
+        "ct": "DKY9jvCg3gu6g/35h70XDYXE1qoRnWSCff5nFvQWk5ZacbRWY3abr2bzaEp3EUgB13JtMMmaiw=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "91BpxwdiiBiz9BQd",
+        "ct": "cqiAiaPXaMRvinTJZD43dnzlLJjehIfO7kH+JWR5ZSImjkNVI1NOs8eVNXr5Vka+NFM+lba58rSHrg=="
+      },
+      "notes": null,
+      "created_at": "2026-12-15T15:43:47+08:00",
+      "updated_at": "2026-12-15T15:43:47+08:00",
+      "biosample": "SAMN60609388",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0027",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039648",
+          "title": "genomic skimming of Formosana artifina",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609388; library_ID: ZJXC150; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC150_1.fq.gz, ZJXC150_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609388",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC150_1.fq.gz",
+            "ZJXC150_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:43:47+08:00",
+          "updated_at": "2026-12-15T15:43:47+08:00"
+        }
+      ]
+    },
+    {
+      "id": "ZJXC-20261215-000223",
+      "number": 151,
+      "species": "Oospira indurata",
+      "species_zh": null,
+      "tax_id": "TAX-332adcac-ff57-44f3-83eb-8eca7021811e",
+      "locality": {
+        "v": 1,
+        "iv": "crB2L/XyRKMfSTj2",
+        "ct": "DeyufsNSnHUn4aW5K4fCsZMVYtMcgA/CBmbxkvq+9QFUZALXQmYBaxGbsH44l5z2tQEh9aRfog=="
+      },
+      "time": null,
+      "collector": {
+        "v": 1,
+        "iv": "5n00FAVEbBcusGDv",
+        "ct": "y9bR+cGDEV3H/bvJ8S+/5E84O1fp9S6ifujI6ntcQJTPV6Qt3oRhZ8rr6MdxwuN4nTEUtGz4039uhg=="
+      },
+      "notes": "Field label: Paraformosana indurata",
+      "created_at": "2026-12-15T15:43:47+08:00",
+      "updated_at": "2026-12-15T15:43:47+08:00",
+      "biosample": "SAMN60609389",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0028",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039647",
+          "title": "genomic skimming of Paraformosana indurata",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609389; library_ID: ZJXC151; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC151_1.fq.gz, ZJXC151_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609389",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC151_1.fq.gz",
+            "ZJXC151_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:43:47+08:00",
+          "updated_at": "2026-12-15T15:43:47+08:00"
+        }
+      ]
+    },
+    {
+      "id": "ZJXC-20261215-000224",
+      "number": 152,
+      "species": "Formosana gigas",
+      "species_zh": null,
+      "tax_id": "TAX-e6f4a0fb-712b-4cd8-950b-fd51719773b9",
+      "locality": {
+        "v": 1,
+        "iv": "IGMJ0LAVIPD7v52T",
+        "ct": "Yy7yhBX5tIibo92pvVi22RfgAFv3Eh/75IUrjTzkaBlojt0OZbkFzoQdnpcTSP5nW/dnqND0Jfq6/qx2mE7aUKg="
+      },
+      "time": null,
+      "collector": null,
+      "notes": "Field label: Paraformosana gigas; locality: 野三关镇 野三关站",
+      "created_at": "2026-12-15T15:43:47+08:00",
+      "updated_at": "2026-12-15T15:43:47+08:00",
+      "biosample": null,
+      "bioproject": null,
+      "molecular_resources": []
     },
     {
       "id": "ZJXC-20261215-000137",

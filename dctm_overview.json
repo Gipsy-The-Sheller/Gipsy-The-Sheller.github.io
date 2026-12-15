@@ -1,9 +1,9 @@
 {
   "counts": {
     "literature": 239,
-    "taxa": 456,
+    "taxa": 460,
     "samples": 2,
-    "zjxc_specimens": 141,
+    "zjxc_specimens": 145,
     "localities_considered": 0,
     "localities_unmatched": 0
   },
@@ -11,7 +11,7 @@
     {
       "family": "Clausiliidae",
       "label_zh": "烟管螺科",
-      "count": 237
+      "count": 241
     },
     {
       "family": "Camaenidae",
