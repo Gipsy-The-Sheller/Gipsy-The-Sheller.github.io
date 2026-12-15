@@ -1,0 +1,257 @@
+{
+  "counts": {
+    "literature": 239,
+    "taxa": 456,
+    "samples": 2,
+    "zjxc_specimens": 141,
+    "localities_considered": 0,
+    "localities_unmatched": 0
+  },
+  "families": [
+    {
+      "family": "Clausiliidae",
+      "label_zh": "烟管螺科",
+      "count": 237
+    },
+    {
+      "family": "Camaenidae",
+      "label_zh": "坚螺科",
+      "count": 136
+    },
+    {
+      "family": "Enidae",
+      "label_zh": "艾纳螺科",
+      "count": 65
+    },
+    {
+      "family": "Other",
+      "label_zh": "其他 / 高级分类",
+      "count": 18
+    }
+  ],
+  "literature_by_decade": [
+    {
+      "decade": "1770",
+      "count": 1
+    },
+    {
+      "decade": "1790",
+      "count": 1
+    },
+    {
+      "decade": "1830",
+      "count": 3
+    },
+    {
+      "decade": "1840",
+      "count": 5
+    },
+    {
+      "decade": "1850",
+      "count": 6
+    },
+    {
+      "decade": "1860",
+      "count": 6
+    },
+    {
+      "decade": "1870",
+      "count": 13
+    },
+    {
+      "decade": "1880",
+      "count": 34
+    },
+    {
+      "decade": "1890",
+      "count": 14
+    },
+    {
+      "decade": "1900",
+      "count": 8
+    },
+    {
+      "decade": "1910",
+      "count": 2
+    },
+    {
+      "decade": "1920",
+      "count": 8
+    },
+    {
+      "decade": "1930",
+      "count": 4
+    },
+    {
+      "decade": "1940",
+      "count": 4
+    },
+    {
+      "decade": "1960",
+      "count": 2
+    },
+    {
+      "decade": "1970",
+      "count": 3
+    },
+    {
+      "decade": "1980",
+      "count": 6
+    },
+    {
+      "decade": "1990",
+      "count": 12
+    },
+    {
+      "decade": "2000",
+      "count": 24
+    },
+    {
+      "decade": "2010",
+      "count": 39
+    },
+    {
+      "decade": "2020",
+      "count": 43
+    }
+  ],
+  "provinces": [
+    {
+      "name": "上海市",
+      "count": 0
+    },
+    {
+      "name": "云南省",
+      "count": 0
+    },
+    {
+      "name": "内蒙古自治区",
+      "count": 0
+    },
+    {
+      "name": "北京市",
+      "count": 0
+    },
+    {
+      "name": "台湾省",
+      "count": 0
+    },
+    {
+      "name": "吉林省",
+      "count": 0
+    },
+    {
+      "name": "四川省",
+      "count": 0
+    },
+    {
+      "name": "天津市",
+      "count": 0
+    },
+    {
+      "name": "宁夏回族自治区",
+      "count": 0
+    },
+    {
+      "name": "安徽省",
+      "count": 0
+    },
+    {
+      "name": "山东省",
+      "count": 0
+    },
+    {
+      "name": "山西省",
+      "count": 0
+    },
+    {
+      "name": "广东省",
+      "count": 0
+    },
+    {
+      "name": "广西壮族自治区",
+      "count": 0
+    },
+    {
+      "name": "新疆维吾尔自治区",
+      "count": 0
+    },
+    {
+      "name": "江苏省",
+      "count": 0
+    },
+    {
+      "name": "江西省",
+      "count": 0
+    },
+    {
+      "name": "河北省",
+      "count": 0
+    },
+    {
+      "name": "河南省",
+      "count": 0
+    },
+    {
+      "name": "浙江省",
+      "count": 0
+    },
+    {
+      "name": "海南省",
+      "count": 0
+    },
+    {
+      "name": "湖北省",
+      "count": 0
+    },
+    {
+      "name": "湖南省",
+      "count": 0
+    },
+    {
+      "name": "澳门特别行政区",
+      "count": 0
+    },
+    {
+      "name": "甘肃省",
+      "count": 0
+    },
+    {
+      "name": "福建省",
+      "count": 0
+    },
+    {
+      "name": "西藏自治区",
+      "count": 0
+    },
+    {
+      "name": "贵州省",
+      "count": 0
+    },
+    {
+      "name": "辽宁省",
+      "count": 0
+    },
+    {
+      "name": "重庆市",
+      "count": 0
+    },
+    {
+      "name": "陕西省",
+      "count": 0
+    },
+    {
+      "name": "青海省",
+      "count": 0
+    },
+    {
+      "name": "香港特别行政区",
+      "count": 0
+    },
+    {
+      "name": "黑龙江省",
+      "count": 0
+    }
+  ],
+  "localities_source": "registered SMPid locality fields (sample.json)"
+}

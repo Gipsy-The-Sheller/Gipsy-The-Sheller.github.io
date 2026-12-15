@@ -2182,3 +2182,241 @@ textarea.input {
   font-size: 1.05rem;
   line-height: 1.4;
 }
+
+/* ---------- DCTM overview charts (D3) ---------- */
+
+.d3-chart {
+  width: 100%;
+  min-height: 240px;
+}
+
+.d3-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.map-chart {
+  min-height: 420px;
+}
+
+.d3-tooltip {
+  position: fixed;
+  z-index: 300;
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(31, 44, 71, 0.92);
+  color: #fff;
+  font-size: 0.78rem;
+  box-shadow: var(--shadow-1);
+}
+
+/* ---------- DCTM modal & literature taxa tree ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 30, 50, 0.5);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.modal-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(940px, 100%);
+  max-height: 88vh;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: rgba(250, 252, 255, 0.95);
+  box-shadow: var(--shadow-2);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 22px;
+  background: linear-gradient(135deg, var(--ink-700), var(--ink-600));
+  color: #fff;
+}
+
+.modal-head h2 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+}
+
+.modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.modal-body {
+  padding: 20px 24px 24px;
+  overflow-y: auto;
+}
+
+.modal-body h3 {
+  margin-bottom: 8px;
+  font-size: 1.08rem;
+}
+
+.modal-title {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.taxa-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.taxa-family {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-900);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.taxa-genus {
+  margin-top: 7px;
+}
+
+.taxa-genus-name {
+  margin-bottom: 3px;
+  color: var(--ink-700);
+  font-size: 0.82rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.taxa-leaf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: calc(100% - 14px);
+  margin-left: 14px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.84rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.taxa-leaf:hover {
+  background: rgba(78, 105, 154, 0.08);
+  color: var(--ink-900);
+}
+
+.taxa-leaf .taxon-name {
+  color: var(--ink-800);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.citation-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.citation-col h3 {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.citation-item {
+  margin-bottom: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.citation-item:hover {
+  border-color: var(--ink-400);
+  background: #fff;
+}
+
+.citation-item .cit-title {
+  color: var(--ink-800);
+  font-weight: 600;
+}
+
+.citation-item .cit-meta {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.name-change-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 0.84rem;
+}
+
+.name-change-link {
+  border: 0;
+  background: transparent;
+  color: var(--ink-700);
+  font: inherit;
+  font-style: italic;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.name-change-link:hover {
+  color: var(--seal-600);
+  text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  .citation-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+}
