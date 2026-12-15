@@ -687,6 +687,11 @@ def dctm_admin_save(entity):
         elif entity == 'taxonomy':
             if not str(record.get('name') or '').strip():
                 return jsonify({'error': 'name is required'}), 400
+            parent_id = str(record.get('parent_tax_id') or '').strip()
+            if parent_id:
+                existing_ids = {str(x.get('id')) for x in records if isinstance(x, dict) and x.get('id')}
+                if parent_id == str(record.get('id') or '') or parent_id not in existing_ids:
+                    return jsonify({'error': 'parent_tax_id must be an existing TAXid selected from suggestions'}), 400
         elif entity == 'samples':
             if not str(record.get('tax_id') or '').strip():
                 return jsonify({'error': 'tax_id is required'}), 400

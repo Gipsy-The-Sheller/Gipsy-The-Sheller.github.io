@@ -311,6 +311,12 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                 exists = field in record
 
         if op == "remove_field":
+            if dataset == "taxonomy" and field == "parent_tax_id":
+                report["conflicts"].append({
+                    "type": "edit", "reason": "parent_tax_id must be an existing TAXid selected from options",
+                    "dataset": dataset, "id": record_id, "field": field
+                })
+                continue
             if not exists:
                 report["conflicts"].append({"type": "edit", "reason": "field does not exist", "dataset": dataset, "id": record_id, "field": field})
                 continue
@@ -341,6 +347,14 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                         })
                         continue
                 value = edit.get("new_value") if edit.get("new_value") is not None else edit.get("value")
+                if dataset == "taxonomy" and field == "parent_tax_id":
+                    parent_val = str(value or "").strip()
+                    if not parent_val or parent_val == str(record_id) or parent_val not in store.records.get("taxonomy", {}):
+                        report["conflicts"].append({
+                            "type": "edit", "reason": "parent_tax_id must be an existing TAXid selected from options",
+                            "dataset": dataset, "id": record_id, "field": field, "value": value
+                        })
+                        continue
                 if not exists and op == "set" and expected_old is None and not is_custom:
                     # Creating a new top-level field via op=set is allowed only if not protected; design uses custom_fields.
                     pass
@@ -367,6 +381,14 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                     })
                     continue
                 value = edit.get("value") if edit.get("value") is not None else edit.get("new_value")
+                if dataset == "taxonomy" and field == "parent_tax_id":
+                    parent_val = str(value or "").strip()
+                    if not parent_val or parent_val == str(record_id) or parent_val not in store.records.get("taxonomy", {}):
+                        report["conflicts"].append({
+                            "type": "edit", "reason": "parent_tax_id must be an existing TAXid selected from options",
+                            "dataset": dataset, "id": record_id, "field": field, "value": value
+                        })
+                        continue
                 record[field] = value
                 at_used = at
             else:

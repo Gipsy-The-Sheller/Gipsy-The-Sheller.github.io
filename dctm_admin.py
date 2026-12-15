@@ -121,6 +121,55 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
       color: var(--ink-800);
       font-size: 1rem;
     }
+    .admin-taxon-picker {
+      position: relative;
+    }
+    .admin-taxon-menu {
+      position: absolute;
+      z-index: 40;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: 240px;
+      margin-top: 4px;
+      overflow-y: auto;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      background: rgba(250, 252, 255, 0.98);
+      box-shadow: var(--shadow-2);
+    }
+    .admin-taxon-option {
+      display: block;
+      width: 100%;
+      padding: 7px 9px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--text-soft);
+      font: inherit;
+      font-size: 12px;
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+    }
+    .admin-taxon-option:hover {
+      background: rgba(78, 105, 154, .12);
+    }
+    .admin-taxon-option .tname {
+      color: var(--ink-800);
+      font-style: italic;
+      font-weight: 600;
+    }
+    .admin-taxon-option .tmeta {
+      display: block;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      word-break: break-all;
+    }
+    .admin-taxon-current {
+      margin-top: 4px;
+    }
     @media (max-width: 1000px) {
       .admin-layout {
         grid-template-columns: 1fr;
@@ -311,7 +360,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'genus', label: 'Genus' },
             { key: 'authority', label: 'Authority' },
             { key: 'lit_id', label: 'LITid' },
-            { key: 'parent_tax_id', label: 'Parent TAXid' },
+            { key: 'parent_tax_id', label: 'Parent TAXid', type: 'taxon-ref', hint: '输入学名/中文名/TAXid 搜索并点选；只有点选有效 TAXid 才会保存' },
             { key: 'description', label: 'Description', type: 'textarea' }
           ]
         }
@@ -462,6 +511,19 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         if (field.type === 'tax-select') {
           return '<div class="field"><label>' + esc(field.label) + '</label><input class="input" list="adminTaxList" data-field="' + field.key + '" value="' + esc(value || '') + '"' + required + '>' + hint + '</div>';
         }
+        if (field.type === 'taxon-ref') {
+          const selected = (state.data.taxonomy || []).find(function (t) { return String(t.id) === String(value || ''); });
+          const currentLabel = selected ? ((selected.name || '') + (selected.chinese_name ? ' · ' + selected.chinese_name : '') + ' · ' + selected.id) : (value || '未设置');
+          return '<div class="field"><label>' + esc(field.label) + '</label>' +
+            '<div class="admin-taxon-picker">' +
+            '<input class="input admin-taxon-search" data-taxon-picker="' + field.key + '" type="text" autocomplete="off" placeholder="输入学名 / 中文名 / TAXid 搜索并点选...">' +
+            '<input type="hidden" data-field="' + field.key + '" value="' + esc(value || '') + '">' +
+            '<div class="admin-taxon-menu" hidden></div>' +
+            '</div>' +
+            '<div class="form-hint admin-taxon-current" data-taxon-current="' + field.key + '">当前：' + esc(currentLabel) + '</div>' +
+            '<div class="form-hint">键入仅用于筛选；只有点选带 TAXid 的选项才会保存修改。</div>' +
+            hint + '</div>';
+        }
         if (field.type === 'comma-list') {
           const text = Array.isArray(value) ? value.join(', ') : (value || '');
           return '<div class="field"><label>' + esc(field.label) + '</label><input class="input" data-field="' + field.key + '" value="' + esc(text) + '">' + hint + '</div>';
@@ -504,6 +566,59 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           });
         }
         bindFeatureRemove();
+        bindTaxonRefPickers();
+      }
+
+      function bindTaxonRefPickers() {
+        const selfRecord = state.isNew ? null : state.editing;
+        Array.prototype.forEach.call(document.querySelectorAll('.admin-taxon-search'), function (inp) {
+          const key = inp.getAttribute('data-taxon-picker');
+          const wrap = inp.closest('.admin-taxon-picker');
+          const menu = wrap ? wrap.querySelector('.admin-taxon-menu') : null;
+          const hidden = wrap ? wrap.querySelector('input[type="hidden"][data-field="' + key + '"]') : null;
+          const current = document.querySelector('[data-taxon-current="' + key + '"]');
+          if (!menu || !hidden) return;
+          function renderMenu(q) {
+            const query = String(q || '').trim().toLowerCase();
+            let list = (state.data.taxonomy || []).filter(function (t) {
+              if (!t || !t.id) return false;
+              if (selfRecord && String(t.id) === String(selfRecord.id)) return false;
+              return true;
+            });
+            if (query) {
+              list = list.filter(function (t) {
+                return [t.name, t.chinese_name, t.family, t.genus, t.authority, t.level, t.id].join(' ').toLowerCase().indexOf(query) !== -1;
+              });
+            }
+            list = list.slice().sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || '')); }).slice(0, 40);
+            if (!list.length) {
+              menu.innerHTML = '<div style="padding:8px 9px;color:var(--text-muted);font-size:12px;">没有匹配的 TAXid</div>';
+            } else {
+              menu.innerHTML = list.map(function (t) {
+                const label = (t.name || '') + (t.chinese_name ? ' · ' + t.chinese_name : '');
+                const meta = [t.level, t.family, t.id].filter(Boolean).join(' · ');
+                return '<button type="button" class="admin-taxon-option" data-taxid="' + esc(t.id) + '" data-taxlabel="' + esc(label) + '">' +
+                  '<span class="tname">' + esc(t.name || '') + '</span>' + (t.chinese_name ? ' · ' + esc(t.chinese_name) : '') +
+                  '<span class="tmeta">' + esc(meta) + '</span></button>';
+              }).join('');
+            }
+            menu.hidden = false;
+          }
+          inp.addEventListener('focus', function () { inp.value = ''; renderMenu(''); });
+          inp.addEventListener('input', function () { renderMenu(inp.value); });
+          inp.addEventListener('blur', function () {
+            setTimeout(function () { menu.hidden = true; inp.value = ''; }, 150);
+          });
+          menu.addEventListener('mousedown', function (ev) {
+            const btn = ev.target.closest('[data-taxid]');
+            if (!btn) return;
+            ev.preventDefault();
+            hidden.value = btn.getAttribute('data-taxid');
+            if (current) current.textContent = '当前：' + btn.getAttribute('data-taxlabel') + ' · ' + hidden.value;
+            inp.value = '';
+            menu.hidden = true;
+          });
+        });
       }
 
       function bindFeatureRemove() {
@@ -593,6 +708,17 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         } catch (e) {
           setMsg('读取表单失败：' + e.message, true);
           return;
+        }
+        if (state.entity === 'taxonomy') {
+          const parentVal = String(payload.parent_tax_id || '').trim();
+          if (parentVal) {
+            const selfId = state.isNew ? '' : String((state.editing && state.editing.id) || '');
+            const valid = parentVal !== selfId && (state.data.taxonomy || []).some(function (t) { return String(t.id) === parentVal; });
+            if (!valid) {
+              setMsg('上一级分类必须从下拉列表点选有效的 TAXid', true);
+              return;
+            }
+          }
         }
         try {
           const res = await fetch('/api/dctm/admin/' + state.entity, {

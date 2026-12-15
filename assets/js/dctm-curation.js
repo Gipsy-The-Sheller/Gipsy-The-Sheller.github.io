@@ -51,7 +51,7 @@
       { key: 'valid_tax_id', labelZh: '有效名称 TAXid', labelEn: 'Valid TAXid', type: 'text' },
       { key: 'molluscabase_url', labelZh: 'MolluscaBase URL', labelEn: 'MolluscaBase URL', type: 'url', full: true },
       { key: 'lit_id', labelZh: '母级文献 LITid', labelEn: 'Mother literature LITid', type: 'text' },
-      { key: 'parent_tax_id', labelZh: '父级 TAXid', labelEn: 'Parent TAXid', type: 'text' },
+      { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref' },
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true }
     ],
     sample: [
@@ -635,6 +635,12 @@
         return editsEntry && editsEntry.fields ? Object.keys(editsEntry.fields).length : 0;
       },
       setFieldEdit(dataset, id, field, newValue) {
+        if (dataset === 'taxonomy' && field === 'parent_tax_id') {
+          // Only an existing TAXid selected from the picker may be saved as parent.
+          const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
+          const entryMap = this._curationEntries && this._curationEntries.taxonomy;
+          if (!value || !entryMap || !entryMap.has(value) || value === String(id)) return;
+        }
         const baseMap = this._curationBase && this._curationBase[dataset];
         const base = baseMap && baseMap.get(String(id));
         if (!base) return;
@@ -1151,7 +1157,9 @@
       return {
         showAddField: false,
         newField: { key: '', label: '', type: 'text', value: '' },
-        addError: ''
+        addError: '',
+        taxonQuery: '',
+        taxonPickerOpen: false
       };
     },
     computed: {
@@ -1163,10 +1171,39 @@
       star() { return this.$root.verificationInfo(this.dataset, this.entry.id, this.entry); },
       starTitle() { return this.$root.verificationTitleFromInfo(this.star); },
       customFields() { return this.$root.customFieldDefs(this.dataset, this.entry.id); },
-      dirtyCount() { return this.$root.entryDirtyCount(this.dataset, this.entry.id); }
+      dirtyCount() { return this.$root.entryDirtyCount(this.dataset, this.entry.id); },
+      parentId() { return this.entry && this.entry.parent_tax_id ? String(this.entry.parent_tax_id) : ''; },
+      taxonCatalog() {
+        const list = this.$root.taxonomy;
+        return Array.isArray(list) ? list : [];
+      },
+      currentParentTaxon() {
+        const pid = this.parentId;
+        if (!pid) return null;
+        if (this.$root.taxaById && this.$root.taxaById[pid]) return this.$root.taxaById[pid];
+        return this.taxonCatalog.find((t) => String(t.id) === pid) || null;
+      },
+      taxonMatches() {
+        const q = String(this.taxonQuery || '').trim().toLowerCase();
+        const selfId = this.entry ? String(this.entry.id) : '';
+        let list = this.taxonCatalog.filter((t) => t && String(t.id) !== selfId);
+        if (q) {
+          list = list.filter((t) => {
+            const hay = [t.name, t.chinese_name, t.family, t.genus, t.authority, t.level, t.id].join(' ').toLowerCase();
+            return hay.includes(q);
+          });
+        }
+        list = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        return list.slice(0, 40);
+      }
     },
     watch: {
-      'entry.id'() { this.showAddField = false; this.addError = ''; }
+      'entry.id'() {
+        this.showAddField = false;
+        this.addError = '';
+        this.taxonQuery = '';
+        this.taxonPickerOpen = false;
+      }
     },
     methods: {
       fieldValue(field) { return this.$root.curationDisplayValue(this.entry, field); },
@@ -1191,6 +1228,22 @@
       },
       resetField(field) { this.$root.clearFieldEdit(this.dataset, this.entry.id, field.key); },
       resetEntry() { this.$root.resetEntryEdits(this.dataset, this.entry.id); },
+      openTaxonPicker() { this.taxonPickerOpen = true; },
+      onTaxonQueryInput() { this.taxonPickerOpen = true; },
+      closeTaxonPicker() { this.taxonPickerOpen = false; },
+      onTaxonBlur() {
+        const self = this;
+        setTimeout(function () {
+          self.taxonPickerOpen = false;
+          self.taxonQuery = '';
+        }, 150);
+      },
+      selectParentTaxon(taxon) {
+        if (!taxon || !taxon.id) return;
+        this.$root.setFieldEdit('taxonomy', this.entry.id, 'parent_tax_id', taxon.id);
+        this.taxonQuery = '';
+        this.taxonPickerOpen = false;
+      },
       onCustomChange(cf, event) { this.$root.updateCustomFieldValue(this.dataset, this.entry.id, cf.key, event.target.value); },
       removeCustom(cf) { this.$root.removeCustomField(this.dataset, this.entry.id, cf.key); },
       submitAddField() {
@@ -1258,6 +1311,39 @@
                 <option value="true">{{ $root.L('是', 'Yes') }}</option>
                 <option value="false">{{ $root.L('否', 'No') }}</option>
               </select>
+              <div v-else-if="field.type === 'taxon_ref'" class="curation-taxon-picker">
+                <input
+                  class="input curation-input"
+                  type="text"
+                  v-model="taxonQuery"
+                  autocomplete="off"
+                  @focus="openTaxonPicker"
+                  @input="onTaxonQueryInput"
+                  @keydown.esc="closeTaxonPicker"
+                  @blur="onTaxonBlur"
+                  :placeholder="$root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')"
+                >
+                <div v-if="taxonPickerOpen" class="curation-taxon-menu" role="listbox">
+                  <button
+                    type="button"
+                    class="curation-taxon-option"
+                    v-for="t in taxonMatches"
+                    :key="t.id"
+                    @mousedown.prevent="selectParentTaxon(t)"
+                  >
+                    <span class="curation-taxon-name">{{ t.name }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
+                    <span class="curation-taxon-meta">{{ t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
+                  </button>
+                  <div v-if="taxonMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 TAXid', 'No matching TAXid') }}</div>
+                </div>
+                <div class="curation-taxon-current">
+                  <span class="curation-taxon-current-label">{{ $root.L('当前上级', 'Current parent') }}:</span>
+                  <template v-if="currentParentTaxon"><strong>{{ currentParentTaxon.name }}</strong> <span class="lit-id-code">{{ currentParentTaxon.id }}</span></template>
+                  <span v-else-if="parentId" class="lit-id-code">{{ parentId }}</span>
+                  <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
+                </div>
+                <p class="form-hint">{{ $root.L('键入仅用于筛选；只有点选带 TAXid 的选项才会保存修改。', 'Typing only filters; changes are saved only when a TAXid option is clicked.') }}</p>
+              </div>
               <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :value="fieldValue(field)" @change="onFieldChange(field, $event)">
             </div>
           </div>
