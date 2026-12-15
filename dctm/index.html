@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>中国陆贝数据库 · DCTM</title>
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261215">
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261215">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261215">
-  <script src="../assets/js/vendor/vue.global.prod.js?v=20261215"></script>
-  <script src="../assets/js/i18n.js?v=20261215"></script>
-  <script src="../assets/js/site.js?v=20261215"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261216">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261216">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261216">
+  <script src="../assets/js/vendor/vue.global.prod.js?v=20261216"></script>
+  <script src="../assets/js/i18n.js?v=20261216"></script>
+  <script src="../assets/js/site.js?v=20261216"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
 </head>
 <body>
@@ -42,6 +42,7 @@
           <button :class="{ active: activeTab === 'taxonomy' }" @click="switchTab('taxonomy')">{{ L('分类 (TAXid)', 'Taxa (TAXid)') }}</button>
           <button :class="{ active: activeTab === 'samples' }" @click="switchTab('samples')">{{ L('样本 (SMPid)', 'Specimens (SMPid)') }}</button>
           <button :class="{ active: activeTab === 'links' }" @click="switchTab('links')">{{ L('文献连接', 'Literature links') }}</button>
+          <button type="button" @click="goAdvancedSearch('')">{{ L('高级搜索', 'Advanced search') }}</button>
         </nav>
 
         <!-- i) Overview -->
@@ -79,6 +80,7 @@
                 <span class="panel-latin">D3</span>
               </div>
               <div id="d3-families" class="d3-chart"></div>
+              <p class="form-hint">{{ L('点击环形图扇区或科名可跳转到 Advanced search，自动填充 [family] 查询并列出物种。', 'Click a donut slice or family name to open Advanced search with a pre-filled [family] query.') }}</p>
             </section>
           </div>
 
@@ -100,7 +102,7 @@
             <div class="panel acrylic">
               <div id="d3-map" class="d3-chart map-chart"></div>
               <p v-if="overviewData && overviewData.counts && overviewData.counts.localities_considered === 0" class="state-line">{{ L('当前已注册 SMPid 暂无 locality 字段；登记样本产地后将自动生成省份热图（地图边界由本地 GeoJSON + D3 自行绘制）。', 'No locality field has been registered on SMPid specimens yet; the province heatmap will populate automatically once specimen localities are recorded (boundaries drawn locally with GeoJSON + D3).') }}</p>
-              <p class="form-hint">{{ L('仅使用已注册 SMPid（sample.json）的 locality 字段，按省级行政区聚合；地图由本地 GeoJSON 与 D3 自行绘制，不依赖在线瓦片。', 'Only locality fields from registered SMPid records (sample.json) are used, aggregated to provincial-level regions. The map is drawn locally from bundled GeoJSON with D3, with no online tiles.') }}</p>
+              <p class="form-hint">{{ L('仅使用已注册 SMPid（sample.json）的 locality 字段，按省级行政区聚合；地图由本地 GeoJSON 与 D3 自行绘制，不依赖在线瓦片。点击任意省份可跳转到 Advanced search，自动填充 [province] 查询并列出相关物种（检索同时覆盖 TAXid 的遗留产地文本与已注册 SMPid locality）。', 'Only locality fields from registered SMPid records (sample.json) are used, aggregated to provincial-level regions. The map is drawn locally from bundled GeoJSON with D3, with no online tiles. Click any province to open Advanced search with a pre-filled [province] query (search covers both legacy TAXid locality text and registered SMPid localities).') }}</p>
             </div>
           </section>
         </div>
@@ -882,10 +884,42 @@
             this.network = netRes.ok ? await netRes.json() : null;
             this.overviewData = ovRes && ovRes.ok ? await ovRes.json() : null;
             this.chinaGeo = geoRes && geoRes.ok ? this.rewindGeoJson(await geoRes.json()) : null;
+            const params = new URLSearchParams(location.search);
+            const taxid = params.get('taxid');
+            const litid = params.get('litid');
+            const smid = params.get('smid');
+            let deepLinked = false;
+            if (taxid && this.taxaById[taxid]) {
+              const taxon = this.taxaById[taxid];
+              this.activeTab = 'taxonomy';
+              this.selected_item = taxon;
+              this.selected_item_type = 'taxonomy';
+              this.openModal(taxon, 'taxonomy');
+              try { history.replaceState(null, '', '#taxonomy'); } catch (e) {}
+              deepLinked = true;
+            } else if (litid && this.litById[litid]) {
+              const lit = this.litById[litid];
+              this.activeTab = 'literature';
+              this.selected_item = lit;
+              this.selected_item_type = 'literature';
+              this.openModal(lit, 'literature');
+              try { history.replaceState(null, '', '#literature'); } catch (e) {}
+              deepLinked = true;
+            } else if (smid) {
+              const sample = this.samples.find((s) => s.id === smid);
+              if (sample) {
+                this.activeTab = 'samples';
+                this.selected_item = sample;
+                this.selected_item_type = 'sample';
+                this.openModal(sample, 'sample');
+                try { history.replaceState(null, '', '#samples'); } catch (e) {}
+                deepLinked = true;
+              }
+            }
             if (this.activeTab === 'links' && !this.selectedLitId && this.filteredLiterature.length) {
               this.selectedLitId = this.filteredLiterature[0].id;
             }
-            if (this.activeTab === 'overview') this.scheduleOverviewRender();
+            if (!deepLinked && this.activeTab === 'overview') this.scheduleOverviewRender();
           } catch (e) {
             this.error = this.L('加载 DCTM 数据失败：' + e.message, 'Could not load DCTM data: ' + e.message);
           } finally {
@@ -941,6 +975,10 @@
           try {
             history.replaceState(null, '', '#' + tab);
           } catch (e) { location.hash = tab; }
+        },
+        goAdvancedSearch(query) {
+          const q = String(query || '').trim();
+          window.location.href = 'search/' + (q ? '?q=' + encodeURIComponent(q) : '');
         },
         selectItem(item, type) {
           this.selected_item = item;
@@ -1271,15 +1309,22 @@
           const g = svg.append('g').attr('transform', 'translate(' + cx + ',' + cy + ')');
           const pie = d3.pie().value((d) => d.count).sort(null)(data);
           const arc = d3.arc().innerRadius(radius * 0.56).outerRadius(radius);
-          g.selectAll('path').data(pie).join('path').attr('d', arc).attr('fill', (d) => d.data.color).attr('stroke', '#fff').attr('stroke-width', 2);
+          g.selectAll('path').data(pie).join('path')
+            .attr('d', arc).attr('fill', (d) => d.data.color).attr('stroke', '#fff').attr('stroke-width', 2)
+            .style('cursor', 'pointer')
+            .on('click', (event, d) => this.goAdvancedSearch('[family]"' + d.data.family + '"'))
+            .append('title').text((d) => this.L('点击检索该科物种', 'Click to search species in ') + ' ' + d.data.family);
           const total = data.reduce((s, d) => s + d.count, 0);
           g.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').attr('font-size', 18).attr('font-weight', 700).attr('fill', '#27365a').text(total);
           const lx = cx + radius + 26;
           const legend = svg.selectAll('g.legend').data(data).join('g').attr('class', 'legend')
-            .attr('transform', (d, i) => 'translate(' + lx + ',' + (cy - data.length * 11 + i * 22) + ')');
+            .attr('transform', (d, i) => 'translate(' + lx + ',' + (cy - data.length * 11 + i * 22) + ')')
+            .style('cursor', 'pointer')
+            .on('click', (event, d) => this.goAdvancedSearch('[family]"' + d.family + '"'));
           legend.append('rect').attr('width', 10).attr('height', 10).attr('rx', 2).attr('fill', (d) => d.color);
           legend.append('text').attr('x', 16).attr('dy', '0.85em').attr('font-size', 12).attr('fill', '#4d5d76')
             .text((d) => this.L((d.label_zh || d.family) + ' ' + d.count, d.family + ' ' + d.count));
+          legend.append('title').text((d) => this.L('点击检索该科物种', 'Click to search species in ') + ' ' + d.family);
         },
         drawDecadeChart() {
           const el = document.getElementById('d3-decades');
@@ -1334,12 +1379,13 @@
             .attr('stroke', '#9fb0c9')
             .attr('stroke-width', 0.7)
             .style('cursor', 'pointer')
+            .on('click', (event, d) => this.goAdvancedSearch('[province]"' + d.properties.name + '"'))
             .on('mousemove', (event, d) => {
               const n = counts[d.properties.name] || 0;
               tooltip.style('display', 'block')
                 .style('left', (event.clientX + 14) + 'px')
                 .style('top', (event.clientY + 14) + 'px')
-                .html('<strong>' + d.properties.name + '</strong><br>' + this.L('记录数', 'records') + ': ' + n);
+                .html('<strong>' + d.properties.name + '</strong><br>' + this.L('SMPid 记录数', 'SMPid records') + ': ' + n + '<br><span style="opacity:.8">' + this.L('点击检索该省物种', 'Click to search species') + '</span>');
             })
             .on('mouseleave', () => tooltip.style('display', 'none'));
         }

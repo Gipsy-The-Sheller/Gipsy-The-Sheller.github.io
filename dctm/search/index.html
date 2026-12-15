@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Search · DCTM</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261216">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=20261216">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261216">
+  <script src="../../assets/js/vendor/vue.global.prod.js?v=20261216"></script>
+  <script src="../../assets/js/i18n.js?v=20261216"></script>
+  <script src="../../assets/js/site.js?v=20261216"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="dctm"></site-header>
+
+    <main class="container page-shell">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">{{ L('首页', 'Home') }}</a>
+          <span class="sep">/</span>
+          <a href="../">{{ L('中国陆贝数据库', 'DCTM Database') }}</a>
+          <span class="sep">/</span>
+          <span>Advanced Search</span>
+        </nav>
+        <div class="page-title-row">
+          <div>
+            <h1>{{ L('高级搜索 · Advanced Search', 'Advanced Search') }}</h1>
+            <p class="page-lede">{{ L('使用 Entrez 风格语法检索 DCTM 数据库：在左侧选择 database（literature / taxonomy / sample），输入 [tag]"value" 并用 AND / OR / NOT 与括号组合。点击结果可跳转到 DCTM 对应详情浮窗。', 'Search the DCTM database with Entrez-style syntax: choose a database (literature / taxonomy / sample) on the left, then combine [tag]"value" terms with AND / OR / NOT and parentheses. Click a result to open its detail modal in DCTM.') }}</p>
+          </div>
+          <span class="placeholder-chip">Entrez-style query</span>
+        </div>
+      </header>
+
+      <div class="adv-layout">
+        <aside class="panel acrylic adv-sidebar">
+          <label class="adv-label" for="adv-db">Database</label>
+          <select id="adv-db" class="input" v-model="database" @change="onDatabaseChange">
+            <option value="literature">literature</option>
+            <option value="taxonomy">taxonomy</option>
+            <option value="sample">sample</option>
+          </select>
+
+          <div v-if="database === 'taxonomy'" class="detail-block">
+            <label class="adv-label" for="adv-level">{{ L('结果级别', 'Result level') }}</label>
+            <select id="adv-level" class="input" v-model="resultLevel" @change="page = 1">
+              <option value="species">{{ L('物种 / 亚种', 'Species / Subspecies') }}</option>
+              <option value="all">{{ L('全部级别', 'All levels') }}</option>
+              <option value="genus">{{ L('仅属', 'Genus only') }}</option>
+              <option value="higher">{{ L('科及更高级', 'Family & higher') }}</option>
+            </select>
+          </div>
+
+          <div class="detail-block">
+            <h3>{{ L('示例', 'Examples') }}</h3>
+            <div class="adv-examples">
+              <button type="button" class="chip-btn" v-for="ex in exampleQueries" :key="ex" @click="applyExample(ex)">{{ ex }}</button>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h3>{{ L('语法', 'Syntax') }}</h3>
+            <p class="adv-syntax"><code>[tag]"value"</code> · <code>AND</code> / <code>OR</code> / <code>NOT</code> · <code>( ... )</code></p>
+            <p class="adv-syntax"><strong>{{ L('标签', 'Tags') }} ({{ database }}):</strong> {{ currentTagList }}</p>
+            <p class="adv-syntax">{{ L('不带标签的词会在全部字段中匹配。', 'Terms without a tag match across all fields.') }}</p>
+          </div>
+        </aside>
+
+        <div class="adv-main">
+          <section class="panel acrylic">
+            <form class="adv-search-form" @submit.prevent="runSearch">
+              <label class="adv-label" for="adv-query">Query</label>
+              <textarea id="adv-query" class="input adv-query-input" v-model="queryInput" rows="3" placeholder='[family]"Clausiliidae" AND [province]"四川"'></textarea>
+              <div class="adv-search-actions">
+                <button type="submit" class="btn btn-primary">{{ L('搜索', 'Search') }}</button>
+                <button type="button" class="btn btn-ghost" @click="clearQuery">{{ L('清空', 'Clear') }}</button>
+                <span v-if="activeQuery" class="form-hint">{{ L('当前查询', 'Current query') }}: <code>{{ activeQuery }}</code></span>
+              </div>
+              <p v-if="parseError" class="state-line">{{ L('查询语法错误', 'Query syntax error') }}: {{ parseError }}</p>
+            </form>
+          </section>
+
+          <div class="adv-results-head">
+            <h2>{{ L('结果', 'Results') }}<span v-if="!loading"> · {{ filteredEntries.length }}</span></h2>
+            <span v-if="!loading && !error" class="adv-results-count">{{ database }} · {{ L('匹配', 'matched') }} {{ matchedEntries.length }} / {{ currentEntries.length }}</span>
+          </div>
+
+          <p v-if="loading" class="state-line">{{ L('正在加载数据...', 'Loading data...') }}</p>
+          <p v-else-if="error" class="state-line">{{ error }}</p>
+          <p v-else-if="filteredEntries.length === 0" class="state-line">{{ L('没有匹配结果；可调整 query 或切换 database / level。', 'No matching results; adjust the query or switch database / level.') }}</p>
+          <template v-else>
+            <div v-if="database === 'taxonomy'" class="adv-result-list">
+              <a v-for="entry in pagedEntries" :key="entry.record.id" class="adv-result" :href="detailHref(entry)">
+                <div class="adv-result-head">
+                  <div class="adv-result-title">{{ entry.record.name }}<span v-if="entry.record.chinese_name"> · {{ entry.record.chinese_name }}</span></div>
+                  <span class="tag sm accent">{{ entry.record.level }}</span>
+                </div>
+                <div class="adv-result-meta">TAXid: {{ entry.record.id }} · {{ L('科', 'Family') }}: {{ entry.record.family || 'Other' }}<span v-if="entry.record.genus"> · {{ L('属', 'Genus') }}: {{ entry.record.genus }}</span><span v-if="entry.record.authority"> · {{ entry.record.authority }}</span></div>
+                <div class="adv-result-tags" v-if="entry.provinces.length || entry.localityText">
+                  <span class="tag sm" v-for="p in entry.provinces" :key="p">{{ p }}</span>
+                  <span v-if="entry.localityText" class="form-hint">{{ truncate(entry.localityText, 110) }}</span>
+                </div>
+                <div class="adv-result-snippet" v-if="entry.linkedLits.length">
+                  <strong>{{ L('文献', 'Literature') }}:</strong> {{ entry.linkedLits[0].title || entry.linkedLits[0].id }}<span v-if="entry.linkedLits[0].year"> ({{ entry.linkedLits[0].year }})</span>
+                </div>
+              </a>
+            </div>
+
+            <div v-else-if="database === 'literature'" class="adv-result-list">
+              <a v-for="entry in pagedEntries" :key="entry.record.id" class="adv-result" :href="detailHref(entry)">
+                <div class="adv-result-head">
+                  <div class="adv-result-title">{{ entry.record.title }}</div>
+                  <span class="tag sm">{{ litYear(entry.record) }}</span>
+                </div>
+                <div class="adv-result-meta">{{ entry.record.authors }}<span v-if="entry.record.journal"> · {{ entry.record.journal }}</span><span v-if="entry.record.year"> · {{ entry.record.year }}</span> · LITid: {{ entry.record.id }}</div>
+                <div class="adv-result-tags" v-if="entry.linkedTaxa.length">
+                  <span class="tag sm" v-for="t in entry.linkedTaxa.slice(0, 8)" :key="t.id">{{ t.name }}</span>
+                  <span v-if="entry.linkedTaxa.length > 8" class="form-hint">+{{ entry.linkedTaxa.length - 8 }}</span>
+                </div>
+                <div class="adv-result-snippet" v-if="entry.record.abstract">{{ truncate(entry.record.abstract, 180) }}</div>
+              </a>
+            </div>
+
+            <div v-else class="adv-result-list">
+              <a v-for="entry in pagedEntries" :key="entry.record.id" class="adv-result" :href="detailHref(entry)">
+                <div class="adv-result-head">
+                  <div class="adv-result-title">SMPid: {{ entry.record.id }}</div>
+                  <span class="tag sm accent">{{ entry.linkedTaxon ? entry.linkedTaxon.name : '—' }}</span>
+                </div>
+                <div class="adv-result-meta">{{ L('分类ID', 'Taxon ID') }}: {{ entry.record.tax_id }} · {{ L('采集者', 'Collector') }}: {{ entry.record.collector || '—' }} · {{ L('纬度', 'Lat') }} {{ entry.record.latitude }}, {{ L('经度', 'Lon') }} {{ entry.record.longitude }}</div>
+                <div class="adv-result-tags" v-if="entry.provinces.length || entry.localityText">
+                  <span class="tag sm" v-for="p in entry.provinces" :key="p">{{ p }}</span>
+                  <span v-if="entry.localityText" class="form-hint">{{ truncate(entry.localityText, 110) }}</span>
+                </div>
+                <div class="adv-result-snippet" v-if="entry.record.description">{{ entry.record.description }}</div>
+              </a>
+            </div>
+
+            <div class="adv-pagination" v-if="totalPages > 1">
+              <button type="button" class="btn btn-ghost" :disabled="page <= 1" @click="page--">{{ L('上一页', 'Prev') }}</button>
+              <span>{{ page }} / {{ totalPages }}</span>
+              <button type="button" class="btn btn-ghost" :disabled="page >= totalPages" @click="page++">{{ L('下一页', 'Next') }}</button>
+            </div>
+          </template>
+        </div>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script>
+    Site.mount({
+      pageTitle: { zh: '高级搜索 · DCTM', en: 'Advanced Search · DCTM' },
+      data() {
+        return {
+          loading: true,
+          error: '',
+          database: 'taxonomy',
+          queryInput: '',
+          activeQuery: '',
+          parsedQuery: null,
+          parseError: '',
+          resultLevel: 'species',
+          page: 1,
+          pageSize: 40,
+          taxonomy: [],
+          literature: [],
+          samples: [],
+          provinceAliases: {},
+          taxaIndex: [],
+          literatureIndex: [],
+          sampleIndex: []
+        };
+      },
+      computed: {
+        currentEntries() {
+          if (this.database === 'literature') return this.literatureIndex;
+          if (this.database === 'sample') return this.sampleIndex;
+          return this.taxaIndex;
+        },
+        matchedEntries() {
+          if (this.parseError) return [];
+          if (!this.parsedQuery) return this.currentEntries;
+          return this.currentEntries.filter((entry) => this.evaluateNode(entry, this.parsedQuery));
+        },
+        filteredEntries() {
+          let list = this.matchedEntries.slice();
+          if (this.database === 'taxonomy' && this.resultLevel !== 'all') {
+            if (this.resultLevel === 'species') {
+              list = list.filter((e) => ['Species', 'Subspecies', 'Variety'].includes(e.record.level));
+            } else if (this.resultLevel === 'genus') {
+              list = list.filter((e) => e.record.level === 'Genus');
+            } else if (this.resultLevel === 'higher') {
+              list = list.filter((e) => !['Species', 'Subspecies', 'Variety', 'Genus'].includes(e.record.level));
+            }
+          }
+          if (this.database === 'taxonomy') {
+            const rank = { Species: 0, Subspecies: 1, Variety: 2, Genus: 3, Tribe: 4, Subfamily: 5, Family: 6 };
+            list.sort((a, b) => {
+              const ra = rank[a.record.level] === undefined ? 20 : rank[a.record.level];
+              const rb = rank[b.record.level] === undefined ? 20 : rank[b.record.level];
+              return ra - rb || String(a.record.name || '').localeCompare(String(b.record.name || ''));
+            });
+          } else if (this.database === 'literature') {
+            list.sort((a, b) => this.litYearNumber(b.record) - this.litYearNumber(a.record) || String(a.record.title || '').localeCompare(String(b.record.title || '')));
+          } else {
+            list.sort((a, b) => String(a.record.id).localeCompare(String(b.record.id)));
+          }
+          return list;
+        },
+        totalPages() {
+          return Math.max(1, Math.ceil(this.filteredEntries.length / this.pageSize));
+        },
+        pagedEntries() {
+          const current = Math.min(Math.max(1, this.page), this.totalPages);
+          const start = (current - 1) * this.pageSize;
+          return this.filteredEntries.slice(start, start + this.pageSize);
+        },
+        currentTagList() {
+          if (this.database === 'literature') {
+            return 'title/ti · author/au · journal/jo · year/py · doi · abstract/ab · litid/id · species/taxon · family · genus · province/locality · taxid';
+          }
+          if (this.database === 'sample') {
+            return 'smid/id · taxid · collector · latitude/lat · longitude/lon · locality/province · species/taxon · family · genus · description';
+          }
+          return 'family · genus · species/name/taxon · chinese · taxid · litid · province/locality · level/rank · type · authority · aphia · status · year';
+        },
+        exampleQueries() {
+          if (this.database === 'literature') {
+            return [
+              '[author]"Nordsieck"',
+              '[title]"Phaedusinae"',
+              '[journal]"Archiv für Molluskenkunde"',
+              '[year]"2001"',
+              '[family]"Clausiliidae" AND [year]"2001"'
+            ];
+          }
+          if (this.database === 'sample') {
+            return [
+              '[species]"Stetonenia mirifica"',
+              '[collector]"陈德牛"',
+              '[description]"正模"',
+              '[taxon]"Stetonenia"'
+            ];
+          }
+          return [
+            '[family]"Clausiliidae"',
+            '[family]"Clausiliidae" AND [province]"四川"',
+            '[genus]"Camaena" OR [genus]"Acusta"',
+            '[family]"Enidae" NOT [province]"云南"',
+            '[species]"Acusta assimilis"',
+            '[chinese]"烟管螺"'
+          ];
+        }
+      },
+      mounted() {
+        this.loadAll();
+      },
+      methods: {
+        async loadAll() {
+          try {
+            const [taxRes, litRes, sampleRes, provRes] = await Promise.all([
+              fetch('../../taxonomy.json', { cache: 'no-store' }),
+              fetch('../../literature.json', { cache: 'no-store' }),
+              fetch('../../sample.json', { cache: 'no-store' }),
+              fetch('../../assets/data/province-aliases.json', { cache: 'no-store' })
+            ]);
+            if (!taxRes.ok) throw new Error('taxonomy.json HTTP ' + taxRes.status);
+            if (!litRes.ok) throw new Error('literature.json HTTP ' + litRes.status);
+            if (!sampleRes.ok) throw new Error('sample.json HTTP ' + sampleRes.status);
+            this.taxonomy = await taxRes.json();
+            this.literature = await litRes.json();
+            this.samples = await sampleRes.json();
+            this.provinceAliases = provRes && provRes.ok ? await provRes.json() : {};
+            this.buildIndexes();
+            const params = new URLSearchParams(location.search);
+            const db = params.get('db');
+            if (['literature', 'taxonomy', 'sample'].includes(db)) this.database = db;
+            const q = params.get('q') || params.get('query') || '';
+            this.queryInput = q;
+            this.activeQuery = q;
+            this.parseActiveQuery();
+          } catch (e) {
+            this.error = this.L('加载搜索数据失败：' + e.message, 'Could not load search data: ' + e.message);
+          } finally {
+            this.loading = false;
+          }
+        },
+        buildIndexes() {
+          const taxonById = {};
+          for (const t of this.taxonomy) taxonById[t.id] = t;
+          const litById = {};
+          for (const l of this.literature) litById[l.id] = l;
+          const samplesByTaxId = {};
+          for (const s of this.samples) {
+            if (!s.tax_id) continue;
+            if (!samplesByTaxId[s.tax_id]) samplesByTaxId[s.tax_id] = [];
+            samplesByTaxId[s.tax_id].push(s);
+          }
+          const taxonProvinces = {};
+          for (const t of this.taxonomy) {
+            const legacy = t.legacy || {};
+            const sampleLocs = (samplesByTaxId[t.id] || [])
+              .map((s) => [s.locality, s.location, s.loc].filter(Boolean).join(' '))
+              .join(' ');
+            const text = [legacy.locality || '', legacy.type_locality || '', sampleLocs].join(' ');
+            taxonProvinces[t.id] = this.detectProvinces(text);
+          }
+          const litTaxa = {};
+          for (const t of this.taxonomy) {
+            const ids = new Set([t.lit_id].concat(t.lit_ids || []).filter(Boolean));
+            for (const lid of ids) {
+              if (!litTaxa[lid]) litTaxa[lid] = [];
+              litTaxa[lid].push(t);
+            }
+          }
+          this.taxaIndex = this.taxonomy.map((t) => {
+            const legacy = t.legacy || {};
+            const linkedLits = [];
+            const seenLit = new Set();
+            for (const lid of [t.lit_id].concat(t.lit_ids || []).filter(Boolean)) {
+              if (seenLit.has(lid)) continue;
+              seenLit.add(lid);
+              if (litById[lid]) linkedLits.push(litById[lid]);
+            }
+            const sampleLocs = (samplesByTaxId[t.id] || [])
+              .map((s) => [s.locality, s.location, s.loc].filter(Boolean).join(' '))
+              .join(' ');
+            const localityText = [legacy.locality || '', legacy.type_locality || '', sampleLocs].filter((x) => String(x).trim()).join(' | ');
+            const provinces = taxonProvinces[t.id] || [];
+            const provincesText = provinces.join(' ');
+            const synonymsText = (t.synonyms || []).map((s) => s.name || '').filter(Boolean).join(' ');
+            const linkedLitText = linkedLits.map((l) => [l.title, l.authors, l.journal, l.year, l.doi].filter(Boolean).join(' ')).join(' ');
+            const fields = {
+              family: t.family || 'Other',
+              genus: t.genus || '',
+              species: t.name || '',
+              chinese: t.chinese_name || '',
+              taxid: t.id || '',
+              litid: [t.lit_id].concat(t.lit_ids || []).filter(Boolean).join(' '),
+              locality: localityText,
+              level: t.level || '',
+              type: t.type || '',
+              authority: t.authority || '',
+              aphia: t.aphia_id ? String(t.aphia_id) : '',
+              status: t.status || '',
+              year: linkedLits.map((l) => l.year_int || l.year || '').filter(Boolean).join(' '),
+              lit: linkedLitText
+            };
+            const allText = [
+              t.name, t.chinese_name, t.family, t.genus, t.level, t.type, t.authority, t.id, t.aphia_id, t.description,
+              legacy.locality, legacy.type_locality, legacy.original_literature_text, legacy.synonyms_text, legacy.classification_change,
+              provincesText, synonymsText, linkedLitText
+            ].filter(Boolean).join(' ').toLowerCase();
+            return { db: 'taxonomy', record: t, fields: fields, provinces: provinces, allText: allText, linkedLits: linkedLits, samples: samplesByTaxId[t.id] || [], localityText: localityText, legacy: legacy };
+          });
+          this.literatureIndex = this.literature.map((lit) => {
+            const linkedTaxa = litTaxa[lit.id] || [];
+            const provinces = [];
+            for (const t of linkedTaxa) {
+              for (const p of taxonProvinces[t.id] || []) {
+                if (!provinces.includes(p)) provinces.push(p);
+              }
+            }
+            const names = linkedTaxa.map((t) => t.name || '').filter(Boolean).join(' ');
+            const chinese = linkedTaxa.map((t) => t.chinese_name || '').filter(Boolean).join(' ');
+            const familySet = [];
+            const genusSet = [];
+            for (const t of linkedTaxa) {
+              const fam = t.family || 'Other';
+              if (!familySet.includes(fam)) familySet.push(fam);
+              if (t.genus && !genusSet.includes(t.genus)) genusSet.push(t.genus);
+            }
+            const families = familySet.join(' ') || 'Other';
+            const genera = genusSet.join(' ');
+            const taxids = linkedTaxa.map((t) => t.id).filter(Boolean).join(' ');
+            const locality = linkedTaxa
+              .map((t) => [(t.legacy || {}).locality, (t.legacy || {}).type_locality].filter(Boolean).join(' '))
+              .filter(Boolean).join(' | ');
+            const fields = {
+              title: lit.title || '',
+              authors: lit.authors || '',
+              journal: lit.journal || '',
+              year: lit.year || (lit.year_int ? String(lit.year_int) : ''),
+              doi: lit.doi || '',
+              abstract: lit.abstract || '',
+              litid: lit.id || '',
+              reference: lit.reference || '',
+              species: names,
+              chinese: chinese,
+              family: families,
+              genus: genera,
+              taxid: taxids,
+              locality: locality,
+              province: provinces.join(' '),
+              lit: [lit.title, lit.authors, lit.journal, lit.year].filter(Boolean).join(' ')
+            };
+            const allText = [
+              lit.id, lit.title, lit.authors, lit.journal, lit.year, lit.doi, lit.abstract, lit.reference, lit.suffix, lit.source, lit.link, lit.zoobank,
+              names, chinese, families, genera, provinces.join(' '), locality
+            ].filter(Boolean).join(' ').toLowerCase();
+            return { db: 'literature', record: lit, fields: fields, provinces: provinces, linkedTaxa: linkedTaxa, allText: allText };
+          });
+          this.sampleIndex = this.samples.map((s) => {
+            const t = taxonById[s.tax_id] || null;
+            const tLegacy = t && t.legacy ? t.legacy : {};
+            const ownLocality = [s.locality, s.location, s.loc].filter(Boolean).join(' ');
+            const localityText = [ownLocality, [tLegacy.locality, tLegacy.type_locality].filter(Boolean).join(' ')].filter((x) => String(x).trim()).join(' | ');
+            const provinces = [];
+            for (const p of (taxonProvinces[s.tax_id] || []).concat(this.detectProvinces(ownLocality + ' ' + (s.description || '')))) {
+              if (!provinces.includes(p)) provinces.push(p);
+            }
+            const fields = {
+              smid: s.id || '',
+              taxid: s.tax_id || '',
+              collector: s.collector || '',
+              latitude: s.latitude !== undefined && s.latitude !== null ? String(s.latitude) : '',
+              longitude: s.longitude !== undefined && s.longitude !== null ? String(s.longitude) : '',
+              locality: localityText,
+              province: provinces.join(' '),
+              species: t ? t.name || '' : '',
+              chinese: t ? t.chinese_name || '' : '',
+              family: t ? t.family || 'Other' : 'Other',
+              genus: t ? t.genus || '' : '',
+              description: s.description || '',
+              year: ''
+            };
+            const allText = [
+              s.id, s.tax_id, s.collector, s.latitude, s.longitude, s.description, localityText,
+              t ? t.name : '', t ? t.chinese_name : '', t ? t.family : '', t ? t.genus : '', provinces.join(' ')
+            ].filter(Boolean).join(' ').toLowerCase();
+            return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText };
+          });
+        },
+        detectProvinces(text) {
+          const low = String(text || '').toLowerCase();
+          if (!low) return [];
+          const hits = [];
+          for (const [canonical, aliases] of Object.entries(this.provinceAliases || {})) {
+            const candidates = (aliases || []).concat([canonical]);
+            if (candidates.some((a) => a && low.includes(String(a).toLowerCase()))) hits.push(canonical);
+          }
+          return hits;
+        },
+        resolveProvince(value) {
+          const raw = String(value || '').trim().toLowerCase();
+          if (!raw) return [];
+          const hits = [];
+          for (const [canonical, aliases] of Object.entries(this.provinceAliases || {})) {
+            const candidates = (aliases || []).concat([canonical]);
+            if (candidates.some((a) => String(a || '').toLowerCase() === raw)) hits.push(canonical);
+          }
+          return hits;
+        },
+        normalizeTag(tag, db) {
+          const k = String(tag || '').trim().toLowerCase();
+          if (k === 'id') {
+            if (db === 'literature') return 'litid';
+            if (db === 'sample') return 'smid';
+            return 'taxid';
+          }
+          const base = {
+            family: 'family', '科': 'family',
+            genus: 'genus', '属': 'genus',
+            species: 'species', name: 'species', taxon: 'species', '种': 'species', '学名': 'species',
+            chinese: 'chinese', zh: 'chinese', cname: 'chinese', '中文': 'chinese', '中文名': 'chinese',
+            taxid: 'taxid',
+            litid: 'litid', lit: 'litid', literature: 'litid', '文献': 'litid',
+            smid: 'smid', sample: 'smid', '标本': 'smid',
+            title: 'title', ti: 'title', '标题': 'title', '题名': 'title',
+            author: 'authors', authors: 'authors', au: 'authors', '作者': 'authors',
+            journal: 'journal', jo: 'journal', '期刊': 'journal',
+            year: 'year', py: 'year', '年份': 'year',
+            doi: 'doi', do: 'doi',
+            abstract: 'abstract', ab: 'abstract', '摘要': 'abstract',
+            province: 'province', prov: 'province', '省': 'province', '省份': 'province',
+            locality: 'locality', loc: 'locality', '产地': 'locality',
+            level: 'level', rank: 'level', '级别': 'level',
+            type: 'type', '类型': 'type',
+            authority: 'authority', '命名人': 'authority',
+            aphia: 'aphia', aphiaid: 'aphia', aphia_id: 'aphia',
+            status: 'status',
+            collector: 'collector', '采集者': 'collector',
+            latitude: 'latitude', lat: 'latitude', '纬度': 'latitude',
+            longitude: 'longitude', lon: 'longitude', lng: 'longitude', '经度': 'longitude',
+            description: 'description', desc: 'description', '描述': 'description',
+            reference: 'reference', ref: 'reference'
+          };
+          return base[k] || k;
+        },
+        tokenize(input) {
+          const tokens = [];
+          let i = 0;
+          while (i < input.length) {
+            const ch = input[i];
+            if (/\s/.test(ch)) { i++; continue; }
+            if (ch === '(' || ch === ')') {
+              tokens.push({ type: ch === '(' ? 'LPAREN' : 'RPAREN', value: ch });
+              i++;
+              continue;
+            }
+            if (ch === '[') {
+              const end = input.indexOf(']', i + 1);
+              if (end === -1) throw new Error(this.L('缺少 ]', 'Missing ]'));
+              const tag = input.slice(i + 1, end).trim();
+              if (!tag) throw new Error(this.L('字段标签为空', 'Empty field tag'));
+              tokens.push({ type: 'TAG', value: tag.toLowerCase() });
+              i = end + 1;
+              continue;
+            }
+            if (ch === '"' || ch === "'") {
+              const quote = ch;
+              i++;
+              let val = '';
+              let closed = false;
+              while (i < input.length) {
+                const c = input[i];
+                if (c === '\\' && i + 1 < input.length) {
+                  val += input[i + 1];
+                  i += 2;
+                  continue;
+                }
+                if (c === quote) {
+                  closed = true;
+                  i++;
+                  break;
+                }
+                val += c;
+                i++;
+              }
+              if (!closed) throw new Error(this.L('引号未闭合', 'Unclosed quote'));
+              tokens.push({ type: 'STRING', value: val });
+              continue;
+            }
+            let j = i;
+            while (j < input.length && !/\s/.test(input[j]) && input[j] !== '(' && input[j] !== ')' && input[j] !== '[' && input[j] !== ']') {
+              j++;
+            }
+            const word = input.slice(i, j);
+            i = j;
+            const upper = word.toUpperCase();
+            if (upper === 'AND' || upper === 'OR' || upper === 'NOT') {
+              tokens.push({ type: upper, value: word });
+            } else {
+              tokens.push({ type: 'WORD', value: word });
+            }
+          }
+          return tokens;
+        },
+        parseQuery(input) {
+          const tokens = this.tokenize(input);
+          if (!tokens.length) return null;
+          let pos = 0;
+          const peek = () => tokens[pos];
+          const consume = () => tokens[pos++];
+          const parseOr = () => {
+            let left = parseAnd();
+            while (peek() && peek().type === 'OR') {
+              consume();
+              left = { type: 'or', left: left, right: parseAnd() };
+            }
+            return left;
+          };
+          const parseAnd = () => {
+            let left = parseNot();
+            while (peek()) {
+              const t = peek();
+              if (t.type === 'AND') {
+                consume();
+                left = { type: 'and', left: left, right: parseNot() };
+              } else if (t.type === 'NOT' || t.type === 'WORD' || t.type === 'STRING' || t.type === 'TAG' || t.type === 'LPAREN') {
+                left = { type: 'and', left: left, right: parseNot() };
+              } else {
+                break;
+              }
+            }
+            return left;
+          };
+          const parseNot = () => {
+            if (peek() && peek().type === 'NOT') {
+              consume();
+              return { type: 'not', expr: parseNot() };
+            }
+            return parsePrimary();
+          };
+          const parseValue = () => {
+            const t = peek();
+            if (!t || t.type === 'RPAREN' || t.type === 'AND' || t.type === 'OR' || t.type === 'NOT' || t.type === 'TAG' || t.type === 'LPAREN') {
+              throw new Error(this.L('字段标签后缺少搜索值', 'Missing value after field tag'));
+            }
+            consume();
+            return t.value;
+          };
+          const parsePrimary = () => {
+            const t = peek();
+            if (!t) throw new Error(this.L('查询不完整', 'Incomplete query'));
+            if (t.type === 'LPAREN') {
+              consume();
+              const expr = parseOr();
+              if (!peek() || peek().type !== 'RPAREN') throw new Error(this.L('缺少右括号 )', 'Missing closing )'));
+              consume();
+              return expr;
+            }
+            if (t.type === 'TAG') {
+              consume();
+              return { type: 'term', tag: t.value, value: parseValue() };
+            }
+            if (t.type === 'STRING' || t.type === 'WORD') {
+              consume();
+              return { type: 'term', tag: 'all', value: t.value };
+            }
+            throw new Error(this.L('不支持的语法: ', 'Unsupported syntax: ') + (t.value || t.type));
+          };
+          const ast = parseOr();
+          if (pos < tokens.length) {
+            throw new Error(this.L('多余的语法: ', 'Unexpected token: ') + (peek().value || peek().type));
+          }
+          return ast;
+        },
+        evaluateNode(entry, node) {
+          if (!node) return true;
+          if (node.type === 'and') return this.evaluateNode(entry, node.left) && this.evaluateNode(entry, node.right);
+          if (node.type === 'or') return this.evaluateNode(entry, node.left) || this.evaluateNode(entry, node.right);
+          if (node.type === 'not') return !this.evaluateNode(entry, node.expr);
+          if (node.type === 'term') return this.matchTerm(entry, node.tag, node.value);
+          return true;
+        },
+        matchTerm(entry, tag, value) {
+          const key = this.normalizeTag(tag, this.database);
+          const raw = String(value || '').trim();
+          if (!raw) return true;
+          const lv = raw.toLowerCase();
+          if (key === 'province') {
+            const canonicals = this.resolveProvince(raw);
+            if (canonicals.length) return canonicals.some((c) => entry.provinces.includes(c));
+            return String(entry.fields.locality || '').toLowerCase().includes(lv);
+          }
+          if (key === 'all') return entry.allText.includes(lv);
+          if (entry.fields[key] === undefined || entry.fields[key] === null) return false;
+          return String(entry.fields[key]).toLowerCase().includes(lv);
+        },
+        parseActiveQuery() {
+          try {
+            this.parseError = '';
+            this.parsedQuery = this.activeQuery ? this.parseQuery(this.activeQuery) : null;
+          } catch (e) {
+            this.parseError = (e && e.message) ? e.message : String(e);
+            this.parsedQuery = null;
+          }
+        },
+        runSearch() {
+          const q = String(this.queryInput || '').trim();
+          this.queryInput = q;
+          this.activeQuery = q;
+          this.parseActiveQuery();
+          this.page = 1;
+          this.updateUrl();
+        },
+        applyExample(query) {
+          this.queryInput = query;
+          this.runSearch();
+        },
+        clearQuery() {
+          this.queryInput = '';
+          this.activeQuery = '';
+          this.parsedQuery = null;
+          this.parseError = '';
+          this.page = 1;
+          this.updateUrl();
+        },
+        onDatabaseChange() {
+          this.page = 1;
+          this.runSearch();
+        },
+        updateUrl() {
+          const params = new URLSearchParams();
+          params.set('db', this.database);
+          if (this.activeQuery) params.set('q', this.activeQuery);
+          try {
+            history.replaceState(null, '', location.pathname + '?' + params.toString() + location.hash);
+          } catch (e) {}
+        },
+        detailHref(entry) {
+          const id = encodeURIComponent(entry.record.id);
+          if (entry.db === 'taxonomy') return '../?taxid=' + id + '#taxonomy';
+          if (entry.db === 'literature') return '../?litid=' + id + '#literature';
+          return '../?smid=' + id + '#samples';
+        },
+        litYearNumber(lit) {
+          if (!lit) return 0;
+          if (lit.year_int) return Number(lit.year_int) || 0;
+          const m = String(lit.year || '').match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/);
+          return m ? parseInt(m[1], 10) : 0;
+        },
+        litYear(lit) {
+          return lit && lit.year ? String(lit.year).trim() : (lit && lit.year_int ? String(lit.year_int) : '—');
+        },
+        truncate(text, max) {
+          const s = String(text || '').replace(/\s+/g, ' ').trim();
+          if (s.length <= max) return s;
+          return s.slice(0, max - 1) + '…';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
