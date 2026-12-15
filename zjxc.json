@@ -33,8 +33,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609363",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0001",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39035980",
+          "title": "genomic skimming of Macrophaedusa oliveriana",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609363; library_ID: ZJXC1; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC1_1.fq.gz, ZJXC1_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609363",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC1_1.fq.gz",
+            "ZJXC1_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000001",
@@ -161,8 +190,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609365",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0002",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39035976",
+          "title": "genomic skimming of Macrophaedusa oliveriana",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609365; library_ID: ZJXC12; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC12_1.fq.gz, ZJXC12_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609365",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC12_1.fq.gz",
+            "ZJXC12_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000007",
@@ -553,8 +611,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609366",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0003",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39035978",
+          "title": "genomic skimming of cf. Macrophaedusa cecillii",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609366; library_ID: ZJXC33; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC33_1.fq.gz, ZJXC33_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609366",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC33_1.fq.gz",
+            "ZJXC33_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000025",
@@ -703,8 +790,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609367",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0004",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39035977",
+          "title": "genomic skimming of Formosanella friniana",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609367; library_ID: ZJXC40; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC40_1.fq.gz, ZJXC40_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609367",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC40_1.fq.gz",
+            "ZJXC40_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000032",
@@ -879,8 +995,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609368",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0005",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39035974",
+          "title": "genomic skimming of Macrophaedusa frankei",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609368; library_ID: ZJXC48; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC48_1.fq.gz, ZJXC48_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609368",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC48_1.fq.gz",
+            "ZJXC48_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000040",
@@ -1121,8 +1266,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609369",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0006",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39035975",
+          "title": "genomic skimming of Formosana splendens",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609369; library_ID: ZJXC59; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC59_1.fq.gz, ZJXC59_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609369",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC59_1.fq.gz",
+            "ZJXC59_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000051",
@@ -1165,8 +1339,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609370",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0007",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39036072",
+          "title": "genomic skimming of Macrophaedusa sp.",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609370; library_ID: ZJXC61; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC61_1.fq.gz, ZJXC61_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609370",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC61_1.fq.gz",
+            "ZJXC61_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000053",
@@ -1187,8 +1390,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609371",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0008",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39036071",
+          "title": "genomic skimming of cf. Macrophaedusa cecillii",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609371; library_ID: ZJXC62; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC62_1.fq.gz, ZJXC62_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609371",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC62_1.fq.gz",
+            "ZJXC62_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000054",
@@ -1209,8 +1441,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609372",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0009",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39036070",
+          "title": "genomic skimming of cf. Macrophaedusa cecillii",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609372; library_ID: ZJXC63; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC63_1.fq.gz, ZJXC63_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609372",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC63_1.fq.gz",
+            "ZJXC63_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000055",
@@ -1231,8 +1492,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609373",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0010",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39036069",
+          "title": "genomic skimming of Macrophaedusa frankei",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609373; library_ID: ZJXC64; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC64_1.fq.gz, ZJXC64_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609373",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC64_1.fq.gz",
+            "ZJXC64_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000056",
@@ -1345,8 +1635,37 @@
       "collector": null,
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609374",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0011",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39036068",
+          "title": "genomic skimming of Macrophaedusa veruta",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609374; library_ID: ZJXC71; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC71_1.fq.gz, ZJXC71_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609374",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC71_1.fq.gz",
+            "ZJXC71_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000103",
@@ -1481,8 +1800,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609375",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0012",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39036067",
+          "title": "genomic skimming of Macrophaedusa sp.",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609375; library_ID: ZJXC79; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC79_1.fq.gz, ZJXC79_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609375",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC79_1.fq.gz",
+            "ZJXC79_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000111",
@@ -1503,8 +1851,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609376",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0013",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39036066",
+          "title": "genomic skimming of Macrophaedusa sp.",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609376; library_ID: ZJXC83; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC83_1.fq.gz, ZJXC83_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609376",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC83_1.fq.gz",
+            "ZJXC83_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000112",
@@ -1525,8 +1902,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609377",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0014",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039660",
+          "title": "genomic skimming of Macrophaedusa oliveriana",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609377; library_ID: ZJXC87; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC87_1.fq.gz, ZJXC87_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609377",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC87_1.fq.gz",
+            "ZJXC87_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000113",
@@ -1583,8 +1989,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609378",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0015",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039659",
+          "title": "genomic skimming of Macrophaedusa veruta",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609378; library_ID: ZJXC116; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC116_1.fq.gz, ZJXC116_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609378",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC116_1.fq.gz",
+            "ZJXC116_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000116",
@@ -1685,8 +2120,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609379",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0016",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039658",
+          "title": "genomic skimming of cf. Macrophaedusa cecillii",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609379; library_ID: ZJXC121; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC121_1.fq.gz, ZJXC121_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609379",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC121_1.fq.gz",
+            "ZJXC121_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000121",
@@ -1707,8 +2171,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609380",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0017",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039657",
+          "title": "genomic skimming of Formosanella friniana",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609380; library_ID: ZJXC122; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC122_1.fq.gz, ZJXC122_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609380",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC122_1.fq.gz",
+            "ZJXC122_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000122",
@@ -1729,8 +2222,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609381",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0018",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039656",
+          "title": "genomic skimming of Macrophaedusa oliveriana",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609381; library_ID: ZJXC123; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC123_1.fq.gz, ZJXC123_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609381",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC123_1.fq.gz",
+            "ZJXC123_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000123",
@@ -1751,8 +2273,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609382",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0019",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039655",
+          "title": "genomic skimming of Macrophaedusa cecillii",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609382; library_ID: ZJXC124; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC124_1.fq.gz, ZJXC124_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609382",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC124_1.fq.gz",
+            "ZJXC124_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000124",
@@ -1791,8 +2342,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609383",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0020",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039654",
+          "title": "genomic skimming of Macrophaedusa oliveriana",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609383; library_ID: ZJXC126; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC126_1.fq.gz, ZJXC126_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609383",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC126_1.fq.gz",
+            "ZJXC126_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000126",
@@ -1813,8 +2393,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609384",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0021",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039653",
+          "title": "genomic skimming of Changphaedusa horikawai",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609384; library_ID: ZJXC127; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC127_1.fq.gz, ZJXC127_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609384",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC127_1.fq.gz",
+            "ZJXC127_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000127",
@@ -1901,8 +2510,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609385",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0022",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039652",
+          "title": "genomic skimming of Macrophaedusa frankei",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609385; library_ID: ZJXC131; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC131_1.fq.gz, ZJXC131_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609385",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC131_1.fq.gz",
+            "ZJXC131_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000131",
@@ -1945,8 +2583,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609386",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0023",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039651",
+          "title": "genomic skimming of cf. Macrophaedusa cecillii",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609386; library_ID: ZJXC133; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC133_1.fq.gz, ZJXC133_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609386",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC133_1.fq.gz",
+            "ZJXC133_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000133",
@@ -1989,8 +2656,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60609387",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0024",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039650",
+          "title": "genomic skimming of cf. Macrophaedusa cecillii",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60609387; library_ID: ZJXC135; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC135_1.fq.gz, ZJXC135_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60609387",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC135_1.fq.gz",
+            "ZJXC135_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000135",
@@ -2033,8 +2729,37 @@
       },
       "notes": null,
       "created_at": null,
-      "updated_at": null,
-      "legacy": true
+      "updated_at": "2026-12-15T15:35:09+08:00",
+      "legacy": true,
+      "biosample": "SAMN60633300",
+      "bioproject": "PRJNA1474760",
+      "molecular_resources": [
+        {
+          "id": "ZMOL-0025",
+          "type": "sra",
+          "database": "SRA",
+          "accession": "SRR39039649",
+          "title": "genomic skimming of Macrophaedusa veruta",
+          "features": [],
+          "tags": [],
+          "notes": "BioProject: PRJNA1474760; BioSample: SAMN60633300; library_ID: ZJXC137; strategy: WGS / paired; platform: DNBSEQ DNBSEQ-T1+; files: ZJXC137_1.fq.gz, ZJXC137_2.fq.gz",
+          "bioproject": "PRJNA1474760",
+          "biosample": "SAMN60633300",
+          "study": "SRP707419",
+          "library_strategy": "WGS",
+          "library_source": "GENOMIC",
+          "library_selection": "RANDOM",
+          "library_layout": "paired",
+          "platform": "DNBSEQ",
+          "instrument_model": "DNBSEQ-T1+",
+          "files": [
+            "ZJXC137_1.fq.gz",
+            "ZJXC137_2.fq.gz"
+          ],
+          "created_at": "2026-12-15T15:35:09+08:00",
+          "updated_at": "2026-12-15T15:35:09+08:00"
+        }
+      ]
     },
     {
       "id": "ZJXC-20261215-000137",
