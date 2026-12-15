@@ -48,6 +48,7 @@
       { key: 'status', labelZh: '状态', labelEn: 'Status', type: 'text' },
       { key: 'aphia_id', labelZh: 'MolluscaBase AphiaID', labelEn: 'MolluscaBase AphiaID', type: 'text' },
       { key: 'valid_aphia_id', labelZh: '有效 AphiaID', labelEn: 'Valid AphiaID', type: 'text' },
+      { key: 'valid_tax_id', labelZh: '有效名称 TAXid', labelEn: 'Valid TAXid', type: 'text' },
       { key: 'molluscabase_url', labelZh: 'MolluscaBase URL', labelEn: 'MolluscaBase URL', type: 'url', full: true },
       { key: 'lit_id', labelZh: '母级文献 LITid', labelEn: 'Mother literature LITid', type: 'text' },
       { key: 'parent_tax_id', labelZh: '父级 TAXid', labelEn: 'Parent TAXid', type: 'text' },

@@ -23,7 +23,8 @@
       "337578": "original description",
       "278821": "basis of record"
     },
-    "parent_aphia_id": 153966
+    "parent_aphia_id": 153966,
+    "valid_tax_id": "TAX-644b0b16-3aff-5d6f-8820-e1041de60185"
   },
   {
     "id": "TAX-fbcbfc5f-8a4d-5ac3-bc03-af53e09f7443",
@@ -53,7 +54,8 @@
       "6852": "basis of record",
       "196048": "original description"
     },
-    "parent_aphia_id": 833935
+    "parent_aphia_id": 833935,
+    "valid_tax_id": "TAX-fbcbfc5f-8a4d-5ac3-bc03-af53e09f7443"
   },
   {
     "id": "TAX-dcb695fe-d9a0-5fc4-a76e-63f11cdffaf0",
@@ -83,7 +85,8 @@
       "287860": "basis of record",
       "297593": "basis of record"
     },
-    "parent_aphia_id": 571595
+    "parent_aphia_id": 571595,
+    "valid_tax_id": "TAX-dcb695fe-d9a0-5fc4-a76e-63f11cdffaf0"
   },
   {
     "id": "TAX-6181ce68-a3db-5070-ac34-32954423ec77",
@@ -109,7 +112,8 @@
       "294396": "original description",
       "287860": "basis of record"
     },
-    "parent_aphia_id": 762708
+    "parent_aphia_id": 762708,
+    "valid_tax_id": "TAX-6181ce68-a3db-5070-ac34-32954423ec77"
   },
   {
     "id": "TAX-6331c483-6f6c-5a01-85fd-5d6ba95aee40",
@@ -135,7 +139,8 @@
       "297593": "additional source",
       "295165": "original description"
     },
-    "parent_aphia_id": 390817
+    "parent_aphia_id": 390817,
+    "valid_tax_id": "TAX-6331c483-6f6c-5a01-85fd-5d6ba95aee40"
   },
   {
     "id": "TAX-1f5970eb-be80-5e3f-825b-e0e09a1b7595",
@@ -163,7 +168,8 @@
       "278821": "basis of record",
       "287860": "source of synonymy"
     },
-    "parent_aphia_id": 762708
+    "parent_aphia_id": 762708,
+    "valid_tax_id": "TAX-1f5970eb-be80-5e3f-825b-e0e09a1b7595"
   },
   {
     "id": "TAX-7c91632b-71eb-56f0-ae30-c3f3193e7501",
@@ -195,7 +201,8 @@
       "390124": "original description",
       "287860": "basis of record"
     },
-    "parent_aphia_id": 390817
+    "parent_aphia_id": 390817,
+    "valid_tax_id": "TAX-7c91632b-71eb-56f0-ae30-c3f3193e7501"
   },
   {
     "id": "TAX-f44f442f-fb1e-547e-9241-0cdc74000654",
@@ -221,7 +228,8 @@
       "292233": "original description",
       "278821": "basis of record"
     },
-    "parent_aphia_id": 833936
+    "parent_aphia_id": 833936,
+    "valid_tax_id": "TAX-f44f442f-fb1e-547e-9241-0cdc74000654"
   },
   {
     "id": "TAX-2971eada-fe10-5a86-82e2-fc9bb7548f45",
@@ -249,7 +257,8 @@
       "278821": "basis of record",
       "475930": "status source"
     },
-    "parent_aphia_id": 833936
+    "parent_aphia_id": 833936,
+    "valid_tax_id": "TAX-2971eada-fe10-5a86-82e2-fc9bb7548f45"
   },
   {
     "id": "TAX-c1122e3d-28bd-55e9-a316-ccf6c5ef4647",
@@ -273,7 +282,8 @@
     "source_uses": {
       "287860": "basis of record"
     },
-    "parent_aphia_id": 994780
+    "parent_aphia_id": 994780,
+    "valid_tax_id": "TAX-c1122e3d-28bd-55e9-a316-ccf6c5ef4647"
   },
   {
     "id": "TAX-2abf994c-5888-5abb-b367-ec8b50bafdf7",
@@ -301,7 +311,8 @@
       "294396": "original description",
       "287860": "basis of record"
     },
-    "parent_aphia_id": 994780
+    "parent_aphia_id": 994780,
+    "valid_tax_id": "TAX-2abf994c-5888-5abb-b367-ec8b50bafdf7"
   },
   {
     "id": "TAX-0ef04f90-0489-5cd1-b545-3e97daff0fbd",
@@ -331,7 +342,8 @@
       "390124": "original description",
       "297593": "basis of record"
     },
-    "parent_aphia_id": 994922
+    "parent_aphia_id": 994922,
+    "valid_tax_id": "TAX-0ef04f90-0489-5cd1-b545-3e97daff0fbd"
   },
   {
     "id": "TAX-e6aa368a-6e1d-5d2a-a1f9-19c50cf46f65",
@@ -355,7 +367,8 @@
     "source_uses": {
       "298527": "original description"
     },
-    "parent_aphia_id": 994907
+    "parent_aphia_id": 994907,
+    "valid_tax_id": "TAX-e6aa368a-6e1d-5d2a-a1f9-19c50cf46f65"
   },
   {
     "id": "TAX-3311bacf-32b9-56ab-802b-693d462f1355",
@@ -379,7 +392,8 @@
     "source_uses": {
       "278821": "basis of record"
     },
-    "parent_aphia_id": 994890
+    "parent_aphia_id": 994890,
+    "valid_tax_id": "TAX-3311bacf-32b9-56ab-802b-693d462f1355"
   },
   {
     "id": "TAX-95c2e137-bee9-5731-b63c-33a707183442",
@@ -405,7 +419,8 @@
       "414577": "additional source",
       "260823": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-95c2e137-bee9-5731-b63c-33a707183442"
   },
   {
     "id": "TAX-8be02133-ab98-5b0f-bd3f-d607e6c27c56",
@@ -429,7 +444,8 @@
     "source_uses": {
       "295768": "original description"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-8be02133-ab98-5b0f-bd3f-d607e6c27c56"
   },
   {
     "id": "TAX-3e1d4df9-b215-5f8b-a589-75fdb8d9b782",
@@ -455,7 +471,8 @@
       "222639": "original description",
       "295768": "original description"
     },
-    "parent_aphia_id": 994781
+    "parent_aphia_id": 994781,
+    "valid_tax_id": "TAX-3e1d4df9-b215-5f8b-a589-75fdb8d9b782"
   },
   {
     "id": "TAX-0557e1ab-88d5-5b8b-b67d-ded3c04f0877",
@@ -481,7 +498,8 @@
       "501701": "additional source",
       "334230": "original description"
     },
-    "parent_aphia_id": 994781
+    "parent_aphia_id": 994781,
+    "valid_tax_id": "TAX-0557e1ab-88d5-5b8b-b67d-ded3c04f0877"
   },
   {
     "id": "TAX-b29d6363-a2b8-5c4d-aec6-a118b0e5f8ec",
@@ -515,7 +533,8 @@
       "343645": "basis of record",
       "222639": "original description"
     },
-    "parent_aphia_id": 994788
+    "parent_aphia_id": 994788,
+    "valid_tax_id": "TAX-b29d6363-a2b8-5c4d-aec6-a118b0e5f8ec"
   },
   {
     "id": "TAX-fbd81da2-0b34-5cae-b758-ee1690849c95",
@@ -541,7 +560,8 @@
       "291729": "original description",
       "278821": "basis of record"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-fbd81da2-0b34-5cae-b758-ee1690849c95"
   },
   {
     "id": "TAX-fb5bdfb2-500d-53c4-b1e7-b245e70de2d8",
@@ -565,7 +585,8 @@
     "source_uses": {
       "414577": "basis of record"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-fb5bdfb2-500d-53c4-b1e7-b245e70de2d8"
   },
   {
     "id": "TAX-6d9b20cb-d4b7-57f4-8bd7-62084977d59e",
@@ -591,7 +612,8 @@
       "285624": "original description",
       "278821": "basis of record"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-6d9b20cb-d4b7-57f4-8bd7-62084977d59e"
   },
   {
     "id": "TAX-7229dda4-6575-50c8-978e-27462904d646",
@@ -621,7 +643,8 @@
       "259926": "basis of record",
       "296386": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-7229dda4-6575-50c8-978e-27462904d646"
   },
   {
     "id": "TAX-3f70df2c-96a9-56b9-8be3-21153687acea",
@@ -647,7 +670,8 @@
       "134961": "original description",
       "6581": "basis of record"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-3f70df2c-96a9-56b9-8be3-21153687acea"
   },
   {
     "id": "TAX-3912a6ae-cd78-58fd-a825-664ff5e1f046",
@@ -675,7 +699,8 @@
       "297593": "basis of record",
       "222639": "original description"
     },
-    "parent_aphia_id": 994921
+    "parent_aphia_id": 994921,
+    "valid_tax_id": "TAX-3912a6ae-cd78-58fd-a825-664ff5e1f046"
   },
   {
     "id": "TAX-338dff5d-3c6f-55a6-a5a1-43bc3e19fedd",
@@ -705,7 +730,8 @@
       "222639": "original description",
       "365286": "basis of record"
     },
-    "parent_aphia_id": 994788
+    "parent_aphia_id": 994788,
+    "valid_tax_id": "TAX-338dff5d-3c6f-55a6-a5a1-43bc3e19fedd"
   },
   {
     "id": "TAX-09f5b234-0ce9-5be6-9a26-b4db38cd43b5",
@@ -729,7 +755,8 @@
     "source_uses": {
       "365416": "original description"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-09f5b234-0ce9-5be6-9a26-b4db38cd43b5"
   },
   {
     "id": "TAX-5cd78f70-745c-5a08-a0b4-983bd6daee63",
@@ -755,7 +782,8 @@
       "364876": "additional source",
       "337578": "original description"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-5cd78f70-745c-5a08-a0b4-983bd6daee63"
   },
   {
     "id": "TAX-cd0d37dd-57d3-5bfb-a60d-919301d426ff",
@@ -781,7 +809,8 @@
       "414577": "basis of record",
       "296388": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-cd0d37dd-57d3-5bfb-a60d-919301d426ff"
   },
   {
     "id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004",
@@ -807,7 +836,8 @@
       "414577": "additional source",
       "285624": "original description"
     },
-    "parent_aphia_id": 833936
+    "parent_aphia_id": 833936,
+    "valid_tax_id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004"
   },
   {
     "id": "TAX-29eb0955-7940-512f-8570-046f7627b419",
@@ -831,7 +861,8 @@
     "source_uses": {
       "278821": "basis of record"
     },
-    "parent_aphia_id": 994781
+    "parent_aphia_id": 994781,
+    "valid_tax_id": "TAX-29eb0955-7940-512f-8570-046f7627b419"
   },
   {
     "id": "TAX-867323b2-3193-5f57-abd9-4da8409a3424",
@@ -857,7 +888,8 @@
       "414577": "basis of record",
       "260053": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-867323b2-3193-5f57-abd9-4da8409a3424"
   },
   {
     "id": "TAX-df6721ca-dba6-5699-bf61-9ffd2b1bf9f9",
@@ -883,7 +915,8 @@
       "297595": "basis of record",
       "402117": "basis of record"
     },
-    "parent_aphia_id": 994907
+    "parent_aphia_id": 994907,
+    "valid_tax_id": "TAX-df6721ca-dba6-5699-bf61-9ffd2b1bf9f9"
   },
   {
     "id": "TAX-3cfe5e9f-e724-5727-922d-6987f5d7943a",
@@ -909,7 +942,8 @@
       "515731": "additional source",
       "285624": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-3cfe5e9f-e724-5727-922d-6987f5d7943a"
   },
   {
     "id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
@@ -939,7 +973,8 @@
       "292424": "original description",
       "296342": "basis of record"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3"
   },
   {
     "id": "TAX-f81f25ec-802c-57be-ba3c-6494a7ae8a75",
@@ -965,7 +1000,8 @@
       "414577": "basis of record",
       "296388": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-f81f25ec-802c-57be-ba3c-6494a7ae8a75"
   },
   {
     "id": "TAX-4eadab30-3e2e-59e8-abed-515c5e468d19",
@@ -995,7 +1031,8 @@
       "289866": "status source",
       "297600": "source of synonymy"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-4eadab30-3e2e-59e8-abed-515c5e468d19"
   },
   {
     "id": "TAX-296d0c45-770e-4bb2-8304-5d6e717d36c3",
@@ -1027,7 +1064,8 @@
       "259926": "additional source",
       "296449": "original description"
     },
-    "parent_aphia_id": 994892
+    "parent_aphia_id": 994892,
+    "valid_tax_id": "TAX-296d0c45-770e-4bb2-8304-5d6e717d36c3"
   },
   {
     "id": "TAX-60f5fbd7-56b3-47ee-ae9b-af1e3e8f622b",
@@ -1064,7 +1102,8 @@
       "260053": "original description",
       "296386": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-dccb7aa8-3474-5915-8c06-c1d662864166"
   },
   {
     "id": "TAX-9f468541-327f-5d99-aae7-da0d4260a1e4",
@@ -1088,7 +1127,8 @@
     "source_uses": {
       "296386": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-9f468541-327f-5d99-aae7-da0d4260a1e4"
   },
   {
     "id": "TAX-32b9f2fe-5fc4-575b-bbe7-25478b17b6a3",
@@ -1112,7 +1152,8 @@
     "source_uses": {
       "297593": "basis of record"
     },
-    "parent_aphia_id": 994924
+    "parent_aphia_id": 994924,
+    "valid_tax_id": "TAX-32b9f2fe-5fc4-575b-bbe7-25478b17b6a3"
   },
   {
     "id": "TAX-e712e305-c706-5e3b-9837-96203f037666",
@@ -1138,7 +1179,8 @@
       "278821": "basis of record",
       "406770": "basis of record"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-e712e305-c706-5e3b-9837-96203f037666"
   },
   {
     "id": "TAX-05cdba00-9142-50b2-a70f-03e5109fc167",
@@ -1166,7 +1208,8 @@
       "448022": "additional source",
       "279320": "original description"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-05cdba00-9142-50b2-a70f-03e5109fc167"
   },
   {
     "id": "TAX-885e5e70-7f64-56d0-b86c-54b6f66896ce",
@@ -1192,7 +1235,8 @@
       "414577": "additional source",
       "296076": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-885e5e70-7f64-56d0-b86c-54b6f66896ce"
   },
   {
     "id": "TAX-131eebea-19dc-40e2-a011-1b7e675d708d",
@@ -1218,7 +1262,8 @@
       "296386": "original description",
       "278821": "basis of record"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-131eebea-19dc-40e2-a011-1b7e675d708d"
   },
   {
     "id": "TAX-163cb9f6-28bf-5ec9-8e3b-0bcf308e673e",
@@ -1246,7 +1291,8 @@
       "259926": "basis of record",
       "296386": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-163cb9f6-28bf-5ec9-8e3b-0bcf308e673e"
   },
   {
     "id": "TAX-dfc82094-795d-506c-af10-643261d57a47",
@@ -1272,7 +1318,8 @@
       "337578": "original description",
       "278821": "basis of record"
     },
-    "parent_aphia_id": 994781
+    "parent_aphia_id": 994781,
+    "valid_tax_id": "TAX-dfc82094-795d-506c-af10-643261d57a47"
   },
   {
     "id": "TAX-5e882227-e6fb-574d-af6a-8e75a572f9c5",
@@ -1296,7 +1343,8 @@
     "source_uses": {
       "296386": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-5e882227-e6fb-574d-af6a-8e75a572f9c5"
   },
   {
     "id": "TAX-234a594b-b8b3-54c9-9f60-f9ec6b76d2e4",
@@ -1322,7 +1370,8 @@
       "515731": "additional source",
       "296389": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-234a594b-b8b3-54c9-9f60-f9ec6b76d2e4"
   },
   {
     "id": "TAX-ff44822e-9174-56a0-a657-6afc72d10758",
@@ -1348,7 +1397,8 @@
       "222639": "original description",
       "297593": "basis of record"
     },
-    "parent_aphia_id": 994924
+    "parent_aphia_id": 994924,
+    "valid_tax_id": "TAX-ff44822e-9174-56a0-a657-6afc72d10758"
   },
   {
     "id": "TAX-9246c578-e7a2-59f2-a2bb-12bf7981a843",
@@ -1380,7 +1430,8 @@
       "337578": "subsequent type designation",
       "295639": "original description"
     },
-    "parent_aphia_id": 994788
+    "parent_aphia_id": 994788,
+    "valid_tax_id": "TAX-9246c578-e7a2-59f2-a2bb-12bf7981a843"
   },
   {
     "id": "TAX-1637c0b8-6f3e-5695-9c2a-eff03cdf06d3",
@@ -1406,7 +1457,8 @@
       "353501": "original description",
       "278821": "basis of record"
     },
-    "parent_aphia_id": 994781
+    "parent_aphia_id": 994781,
+    "valid_tax_id": "TAX-1637c0b8-6f3e-5695-9c2a-eff03cdf06d3"
   },
   {
     "id": "TAX-cdf25b87-dbfc-5ffa-8fd4-294cba3ba3c9",
@@ -1436,7 +1488,8 @@
       "260053": "original description",
       "298535": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-cdf25b87-dbfc-5ffa-8fd4-294cba3ba3c9"
   },
   {
     "id": "TAX-c131f003-b9c0-54e8-a029-c7b33ba32436",
@@ -1464,7 +1517,8 @@
       "364649": "basis of record",
       "296388": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-c131f003-b9c0-54e8-a029-c7b33ba32436"
   },
   {
     "id": "TAX-47eae18d-2423-5e8e-a22e-dceb9ae949ec",
@@ -1488,7 +1542,8 @@
     "source_uses": {
       "297593": "basis of record"
     },
-    "parent_aphia_id": 994924
+    "parent_aphia_id": 994924,
+    "valid_tax_id": "TAX-47eae18d-2423-5e8e-a22e-dceb9ae949ec"
   },
   {
     "id": "TAX-44633979-65a6-551e-86fa-e6a75347e1ee",
@@ -1522,7 +1577,8 @@
       "298527": "basis of record",
       "298535": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-44633979-65a6-551e-86fa-e6a75347e1ee"
   },
   {
     "id": "TAX-cc9791c1-ddfb-53d8-879c-20a1f93908f5",
@@ -1552,7 +1608,8 @@
       "294396": "basis of record",
       "337578": "original description"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-cc9791c1-ddfb-53d8-879c-20a1f93908f5"
   },
   {
     "id": "TAX-22c8c685-73dc-57ea-9910-f5b1c8d2ebd7",
@@ -1580,7 +1637,8 @@
       "436225": "original description",
       "297600": "original description"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-22c8c685-73dc-57ea-9910-f5b1c8d2ebd7"
   },
   {
     "id": "TAX-f7ccf1c0-3084-5353-81ed-58539aefba63",
@@ -1604,7 +1662,8 @@
     "source_uses": {
       "402117": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-f7ccf1c0-3084-5353-81ed-58539aefba63"
   },
   {
     "id": "TAX-76033e33-e8c4-5a7d-bbce-433835894f85",
@@ -1634,7 +1693,8 @@
       "278821": "basis of record",
       "294634": "original description"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-76033e33-e8c4-5a7d-bbce-433835894f85"
   },
   {
     "id": "TAX-2c660a86-7f3e-570f-8ee5-9d90032709e7",
@@ -1666,7 +1726,8 @@
       "289866": "identification resource",
       "278821": "basis of record"
     },
-    "parent_aphia_id": 994924
+    "parent_aphia_id": 994924,
+    "valid_tax_id": "TAX-2c660a86-7f3e-570f-8ee5-9d90032709e7"
   },
   {
     "id": "TAX-4d4ff6eb-1e12-5a70-89b4-4284e515d927",
@@ -1690,7 +1751,8 @@
     "source_uses": {
       "412465": "original description"
     },
-    "parent_aphia_id": 994788
+    "parent_aphia_id": 994788,
+    "valid_tax_id": "TAX-4d4ff6eb-1e12-5a70-89b4-4284e515d927"
   },
   {
     "id": "TAX-926a8e96-a735-5340-9d6f-3ad2deb98706",
@@ -1714,7 +1776,8 @@
     "source_uses": {
       "297593": "basis of record"
     },
-    "parent_aphia_id": 994924
+    "parent_aphia_id": 994924,
+    "valid_tax_id": "TAX-926a8e96-a735-5340-9d6f-3ad2deb98706"
   },
   {
     "id": "TAX-6899212a-faaa-5c3f-917c-7cb7ec20a3a9",
@@ -1738,7 +1801,8 @@
     "source_uses": {
       "365063": "original description"
     },
-    "parent_aphia_id": 994924
+    "parent_aphia_id": 994924,
+    "valid_tax_id": "TAX-6899212a-faaa-5c3f-917c-7cb7ec20a3a9"
   },
   {
     "id": "TAX-227a619e-fc96-5b25-b0e8-fe6dede16717",
@@ -1766,7 +1830,8 @@
       "289400": "original description",
       "279968": "basis of record"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-227a619e-fc96-5b25-b0e8-fe6dede16717"
   },
   {
     "id": "TAX-f0a8b5ab-6d32-50ac-8ba3-266e2a804ac6",
@@ -1792,7 +1857,8 @@
       "365286": "additional source",
       "297600": "status source"
     },
-    "parent_aphia_id": 994781
+    "parent_aphia_id": 994781,
+    "valid_tax_id": "TAX-f0a8b5ab-6d32-50ac-8ba3-266e2a804ac6"
   },
   {
     "id": "TAX-214c7649-7817-562b-9511-c443e6284d6a",
@@ -1818,7 +1884,8 @@
       "414577": "basis of record",
       "295408": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-214c7649-7817-562b-9511-c443e6284d6a"
   },
   {
     "id": "TAX-eddf48da-753f-51c1-8b62-a00606640786",
@@ -1846,7 +1913,8 @@
       "365104": "original description",
       "297593": "basis of record"
     },
-    "parent_aphia_id": 994924
+    "parent_aphia_id": 994924,
+    "valid_tax_id": "TAX-eddf48da-753f-51c1-8b62-a00606640786"
   },
   {
     "id": "TAX-438afaff-d643-5a27-8b87-3aae0747d07c",
@@ -1876,7 +1944,8 @@
       "278821": "basis of record",
       "278151": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-438afaff-d643-5a27-8b87-3aae0747d07c"
   },
   {
     "id": "TAX-8a6afd8f-f4a8-51be-8af4-c910c6753181",
@@ -1902,7 +1971,8 @@
       "412465": "additional source",
       "278821": "basis of record"
     },
-    "parent_aphia_id": 994788
+    "parent_aphia_id": 994788,
+    "valid_tax_id": "TAX-8a6afd8f-f4a8-51be-8af4-c910c6753181"
   },
   {
     "id": "TAX-da86c7db-1a38-5868-941e-4a29d315ab1c",
@@ -1928,7 +1998,8 @@
       "279320": "original description",
       "336568": "basis of record"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-da86c7db-1a38-5868-941e-4a29d315ab1c"
   },
   {
     "id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
@@ -1960,7 +2031,8 @@
       "295408": "subsequent type designation",
       "259926": "basis of record"
     },
-    "parent_aphia_id": 994907
+    "parent_aphia_id": 994907,
+    "valid_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9"
   },
   {
     "id": "TAX-f5afb3d7-2499-5414-bc0b-acd731a93d35",
@@ -1986,7 +2058,8 @@
       "279968": "basis of record",
       "296388": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-f5afb3d7-2499-5414-bc0b-acd731a93d35"
   },
   {
     "id": "TAX-cd12989a-9928-5ea1-b67d-737193084934",
@@ -2012,7 +2085,8 @@
       "414577": "basis of record",
       "296388": "original description"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-cd12989a-9928-5ea1-b67d-737193084934"
   },
   {
     "id": "TAX-c0151219-4e48-5c90-a452-b5ccc5411543",
@@ -2036,7 +2110,8 @@
     "source_uses": {
       "336663": "original description"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-c0151219-4e48-5c90-a452-b5ccc5411543"
   },
   {
     "id": "TAX-b2c571f9-2329-5a35-af6c-da6f1653d7e0",
@@ -2064,7 +2139,8 @@
       "297595": "basis of record",
       "295408": "original description"
     },
-    "parent_aphia_id": 994892
+    "parent_aphia_id": 994892,
+    "valid_tax_id": "TAX-b2c571f9-2329-5a35-af6c-da6f1653d7e0"
   },
   {
     "id": "TAX-6896074a-728b-569b-9108-9013df6ba74a",
@@ -2090,7 +2166,8 @@
       "278821": "basis of record",
       "410596": "status source"
     },
-    "parent_aphia_id": 994782
+    "parent_aphia_id": 994782,
+    "valid_tax_id": "TAX-6896074a-728b-569b-9108-9013df6ba74a"
   },
   {
     "id": "TAX-2f199815-ee57-5575-8a11-62a44c3abf2c",
@@ -2118,7 +2195,8 @@
       "279968": "basis of record",
       "297595": "additional source"
     },
-    "parent_aphia_id": 994908
+    "parent_aphia_id": 994908,
+    "valid_tax_id": "TAX-2f199815-ee57-5575-8a11-62a44c3abf2c"
   },
   {
     "id": "TAX-acf63b15-4816-52cf-94f1-82588db790de",
@@ -2154,7 +2232,8 @@
       "original_literature_text": "Grego, J. & Szekeres, M. (2011). New taxa of Asiatic Clausiliidae (Mollusca: Gastropoda). Visaya. 3(2), 4-22.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-acf63b15-4816-52cf-94f1-82588db790de"
   },
   {
     "id": "TAX-b1eec0a7-221f-5451-af56-d4239ce511c0",
@@ -2205,7 +2284,8 @@
         "status": "alternative representation",
         "valid_name": "Acusta assimilis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-b1eec0a7-221f-5451-af56-d4239ce511c0"
   },
   {
     "id": "TAX-37b3786f-d068-5cf8-9c94-d121c311bd36",
@@ -2306,7 +2386,8 @@
         "status": "superseded combination",
         "valid_name": "Acusta ravida"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-37b3786f-d068-5cf8-9c94-d121c311bd36"
   },
   {
     "id": "TAX-f66c097b-6e50-52f7-92c5-5181d38ef276",
@@ -2364,7 +2445,8 @@
         "status": "superseded combination",
         "valid_name": "Acusta rhodostoma"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-f66c097b-6e50-52f7-92c5-5181d38ef276"
   },
   {
     "id": "TAX-24dfaaa9-b7e8-5faa-9044-22a5bf2e98b4",
@@ -2425,7 +2507,8 @@
         "status": "superseded combination",
         "valid_name": "Aegista applanata"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-24dfaaa9-b7e8-5faa-9044-22a5bf2e98b4"
   },
   {
     "id": "TAX-c49ed8c1-62ab-5cbb-8666-1826f2bdd73c",
@@ -2495,7 +2578,8 @@
         "status": "superseded combination",
         "valid_name": "Aegista brevibarbis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-c49ed8c1-62ab-5cbb-8666-1826f2bdd73c"
   },
   {
     "id": "TAX-079820d1-ffee-5bcc-b1a2-86544f580706",
@@ -2565,7 +2649,8 @@
         "status": "superseded combination",
         "valid_name": "Aegista fulvicans"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-079820d1-ffee-5bcc-b1a2-86544f580706"
   },
   {
     "id": "TAX-b18b6588-4e98-5ff8-a4d1-279957f5334e",
@@ -2633,7 +2718,8 @@
         "status": "superseded combination",
         "valid_name": "Aegista gerlachi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-b18b6588-4e98-5ff8-a4d1-279957f5334e"
   },
   {
     "id": "TAX-2b4df4b9-2b0c-568a-91d9-6865e676a6f8",
@@ -2680,7 +2766,8 @@
         "status": "unaccepted",
         "valid_name": "Aegista hupeana"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-2b4df4b9-2b0c-568a-91d9-6865e676a6f8"
   },
   {
     "id": "TAX-0d46dc9a-7dd6-534b-a068-cf6d11fbd5c7",
@@ -2755,7 +2842,8 @@
         "status": "superseded combination",
         "valid_name": "Aegista hupensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-0d46dc9a-7dd6-534b-a068-cf6d11fbd5c7"
   },
   {
     "id": "TAX-e3d6d4a0-40b9-502c-9de1-961f9001cef0",
@@ -2802,7 +2890,8 @@
         "status": "unaccepted",
         "valid_name": "Aegista laurentii"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-e3d6d4a0-40b9-502c-9de1-961f9001cef0"
   },
   {
     "id": "TAX-b18a240e-e590-586d-ba99-ce766d075b6b",
@@ -2861,7 +2950,8 @@
         "status": "superseded combination",
         "valid_name": "Aegista lithina"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-b18a240e-e590-586d-ba99-ce766d075b6b"
   },
   {
     "id": "TAX-99944e6f-f5c7-5f94-a0cf-7556673f73f2",
@@ -2920,7 +3010,8 @@
         "status": "superseded combination",
         "valid_name": "Aegista lofouana"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-99944e6f-f5c7-5f94-a0cf-7556673f73f2"
   },
   {
     "id": "TAX-6ef5424c-5f92-53f0-bbd1-7d848e7bf0e9",
@@ -2970,9 +3061,11 @@
         "name": "Plectotropis minima",
         "authority": "Pilsbry, 1934",
         "status": "superseded combination",
-        "valid_name": "Aegista minima"
+        "valid_name": "Aegista minima",
+        "tax_id": "TAX-c63710f5-5316-52a5-9ef5-209cf8bb18c8"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-6ef5424c-5f92-53f0-bbd1-7d848e7bf0e9"
   },
   {
     "id": "TAX-783f2006-f024-5309-8f89-864f070c28cd",
@@ -3024,9 +3117,11 @@
         "name": "Plectotropis pseudopatula",
         "authority": "von Möllendorff, 1899",
         "status": "superseded combination",
-        "valid_name": "Aegista pseudopatula"
+        "valid_name": "Aegista pseudopatula",
+        "tax_id": "TAX-a391dff8-a329-5dcc-8917-7f546aa8eeb0"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-783f2006-f024-5309-8f89-864f070c28cd"
   },
   {
     "id": "TAX-39d79c6b-c5d1-5667-887b-f6d08f5b2d89",
@@ -3087,7 +3182,8 @@
         "status": "superseded combination",
         "valid_name": "Aegista sterilis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-39d79c6b-c5d1-5667-887b-f6d08f5b2d89"
   },
   {
     "id": "TAX-9fb6a49b-3395-561e-b5b1-e94ce460c8a0",
@@ -3123,7 +3219,8 @@
       "original_literature_text": "Wu M. 2023. A new Aegistohadra (Gastropoda: Camaenidae) from southwest China.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-9fb6a49b-3395-561e-b5b1-e94ce460c8a0"
   },
   {
     "id": "TAX-c223899d-5706-5e33-a567-6ed7d6133058",
@@ -3170,7 +3267,8 @@
         "status": "superseded combination",
         "valid_name": "Aegistohadra yunlongensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-c223899d-5706-5e33-a567-6ed7d6133058"
   },
   {
     "id": "TAX-5320e0f8-eb65-5b91-a1bf-c9261a92861f",
@@ -3217,7 +3315,8 @@
         "status": "unaccepted",
         "valid_name": "Amphidromus qiongensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5320e0f8-eb65-5b91-a1bf-c9261a92861f"
   },
   {
     "id": "TAX-1974d353-292d-56a3-9f29-b7dcee45d44a",
@@ -3264,7 +3363,8 @@
         "status": "superseded combination",
         "valid_name": "Armandiella sarelii"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-1974d353-292d-56a3-9f29-b7dcee45d44a"
   },
   {
     "id": "TAX-a45c163b-808b-5bc2-b653-f4cd5d6216f5",
@@ -3309,9 +3409,11 @@
         "name": "Oospira (Atractophaedusa) ookuboi",
         "authority": "H. Nordsieck, 2005",
         "status": "unaccepted",
-        "valid_name": "Atractophaedusa ookuboi"
+        "valid_name": "Atractophaedusa ookuboi",
+        "tax_id": "TAX-3f706e4b-f037-52de-9813-adc8098bfcaf"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-a45c163b-808b-5bc2-b653-f4cd5d6216f5"
   },
   {
     "id": "TAX-b998ee68-265c-507e-ab69-e6eeb9b819a4",
@@ -3358,9 +3460,11 @@
         "name": "Oospira (Atractophaedusa) takagii",
         "authority": "H. Nordsieck, 2005",
         "status": "unaccepted",
-        "valid_name": "Atractophaedusa takagii"
+        "valid_name": "Atractophaedusa takagii",
+        "tax_id": "TAX-41e58888-9fa5-54a1-b9f8-fb3c9023349c"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-b998ee68-265c-507e-ab69-e6eeb9b819a4"
   },
   {
     "id": "TAX-790eb4ec-0809-5e3f-a9ea-08c3b610d902",
@@ -3396,7 +3500,8 @@
       "original_literature_text": "Grego, J. & Szekeres, M. (2011). New taxa of Asiatic Clausiliidae (Mollusca: Gastropoda). Visaya. 3(2), 4-22.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-790eb4ec-0809-5e3f-a9ea-08c3b610d902"
   },
   {
     "id": "TAX-ff276888-38db-5866-bcc6-8eae12313ffd",
@@ -3422,7 +3527,8 @@
       "296386": "original description",
       "260823": "basis of record"
     },
-    "parent_aphia_id": 933251
+    "parent_aphia_id": 933251,
+    "valid_tax_id": "TAX-597ef5dc-3ecc-58ac-815e-de64446b029f"
   },
   {
     "id": "TAX-9f57b2db-38b8-5549-8416-18634edfc853",
@@ -3446,7 +3552,8 @@
     "source_uses": {
       "259926": "original description"
     },
-    "parent_aphia_id": 933251
+    "parent_aphia_id": 933251,
+    "valid_tax_id": "TAX-dc112f88-d801-5217-9017-31ac1e2a9eb5"
   },
   {
     "id": "TAX-597ef5dc-3ecc-58ac-815e-de64446b029f",
@@ -3493,9 +3600,11 @@
         "name": "Bathyptychia (Bathyptychia) martensi",
         "authority": "H. Nordsieck, 2001",
         "status": "alternative representation",
-        "valid_name": "Bathyptychia martensi"
+        "valid_name": "Bathyptychia martensi",
+        "tax_id": "TAX-ff276888-38db-5866-bcc6-8eae12313ffd"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-597ef5dc-3ecc-58ac-815e-de64446b029f"
   },
   {
     "id": "TAX-dc112f88-d801-5217-9017-31ac1e2a9eb5",
@@ -3538,9 +3647,11 @@
         "name": "Bathyptychia (Bathyptychia) septentrionalis",
         "authority": "H. Nordsieck, 2016",
         "status": "alternative representation",
-        "valid_name": "Bathyptychia septentrionalis"
+        "valid_name": "Bathyptychia septentrionalis",
+        "tax_id": "TAX-9f57b2db-38b8-5549-8416-18634edfc853"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-dc112f88-d801-5217-9017-31ac1e2a9eb5"
   },
   {
     "id": "TAX-0fb7070a-7f27-55e3-817e-22abb9de47bc",
@@ -3576,7 +3687,8 @@
       "original_literature_text": "Chen Z.-Y., Liu Z.-P., Tian Y.-H., Li C.-L. (2022). Bathyptychia shennong (Gastropoda: Stylommatophora: Clausiliidae), the first new species of terrestrial mollusk described from Shennongjia National Park, Hubei Province, China. The Nautilus. 136(1–2): 29–32.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-0fb7070a-7f27-55e3-817e-22abb9de47bc"
   },
   {
     "id": "TAX-62eeeeac-1226-5090-a9c4-13eb61c0ee21",
@@ -3628,7 +3740,8 @@
         "name": "Clausilia (Hemiphaedusa) strictilabris",
         "authority": "Schmacker & O. Boettger, 1890",
         "status": "unaccepted",
-        "valid_name": "Bathyptychia strictilabris"
+        "valid_name": "Bathyptychia strictilabris",
+        "tax_id": "TAX-07ff4003-2d20-5bf4-b3c4-702ed381b260"
       },
       {
         "aphia_id": 1375465,
@@ -3637,7 +3750,8 @@
         "status": "unaccepted",
         "valid_name": "Bathyptychia strictilabris"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-62eeeeac-1226-5090-a9c4-13eb61c0ee21"
   },
   {
     "id": "TAX-ba8378af-5c1a-5e6a-afd1-634730691d07",
@@ -3663,7 +3777,8 @@
       "336760": "additional source",
       "294396": "original description"
     },
-    "parent_aphia_id": 1317315
+    "parent_aphia_id": 1317315,
+    "valid_tax_id": "TAX-3c1f9f1a-ea2e-57a2-a792-7cab818c2dfa"
   },
   {
     "id": "TAX-26d6e87f-6a9e-5dfe-8c43-e740e26fd91f",
@@ -3712,7 +3827,8 @@
         "status": "unaccepted",
         "valid_name": "Bradybaena brevispira"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-26d6e87f-6a9e-5dfe-8c43-e740e26fd91f"
   },
   {
     "id": "TAX-8336b46c-f1bf-5f8f-8bfc-ed5a3d5ae6a8",
@@ -3759,9 +3875,11 @@
         "name": "Euhadra carphochroa",
         "authority": "von Möllendorff, 1899",
         "status": "unaccepted",
-        "valid_name": "Bradybaena carphochroa"
+        "valid_name": "Bradybaena carphochroa",
+        "tax_id": "TAX-2ddfec3d-1abb-5c48-af1f-f21b51a9d6a4"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-8336b46c-f1bf-5f8f-8bfc-ed5a3d5ae6a8"
   },
   {
     "id": "TAX-05b10faf-6175-5324-87ac-e66582a3e6e8",
@@ -3808,7 +3926,8 @@
         "status": "unaccepted",
         "valid_name": "Bradybaena fuchsi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-05b10faf-6175-5324-87ac-e66582a3e6e8"
   },
   {
     "id": "TAX-ce48386d-4564-560c-ae0c-5820c69073cf",
@@ -3857,7 +3976,8 @@
         "status": "superseded combination",
         "valid_name": "Bradybaena graeseri"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-ce48386d-4564-560c-ae0c-5820c69073cf"
   },
   {
     "id": "TAX-d1864053-7608-5d0d-b07b-1241dc50a730",
@@ -3906,7 +4026,8 @@
         "status": "unaccepted",
         "valid_name": "Bradybaena latilabris"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-d1864053-7608-5d0d-b07b-1241dc50a730"
   },
   {
     "id": "TAX-45ee1d12-ad26-5217-898b-badc5dd0d417",
@@ -3959,7 +4080,8 @@
         "status": "unaccepted",
         "valid_name": "Bradybaena radicicola"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-45ee1d12-ad26-5217-898b-badc5dd0d417"
   },
   {
     "id": "TAX-41999c92-21f5-53bd-af7b-73d6f14fce67",
@@ -3983,7 +4105,8 @@
     "source_uses": {
       "434607": "original description"
     },
-    "parent_aphia_id": 818138
+    "parent_aphia_id": 818138,
+    "valid_tax_id": "TAX-e877988c-df59-5c7f-97f9-dcbb8517c293"
   },
   {
     "id": "TAX-183dc369-d559-56fb-9ee4-72937a9c09be",
@@ -4007,7 +4130,8 @@
     "source_uses": {
       "291761": "original description"
     },
-    "parent_aphia_id": 1377677
+    "parent_aphia_id": 1377677,
+    "valid_tax_id": "TAX-aa7fc952-7d7c-5543-8e93-b10a829e9d66"
   },
   {
     "id": "TAX-79d1403c-4e8f-5dfb-820f-663d9661dd8d",
@@ -4031,7 +4155,8 @@
     "source_uses": {
       "418262": "original description"
     },
-    "parent_aphia_id": 1039027
+    "parent_aphia_id": 1039027,
+    "valid_tax_id": "TAX-601422f3-3e89-5385-9010-38230d4b668b"
   },
   {
     "id": "TAX-44c027a5-a85c-5124-946e-84575a78318c",
@@ -4057,7 +4182,8 @@
       "298794": "additional source",
       "442301": "original description"
     },
-    "parent_aphia_id": 1039027
+    "parent_aphia_id": 1039027,
+    "valid_tax_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033"
   },
   {
     "id": "TAX-85316506-a048-5cfe-aa92-7724a3510e28",
@@ -4083,7 +4209,8 @@
       "298794": "additional source",
       "442301": "original description"
     },
-    "parent_aphia_id": 1039027
+    "parent_aphia_id": 1039027,
+    "valid_tax_id": "TAX-bcd786bf-132c-5bff-9513-342759d6d865"
   },
   {
     "id": "TAX-39950c6c-bf61-5d1f-b242-eec7b3cfeb59",
@@ -4107,7 +4234,8 @@
     "source_uses": {
       "291761": "original description"
     },
-    "parent_aphia_id": 1375291
+    "parent_aphia_id": 1375291,
+    "valid_tax_id": "TAX-5be2c1c5-30be-56fc-86fe-e64d4901eedd"
   },
   {
     "id": "TAX-932ef9e2-a90d-5339-a70e-44e1c3dc2502",
@@ -4131,7 +4259,8 @@
     "source_uses": {
       "291761": "original description"
     },
-    "parent_aphia_id": 1377176
+    "parent_aphia_id": 1377176,
+    "valid_tax_id": "TAX-cb1f745d-d89d-5823-93fc-d5250fe907b5"
   },
   {
     "id": "TAX-385bf893-32fa-5d2a-98b4-86f2f1085c9b",
@@ -4155,7 +4284,8 @@
     "source_uses": {
       "291761": "original description"
     },
-    "parent_aphia_id": 1035878
+    "parent_aphia_id": 1035878,
+    "valid_tax_id": "TAX-96f01ec5-2429-5364-9cba-5b265e5558fb"
   },
   {
     "id": "TAX-929d4a32-db54-556c-b048-c505659ebce2",
@@ -4193,7 +4323,8 @@
       "original_literature_text": "Sturany, R. (1900). W.A. Obrutschew’s Mollusken-Ausbeute aus Hochasien. 1-48; pl. 1-4.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-929d4a32-db54-556c-b048-c505659ebce2"
   },
   {
     "id": "TAX-75ebcea2-edb3-53a6-afa0-33c087d6e758",
@@ -4219,7 +4350,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-0a6dfd53-93df-56fc-8716-3e5f14b2dffc"
   },
   {
     "id": "TAX-64a3d95e-3647-5337-a9c5-80fcff83ca34",
@@ -4245,7 +4377,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-190d8d73-eaf0-5869-8462-542ce385b25d"
   },
   {
     "id": "TAX-c27a0aff-9181-5ffd-85e0-20c335d777e5",
@@ -4269,7 +4402,8 @@
     "source_uses": {
       "418262": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-335a2b26-ce93-5f4d-baac-1bca5f6f4360"
   },
   {
     "id": "TAX-2bd79e85-efc7-5317-8ade-8cfa0eb5340b",
@@ -4295,7 +4429,8 @@
       "336542": "additional source",
       "298165": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-637a48ee-be91-5b6a-891d-fbd748ea3db0"
   },
   {
     "id": "TAX-03364aa4-0d51-523a-bd3a-69833bf36118",
@@ -4321,7 +4456,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-cca9ec5f-4601-5d3c-a774-774e2542bff3"
   },
   {
     "id": "TAX-3ae51594-e316-5aec-a1dc-a051c892e28e",
@@ -4345,7 +4481,8 @@
     "source_uses": {
       "291596": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-2215803c-5103-5ef7-9032-2de228634841"
   },
   {
     "id": "TAX-b0850906-0497-5e2c-85df-19135192815f",
@@ -4371,7 +4508,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-7eceda99-3c51-544c-a7dc-46a39c8ee3d7"
   },
   {
     "id": "TAX-32b07a89-5690-54ed-8d03-574457d74ccc",
@@ -4397,7 +4535,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-5ec40e5f-b817-5b1d-b524-fddeaa31123a"
   },
   {
     "id": "TAX-75b27225-a458-57cf-b6f9-e23cc1606802",
@@ -4423,7 +4562,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-e23740ef-069a-5976-86f6-3f3655f08735"
   },
   {
     "id": "TAX-8938c0da-9fe5-5768-bfdc-8e08059eb134",
@@ -4449,7 +4589,8 @@
       "442301": "original description",
       "355620": "basis of record"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-19eee315-85c1-517c-8037-e71aabdc27c5"
   },
   {
     "id": "TAX-b8b5cf95-0569-5437-9d0c-f44c741052be",
@@ -4475,7 +4616,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-f9bdb23d-28f4-5538-88b3-eb1f163f1150"
   },
   {
     "id": "TAX-8809f140-d5e7-519c-ba1b-cbcc76fb4aea",
@@ -4501,7 +4643,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-cc5a27b0-df64-53fa-8f60-615fd1c27a24"
   },
   {
     "id": "TAX-28715f69-bf1d-550f-9135-c4a88f558a25",
@@ -4525,7 +4668,8 @@
     "source_uses": {
       "291596": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-f09c3bd3-e83a-5818-8032-86756858c024"
   },
   {
     "id": "TAX-503526ab-3042-5f5d-b066-f50bb7982d3b",
@@ -4551,7 +4695,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 884405
+    "parent_aphia_id": 884405,
+    "valid_tax_id": "TAX-8fd6c5fe-6633-50a7-ac7b-411acd4e354f"
   },
   {
     "id": "TAX-e80b2fef-4df4-53df-8de6-37782c7af572",
@@ -4617,7 +4762,8 @@
         "status": "unaccepted",
         "valid_name": "Camaena cicatricosa"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-e80b2fef-4df4-53df-8de6-37782c7af572"
   },
   {
     "id": "TAX-284ae432-4a2f-52c7-b8ce-cdd880a4ec11",
@@ -4671,9 +4817,11 @@
         "name": "Camaena cicatricosa var. connectens",
         "authority": "Dautzenberg & H. Fischer, 1906",
         "status": "unaccepted",
-        "valid_name": "Camaena connectens"
+        "valid_name": "Camaena connectens",
+        "tax_id": "TAX-934689a6-b084-5967-aa02-768880c6dae3"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-284ae432-4a2f-52c7-b8ce-cdd880a4ec11"
   },
   {
     "id": "TAX-a822a721-20ea-55e0-8496-94a211d909b5",
@@ -4709,7 +4857,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-a822a721-20ea-55e0-8496-94a211d909b5"
   },
   {
     "id": "TAX-d12d0721-c2cc-5d54-b163-84c5b1e64f03",
@@ -4745,7 +4894,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-d12d0721-c2cc-5d54-b163-84c5b1e64f03"
   },
   {
     "id": "TAX-9f44f6c0-0fdf-556b-ac43-973cd5a2005f",
@@ -4781,7 +4931,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-9f44f6c0-0fdf-556b-ac43-973cd5a2005f"
   },
   {
     "id": "TAX-5f8d788e-2481-5de4-9dad-94406bc6481f",
@@ -4850,7 +5001,8 @@
         "status": "superseded combination",
         "valid_name": "Camaena hainanensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5f8d788e-2481-5de4-9dad-94406bc6481f"
   },
   {
     "id": "TAX-2be18309-2788-53b9-bce7-d3201244f043",
@@ -4897,7 +5049,8 @@
         "status": "unaccepted",
         "valid_name": "Camaena inflata"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-2be18309-2788-53b9-bce7-d3201244f043"
   },
   {
     "id": "TAX-aa17a27f-827f-509f-97e3-ba085207ec49",
@@ -4944,9 +5097,11 @@
         "name": "Hadra leonhardti",
         "authority": "von Möllendorff, 1888",
         "status": "unaccepted",
-        "valid_name": "Camaena leonhardti"
+        "valid_name": "Camaena leonhardti",
+        "tax_id": "TAX-de5380c8-5916-5d59-9fab-c01dfd32da71"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-aa17a27f-827f-509f-97e3-ba085207ec49"
   },
   {
     "id": "TAX-0cbdfab1-d481-5115-9437-c721d12ed704",
@@ -4982,7 +5137,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-0cbdfab1-d481-5115-9437-c721d12ed704"
   },
   {
     "id": "TAX-fbca2150-fbc1-54f2-b4ca-e1fc54a58a84",
@@ -5018,7 +5174,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-fbca2150-fbc1-54f2-b4ca-e1fc54a58a84"
   },
   {
     "id": "TAX-2444d924-49b8-5e8c-b01e-b06812d0e1c8",
@@ -5054,7 +5211,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-2444d924-49b8-5e8c-b01e-b06812d0e1c8"
   },
   {
     "id": "TAX-f6e9e9e7-cef3-50a4-8bce-c13d387d4abd",
@@ -5103,7 +5261,8 @@
         "status": "unaccepted",
         "valid_name": "Camaena obtecta"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-f6e9e9e7-cef3-50a4-8bce-c13d387d4abd"
   },
   {
     "id": "TAX-c3658b6f-50f5-5410-a630-e299dfb222f4",
@@ -5173,7 +5332,8 @@
         "status": "unaccepted",
         "valid_name": "Camaena platyodon"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-c3658b6f-50f5-5410-a630-e299dfb222f4"
   },
   {
     "id": "TAX-3e8b3297-24bd-5435-b3c0-58e73a23ad2d",
@@ -5211,7 +5371,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-3e8b3297-24bd-5435-b3c0-58e73a23ad2d"
   },
   {
     "id": "TAX-e885ec7d-6b6b-50c7-aab2-54bc370b93df",
@@ -5260,7 +5421,8 @@
         "status": "unaccepted",
         "valid_name": "Camaena vorvonga"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-e885ec7d-6b6b-50c7-aab2-54bc370b93df"
   },
   {
     "id": "TAX-96ae231a-f82d-5eab-b7db-84c21fd20830",
@@ -5296,7 +5458,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-96ae231a-f82d-5eab-b7db-84c21fd20830"
   },
   {
     "id": "TAX-672c7b83-2155-5a4a-9721-aef3b9f16a7f",
@@ -5322,7 +5485,8 @@
       "423666": "additional source",
       "382392": "original description"
     },
-    "parent_aphia_id": 997576
+    "parent_aphia_id": 997576,
+    "valid_tax_id": "TAX-a1c8c33a-9968-55b0-971e-3246db461096"
   },
   {
     "id": "TAX-9062e8f6-66e6-549c-9bb1-250b0fd9fb80",
@@ -5346,7 +5510,8 @@
     "source_uses": {
       "336663": "original description"
     },
-    "parent_aphia_id": 1316897
+    "parent_aphia_id": 1316897,
+    "valid_tax_id": "TAX-676ea4ad-aae8-53c6-b4fe-754bde14f048"
   },
   {
     "id": "TAX-a1c8c33a-9968-55b0-971e-3246db461096",
@@ -5391,9 +5556,11 @@
         "name": "Cathaica (Cathaica) bizonalis",
         "authority": "D.-N. Chen & G.-Q. Zhang, 2004",
         "status": "alternative representation",
-        "valid_name": "Cathaica bizonalis"
+        "valid_name": "Cathaica bizonalis",
+        "tax_id": "TAX-672c7b83-2155-5a4a-9721-aef3b9f16a7f"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-a1c8c33a-9968-55b0-971e-3246db461096"
   },
   {
     "id": "TAX-546715dc-1188-521a-bea9-002c5cba5a92",
@@ -5417,7 +5584,8 @@
     "source_uses": {
       "297724": "original description"
     },
-    "parent_aphia_id": 1319937
+    "parent_aphia_id": 1319937,
+    "valid_tax_id": "TAX-0b082289-811e-5d9c-b31c-c3360244c83d"
   },
   {
     "id": "TAX-c4220be3-dc8d-5575-a4d5-d59a35ed8985",
@@ -5441,7 +5609,8 @@
     "source_uses": {
       "296074": "original description"
     },
-    "parent_aphia_id": 1319937
+    "parent_aphia_id": 1319937,
+    "valid_tax_id": "TAX-880a15ea-b64d-5eb1-b432-636de411311d"
   },
   {
     "id": "TAX-00034562-25b4-5a31-a9d6-10d3f6c4ae02",
@@ -5467,7 +5636,8 @@
       "294166": "additional source",
       "294182": "original description"
     },
-    "parent_aphia_id": 1321035
+    "parent_aphia_id": 1321035,
+    "valid_tax_id": "TAX-ee08d739-6bcf-5c39-b7c4-dbbb00d011d1"
   },
   {
     "id": "TAX-b4787fd1-c546-5ee5-9391-c908e450007c",
@@ -5491,7 +5661,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 1317904
+    "parent_aphia_id": 1317904,
+    "valid_tax_id": "TAX-1e702e8e-57b8-5fd9-b306-94aa0e6be9b9"
   },
   {
     "id": "TAX-a02ae3c8-6b3c-5948-92c6-b11244ad9b76",
@@ -5515,7 +5686,8 @@
     "source_uses": {
       "341504": "original description"
     },
-    "parent_aphia_id": 1317904
+    "parent_aphia_id": 1317904,
+    "valid_tax_id": "TAX-fcd520ae-2f1c-56cc-9602-ddf46b2929fb"
   },
   {
     "id": "TAX-f34a24ac-c0b4-5737-b0c9-52e5632abaeb",
@@ -5539,7 +5711,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 1317904
+    "parent_aphia_id": 1317904,
+    "valid_tax_id": "TAX-7ac909b7-86ae-5fbf-80c2-37fc3b3256a0"
   },
   {
     "id": "TAX-ccbeb473-8513-5657-91fa-8247cd042782",
@@ -5563,7 +5736,8 @@
     "source_uses": {
       "276368": "original description"
     },
-    "parent_aphia_id": 1317904
+    "parent_aphia_id": 1317904,
+    "valid_tax_id": "TAX-9de23ea2-6360-5144-9009-f0c85cbfcda2"
   },
   {
     "id": "TAX-0ccc1240-8770-5932-b9b4-76918133e2d3",
@@ -5587,7 +5761,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 1317904
+    "parent_aphia_id": 1317904,
+    "valid_tax_id": "TAX-bd16fdaa-837a-544e-a4a7-407bd74d3e4c"
   },
   {
     "id": "TAX-f34d4eaa-098e-5228-8594-dbea557aef67",
@@ -5611,7 +5786,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 1317904
+    "parent_aphia_id": 1317904,
+    "valid_tax_id": "TAX-aa3be009-806b-5c36-80b9-db8cc4e86ce0"
   },
   {
     "id": "TAX-7bca1b80-70e5-5889-a178-7a2f33622dfd",
@@ -5635,7 +5811,8 @@
     "source_uses": {
       "294172": "original description"
     },
-    "parent_aphia_id": 1317904
+    "parent_aphia_id": 1317904,
+    "valid_tax_id": "TAX-e1a7dafb-e2d3-5b29-b53f-e99782cf945c"
   },
   {
     "id": "TAX-a1e61658-9e2c-5c79-a5ed-503274feed17",
@@ -5659,7 +5836,8 @@
     "source_uses": {
       "297724": "original description"
     },
-    "parent_aphia_id": 1317904
+    "parent_aphia_id": 1317904,
+    "valid_tax_id": "TAX-6d0e2fc4-52f8-5da8-906f-5a3ba4e04bad"
   },
   {
     "id": "TAX-07ff4003-2d20-5bf4-b3c4-702ed381b260",
@@ -5683,7 +5861,8 @@
     "source_uses": {
       "297724": "original description"
     },
-    "parent_aphia_id": 1317904
+    "parent_aphia_id": 1317904,
+    "valid_tax_id": "TAX-62eeeeac-1226-5090-a9c4-13eb61c0ee21"
   },
   {
     "id": "TAX-1d020e7f-2053-576b-a5e2-eda3a838b667",
@@ -5707,7 +5886,8 @@
     "source_uses": {
       "287887": "original description"
     },
-    "parent_aphia_id": 1250869
+    "parent_aphia_id": 1250869,
+    "valid_tax_id": "TAX-11c80f41-307f-581b-8ab1-78f184fd4b6c"
   },
   {
     "id": "TAX-7e1cdb26-382d-5625-a5a1-f62990394b61",
@@ -5731,7 +5911,8 @@
     "source_uses": {
       "292338": "original description"
     },
-    "parent_aphia_id": 1250874
+    "parent_aphia_id": 1250874,
+    "valid_tax_id": "TAX-e171d1c5-1feb-5c9c-9a04-1564418cc131"
   },
   {
     "id": "TAX-e97cdbf9-9c6a-5a0d-85cc-c2797aa643fd",
@@ -5755,7 +5936,8 @@
     "source_uses": {
       "287887": "original description"
     },
-    "parent_aphia_id": 1250874
+    "parent_aphia_id": 1250874,
+    "valid_tax_id": "TAX-c86f15d5-2e99-55ea-94f4-0ab88149fc0d"
   },
   {
     "id": "TAX-a3a6bcf3-f85b-5791-8753-52c158f09b86",
@@ -5779,7 +5961,8 @@
     "source_uses": {
       "292410": "original description"
     },
-    "parent_aphia_id": 1250874
+    "parent_aphia_id": 1250874,
+    "valid_tax_id": "TAX-34d32cae-6f06-5f05-ad3d-7d845a6c5c7d"
   },
   {
     "id": "TAX-42b935f4-d049-5236-9352-3589f4071e2f",
@@ -5803,7 +5986,8 @@
     "source_uses": {
       "294183": "original description"
     },
-    "parent_aphia_id": 1250874
+    "parent_aphia_id": 1250874,
+    "valid_tax_id": "TAX-5e93d369-5802-53ce-98f2-79208172015f"
   },
   {
     "id": "TAX-e0974c02-a1e9-5d9a-9226-ffe3e5c1f457",
@@ -5827,7 +6011,8 @@
     "source_uses": {
       "292410": "original description"
     },
-    "parent_aphia_id": 1250874
+    "parent_aphia_id": 1250874,
+    "valid_tax_id": "TAX-20471538-c293-553a-be11-18661bc19344"
   },
   {
     "id": "TAX-efa46792-159b-5cac-9f09-0ee5be20e9a9",
@@ -5851,7 +6036,8 @@
     "source_uses": {
       "298211": "original description"
     },
-    "parent_aphia_id": 1321056
+    "parent_aphia_id": 1321056,
+    "valid_tax_id": "TAX-b0d74e3e-c48d-5bed-9425-f28f786ab45c"
   },
   {
     "id": "TAX-3ad46ab8-e5fb-5836-8061-476ea8ac6443",
@@ -5875,7 +6061,8 @@
     "source_uses": {
       "341504": "original description"
     },
-    "parent_aphia_id": 1321056
+    "parent_aphia_id": 1321056,
+    "valid_tax_id": "TAX-2f19fa71-7871-5045-abe4-800213a4e244"
   },
   {
     "id": "TAX-30b21927-c9c4-5297-904f-57764df80def",
@@ -5899,7 +6086,8 @@
     "source_uses": {
       "296084": "original description"
     },
-    "parent_aphia_id": 1321056
+    "parent_aphia_id": 1321056,
+    "valid_tax_id": "TAX-e532f77f-00a8-5387-9f3d-f71647256986"
   },
   {
     "id": "TAX-d10dd286-9fdb-5f1a-8c91-66eb949619ea",
@@ -5923,7 +6111,8 @@
     "source_uses": {
       "292296": "original description"
     },
-    "parent_aphia_id": 1023136
+    "parent_aphia_id": 1023136,
+    "valid_tax_id": "TAX-aacbd787-8f1f-5634-bf50-41f49a8176f7"
   },
   {
     "id": "TAX-79055c68-edcc-5644-9a06-6da44f579497",
@@ -5947,7 +6136,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-1ddc2426-7967-5b43-889c-381acd9e8cb4"
   },
   {
     "id": "TAX-d9274d1d-84c8-5d07-ac87-9bb9bbc03aba",
@@ -5971,7 +6161,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-5781ad60-4426-5c3d-bdb4-af9fb291219e"
   },
   {
     "id": "TAX-5b7333d4-41ef-5836-b633-b72f00d24edf",
@@ -5995,7 +6186,8 @@
     "source_uses": {
       "288899": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-12a9eb83-eb25-5fba-a1b5-4acb0509e83b"
   },
   {
     "id": "TAX-49ab621f-6769-58c4-b6bd-7758cd68364e",
@@ -6019,7 +6211,8 @@
     "source_uses": {
       "294634": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-581b67f9-495f-5aaf-95c1-53a3e8c98b98"
   },
   {
     "id": "TAX-0b3033ad-544e-5a08-bb8c-272fad6354dc",
@@ -6043,7 +6236,8 @@
     "source_uses": {
       "296072": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-34445e24-1aee-5a5d-b0da-8624fe71ff4e"
   },
   {
     "id": "TAX-fec19293-4c43-566d-bb16-2b627a8e4ce0",
@@ -6067,7 +6261,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-1c8fc1e2-1b3c-52a3-b7ea-febd2bc8a84b"
   },
   {
     "id": "TAX-07e8ddfa-8f6c-59b7-a7f2-5a03055e88f3",
@@ -6091,7 +6286,8 @@
     "source_uses": {
       "294634": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-2dd8caa3-258d-5d4c-827e-057c842efa31"
   },
   {
     "id": "TAX-d77d1d95-2a53-5418-8f04-2ae73a394372",
@@ -6115,7 +6311,8 @@
     "source_uses": {
       "298212": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-cf45f595-ff19-5f45-bfd9-e4acc7e328cf"
   },
   {
     "id": "TAX-5e3d35e1-06e9-5e28-a351-1c85e3645be7",
@@ -6139,7 +6336,8 @@
     "source_uses": {
       "162813": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-1be53ce7-058e-58d4-96c8-1d2b2d142b16"
   },
   {
     "id": "TAX-6314efef-949c-51a3-a086-57fa9130b15b",
@@ -6163,7 +6361,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-33455c90-8b3a-5430-9608-ff17850eefbc"
   },
   {
     "id": "TAX-6059b1ad-b1a5-51d3-9dac-44f8446f81e0",
@@ -6187,7 +6386,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-6235d1c6-8ab0-56e5-bce8-842b5f6a453a"
   },
   {
     "id": "TAX-5421fbc5-a4af-5a08-b62d-4fe6d1ecea83",
@@ -6211,7 +6411,8 @@
     "source_uses": {
       "299256": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-ac1eb928-9b62-56b2-9959-6581b38b2718"
   },
   {
     "id": "TAX-696ff906-749f-55fb-b445-3000b253baaf",
@@ -6235,7 +6436,8 @@
     "source_uses": {
       "295639": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-86404919-b183-516a-8b66-303e85c2581a"
   },
   {
     "id": "TAX-53c54b6f-862a-53e1-b54d-3711c17f4cf7",
@@ -6259,7 +6461,8 @@
     "source_uses": {
       "294634": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-ba558eb2-9f43-5884-a24f-78b7b660e57a"
   },
   {
     "id": "TAX-b88e8d7a-093e-5678-809c-9d0f3ff69c8b",
@@ -6283,7 +6486,8 @@
     "source_uses": {
       "293202": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-25d44068-2275-5a11-93f0-887a392e671b"
   },
   {
     "id": "TAX-2f823030-ef6e-5098-a9d1-f5217c9dcc7d",
@@ -6307,7 +6511,8 @@
     "source_uses": {
       "294634": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-681b64ae-6b11-50e8-9bbc-21cddf4dde02"
   },
   {
     "id": "TAX-74f17d83-447c-5aa9-9b9c-01de434db1e3",
@@ -6333,7 +6538,8 @@
       "39208": "original description",
       "294634": "basis of record"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-f45077eb-99f6-555e-b89f-8b7d75519105"
   },
   {
     "id": "TAX-ae6fab7f-9ebe-5f9c-96d6-e165daf9233a",
@@ -6357,7 +6563,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-b6fffadc-f6ac-5277-b4dc-bb61f06160dd"
   },
   {
     "id": "TAX-31c9cc2b-0b37-59f2-ae5f-004e9d5150d0",
@@ -6381,7 +6588,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-1fcbf4c9-9e0c-5a5c-8f72-45818e4608b4"
   },
   {
     "id": "TAX-8e8c8a20-c707-5fc7-a56f-680542a3f63a",
@@ -6405,7 +6613,8 @@
     "source_uses": {
       "294634": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-05f7aa60-e007-5707-b908-c9dc79f1a110"
   },
   {
     "id": "TAX-4720599a-ffd2-57af-87de-e88df90e85f7",
@@ -6429,7 +6638,8 @@
     "source_uses": {
       "291969": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-c61a849d-884b-59d4-b779-100370595064"
   },
   {
     "id": "TAX-357a1058-8ec2-5d71-bd46-9c13579b8679",
@@ -6457,7 +6667,8 @@
       "292310": "original description",
       "294634": "basis of record"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-cdb8d8c0-2367-5ad3-9b22-f22f4e5a6d3b"
   },
   {
     "id": "TAX-a19f9a6b-8977-5d4c-acd0-d24df3be17b4",
@@ -6481,7 +6692,8 @@
     "source_uses": {
       "292424": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-31f65ef7-62bb-5540-b327-5cc6679e2232"
   },
   {
     "id": "TAX-593e7823-b3bf-5aa2-8b59-9aa6de2c4a31",
@@ -6505,7 +6717,8 @@
     "source_uses": {
       "291966": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-ea06dde1-cd58-5ae6-9baf-8cc72623c1a5"
   },
   {
     "id": "TAX-25519d5a-8f76-5041-a7a3-6a9af6b975b1",
@@ -6529,7 +6742,8 @@
     "source_uses": {
       "294634": "original description"
     },
-    "parent_aphia_id": 866744
+    "parent_aphia_id": 866744,
+    "valid_tax_id": "TAX-8fe674d0-4ba6-59ae-b460-928793cd28ae"
   },
   {
     "id": "TAX-c3dd71f5-ac35-5ce5-b3e5-59b9e853f27a",
@@ -6565,7 +6779,8 @@
       "original_literature_text": "Chen, Z.-G. [Zhong-Guang], Xie, G.-L. [Guang-Long], Dai, Y.-T. [Yu-Ting], Ouyang, S. [Shan] & Wu [Xiao-Ping]. (2023). A new species of Coccoglypta Pilsbry, 1895 from China (Gastropoda, Camaenidae). Molluscan Research. 43(3-4): 205-210.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-c3dd71f5-ac35-5ce5-b3e5-59b9e853f27a"
   },
   {
     "id": "TAX-e4043a63-67fb-59f6-b3fd-29167dc3fea4",
@@ -6616,7 +6831,8 @@
         "status": "unaccepted",
         "valid_name": "Coccoglypta pinchoniana"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-e4043a63-67fb-59f6-b3fd-29167dc3fea4"
   },
   {
     "id": "TAX-05f7aa60-e007-5707-b908-c9dc79f1a110",
@@ -6681,7 +6897,8 @@
         "name": "Clausilia spinula",
         "authority": "Heude, 1882",
         "status": "superseded combination",
-        "valid_name": "Dentiphaedusa spinula"
+        "valid_name": "Dentiphaedusa spinula",
+        "tax_id": "TAX-8e8c8a20-c707-5fc7-a56f-680542a3f63a"
       },
       {
         "aphia_id": 1366139,
@@ -6725,7 +6942,8 @@
         "status": "superseded combination",
         "valid_name": "Dentiphaedusa spinula"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-05f7aa60-e007-5707-b908-c9dc79f1a110"
   },
   {
     "id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1",
@@ -6779,7 +6997,8 @@
         "status": "superseded combination",
         "valid_name": "Distortiphaedusa imprimata"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1"
   },
   {
     "id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
@@ -6805,7 +7024,8 @@
       "414577": "basis of record",
       "296342": "basis of record"
     },
-    "parent_aphia_id": 933102
+    "parent_aphia_id": 933102,
+    "valid_tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237"
   },
   {
     "id": "TAX-35784c50-2132-591e-8b9a-c12cb4ab1239",
@@ -6863,7 +7083,8 @@
         "status": "superseded combination",
         "valid_name": "Dolicheulota formosensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-35784c50-2132-591e-8b9a-c12cb4ab1239"
   },
   {
     "id": "TAX-177697cc-b8cd-58df-89ac-c080e452db29",
@@ -6887,7 +7108,8 @@
     "source_uses": {
       "279320": "original description"
     },
-    "parent_aphia_id": 995784
+    "parent_aphia_id": 995784,
+    "valid_tax_id": "TAX-98f4d145-482c-59b9-a5bd-3473773b5a03"
   },
   {
     "id": "TAX-2ddfec3d-1abb-5c48-af1f-f21b51a9d6a4",
@@ -6911,7 +7133,8 @@
     "source_uses": {
       "279320": "original description"
     },
-    "parent_aphia_id": 995784
+    "parent_aphia_id": 995784,
+    "valid_tax_id": "TAX-8336b46c-f1bf-5f8f-8bfc-ed5a3d5ae6a8"
   },
   {
     "id": "TAX-dd3c409b-301c-5143-a2ce-6a9c1a7687a1",
@@ -6935,7 +7158,8 @@
     "source_uses": {
       "295277": "original description"
     },
-    "parent_aphia_id": 995784
+    "parent_aphia_id": 995784,
+    "valid_tax_id": "TAX-fd2e743b-cd83-5d75-8f35-76111ddbf62e"
   },
   {
     "id": "TAX-e171d1c5-1feb-5c9c-9a04-1564418cc131",
@@ -6982,7 +7206,8 @@
         "name": "Clausilia (Phaedusa) anceyi",
         "authority": "O. Boettger, 1882",
         "status": "unaccepted",
-        "valid_name": "Euphaedusa anceyi"
+        "valid_name": "Euphaedusa anceyi",
+        "tax_id": "TAX-7e1cdb26-382d-5625-a5a1-f62990394b61"
       },
       {
         "aphia_id": 1366161,
@@ -7005,7 +7230,8 @@
         "status": "junior subjective synonym",
         "valid_name": "Euphaedusa anceyi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-e171d1c5-1feb-5c9c-9a04-1564418cc131"
   },
   {
     "id": "TAX-1ddc2426-7967-5b43-889c-381acd9e8cb4",
@@ -7050,7 +7276,8 @@
         "name": "Clausilia belemnites",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "unaccepted",
-        "valid_name": "Euphaedusa belemnites"
+        "valid_name": "Euphaedusa belemnites",
+        "tax_id": "TAX-79055c68-edcc-5644-9a06-6da44f579497"
       },
       {
         "aphia_id": 1366165,
@@ -7059,7 +7286,8 @@
         "status": "alternative representation",
         "valid_name": "Euphaedusa belemnites"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-1ddc2426-7967-5b43-889c-381acd9e8cb4"
   },
   {
     "id": "TAX-a8bcd997-8e20-5722-a65d-63fa09b684de",
@@ -7104,7 +7332,8 @@
         "status": "alternative representation",
         "valid_name": "Euphaedusa costifera"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-a8bcd997-8e20-5722-a65d-63fa09b684de"
   },
   {
     "id": "TAX-a397df21-f2d6-5cfb-a39e-cbcba8d8f30b",
@@ -7140,7 +7369,8 @@
       "original_literature_text": "Tian, M., Fan, B. & Chen, Y.-X. (2011). A new species of the genus Euphaedusa from Yunnan Province, China (Pulmonata, Stylommatophora, Clausiliidae).\nActa Zootaxonomica Sinica.\n36 (1): 156-158. | 田明，范彪，陈元晓（2011）.中国真管螺属一新种记述 (肺螺亚纲 , 柄眼目 , 烟管螺科).Acta Zootaxonomica Sinica, 36 (1):156 -158 (Jan.2011) . 158-158",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-a397df21-f2d6-5cfb-a39e-cbcba8d8f30b"
   },
   {
     "id": "TAX-681f5f42-00d6-5b47-8637-b63527525690",
@@ -7164,7 +7394,8 @@
     "source_uses": {
       "292777": "original description"
     },
-    "parent_aphia_id": 933087
+    "parent_aphia_id": 933087,
+    "valid_tax_id": "TAX-6d5fcea8-da18-5c86-b250-44fd3f28caf9"
   },
   {
     "id": "TAX-4b2e7984-9a2c-55a0-ae86-a3419f4492d1",
@@ -7209,7 +7440,8 @@
         "status": "alternative representation",
         "valid_name": "Euphaedusa krejcii"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-4b2e7984-9a2c-55a0-ae86-a3419f4492d1"
   },
   {
     "id": "TAX-62c03b40-7dc5-5c9b-a3b4-6c248873aab4",
@@ -7233,7 +7465,8 @@
     "source_uses": {
       "436920": "original description"
     },
-    "parent_aphia_id": 933087
+    "parent_aphia_id": 933087,
+    "valid_tax_id": "TAX-64a97056-a3d5-5465-80be-4078decef1c0"
   },
   {
     "id": "TAX-20471538-c293-553a-be11-18661bc19344",
@@ -7278,7 +7511,8 @@
         "name": "Clausilia (Phaedusa) loczyi",
         "authority": "O. Boettger, 1884",
         "status": "unaccepted",
-        "valid_name": "Euphaedusa loczyi"
+        "valid_name": "Euphaedusa loczyi",
+        "tax_id": "TAX-e0974c02-a1e9-5d9a-9226-ffe3e5c1f457"
       },
       {
         "aphia_id": 1393681,
@@ -7301,7 +7535,8 @@
         "status": "junior subjective synonym",
         "valid_name": "Euphaedusa loczyi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-20471538-c293-553a-be11-18661bc19344"
   },
   {
     "id": "TAX-24960310-ec5b-5397-8ecf-d7b45092b966",
@@ -7353,9 +7588,11 @@
         "name": "Formosana lunanensis",
         "authority": "D.-N. Chen & G.-Q. Zhang, 1999",
         "status": "superseded combination",
-        "valid_name": "Euphaedusa lunanensis"
+        "valid_name": "Euphaedusa lunanensis",
+        "tax_id": "TAX-f516740e-275c-5744-9eb5-3d4161686e07"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-24960310-ec5b-5397-8ecf-d7b45092b966"
   },
   {
     "id": "TAX-21e2cfcc-f5e4-55ac-a5d5-ea806c44d6e8",
@@ -7391,7 +7628,8 @@
       "original_literature_text": "Luo, Y., Chen, D.-N. & Zhou, W.-C. (2009). A new species of the genus Euphaedusa from China (Pulmonata, Stylommatophora, Clausiliidae). Acta Zootaxonomica Sinica. 34 (1): 119-121.|罗 煜\n，陈德牛\n，周卫川\n（2009）中国真管螺属一新种记述 (肺螺亚纲 , 柄眼目 , 烟管螺科)Acta Zootaxonomica Sinica , 34 (1):119 -121 (Jan., 2009)\n. 119-121.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-21e2cfcc-f5e4-55ac-a5d5-ea806c44d6e8"
   },
   {
     "id": "TAX-0b082289-811e-5d9c-b31c-c3360244c83d",
@@ -7436,7 +7674,8 @@
         "name": "Clausilia (Euphaedusa) parietaria",
         "authority": "Schmacker & O. Boettger, 1890",
         "status": "unaccepted",
-        "valid_name": "Euphaedusa parietaria"
+        "valid_name": "Euphaedusa parietaria",
+        "tax_id": "TAX-546715dc-1188-521a-bea9-002c5cba5a92"
       },
       {
         "aphia_id": 1366214,
@@ -7445,7 +7684,8 @@
         "status": "alternative representation",
         "valid_name": "Euphaedusa parietaria"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-0b082289-811e-5d9c-b31c-c3360244c83d"
   },
   {
     "id": "TAX-681b64ae-6b11-50e8-9bbc-21cddf4dde02",
@@ -7496,7 +7736,8 @@
         "name": "Clausilia planostriata",
         "authority": "Heude, 1882",
         "status": "unaccepted",
-        "valid_name": "Euphaedusa planostriata"
+        "valid_name": "Euphaedusa planostriata",
+        "tax_id": "TAX-2f823030-ef6e-5098-a9d1-f5217c9dcc7d"
       },
       {
         "aphia_id": 1366216,
@@ -7512,7 +7753,8 @@
         "status": "junior subjective synonym",
         "valid_name": "Euphaedusa planostriata"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-681b64ae-6b11-50e8-9bbc-21cddf4dde02"
   },
   {
     "id": "TAX-581b67f9-495f-5aaf-95c1-53a3e8c98b98",
@@ -7559,7 +7801,8 @@
         "name": "Clausilia decurtata",
         "authority": "Heude, 1885",
         "status": "unaccepted",
-        "valid_name": "Excussispira decurtata"
+        "valid_name": "Excussispira decurtata",
+        "tax_id": "TAX-49ab621f-6769-58c4-b6bd-7758cd68364e"
       },
       {
         "aphia_id": 1393675,
@@ -7582,7 +7825,8 @@
         "status": "unaccepted",
         "valid_name": "Excussispira decurtata"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-581b67f9-495f-5aaf-95c1-53a3e8c98b98"
   },
   {
     "id": "TAX-cf668271-91cf-565b-a9a3-ec68b9d417cd",
@@ -7625,7 +7869,8 @@
         "name": "Hemiphaedusa (Synprosphyma) pseudinversa",
         "authority": "H. Nordsieck, 2001",
         "status": "unaccepted",
-        "valid_name": "Excussispira pseudinversa"
+        "valid_name": "Excussispira pseudinversa",
+        "tax_id": "TAX-2953b9b9-d5f8-55c5-bdc9-73f015728598"
       },
       {
         "aphia_id": 1355801,
@@ -7634,7 +7879,8 @@
         "status": "unaccepted",
         "valid_name": "Excussispira pseudinversa"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-cf668271-91cf-565b-a9a3-ec68b9d417cd"
   },
   {
     "id": "TAX-57fd844a-3d8f-56ad-88d1-cd740514964c",
@@ -7688,7 +7934,8 @@
         "status": "superseded combination",
         "valid_name": "Falsiluna harryleei"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-57fd844a-3d8f-56ad-88d1-cd740514964c"
   },
   {
     "id": "TAX-c86f15d5-2e99-55ea-94f4-0ab88149fc0d",
@@ -7748,7 +7995,8 @@
         "name": "Clausilia (Phaedusa) formosensis",
         "authority": "H. Adams, 1866",
         "status": "unaccepted",
-        "valid_name": "Formosana formosensis"
+        "valid_name": "Formosana formosensis",
+        "tax_id": "TAX-e97cdbf9-9c6a-5a0d-85cc-c2797aa643fd"
       },
       {
         "aphia_id": 1356081,
@@ -7764,7 +8012,8 @@
         "status": "unaccepted",
         "valid_name": "Formosana formosensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-c86f15d5-2e99-55ea-94f4-0ab88149fc0d"
   },
   {
     "id": "TAX-0bebfacd-ae75-567a-88a0-6eaffa0ee4e4",
@@ -7807,7 +8056,8 @@
         "name": "Oospira (Formosana) goniostoma",
         "authority": "H. Nordsieck, 2016",
         "status": "unaccepted",
-        "valid_name": "Formosana goniostoma"
+        "valid_name": "Formosana goniostoma",
+        "tax_id": "TAX-07a78276-e76c-554e-adcc-03235897211e"
       },
       {
         "aphia_id": 933235,
@@ -7816,7 +8066,8 @@
         "status": "superseded combination",
         "valid_name": "Formosana goniostoma"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-0bebfacd-ae75-567a-88a0-6eaffa0ee4e4"
   },
   {
     "id": "TAX-64a97056-a3d5-5465-80be-4078decef1c0",
@@ -7840,7 +8091,8 @@
     "source_uses": {
       "436920": "original description"
     },
-    "parent_aphia_id": 933054
+    "parent_aphia_id": 933054,
+    "valid_tax_id": "TAX-64a97056-a3d5-5465-80be-4078decef1c0"
   },
   {
     "id": "TAX-f516740e-275c-5744-9eb5-3d4161686e07",
@@ -7864,7 +8116,8 @@
     "source_uses": {
       "292777": "original description"
     },
-    "parent_aphia_id": 933054
+    "parent_aphia_id": 933054,
+    "valid_tax_id": "TAX-24960310-ec5b-5397-8ecf-d7b45092b966"
   },
   {
     "id": "TAX-ba558eb2-9f43-5884-a24f-78b7b660e57a",
@@ -7911,7 +8164,8 @@
         "name": "Clausilia magnaciana",
         "authority": "Heude, 1882",
         "status": "unaccepted",
-        "valid_name": "Formosana magnaciana"
+        "valid_name": "Formosana magnaciana",
+        "tax_id": "TAX-53c54b6f-862a-53e1-b54d-3711c17f4cf7"
       },
       {
         "aphia_id": 1648498,
@@ -7927,7 +8181,8 @@
         "status": "unaccepted",
         "valid_name": "Formosana magnaciana"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-ba558eb2-9f43-5884-a24f-78b7b660e57a"
   },
   {
     "id": "TAX-adb65e05-1f7f-5d13-b930-5808910b5fa4",
@@ -7963,7 +8218,8 @@
       "original_literature_text": "Grego, J. & Szekeres, M. (2019). Two new species of Clausiliidae (Gastropoda: Pulmonata) from Yunnan Province, southern China. Folia Malacologica. 27(4): 315–320.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-adb65e05-1f7f-5d13-b930-5808910b5fa4"
   },
   {
     "id": "TAX-d90c4b3c-8283-538f-b7ff-a107bd152373",
@@ -8010,7 +8266,8 @@
         "name": "Oospira (Formosana) splendens",
         "authority": "H. Nordsieck, 2005",
         "status": "superseded combination",
-        "valid_name": "Formosana splendens"
+        "valid_name": "Formosana splendens",
+        "tax_id": "TAX-dc810847-639b-5b7c-8f24-bcadfb030bd3"
       },
       {
         "aphia_id": 933229,
@@ -8019,7 +8276,8 @@
         "status": "superseded combination",
         "valid_name": "Formosana splendens"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-d90c4b3c-8283-538f-b7ff-a107bd152373"
   },
   {
     "id": "TAX-43b7700d-2ab4-5f2f-bda3-de326474c76e",
@@ -8064,9 +8322,11 @@
         "name": "Oospira xinxingae",
         "authority": "L. Qiu, 2022",
         "status": "superseded combination",
-        "valid_name": "Formosana xinxingae"
+        "valid_name": "Formosana xinxingae",
+        "tax_id": "TAX-9e723856-35be-5461-a994-4b0b069018eb"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-43b7700d-2ab4-5f2f-bda3-de326474c76e"
   },
   {
     "id": "TAX-1fcbf4c9-9e0c-5a5c-8f72-45818e4608b4",
@@ -8109,7 +8369,8 @@
         "name": "Clausilia recedens",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "unaccepted",
-        "valid_name": "Formosanella recedens"
+        "valid_name": "Formosanella recedens",
+        "tax_id": "TAX-31c9cc2b-0b37-59f2-ae5f-004e9d5150d0"
       },
       {
         "aphia_id": 1356127,
@@ -8132,7 +8393,8 @@
         "status": "unaccepted",
         "valid_name": "Formosanella recedens"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-1fcbf4c9-9e0c-5a5c-8f72-45818e4608b4"
   },
   {
     "id": "TAX-e877988c-df59-5c7f-97f9-dcbb8517c293",
@@ -8179,7 +8441,8 @@
         "name": "Bradybaena tzwetkovi",
         "authority": "Uvalieva & Soboleva, 1973",
         "status": "unaccepted",
-        "valid_name": "Fruticicola tzwetkovi"
+        "valid_name": "Fruticicola tzwetkovi",
+        "tax_id": "TAX-41999c92-21f5-53bd-af7b-73d6f14fce67"
       },
       {
         "aphia_id": 1719562,
@@ -8188,7 +8451,8 @@
         "status": "nomen nudum",
         "valid_name": "Fruticicola tzwetkovi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-e877988c-df59-5c7f-97f9-dcbb8517c293"
   },
   {
     "id": "TAX-e369acab-2774-527b-a7be-83c21d5b9a71",
@@ -8212,7 +8476,8 @@
     "source_uses": {
       "296799": "original description"
     },
-    "parent_aphia_id": 956177
+    "parent_aphia_id": 956177,
+    "valid_tax_id": "TAX-daec7707-2139-5032-9e62-d0c91b958379"
   },
   {
     "id": "TAX-eed3490f-7e3e-5c89-b94d-c90788cfa146",
@@ -8248,7 +8513,8 @@
       "original_literature_text": "Nordsieck, H. (2016). New species taxa of Clausiliidae (Gastropoda, Stylommatophora) from China and Vietnam. Conchylia. 47(3-4): 37-57.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-eed3490f-7e3e-5c89-b94d-c90788cfa146"
   },
   {
     "id": "TAX-ee08d739-6bcf-5c39-b7c4-dbbb00d011d1",
@@ -8278,7 +8544,8 @@
       "294182": "original description",
       "296389": "basis of record"
     },
-    "parent_aphia_id": 933037
+    "parent_aphia_id": 933037,
+    "valid_tax_id": "TAX-ee08d739-6bcf-5c39-b7c4-dbbb00d011d1"
   },
   {
     "id": "TAX-0a9421b3-4807-5f4a-9a92-ec21224b9ff8",
@@ -8325,9 +8592,11 @@
         "name": "Tropidauchenia (Grandinenia) gastrum",
         "authority": "H. Nordsieck, 2005",
         "status": "unaccepted",
-        "valid_name": "Grandinenia gastrum"
+        "valid_name": "Grandinenia gastrum",
+        "tax_id": "TAX-81cde14b-f6c9-599c-b2c2-5287b50bee3d"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-0a9421b3-4807-5f4a-9a92-ec21224b9ff8"
   },
   {
     "id": "TAX-04b8646a-1da2-5eab-9e07-7023a4afdd87",
@@ -8365,7 +8634,8 @@
       "original_literature_text": "Grego, J. & Szekeres, M. (2011). New taxa of Asiatic Clausiliidae (Mollusca: Gastropoda). Visaya. 3(2), 4-22.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-04b8646a-1da2-5eab-9e07-7023a4afdd87"
   },
   {
     "id": "TAX-9c1eb708-9020-5268-abb8-0afad203cb4c",
@@ -8416,7 +8686,8 @@
         "name": "Steatonenia mirifica",
         "authority": "D.-N. Chen & J.-X. Gao, 1982",
         "status": "unaccepted",
-        "valid_name": "Grandinenia mirifica"
+        "valid_name": "Grandinenia mirifica",
+        "tax_id": "TAX-afbcb139-2797-53a3-8248-5c1e7736cb1b"
       },
       {
         "aphia_id": 1363685,
@@ -8425,7 +8696,8 @@
         "status": "unaccepted",
         "valid_name": "Grandinenia mirifica"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-9c1eb708-9020-5268-abb8-0afad203cb4c"
   },
   {
     "id": "TAX-1b9b9ca6-cbe6-50e3-b3b2-d75c302035ae",
@@ -8470,9 +8742,11 @@
         "name": "Tropidauchenia (Grandinenia) ookuboi",
         "authority": "H. Nordsieck, 2005",
         "status": "unaccepted",
-        "valid_name": "Grandinenia ookuboi"
+        "valid_name": "Grandinenia ookuboi",
+        "tax_id": "TAX-90d17bcd-801c-5e0c-9ff7-50736607d451"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-1b9b9ca6-cbe6-50e3-b3b2-d75c302035ae"
   },
   {
     "id": "TAX-716e8a62-3104-53d9-9152-1ab08ecabb09",
@@ -8517,9 +8791,11 @@
         "name": "Tropidauchenia (Grandinenia) pseudofuchsi",
         "authority": "H. Nordsieck, 2005",
         "status": "unaccepted",
-        "valid_name": "Grandinenia pseudofuchsi"
+        "valid_name": "Grandinenia pseudofuchsi",
+        "tax_id": "TAX-d50fad54-4485-512d-a648-0fa33c4d5fe0"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-716e8a62-3104-53d9-9152-1ab08ecabb09"
   },
   {
     "id": "TAX-4e87f034-9dd8-51db-b7ac-7dc6b5b3a086",
@@ -8555,7 +8831,8 @@
       "original_literature_text": "Nordsieck, H. (2016). New species taxa of Clausiliidae (Gastropoda, Stylommatophora) from China and Vietnam. Conchylia. 47(3-4): 37-57.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-4e87f034-9dd8-51db-b7ac-7dc6b5b3a086"
   },
   {
     "id": "TAX-9b2514d0-1a9b-5d38-a23c-854c222d9720",
@@ -8600,9 +8877,11 @@
         "name": "Tropidauchenia (Grandinenia) umbra",
         "authority": "K.-M. Chang, 2004",
         "status": "superseded combination",
-        "valid_name": "Grandinenia umbra"
+        "valid_name": "Grandinenia umbra",
+        "tax_id": "TAX-b120649d-0e85-52eb-af21-367a6d2ffe56"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-9b2514d0-1a9b-5d38-a23c-854c222d9720"
   },
   {
     "id": "TAX-e487449e-8603-56e3-be12-0bc4758d172d",
@@ -8626,7 +8905,8 @@
     "source_uses": {
       "388796": "original description"
     },
-    "parent_aphia_id": 818301
+    "parent_aphia_id": 818301,
+    "valid_tax_id": "TAX-037a83ee-f9a2-58a7-b85e-6db580ab1026"
   },
   {
     "id": "TAX-de5380c8-5916-5d59-9fab-c01dfd32da71",
@@ -8652,7 +8932,8 @@
       "475197": "additional source",
       "388796": "original description"
     },
-    "parent_aphia_id": 818301
+    "parent_aphia_id": 818301,
+    "valid_tax_id": "TAX-aa17a27f-827f-509f-97e3-ba085207ec49"
   },
   {
     "id": "TAX-ac57d3f3-7bc9-5667-a086-6b4f766fc3a5",
@@ -8676,7 +8957,8 @@
     "source_uses": {
       "388796": "original description"
     },
-    "parent_aphia_id": 818301
+    "parent_aphia_id": 818301,
+    "valid_tax_id": "TAX-c002a309-a904-5155-8b02-ecdf3a26e5c4"
   },
   {
     "id": "TAX-2a40baf5-1a01-5b8d-8f93-8141c701c8c5",
@@ -8702,7 +8984,8 @@
       "296389": "original description",
       "260823": "basis of record"
     },
-    "parent_aphia_id": 997265
+    "parent_aphia_id": 997265,
+    "valid_tax_id": "TAX-9e82d617-15bd-5c41-b9f2-ad6bc77a3fe1"
   },
   {
     "id": "TAX-99c276eb-4a56-59c4-964d-5850e96f54c8",
@@ -8726,7 +9009,8 @@
     "source_uses": {
       "259926": "original description"
     },
-    "parent_aphia_id": 933255
+    "parent_aphia_id": 933255,
+    "valid_tax_id": "TAX-dace2052-10b7-5691-8fe4-aedac20a3bb8"
   },
   {
     "id": "TAX-a060acae-0866-50ff-8b3d-1737fad46884",
@@ -8750,7 +9034,8 @@
     "source_uses": {
       "296389": "original description"
     },
-    "parent_aphia_id": 997270
+    "parent_aphia_id": 997270,
+    "valid_tax_id": "TAX-67f13c0b-5745-5665-9dde-3daf7d1a1629"
   },
   {
     "id": "TAX-89096179-9341-5910-abeb-3976026fcc84",
@@ -8774,7 +9059,8 @@
     "source_uses": {
       "296386": "original description"
     },
-    "parent_aphia_id": 1371069
+    "parent_aphia_id": 1371069,
+    "valid_tax_id": "TAX-caed8564-7064-5c1b-84c9-4539748ca952"
   },
   {
     "id": "TAX-2953b9b9-d5f8-55c5-bdc9-73f015728598",
@@ -8798,7 +9084,8 @@
     "source_uses": {
       "296386": "original description"
     },
-    "parent_aphia_id": 1371069
+    "parent_aphia_id": 1371069,
+    "valid_tax_id": "TAX-cf668271-91cf-565b-a9a3-ec68b9d417cd"
   },
   {
     "id": "TAX-cf45f595-ff19-5f45-bfd9-e4acc7e328cf",
@@ -8841,7 +9128,8 @@
         "name": "Clausilia labyrinthoides",
         "authority": "Sykes, 1898",
         "status": "unaccepted",
-        "valid_name": "Hemiphaedusa labyrinthoides"
+        "valid_name": "Hemiphaedusa labyrinthoides",
+        "tax_id": "TAX-d77d1d95-2a53-5418-8f04-2ae73a394372"
       },
       {
         "aphia_id": 1357168,
@@ -8850,7 +9138,8 @@
         "status": "alternative representation",
         "valid_name": "Hemiphaedusa labyrinthoides"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-cf45f595-ff19-5f45-bfd9-e4acc7e328cf"
   },
   {
     "id": "TAX-ba04b94d-b431-513f-a730-1f8fd1f0777b",
@@ -8886,7 +9175,8 @@
       "original_literature_text": "罗泰昌 陈德牛 周卫川 中国拟管螺属一新种记述 (肺螺亚纲 , 柄眼目 , 烟管螺科) Acta Zootaxonomica Sinica, 35 (3):591-593 (July, 2010)",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-ba04b94d-b431-513f-a730-1f8fd1f0777b"
   },
   {
     "id": "TAX-f45077eb-99f6-555e-b89f-8b7d75519105",
@@ -8916,7 +9206,8 @@
       "39208": "original description",
       "294634": "basis of record"
     },
-    "parent_aphia_id": 886721
+    "parent_aphia_id": 886721,
+    "valid_tax_id": "TAX-f45077eb-99f6-555e-b89f-8b7d75519105"
   },
   {
     "id": "TAX-dace2052-10b7-5691-8fe4-aedac20a3bb8",
@@ -8959,9 +9250,11 @@
         "name": "Hemiphaedusa (Margaritiphaedusa) ptycholunella",
         "authority": "H. Nordsieck, 2016",
         "status": "alternative representation",
-        "valid_name": "Hemiphaedusa ptycholunella"
+        "valid_name": "Hemiphaedusa ptycholunella",
+        "tax_id": "TAX-99c276eb-4a56-59c4-964d-5850e96f54c8"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-dace2052-10b7-5691-8fe4-aedac20a3bb8"
   },
   {
     "id": "TAX-b1e2b0f5-d1f6-5875-96cf-e6fe5896d4a0",
@@ -8985,7 +9278,8 @@
     "source_uses": {
       "296418": "original description"
     },
-    "parent_aphia_id": 886721
+    "parent_aphia_id": 886721,
+    "valid_tax_id": "TAX-a6672f0c-eb78-5f56-a746-a8564d1d984f"
   },
   {
     "id": "TAX-4fdd1bb2-9b0a-5292-b00b-fc8c6cad4efa",
@@ -9030,9 +9324,11 @@
         "name": "Phaedusa (Synprosphyma) wentschuanensis",
         "authority": "Blume, 1925",
         "status": "unaccepted",
-        "valid_name": "Hemiphaedusa wentschuanensis"
+        "valid_name": "Hemiphaedusa wentschuanensis",
+        "tax_id": "TAX-4acdc29c-7732-5371-8685-b546fb9caccb"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-4fdd1bb2-9b0a-5292-b00b-fc8c6cad4efa"
   },
   {
     "id": "TAX-5a236355-b58d-537a-8f6b-e12215ebadd0",
@@ -9060,7 +9356,8 @@
       "430788": "original description",
       "296388": "new combination reference"
     },
-    "parent_aphia_id": 886721
+    "parent_aphia_id": 886721,
+    "valid_tax_id": "TAX-a61051f4-0d77-5e62-8981-6bf9baba0ef8"
   },
   {
     "id": "TAX-6d0e2fc4-52f8-5da8-906f-5a3ba4e04bad",
@@ -9103,7 +9400,8 @@
         "name": "Clausilia (Hemiphaedusa) ringens",
         "authority": "Schmacker & O. Boettger, 1890",
         "status": "superseded combination",
-        "valid_name": "Hemiphaedusoides ringens"
+        "valid_name": "Hemiphaedusoides ringens",
+        "tax_id": "TAX-a1e61658-9e2c-5c79-a5ed-503274feed17"
       },
       {
         "aphia_id": 1357161,
@@ -9119,7 +9417,8 @@
         "status": "superseded combination",
         "valid_name": "Hemiphaedusoides ringens"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-6d0e2fc4-52f8-5da8-906f-5a3ba4e04bad"
   },
   {
     "id": "TAX-335a2b26-ce93-5f4d-baac-1bca5f6f4360",
@@ -9164,9 +9463,11 @@
         "name": "Buliminus compressicollis",
         "authority": "Ancey, 1882",
         "status": "unaccepted",
-        "valid_name": "Holcauchen compressicollis"
+        "valid_name": "Holcauchen compressicollis",
+        "tax_id": "TAX-c27a0aff-9181-5ffd-85e0-20c335d777e5"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-335a2b26-ce93-5f4d-baac-1bca5f6f4360"
   },
   {
     "id": "TAX-aa7fc952-7d7c-5543-8e93-b10a829e9d66",
@@ -9211,9 +9512,11 @@
         "name": "Buliminus (Holcauchen) gregoriana",
         "authority": "Annandale, 1923",
         "status": "unaccepted",
-        "valid_name": "Holcauchen gregoriana"
+        "valid_name": "Holcauchen gregoriana",
+        "tax_id": "TAX-183dc369-d559-56fb-9ee4-72937a9c09be"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-aa7fc952-7d7c-5543-8e93-b10a829e9d66"
   },
   {
     "id": "TAX-4aa48979-08c8-5eb1-bebb-1fae031c30c8",
@@ -9315,7 +9618,8 @@
         "status": "misspelling - incorrect subsequent spelling",
         "valid_name": "Karaftohelix maackii"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-4aa48979-08c8-5eb1-bebb-1fae031c30c8"
   },
   {
     "id": "TAX-314ae3e4-6738-51e1-8b01-cabeca434188",
@@ -9384,7 +9688,8 @@
         "status": "superseded combination",
         "valid_name": "Karaftohelix middendorffi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-314ae3e4-6738-51e1-8b01-cabeca434188"
   },
   {
     "id": "TAX-5d37718e-7bd2-54c1-9f60-f5b23cbefb33",
@@ -9449,7 +9754,8 @@
         "status": "alternative representation",
         "valid_name": "Karaftohelix selskii"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5d37718e-7bd2-54c1-9f60-f5b23cbefb33"
   },
   {
     "id": "TAX-6e25cb33-2103-52cc-bcc9-2561440b4081",
@@ -9491,7 +9797,8 @@
       "original_literature_text": "",
       "synonyms_text": "–\nLaeocathaica amdoana\nMöllendorff, 1899 · unaccepted (original combination)\n–\nLaeocathaica stenochone amdoana\n(Möllendorff, 1899) · unaccepted (unaccepted combination)",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-6e25cb33-2103-52cc-bcc9-2561440b4081"
   },
   {
     "id": "TAX-7306befc-e92d-53de-9b43-5cbdf901713b",
@@ -9531,7 +9838,8 @@
       "original_literature_text": "陈德牛 张国庆.2004.中国动物志 无脊椎动物 第三十七卷 软体动物门 腹足纲 巴蜗牛科",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-7306befc-e92d-53de-9b43-5cbdf901713b"
   },
   {
     "id": "TAX-715549a3-26e3-5496-add3-05f62ee300cd",
@@ -9601,7 +9909,8 @@
         "status": "junior subjective synonym",
         "valid_name": "Laeocathaica carinifera"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-715549a3-26e3-5496-add3-05f62ee300cd"
   },
   {
     "id": "TAX-1f03d4d9-51b3-5653-9ee6-9515867fa53c",
@@ -9675,7 +9984,8 @@
         "status": "unaccepted",
         "valid_name": "Laeocathaica christinae"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-1f03d4d9-51b3-5653-9ee6-9515867fa53c"
   },
   {
     "id": "TAX-43ea3398-ae8d-594d-bc6b-1fb2559671bb",
@@ -9717,7 +10027,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-43ea3398-ae8d-594d-bc6b-1fb2559671bb"
   },
   {
     "id": "TAX-bd4ae0db-c612-51c2-8b4e-a5920a47a10f",
@@ -9759,7 +10070,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-bd4ae0db-c612-51c2-8b4e-a5920a47a10f"
   },
   {
     "id": "TAX-12a9eb83-eb25-5fba-a1b5-4acb0509e83b",
@@ -9815,14 +10127,16 @@
         "name": "Clausilia cecillii",
         "authority": "L. Pfeiffer, 1847",
         "status": "superseded combination",
-        "valid_name": "Macrophaedusa cecillii"
+        "valid_name": "Macrophaedusa cecillii",
+        "tax_id": "TAX-5b7333d4-41ef-5836-b633-b72f00d24edf"
       },
       {
         "aphia_id": 1375589,
         "name": "Clausilia cecillii",
         "authority": "Philippi, 1847",
         "status": "misapplication",
-        "valid_name": "Macrophaedusa cecillii"
+        "valid_name": "Macrophaedusa cecillii",
+        "tax_id": "TAX-5b7333d4-41ef-5836-b633-b72f00d24edf"
       },
       {
         "aphia_id": 1375591,
@@ -9845,7 +10159,8 @@
         "status": "unaccepted",
         "valid_name": "Macrophaedusa cecillii"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-12a9eb83-eb25-5fba-a1b5-4acb0509e83b"
   },
   {
     "id": "TAX-bd16fdaa-837a-544e-a4a7-407bd74d3e4c",
@@ -9890,9 +10205,11 @@
         "name": "Clausilia (Hemiphaedusa) frankei",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "superseded combination",
-        "valid_name": "Macrophaedusa frankei"
+        "valid_name": "Macrophaedusa frankei",
+        "tax_id": "TAX-0ccc1240-8770-5932-b9b4-76918133e2d3"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-bd16fdaa-837a-544e-a4a7-407bd74d3e4c"
   },
   {
     "id": "TAX-8fe674d0-4ba6-59ae-b460-928793cd28ae",
@@ -9937,9 +10254,11 @@
         "name": "Clausilia veruta",
         "authority": "Heude, 1890",
         "status": "superseded combination",
-        "valid_name": "Macrophaedusa veruta"
+        "valid_name": "Macrophaedusa veruta",
+        "tax_id": "TAX-25519d5a-8f76-5041-a7a3-6a9af6b975b1"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-8fe674d0-4ba6-59ae-b460-928793cd28ae"
   },
   {
     "id": "TAX-cda37c4b-9f07-5c48-b997-caf9485ced17",
@@ -9977,7 +10296,8 @@
       "original_literature_text": "Nordsieck, H. (2001). Revision of the system of the Phaedusinae from mainland China with the description of new taxa (Gastropoda: Stylommatophora: Clausiliidae). Archiv für Molluskenkunde, 129 (1/2): 25-63, 6 pls. Frankfurt am Main. page(s): 37, plate 2, fig. 5",
       "synonyms_text": "–\nClausilia veruta\nvar. minor HEUDE 1890, Mem. Hist. nat. Emp. chinois, 1 (4): 162 [non auct.].\n–\nClausilia [Hemiphaedusa] veruta\nvar. minor, – BOETTGER & SCHMACKER 1894, Proc. malac. Soc. London, 1 (3): 116 [non auct.].",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-cda37c4b-9f07-5c48-b997-caf9485ced17"
   },
   {
     "id": "TAX-e1a7dafb-e2d3-5b29-b53f-e99782cf945c",
@@ -10020,7 +10340,8 @@
         "name": "Clausilia (Hemiphaedusa) protrita",
         "authority": "Gredler, 1887",
         "status": "unaccepted",
-        "valid_name": "Margaritiphaedusa protrita"
+        "valid_name": "Margaritiphaedusa protrita",
+        "tax_id": "TAX-7bca1b80-70e5-5889-a178-7a2f33622dfd"
       },
       {
         "aphia_id": 1379291,
@@ -10036,7 +10357,8 @@
         "status": "unaccepted",
         "valid_name": "Margaritiphaedusa protrita"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-e1a7dafb-e2d3-5b29-b53f-e99782cf945c"
   },
   {
     "id": "TAX-a6672f0c-eb78-5f56-a746-a8564d1d984f",
@@ -10060,7 +10382,8 @@
     "source_uses": {
       "296418": "original description"
     },
-    "parent_aphia_id": 993710
+    "parent_aphia_id": 993710,
+    "valid_tax_id": "TAX-a6672f0c-eb78-5f56-a746-a8564d1d984f"
   },
   {
     "id": "TAX-d7dc94ad-fb00-5433-ba03-2694ad1e28c3",
@@ -10123,7 +10446,8 @@
         "status": "unaccepted",
         "valid_name": "Mastigeulota kiangsinensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-d7dc94ad-fb00-5433-ba03-2694ad1e28c3"
   },
   {
     "id": "TAX-34d32cae-6f06-5f05-ad3d-7d845a6c5c7d",
@@ -10170,7 +10494,8 @@
         "name": "Clausilia (Phaedusa) hilberi",
         "authority": "O. Boettger, 1884",
         "status": "superseded combination",
-        "valid_name": "Metaphaedusa hilberi"
+        "valid_name": "Metaphaedusa hilberi",
+        "tax_id": "TAX-a3a6bcf3-f85b-5791-8753-52c158f09b86"
       },
       {
         "aphia_id": 1394030,
@@ -10193,7 +10518,8 @@
         "status": "superseded combination",
         "valid_name": "Metaphaedusa hilberi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-34d32cae-6f06-5f05-ad3d-7d845a6c5c7d"
   },
   {
     "id": "TAX-9e1a2805-c456-5762-8752-cd1a550bdfb0",
@@ -10238,7 +10564,8 @@
         "name": "Phaedusa (Metaphaedusa) matejkoi",
         "authority": "Grego & Szekeres, 2011",
         "status": "superseded combination",
-        "valid_name": "Metaphaedusa matejkoi"
+        "valid_name": "Metaphaedusa matejkoi",
+        "tax_id": "TAX-88dfc022-f7cc-58a5-aab0-ab08b260163f"
       },
       {
         "aphia_id": 933084,
@@ -10247,7 +10574,8 @@
         "status": "superseded combination",
         "valid_name": "Metaphaedusa matejkoi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-9e1a2805-c456-5762-8752-cd1a550bdfb0"
   },
   {
     "id": "TAX-5fc09980-9904-52bb-b4ed-ffd1ea15cb2d",
@@ -10292,7 +10620,8 @@
         "name": "Phaedusa (Metaphaedusa) pseudaculus",
         "authority": "H. Nordsieck, 2001",
         "status": "superseded combination",
-        "valid_name": "Metaphaedusa pseudaculus"
+        "valid_name": "Metaphaedusa pseudaculus",
+        "tax_id": "TAX-9affe3ad-14e3-5659-9a91-397d4081066c"
       },
       {
         "aphia_id": 1364521,
@@ -10301,7 +10630,8 @@
         "status": "superseded combination",
         "valid_name": "Metaphaedusa pseudaculus"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5fc09980-9904-52bb-b4ed-ffd1ea15cb2d"
   },
   {
     "id": "TAX-b6fffadc-f6ac-5277-b4dc-bb61f06160dd",
@@ -10357,7 +10687,8 @@
         "name": "Clausilia pseudobensoni",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "superseded combination",
-        "valid_name": "Metaphaedusa pseudobensoni"
+        "valid_name": "Metaphaedusa pseudobensoni",
+        "tax_id": "TAX-ae6fab7f-9ebe-5f9c-96d6-e165daf9233a"
       },
       {
         "aphia_id": 1648492,
@@ -10380,7 +10711,8 @@
         "status": "superseded combination",
         "valid_name": "Metaphaedusa pseudobensoni"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-b6fffadc-f6ac-5277-b4dc-bb61f06160dd"
   },
   {
     "id": "TAX-0e8650d8-9e51-5a88-bb57-3a07121da7e4",
@@ -10418,7 +10750,8 @@
       "original_literature_text": "Nordsieck, H. (2005). New taxa of Phaedusinae and Garnieriinae from mainland China and Taiwan (Gastropoda: Stylommatophora: Clausiliidae). Archiv für Molluskenkunde, 134 (1): 23-52, 1 pl. Frankfurt am Main.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-0e8650d8-9e51-5a88-bb57-3a07121da7e4"
   },
   {
     "id": "TAX-601422f3-3e89-5385-9010-38230d4b668b",
@@ -10463,7 +10796,8 @@
         "name": "Buliminus (Napaeus) alboreflexus",
         "authority": "Ancey, 1882",
         "status": "superseded combination",
-        "valid_name": "Mirus alboreflexus"
+        "valid_name": "Mirus alboreflexus",
+        "tax_id": "TAX-79d1403c-4e8f-5dfb-820f-663d9661dd8d"
       },
       {
         "aphia_id": 1823966,
@@ -10472,7 +10806,8 @@
         "status": "superseded combination",
         "valid_name": "Mirus alboreflexus"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-601422f3-3e89-5385-9010-38230d4b668b"
   },
   {
     "id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
@@ -10500,7 +10835,8 @@
       "298794": "additional source",
       "442301": "original description"
     },
-    "parent_aphia_id": 996262
+    "parent_aphia_id": 996262,
+    "valid_tax_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033"
   },
   {
     "id": "TAX-cca9ec5f-4601-5d3c-a774-774e2542bff3",
@@ -10549,9 +10885,11 @@
         "name": "Buliminus euonymus",
         "authority": "Sturany, 1899",
         "status": "superseded combination",
-        "valid_name": "Mirus euonymus"
+        "valid_name": "Mirus euonymus",
+        "tax_id": "TAX-03364aa4-0d51-523a-bd3a-69833bf36118"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-cca9ec5f-4601-5d3c-a774-774e2542bff3"
   },
   {
     "id": "TAX-2215803c-5103-5ef7-9032-2de228634841",
@@ -10596,7 +10934,8 @@
         "name": "Buliminus hartmani",
         "authority": "Ancey, 1888",
         "status": "superseded combination",
-        "valid_name": "Mirus hartmani"
+        "valid_name": "Mirus hartmani",
+        "tax_id": "TAX-3ae51594-e316-5aec-a1dc-a051c892e28e"
       },
       {
         "aphia_id": 1375152,
@@ -10605,7 +10944,8 @@
         "status": "unaccepted",
         "valid_name": "Mirus hartmani"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-2215803c-5103-5ef7-9032-2de228634841"
   },
   {
     "id": "TAX-7eceda99-3c51-544c-a7dc-46a39c8ee3d7",
@@ -10652,9 +10992,11 @@
         "name": "Buliminus interstratus",
         "authority": "Sturany, 1899",
         "status": "unaccepted",
-        "valid_name": "Mirus interstratus"
+        "valid_name": "Mirus interstratus",
+        "tax_id": "TAX-b0850906-0497-5e2c-85df-19135192815f"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-7eceda99-3c51-544c-a7dc-46a39c8ee3d7"
   },
   {
     "id": "TAX-bcd786bf-132c-5bff-9513-342759d6d865",
@@ -10701,9 +11043,11 @@
         "name": "Buliminus (Napaeus) praelongus",
         "authority": "Ancey, 1882",
         "status": "superseded combination",
-        "valid_name": "Mirus praelongus"
+        "valid_name": "Mirus praelongus",
+        "tax_id": "TAX-85316506-a048-5cfe-aa92-7724a3510e28"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-bcd786bf-132c-5bff-9513-342759d6d865"
   },
   {
     "id": "TAX-f09c3bd3-e83a-5818-8032-86756858c024",
@@ -10750,9 +11094,11 @@
         "name": "Buliminus transiens",
         "authority": "Ancey, 1888",
         "status": "unaccepted",
-        "valid_name": "Mirus transiens"
+        "valid_name": "Mirus transiens",
+        "tax_id": "TAX-28715f69-bf1d-550f-9135-c4a88f558a25"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-f09c3bd3-e83a-5818-8032-86756858c024"
   },
   {
     "id": "TAX-6ed7993e-7c02-53d8-a5b5-f365e10cdcc2",
@@ -10790,7 +11136,8 @@
       "original_literature_text": "不详",
       "synonyms_text": "",
       "classification_change": "不详"
-    }
+    },
+    "valid_tax_id": "TAX-6ed7993e-7c02-53d8-a5b5-f365e10cdcc2"
   },
   {
     "id": "TAX-b6b0d711-a0f5-513a-b208-03a3af6822b4",
@@ -10872,7 +11219,8 @@
         "status": "unaccepted",
         "valid_name": "Moellendorffia eastlakeana"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-b6b0d711-a0f5-513a-b208-03a3af6822b4"
   },
   {
     "id": "TAX-178671ca-b427-5efe-8bc5-47a332e88015",
@@ -10932,7 +11280,8 @@
         "status": "unaccepted",
         "valid_name": "Moellendorffia hensaniensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-178671ca-b427-5efe-8bc5-47a332e88015"
   },
   {
     "id": "TAX-afaa1599-bd1f-5d58-9ca4-7030d49b5fd5",
@@ -10964,7 +11313,8 @@
       "295730": "original description",
       "393377": "basis of record"
     },
-    "parent_aphia_id": 995893
+    "parent_aphia_id": 995893,
+    "valid_tax_id": "TAX-afaa1599-bd1f-5d58-9ca4-7030d49b5fd5"
   },
   {
     "id": "TAX-64fdcb4c-2b65-563f-aa86-75c8cd6284aa",
@@ -10988,7 +11338,8 @@
     "source_uses": {
       "290204": "original description"
     },
-    "parent_aphia_id": 996125
+    "parent_aphia_id": 996125,
+    "valid_tax_id": "TAX-b76cc43f-daa8-5a5b-8246-f031c3443a5c"
   },
   {
     "id": "TAX-8cca9273-fafa-5880-a370-b89ae470c347",
@@ -11044,7 +11395,8 @@
         "status": "superseded combination",
         "valid_name": "Nesiohelix caspari"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-8cca9273-fafa-5880-a370-b89ae470c347"
   },
   {
     "id": "TAX-2dad8d87-cd72-5c81-9c18-5472228d0975",
@@ -11098,7 +11450,8 @@
         "status": "superseded combination",
         "valid_name": "Nesiohelix cecillei"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-2dad8d87-cd72-5c81-9c18-5472228d0975"
   },
   {
     "id": "TAX-037a83ee-f9a2-58a7-b85e-6db580ab1026",
@@ -11150,7 +11503,8 @@
         "name": "Hadra granulifera",
         "authority": "von Möllendorff, 1888",
         "status": "superseded combination",
-        "valid_name": "Nesiohelix granulifera"
+        "valid_name": "Nesiohelix granulifera",
+        "tax_id": "TAX-e487449e-8603-56e3-be12-0bc4758d172d"
       },
       {
         "aphia_id": 1393360,
@@ -11159,7 +11513,8 @@
         "status": "superseded combination",
         "valid_name": "Nesiohelix granulifera"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-037a83ee-f9a2-58a7-b85e-6db580ab1026"
   },
   {
     "id": "TAX-fd2e743b-cd83-5d75-8f35-76111ddbf62e",
@@ -11204,9 +11559,11 @@
         "name": "Euhadra kanoi",
         "authority": "Kuroda, 1932",
         "status": "unaccepted",
-        "valid_name": "Nesiohelix kanoi"
+        "valid_name": "Nesiohelix kanoi",
+        "tax_id": "TAX-dd3c409b-301c-5143-a2ce-6a9c1a7687a1"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-fd2e743b-cd83-5d75-8f35-76111ddbf62e"
   },
   {
     "id": "TAX-15a37c8d-d0af-5e8b-844f-1f427db65e3c",
@@ -11262,7 +11619,8 @@
         "status": "unaccepted",
         "valid_name": "Nesiohelix moreletiana"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-15a37c8d-d0af-5e8b-844f-1f427db65e3c"
   },
   {
     "id": "TAX-c002a309-a904-5155-8b02-ecdf3a26e5c4",
@@ -11314,9 +11672,11 @@
         "name": "Hadra schmackeri",
         "authority": "von Möllendorff, 1888",
         "status": "superseded combination",
-        "valid_name": "Nesiohelix schmackeri"
+        "valid_name": "Nesiohelix schmackeri",
+        "tax_id": "TAX-ac57d3f3-7bc9-5667-a086-6b4f766fc3a5"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-c002a309-a904-5155-8b02-ecdf3a26e5c4"
   },
   {
     "id": "TAX-90efde0a-b800-5933-8faa-23afda72814f",
@@ -11376,7 +11736,8 @@
         "status": "superseded combination",
         "valid_name": "Nesiohelix swinhoei"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-90efde0a-b800-5933-8faa-23afda72814f"
   },
   {
     "id": "TAX-3f706e4b-f037-52de-9813-adc8098bfcaf",
@@ -11402,7 +11763,8 @@
       "296389": "original description",
       "260823": "basis of record"
     },
-    "parent_aphia_id": 997258
+    "parent_aphia_id": 997258,
+    "valid_tax_id": "TAX-a45c163b-808b-5bc2-b653-f4cd5d6216f5"
   },
   {
     "id": "TAX-41e58888-9fa5-54a1-b9f8-fb3c9023349c",
@@ -11428,7 +11790,8 @@
       "296389": "original description",
       "260823": "basis of record"
     },
-    "parent_aphia_id": 997258
+    "parent_aphia_id": 997258,
+    "valid_tax_id": "TAX-b998ee68-265c-507e-ab69-e6eeb9b819a4"
   },
   {
     "id": "TAX-07a78276-e76c-554e-adcc-03235897211e",
@@ -11452,7 +11815,8 @@
     "source_uses": {
       "259926": "original description"
     },
-    "parent_aphia_id": 933099
+    "parent_aphia_id": 933099,
+    "valid_tax_id": "TAX-0bebfacd-ae75-567a-88a0-6eaffa0ee4e4"
   },
   {
     "id": "TAX-dc810847-639b-5b7c-8f24-bcadfb030bd3",
@@ -11480,7 +11844,8 @@
       "296389": "original description",
       "259926": "basis of record"
     },
-    "parent_aphia_id": 933099
+    "parent_aphia_id": 933099,
+    "valid_tax_id": "TAX-d90c4b3c-8283-538f-b7ff-a107bd152373"
   },
   {
     "id": "TAX-ea06dde1-cd58-5ae6-9baf-8cc72623c1a5",
@@ -11527,7 +11892,8 @@
         "name": "Clausilia vanbuensis",
         "authority": "Bavay & Dautzenberg, 1899",
         "status": "unaccepted",
-        "valid_name": "Oospira vanbuensis"
+        "valid_name": "Oospira vanbuensis",
+        "tax_id": "TAX-593e7823-b3bf-5aa2-8b59-9aa6de2c4a31"
       },
       {
         "aphia_id": 1355967,
@@ -11536,7 +11902,8 @@
         "status": "alternative representation",
         "valid_name": "Oospira vanbuensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-ea06dde1-cd58-5ae6-9baf-8cc72623c1a5"
   },
   {
     "id": "TAX-9e723856-35be-5461-a994-4b0b069018eb",
@@ -11560,7 +11927,8 @@
     "source_uses": {
       "434011": "original description"
     },
-    "parent_aphia_id": 886716
+    "parent_aphia_id": 886716,
+    "valid_tax_id": "TAX-43b7700d-2ab4-5f2f-bda3-de326474c76e"
   },
   {
     "id": "TAX-ac1eb928-9b62-56b2-9959-6581b38b2718",
@@ -11603,7 +11971,8 @@
         "name": "Clausilia lorraini",
         "authority": "Menke, 1857",
         "status": "unaccepted",
-        "valid_name": "Papilliphaedusa lorraini"
+        "valid_name": "Papilliphaedusa lorraini",
+        "tax_id": "TAX-5421fbc5-a4af-5a08-b62d-4fe6d1ecea83"
       },
       {
         "aphia_id": 1366230,
@@ -11619,7 +11988,8 @@
         "status": "superseded combination",
         "valid_name": "Papilliphaedusa lorraini"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-ac1eb928-9b62-56b2-9959-6581b38b2718"
   },
   {
     "id": "TAX-880a15ea-b64d-5eb1-b432-636de411311d",
@@ -11670,7 +12040,8 @@
         "name": "Clausilia (Euphaedusa) porphyrea",
         "authority": "von Möllendorff, 1882",
         "status": "unaccepted",
-        "valid_name": "Papilliphaedusa porphyrea"
+        "valid_name": "Papilliphaedusa porphyrea",
+        "tax_id": "TAX-c4220be3-dc8d-5575-a4d5-d59a35ed8985"
       },
       {
         "aphia_id": 933113,
@@ -11693,7 +12064,8 @@
         "status": "unaccepted",
         "valid_name": "Papilliphaedusa porphyrea"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-880a15ea-b64d-5eb1-b432-636de411311d"
   },
   {
     "id": "TAX-190d8d73-eaf0-5869-8462-542ce385b25d",
@@ -11740,9 +12112,11 @@
         "name": "Buliminus commensalis",
         "authority": "Sturany, 1899",
         "status": "unaccepted",
-        "valid_name": "Petraeomastus commensalis"
+        "valid_name": "Petraeomastus commensalis",
+        "tax_id": "TAX-64a3d95e-3647-5337-a9c5-80fcff83ca34"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-190d8d73-eaf0-5869-8462-542ce385b25d"
   },
   {
     "id": "TAX-0cd98b78-09d4-5f89-a671-4f9d170da4f0",
@@ -11791,7 +12165,8 @@
         "status": "superseded combination",
         "valid_name": "Petraeomastus desgodinsi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-0cd98b78-09d4-5f89-a671-4f9d170da4f0"
   },
   {
     "id": "TAX-637a48ee-be91-5b6a-891d-fbd748ea3db0",
@@ -11840,9 +12215,11 @@
         "name": "Buliminus diaprepes",
         "authority": "Sturany, 1900",
         "status": "unaccepted",
-        "valid_name": "Petraeomastus diaprepes"
+        "valid_name": "Petraeomastus diaprepes",
+        "tax_id": "TAX-2bd79e85-efc7-5317-8ade-8cfa0eb5340b"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-637a48ee-be91-5b6a-891d-fbd748ea3db0"
   },
   {
     "id": "TAX-0a08bfe2-2708-5eb6-8d91-8ac9f44f6061",
@@ -11889,7 +12266,8 @@
         "status": "superseded combination",
         "valid_name": "Petraeomastus perrieri"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-0a08bfe2-2708-5eb6-8d91-8ac9f44f6061"
   },
   {
     "id": "TAX-f42fb7a9-4b0f-5390-88b8-822f3c0348a9",
@@ -11934,7 +12312,8 @@
         "status": "unaccepted",
         "valid_name": "Petraeomastus rochebruni"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-f42fb7a9-4b0f-5390-88b8-822f3c0348a9"
   },
   {
     "id": "TAX-cc5a27b0-df64-53fa-8f60-615fd1c27a24",
@@ -11981,9 +12360,11 @@
         "name": "Buliminus teres",
         "authority": "Sturany, 1899",
         "status": "unaccepted",
-        "valid_name": "Petraeomastus teres"
+        "valid_name": "Petraeomastus teres",
+        "tax_id": "TAX-8809f140-d5e7-519c-ba1b-cbcc76fb4aea"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-cc5a27b0-df64-53fa-8f60-615fd1c27a24"
   },
   {
     "id": "TAX-8fd6c5fe-6633-50a7-ac7b-411acd4e354f",
@@ -12030,9 +12411,11 @@
         "name": "Buliminus xerampelinus",
         "authority": "Sturany, 1899",
         "status": "unaccepted",
-        "valid_name": "Petraeomastus xerampelinus"
+        "valid_name": "Petraeomastus xerampelinus",
+        "tax_id": "TAX-503526ab-3042-5f5d-b066-f50bb7982d3b"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-8fd6c5fe-6633-50a7-ac7b-411acd4e354f"
   },
   {
     "id": "TAX-88dfc022-f7cc-58a5-aab0-ab08b260163f",
@@ -12056,7 +12439,8 @@
     "source_uses": {
       "285624": "original description"
     },
-    "parent_aphia_id": 997274
+    "parent_aphia_id": 997274,
+    "valid_tax_id": "TAX-9e1a2805-c456-5762-8752-cd1a550bdfb0"
   },
   {
     "id": "TAX-9affe3ad-14e3-5659-9a91-397d4081066c",
@@ -12082,7 +12466,8 @@
       "296386": "original description",
       "260823": "basis of record"
     },
-    "parent_aphia_id": 997274
+    "parent_aphia_id": 997274,
+    "valid_tax_id": "TAX-5fc09980-9904-52bb-b4ed-ffd1ea15cb2d"
   },
   {
     "id": "TAX-91d4f091-0d8d-5aa7-8324-914b1aca909c",
@@ -12108,7 +12493,8 @@
       "296386": "original description",
       "260823": "basis of record"
     },
-    "parent_aphia_id": 933258
+    "parent_aphia_id": 933258,
+    "valid_tax_id": "TAX-4e397e0b-9f68-5ce0-a484-9ad94dd544a9"
   },
   {
     "id": "TAX-5aefad0b-88a3-5e57-9262-5009018eb758",
@@ -12132,7 +12518,8 @@
     "source_uses": {
       "292148": "original description"
     },
-    "parent_aphia_id": 1375473
+    "parent_aphia_id": 1375473,
+    "valid_tax_id": "TAX-d974fcd4-54ec-577e-aaf7-6af581e1eaea"
   },
   {
     "id": "TAX-92d9cc19-2a48-54bd-9419-33b621d59f49",
@@ -12156,7 +12543,8 @@
     "source_uses": {
       "292149": "original description"
     },
-    "parent_aphia_id": 1375473
+    "parent_aphia_id": 1375473,
+    "valid_tax_id": "TAX-944b5f91-f3ae-5982-bd2c-0c603116a0d1"
   },
   {
     "id": "TAX-4acdc29c-7732-5371-8685-b546fb9caccb",
@@ -12180,7 +12568,8 @@
     "source_uses": {
       "292148": "original description"
     },
-    "parent_aphia_id": 1375473
+    "parent_aphia_id": 1375473,
+    "valid_tax_id": "TAX-4fdd1bb2-9b0a-5292-b00b-fc8c6cad4efa"
   },
   {
     "id": "TAX-b0d74e3e-c48d-5bed-9425-f28f786ab45c",
@@ -12210,7 +12599,8 @@
       "298832": "basis of record",
       "298211": "original description"
     },
-    "parent_aphia_id": 888234
+    "parent_aphia_id": 888234,
+    "valid_tax_id": "TAX-b0d74e3e-c48d-5bed-9425-f28f786ab45c"
   },
   {
     "id": "TAX-4e397e0b-9f68-5ce0-a484-9ad94dd544a9",
@@ -12255,9 +12645,11 @@
         "name": "Phaedusa (Phaedusa) boettgeri",
         "authority": "H. Nordsieck, 2001",
         "status": "alternative representation",
-        "valid_name": "Phaedusa boettgeri"
+        "valid_name": "Phaedusa boettgeri",
+        "tax_id": "TAX-91d4f091-0d8d-5aa7-8324-914b1aca909c"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-4e397e0b-9f68-5ce0-a484-9ad94dd544a9"
   },
   {
     "id": "TAX-2f19fa71-7871-5045-abe4-800213a4e244",
@@ -12304,7 +12696,8 @@
         "name": "Clausilia (Pseudonenia) coccygea",
         "authority": "Gredler, 1888",
         "status": "unaccepted",
-        "valid_name": "Phaedusa coccygea"
+        "valid_name": "Phaedusa coccygea",
+        "tax_id": "TAX-3ad46ab8-e5fb-5836-8061-476ea8ac6443"
       },
       {
         "aphia_id": 1393678,
@@ -12327,7 +12720,8 @@
         "status": "alternative representation",
         "valid_name": "Phaedusa coccygea"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-2f19fa71-7871-5045-abe4-800213a4e244"
   },
   {
     "id": "TAX-34445e24-1aee-5a5d-b0da-8624fe71ff4e",
@@ -12353,7 +12747,8 @@
       "298832": "basis of record",
       "296072": "original description"
     },
-    "parent_aphia_id": 888234
+    "parent_aphia_id": 888234,
+    "valid_tax_id": "TAX-34445e24-1aee-5a5d-b0da-8624fe71ff4e"
   },
   {
     "id": "TAX-e532f77f-00a8-5387-9f3d-f71647256986",
@@ -12398,7 +12793,8 @@
         "name": "Clausilia (Pseudonenia) hainanensis",
         "authority": "von Möllendorff, 1884",
         "status": "unaccepted",
-        "valid_name": "Phaedusa hainanensis"
+        "valid_name": "Phaedusa hainanensis",
+        "tax_id": "TAX-30b21927-c9c4-5297-904f-57764df80def"
       },
       {
         "aphia_id": 1364274,
@@ -12407,7 +12803,8 @@
         "status": "alternative representation",
         "valid_name": "Phaedusa hainanensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-e532f77f-00a8-5387-9f3d-f71647256986"
   },
   {
     "id": "TAX-69a07f17-5484-5483-b7f9-3689a8cb2eb8",
@@ -12433,7 +12830,8 @@
       "417171": "original description",
       "353739": "basis of record"
     },
-    "parent_aphia_id": 888234
+    "parent_aphia_id": 888234,
+    "valid_tax_id": "TAX-21b22e82-971c-5dfc-8008-54cc2af3b399"
   },
   {
     "id": "TAX-86404919-b183-516a-8b66-303e85c2581a",
@@ -12477,7 +12875,8 @@
       "296388": "source of synonymy",
       "452376": "source of synonymy"
     },
-    "parent_aphia_id": 888234
+    "parent_aphia_id": 888234,
+    "valid_tax_id": "TAX-86404919-b183-516a-8b66-303e85c2581a"
   },
   {
     "id": "TAX-fac7c3b1-9fad-5444-80f0-19845f26a71b",
@@ -12513,7 +12912,8 @@
       "original_literature_text": "Li, D.-H., Luo, T.-C. & Chen, D.-N. (2003). A new species of land snail from Guizhou Province, China (Pulmonata, Stylommatophora, Clausiliidae). Acta Zoologica Sinica. 28 (3): 446-447.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-fac7c3b1-9fad-5444-80f0-19845f26a71b"
   },
   {
     "id": "TAX-97f4881f-88b7-54dd-be5e-2a665e9db508",
@@ -12601,7 +13001,8 @@
         "status": "superseded combination",
         "valid_name": "Platypetasus mariellus"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-97f4881f-88b7-54dd-be5e-2a665e9db508"
   },
   {
     "id": "TAX-c63710f5-5316-52a5-9ef5-209cf8bb18c8",
@@ -12625,7 +13026,8 @@
     "source_uses": {
       "294396": "original description"
     },
-    "parent_aphia_id": 995796
+    "parent_aphia_id": 995796,
+    "valid_tax_id": "TAX-6ef5424c-5f92-53f0-bbd1-7d848e7bf0e9"
   },
   {
     "id": "TAX-a391dff8-a329-5dcc-8917-7f546aa8eeb0",
@@ -12651,7 +13053,8 @@
       "298832": "additional source",
       "279320": "original description"
     },
-    "parent_aphia_id": 995796
+    "parent_aphia_id": 995796,
+    "valid_tax_id": "TAX-783f2006-f024-5309-8f89-864f070c28cd"
   },
   {
     "id": "TAX-c4d33a8e-6c04-56e5-9144-d92c4ab784c1",
@@ -12675,7 +13078,8 @@
     "source_uses": {
       "299873": "original description"
     },
-    "parent_aphia_id": 997581
+    "parent_aphia_id": 997581,
+    "valid_tax_id": "TAX-9fe7f40f-8998-5b1d-8dc9-12be7ace2f99"
   },
   {
     "id": "TAX-57fa6fac-ea2e-52d5-b0a4-f8a7991c930e",
@@ -12793,7 +13197,8 @@
         "status": "alternative representation",
         "valid_name": "Ponsadenia duplocincta"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-57fa6fac-ea2e-52d5-b0a4-f8a7991c930e"
   },
   {
     "id": "TAX-5c21d902-4fb2-5d53-a51d-125aecde5eb4",
@@ -12907,7 +13312,8 @@
         "status": "unaccepted",
         "valid_name": "Ponsadenia semenowi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5c21d902-4fb2-5d53-a51d-125aecde5eb4"
   },
   {
     "id": "TAX-9fe7f40f-8998-5b1d-8dc9-12be7ace2f99",
@@ -12950,9 +13356,11 @@
         "name": "Ponsadenia (Ponsadenia) zhongdianensis",
         "authority": "M. Wu & J.-Y. Guo, 2006",
         "status": "alternative representation",
-        "valid_name": "Ponsadenia zhongdianensis"
+        "valid_name": "Ponsadenia zhongdianensis",
+        "tax_id": "TAX-c4d33a8e-6c04-56e5-9144-d92c4ab784c1"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-9fe7f40f-8998-5b1d-8dc9-12be7ace2f99"
   },
   {
     "id": "TAX-41bd1eb3-d18f-50eb-adb7-d3873262c941",
@@ -12988,7 +13396,8 @@
       "original_literature_text": "Chen, Z.-Y. [Zhe-Yu] & Ouyang, K.-C. [Kai-Chen]. (2021). A new species and new genus of Clausiliidae (Gastropoda: Stylommatophora) from south-eastern Hubei, China. Folia Malacologica.page(s): 39, 40, figs 1-10",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-41bd1eb3-d18f-50eb-adb7-d3873262c941"
   },
   {
     "id": "TAX-19eee315-85c1-517c-8037-e71aabdc27c5",
@@ -13051,9 +13460,11 @@
         "name": "Buliminus pinguis",
         "authority": "Ancey, 1882",
         "status": "superseded combination",
-        "valid_name": "Pseudobuliminus pinguis"
+        "valid_name": "Pseudobuliminus pinguis",
+        "tax_id": "TAX-8938c0da-9fe5-5768-bfdc-8e08059eb134"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-19eee315-85c1-517c-8037-e71aabdc27c5"
   },
   {
     "id": "TAX-0a6dfd53-93df-56fc-8716-3e5f14b2dffc",
@@ -13100,7 +13511,8 @@
         "name": "Buliminus asaphes",
         "authority": "Sturany, 1899",
         "status": "unaccepted",
-        "valid_name": "Pseudonapaeus asaphes"
+        "valid_name": "Pseudonapaeus asaphes",
+        "tax_id": "TAX-75ebcea2-edb3-53a6-afa0-33c087d6e758"
       },
       {
         "aphia_id": 1375202,
@@ -13130,7 +13542,8 @@
         "status": "unaccepted",
         "valid_name": "Pseudonapaeus asaphes"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-0a6dfd53-93df-56fc-8716-3e5f14b2dffc"
   },
   {
     "id": "TAX-e23740ef-069a-5976-86f6-3f3655f08735",
@@ -13175,7 +13588,8 @@
         "name": "Buliminus ottonis",
         "authority": "Sturany, 1899",
         "status": "unaccepted",
-        "valid_name": "Pseudonapaeus ottonis"
+        "valid_name": "Pseudonapaeus ottonis",
+        "tax_id": "TAX-75b27225-a458-57cf-b6f9-e23cc1606802"
       },
       {
         "aphia_id": 1375191,
@@ -13184,7 +13598,8 @@
         "status": "unaccepted",
         "valid_name": "Pseudonapaeus ottonis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-e23740ef-069a-5976-86f6-3f3655f08735"
   },
   {
     "id": "TAX-f9bdb23d-28f4-5538-88b3-eb1f163f1150",
@@ -13229,7 +13644,8 @@
         "name": "Buliminus schypaensis",
         "authority": "Sturany, 1899",
         "status": "unaccepted",
-        "valid_name": "Pseudonapaeus schypaensis"
+        "valid_name": "Pseudonapaeus schypaensis",
+        "tax_id": "TAX-b8b5cf95-0569-5437-9d0c-f44c741052be"
       },
       {
         "aphia_id": 1375183,
@@ -13238,7 +13654,8 @@
         "status": "unaccepted",
         "valid_name": "Pseudonapaeus schypaensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-f9bdb23d-28f4-5538-88b3-eb1f163f1150"
   },
   {
     "id": "TAX-96f01ec5-2429-5364-9cba-5b265e5558fb",
@@ -13281,7 +13698,8 @@
         "name": "Buliminus (Subzebrinus) tigricolor",
         "authority": "Annandale, 1923",
         "status": "unaccepted",
-        "valid_name": "Pseudonapaeus tigricolor"
+        "valid_name": "Pseudonapaeus tigricolor",
+        "tax_id": "TAX-385bf893-32fa-5d2a-98b4-86f2f1085c9b"
       },
       {
         "aphia_id": 1377171,
@@ -13290,7 +13708,8 @@
         "status": "unaccepted",
         "valid_name": "Pseudonapaeus tigricolor"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-96f01ec5-2429-5364-9cba-5b265e5558fb"
   },
   {
     "id": "TAX-d7d00eb8-0156-5c0d-bd86-45ef49f4043d",
@@ -13326,7 +13745,8 @@
       "original_literature_text": "Systematic revision of Stegodera Martens, 1876 (Gastropoda, Stylommatophora, Camaenidae), with description of a new genus.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-d7d00eb8-0156-5c0d-bd86-45ef49f4043d"
   },
   {
     "id": "TAX-cb1f745d-d89d-5823-93fc-d5250fe907b5",
@@ -13373,9 +13793,11 @@
         "name": "Buliminus (Pupinidius) chrysalis",
         "authority": "Annandale, 1924",
         "status": "unaccepted",
-        "valid_name": "Pupinidius chrysalis"
+        "valid_name": "Pupinidius chrysalis",
+        "tax_id": "TAX-932ef9e2-a90d-5339-a70e-44e1c3dc2502"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-cb1f745d-d89d-5823-93fc-d5250fe907b5"
   },
   {
     "id": "TAX-5be2c1c5-30be-56fc-86fe-e64d4901eedd",
@@ -13422,9 +13844,11 @@
         "name": "Buliminus (Petraeomastus) latilabrum",
         "authority": "Annandale, 1924",
         "status": "superseded combination",
-        "valid_name": "Pupinidius latilabrum"
+        "valid_name": "Pupinidius latilabrum",
+        "tax_id": "TAX-39950c6c-bf61-5d1f-b242-eec7b3cfeb59"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5be2c1c5-30be-56fc-86fe-e64d4901eedd"
   },
   {
     "id": "TAX-5ec40e5f-b817-5b1d-b524-fddeaa31123a",
@@ -13473,9 +13897,11 @@
         "name": "Buliminus obrutschewi",
         "authority": "Sturany, 1899",
         "status": "unaccepted",
-        "valid_name": "Pupinidius obrutschewi"
+        "valid_name": "Pupinidius obrutschewi",
+        "tax_id": "TAX-32b07a89-5690-54ed-8d03-574457d74ccc"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5ec40e5f-b817-5b1d-b524-fddeaa31123a"
   },
   {
     "id": "TAX-e979e0a9-bdde-5281-b4ef-d85d62a6c22c",
@@ -13517,7 +13943,8 @@
       "original_literature_text": "Sturany, R. (1899). W. A. Obrutschew’s Molluskenausbeute aus Hochasien. Anzeiger der Kaiserlichen Akademie der Wissenschaften, Mathematisch-Naturwissenschaftliche Classe. 36 (27): 357-359. Wien. [> 14 December].",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-e979e0a9-bdde-5281-b4ef-d85d62a6c22c"
   },
   {
     "id": "TAX-f7121c3f-d642-5452-9bdb-280e84b39145",
@@ -13543,7 +13970,8 @@
       "336542": "additional source",
       "355392": "original description"
     },
-    "parent_aphia_id": 996271
+    "parent_aphia_id": 996271,
+    "valid_tax_id": "TAX-afc81610-d98f-5f9d-ac7e-0177459d0c4a"
   },
   {
     "id": "TAX-afc81610-d98f-5f9d-ac7e-0177459d0c4a",
@@ -13590,9 +14018,11 @@
         "name": "Pupopsis paraplesia",
         "authority": "Sturany, 1899",
         "status": "unaccepted",
-        "valid_name": "Pupopsis paraplesius"
+        "valid_name": "Pupopsis paraplesius",
+        "tax_id": "TAX-f7121c3f-d642-5452-9bdb-280e84b39145"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-afc81610-d98f-5f9d-ac7e-0177459d0c4a"
   },
   {
     "id": "TAX-81ee5357-bbd1-56b1-af5d-d9a045bab10b",
@@ -13634,7 +14064,8 @@
       "original_literature_text": "Sturany, R. (1899). W. A. Obrutschew’s Molluskenausbeute aus Hochasien. Anzeiger der Kaiserlichen Akademie der Wissenschaften, Mathematisch-Naturwissenschaftliche Classe. 36 (27): 357-359. Wien. [> 14 December].",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-81ee5357-bbd1-56b1-af5d-d9a045bab10b"
   },
   {
     "id": "TAX-21b22e82-971c-5dfc-8008-54cc2af3b399",
@@ -13688,9 +14119,11 @@
         "name": "Phaedusa hayasii",
         "authority": "Kuroda, 1941",
         "status": "superseded combination",
-        "valid_name": "Reinia hayasii"
+        "valid_name": "Reinia hayasii",
+        "tax_id": "TAX-69a07f17-5484-5483-b7f9-3689a8cb2eb8"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-21b22e82-971c-5dfc-8008-54cc2af3b399"
   },
   {
     "id": "TAX-5e9b5185-6964-541c-b44d-414067094527",
@@ -13744,7 +14177,8 @@
         "status": "unaccepted",
         "valid_name": "Satsuma albida"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5e9b5185-6964-541c-b44d-414067094527"
   },
   {
     "id": "TAX-2b18c3ab-3d66-548a-a5e1-999858c93580",
@@ -13793,7 +14227,8 @@
         "status": "unaccepted",
         "valid_name": "Satsuma bairdi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-2b18c3ab-3d66-548a-a5e1-999858c93580"
   },
   {
     "id": "TAX-3dbc804a-d68f-52a5-9e07-f51bb5462e01",
@@ -13831,7 +14266,8 @@
       "original_literature_text": "",
       "synonyms_text": "–\nGanesella\n(\nConiglobus) pekanensis insularis\n(Kuroda & Kano, 1941)\n· unaccepted (裸名发表)",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-3dbc804a-d68f-52a5-9e07-f51bb5462e01"
   },
   {
     "id": "TAX-f2321327-f2af-58e4-9bac-fa33ec5a49a6",
@@ -13901,7 +14337,8 @@
         "status": "unaccepted",
         "valid_name": "Satsuma succincta"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-f2321327-f2af-58e4-9bac-fa33ec5a49a6"
   },
   {
     "id": "TAX-c275850c-bb1a-5131-bc6d-d34163ba9513",
@@ -13957,7 +14394,8 @@
         "status": "unaccepted",
         "valid_name": "Satsuma uncopila"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-c275850c-bb1a-5131-bc6d-d34163ba9513"
   },
   {
     "id": "TAX-1be53ce7-058e-58d4-96c8-1d2b2d142b16",
@@ -14000,7 +14438,8 @@
         "name": "Clausilia lantenoisi",
         "authority": "Dautzenberg & H. Fischer, 1906",
         "status": "unaccepted",
-        "valid_name": "Selenophaedusa lantenoisi"
+        "valid_name": "Selenophaedusa lantenoisi",
+        "tax_id": "TAX-5e3d35e1-06e9-5e28-a351-1c85e3645be7"
       },
       {
         "aphia_id": 1357136,
@@ -14009,7 +14448,8 @@
         "status": "unaccepted",
         "valid_name": "Selenophaedusa lantenoisi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-1be53ce7-058e-58d4-96c8-1d2b2d142b16"
   },
   {
     "id": "TAX-67f13c0b-5745-5665-9dde-3daf7d1a1629",
@@ -14052,7 +14492,8 @@
         "name": "Hemiphaedusa (Notoptychia) polydonella",
         "authority": "H. Nordsieck, 2005",
         "status": "unaccepted",
-        "valid_name": "Selenophaedusa polydonella"
+        "valid_name": "Selenophaedusa polydonella",
+        "tax_id": "TAX-a060acae-0866-50ff-8b3d-1737fad46884"
       },
       {
         "aphia_id": 1357142,
@@ -14061,7 +14502,8 @@
         "status": "unaccepted",
         "valid_name": "Selenophaedusa polydonella"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-67f13c0b-5745-5665-9dde-3daf7d1a1629"
   },
   {
     "id": "TAX-9e82d617-15bd-5c41-b9f2-ad6bc77a3fe1",
@@ -14108,7 +14550,8 @@
         "name": "Hemiphaedusa (Dendrophaedusa) spinifera",
         "authority": "H. Nordsieck, 2005",
         "status": "unaccepted",
-        "valid_name": "Selenophaedusa spinifera"
+        "valid_name": "Selenophaedusa spinifera",
+        "tax_id": "TAX-2a40baf5-1a01-5b8d-8f93-8141c701c8c5"
       },
       {
         "aphia_id": 1355433,
@@ -14124,7 +14567,8 @@
         "status": "unaccepted",
         "valid_name": "Selenophaedusa spinifera"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-9e82d617-15bd-5c41-b9f2-ad6bc77a3fe1"
   },
   {
     "id": "TAX-22ef2217-16cd-5eab-af1b-881cef19d328",
@@ -14173,7 +14617,8 @@
         "name": "Serina cathaica var. egressa",
         "authority": "Sturany, 1900",
         "status": "unaccepted",
-        "valid_name": "Serina egressa"
+        "valid_name": "Serina egressa",
+        "tax_id": "TAX-94120424-4f0e-582f-b942-ec2a105ee10a"
       },
       {
         "aphia_id": 1375319,
@@ -14182,7 +14627,8 @@
         "status": "unaccepted",
         "valid_name": "Serina egressa"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-22ef2217-16cd-5eab-af1b-881cef19d328"
   },
   {
     "id": "TAX-6ac73668-ee2a-5220-a915-fd9330c5949c",
@@ -14247,7 +14693,8 @@
         "status": "unaccepted",
         "valid_name": "Serina prostoma"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-6ac73668-ee2a-5220-a915-fd9330c5949c"
   },
   {
     "id": "TAX-df9ccbca-8a9f-5819-885d-628c5cb6051c",
@@ -14271,7 +14718,8 @@
     "source_uses": {
       "364649": "original description"
     },
-    "parent_aphia_id": 993693
+    "parent_aphia_id": 993693,
+    "valid_tax_id": "TAX-d0eaaaa2-e4b6-5cd9-b637-90e5b1a57e9e"
   },
   {
     "id": "TAX-6cf80ae2-8a29-50c2-aac0-82222aa9742c",
@@ -14309,7 +14757,8 @@
       "original_literature_text": "Grego, J. & Szekeres, M. (2011). New taxa of Asiatic Clausiliidae (Mollusca: Gastropoda). Visaya. 3(2), 4-22.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-6cf80ae2-8a29-50c2-aac0-82222aa9742c"
   },
   {
     "id": "TAX-d974fcd4-54ec-577e-aaf7-6af581e1eaea",
@@ -14361,9 +14810,11 @@
         "name": "Phaedusa (Synprosphyma) draesekei",
         "authority": "Blume, 1925",
         "status": "unaccepted",
-        "valid_name": "Serriphaedusa draesekei"
+        "valid_name": "Serriphaedusa draesekei",
+        "tax_id": "TAX-5aefad0b-88a3-5e57-9262-5009018eb758"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-d974fcd4-54ec-577e-aaf7-6af581e1eaea"
   },
   {
     "id": "TAX-7ac909b7-86ae-5fbf-80c2-37fc3b3256a0",
@@ -14408,7 +14859,8 @@
         "name": "Clausilia (Hemiphaedusa) elamellata",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "unaccepted",
-        "valid_name": "Serriphaedusa elamellata"
+        "valid_name": "Serriphaedusa elamellata",
+        "tax_id": "TAX-f34a24ac-c0b4-5737-b0c9-52e5632abaeb"
       },
       {
         "aphia_id": 1375453,
@@ -14417,7 +14869,8 @@
         "status": "unaccepted",
         "valid_name": "Serriphaedusa elamellata"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-7ac909b7-86ae-5fbf-80c2-37fc3b3256a0"
   },
   {
     "id": "TAX-d0eaaaa2-e4b6-5cd9-b637-90e5b1a57e9e",
@@ -14460,9 +14913,11 @@
         "name": "Serriphaedusa (Gibbophaedusa) gerberi",
         "authority": "Grego & Szekeres, 2019",
         "status": "alternative representation",
-        "valid_name": "Serriphaedusa gerberi"
+        "valid_name": "Serriphaedusa gerberi",
+        "tax_id": "TAX-df9ccbca-8a9f-5819-885d-628c5cb6051c"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-d0eaaaa2-e4b6-5cd9-b637-90e5b1a57e9e"
   },
   {
     "id": "TAX-6d5fcea8-da18-5c86-b250-44fd3f28caf9",
@@ -14507,9 +14962,11 @@
         "name": "Euphaedusa kangdingensis",
         "authority": "D.-N. Chen & G.-Q. Zhang, 1999",
         "status": "unaccepted",
-        "valid_name": "Serriphaedusa kangdingensis"
+        "valid_name": "Serriphaedusa kangdingensis",
+        "tax_id": "TAX-681f5f42-00d6-5b47-8637-b63527525690"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-6d5fcea8-da18-5c86-b250-44fd3f28caf9"
   },
   {
     "id": "TAX-25d44068-2275-5a11-93f0-887a392e671b",
@@ -14554,9 +15011,11 @@
         "name": "Clausilia marteli",
         "authority": "Dautzenberg, 1915",
         "status": "unaccepted",
-        "valid_name": "Serriphaedusa marteli"
+        "valid_name": "Serriphaedusa marteli",
+        "tax_id": "TAX-b88e8d7a-093e-5678-809c-9d0f3ff69c8b"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-25d44068-2275-5a11-93f0-887a392e671b"
   },
   {
     "id": "TAX-afbcb139-2797-53a3-8248-5c1e7736cb1b",
@@ -14582,7 +15041,8 @@
       "353361": "additional source",
       "483912": "original description"
     },
-    "parent_aphia_id": 1358522
+    "parent_aphia_id": 1358522,
+    "valid_tax_id": "TAX-9c1eb708-9020-5268-abb8-0afad203cb4c"
   },
   {
     "id": "TAX-81f43f75-3715-57aa-a5bb-0c7e4b2e2c74",
@@ -14637,7 +15097,8 @@
         "status": "unaccepted",
         "valid_name": "Stegodera angusticollis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-81f43f75-3715-57aa-a5bb-0c7e4b2e2c74"
   },
   {
     "id": "TAX-23b2f8ab-42af-45fa-8c6c-24c465290dbe",
@@ -14686,7 +15147,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-2eddeabb-ff79-562a-bcac-cbc2834b014f"
   },
   {
     "id": "TAX-f4fcb890-1212-5e2b-a149-8806442d1a83",
@@ -14724,7 +15186,8 @@
       "original_literature_text": "A contribution to the knowledge of a Chinese endemic genus Stilpnodiscus Mollendorff, 1899 (Gastropoda: Pulmonata: Bradybaenidae), with a description of two new species.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-f4fcb890-1212-5e2b-a149-8806442d1a83"
   },
   {
     "id": "TAX-8da8c386-504b-5020-914f-b92ae6819a8f",
@@ -14764,7 +15227,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-8da8c386-504b-5020-914f-b92ae6819a8f"
   },
   {
     "id": "TAX-e5a4f391-4e36-5193-a368-d01fe3d3ee4a",
@@ -14804,7 +15268,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-e5a4f391-4e36-5193-a368-d01fe3d3ee4a"
   },
   {
     "id": "TAX-1d043e59-e486-551e-be8f-0045e6e53702",
@@ -14840,7 +15305,8 @@
       "original_literature_text": "A contribution to the knowledge of a Chinese endemic genus Stilpnodiscus Mollendorff, 1899 (Gastropoda: Pulmonata: Bradybaenidae), with a description of two new species.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-1d043e59-e486-551e-be8f-0045e6e53702"
   },
   {
     "id": "TAX-19a2818c-e990-55e8-9a41-16428a934efe",
@@ -14876,7 +15342,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-19a2818c-e990-55e8-9a41-16428a934efe"
   },
   {
     "id": "TAX-b2b24d6b-75d1-5503-8e2b-20ce1ed539c9",
@@ -14912,7 +15379,8 @@
       "original_literature_text": "New Clausiliidae Mollusca Gastropoda From China",
       "synonyms_text": "",
       "classification_change": "Genus Synprosphyma（原始文献）"
-    }
+    },
+    "valid_tax_id": "TAX-b2b24d6b-75d1-5503-8e2b-20ce1ed539c9"
   },
   {
     "id": "TAX-1e702e8e-57b8-5fd9-b306-94aa0e6be9b9",
@@ -14955,7 +15423,8 @@
         "name": "Clausilia (Hemiphaedusa) basilissa",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "unaccepted",
-        "valid_name": "Synprosphyma basilissa"
+        "valid_name": "Synprosphyma basilissa",
+        "tax_id": "TAX-b4787fd1-c546-5ee5-9391-c908e450007c"
       },
       {
         "aphia_id": 1375461,
@@ -14971,7 +15440,8 @@
         "status": "unaccepted",
         "valid_name": "Synprosphyma basilissa"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-1e702e8e-57b8-5fd9-b306-94aa0e6be9b9"
   },
   {
     "id": "TAX-fcd520ae-2f1c-56cc-9602-ddf46b2929fb",
@@ -15016,7 +15486,8 @@
         "name": "Clausilia (Hemiphaedusa) cavicola",
         "authority": "Gredler, 1888",
         "status": "unaccepted",
-        "valid_name": "Synprosphyma cavicola"
+        "valid_name": "Synprosphyma cavicola",
+        "tax_id": "TAX-a02ae3c8-6b3c-5948-92c6-b11244ad9b76"
       },
       {
         "aphia_id": 1355752,
@@ -15025,7 +15496,8 @@
         "status": "unaccepted",
         "valid_name": "Synprosphyma cavicola"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-fcd520ae-2f1c-56cc-9602-ddf46b2929fb"
   },
   {
     "id": "TAX-caed8564-7064-5c1b-84c9-4539748ca952",
@@ -15068,7 +15540,8 @@
         "name": "Hemiphaedusa (Synprosphyma) ehrmanni",
         "authority": "H. Nordsieck, 2001",
         "status": "unaccepted",
-        "valid_name": "Synprosphyma ehrmanni"
+        "valid_name": "Synprosphyma ehrmanni",
+        "tax_id": "TAX-89096179-9341-5910-abeb-3976026fcc84"
       },
       {
         "aphia_id": 1355756,
@@ -15077,7 +15550,8 @@
         "status": "unaccepted",
         "valid_name": "Synprosphyma ehrmanni"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-caed8564-7064-5c1b-84c9-4539748ca952"
   },
   {
     "id": "TAX-9de23ea2-6360-5144-9009-f0c85cbfcda2",
@@ -15134,7 +15608,8 @@
         "name": "Clausilia (Hemiphaedusa) franciscana",
         "authority": "von Möllendorff, 1885",
         "status": "unaccepted",
-        "valid_name": "Synprosphyma franciscana"
+        "valid_name": "Synprosphyma franciscana",
+        "tax_id": "TAX-ccbeb473-8513-5657-91fa-8247cd042782"
       },
       {
         "aphia_id": 1393434,
@@ -15178,7 +15653,8 @@
         "status": "unaccepted",
         "valid_name": "Synprosphyma franciscana"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-9de23ea2-6360-5144-9009-f0c85cbfcda2"
   },
   {
     "id": "TAX-18f61b71-f6db-50a3-b4fd-8f1af0dfc080",
@@ -15198,7 +15674,8 @@
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=933190",
     "lit_ids": [],
     "source_uses": {},
-    "parent_aphia_id": 933041
+    "parent_aphia_id": 933041,
+    "valid_tax_id": "TAX-18f61b71-f6db-50a3-b4fd-8f1af0dfc080"
   },
   {
     "id": "TAX-aa3be009-806b-5c36-80b9-db8cc4e86ce0",
@@ -15243,7 +15720,8 @@
         "name": "Clausilia (Hemiphaedusa) imperatrix",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "unaccepted",
-        "valid_name": "Synprosphyma imperatrix"
+        "valid_name": "Synprosphyma imperatrix",
+        "tax_id": "TAX-f34d4eaa-098e-5228-8594-dbea557aef67"
       },
       {
         "aphia_id": 1452584,
@@ -15280,7 +15758,8 @@
         "status": "junior subjective synonym",
         "valid_name": "Synprosphyma imperatrix"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-aa3be009-806b-5c36-80b9-db8cc4e86ce0"
   },
   {
     "id": "TAX-c6a8541b-3490-5d1f-9985-3fa9a1117a4e",
@@ -15316,7 +15795,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": "Genus Synprosphyma（原始文献）"
-    }
+    },
+    "valid_tax_id": "TAX-c6a8541b-3490-5d1f-9985-3fa9a1117a4e"
   },
   {
     "id": "TAX-c61a849d-884b-59d4-b779-100370595064",
@@ -15361,7 +15841,8 @@
         "name": "Clausilia suilla",
         "authority": "Bavay & Dautzenberg, 1909",
         "status": "superseded combination",
-        "valid_name": "Synprosphyma suilla"
+        "valid_name": "Synprosphyma suilla",
+        "tax_id": "TAX-4720599a-ffd2-57af-87de-e88df90e85f7"
       },
       {
         "aphia_id": 1317923,
@@ -15384,7 +15865,8 @@
         "status": "unaccepted",
         "valid_name": "Synprosphyma suilla"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-c61a849d-884b-59d4-b779-100370595064"
   },
   {
     "id": "TAX-c9df4640-664b-5821-b805-0ab5b1cc0714",
@@ -15420,7 +15902,8 @@
       "original_literature_text": "Do, D. S., Grego, J. & Szekeres, M. (2019). New taxa and distribution data of Clausiliidae (Gastropoda: Pulmonata) from karst regions of Southeast Asia. Journal of Conchology. 43 (3): 303–312.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-c9df4640-664b-5821-b805-0ab5b1cc0714"
   },
   {
     "id": "TAX-944b5f91-f3ae-5982-bd2c-0c603116a0d1",
@@ -15470,7 +15953,8 @@
         "name": "Phaedusa (Synprosphyma) wanshiensis",
         "authority": "Blume, 1927",
         "status": "unaccepted",
-        "valid_name": "Synprosphyma wanshiensis"
+        "valid_name": "Synprosphyma wanshiensis",
+        "tax_id": "TAX-92d9cc19-2a48-54bd-9419-33b621d59f49"
       },
       {
         "aphia_id": 1355772,
@@ -15486,7 +15970,8 @@
         "status": "unaccepted",
         "valid_name": "Synprosphyma wanshiensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-944b5f91-f3ae-5982-bd2c-0c603116a0d1"
   },
   {
     "id": "TAX-a61051f4-0d77-5e62-8981-6bf9baba0ef8",
@@ -15533,7 +16018,8 @@
         "name": "Hemiphaedusa xichangensis",
         "authority": "T.-C. Luo, D.-N. Chen & G.-Q. Zhang, 1998",
         "status": "superseded combination",
-        "valid_name": "Synprosphyma xichangensis"
+        "valid_name": "Synprosphyma xichangensis",
+        "tax_id": "TAX-5a236355-b58d-537a-8f6b-e12215ebadd0"
       },
       {
         "aphia_id": 1355773,
@@ -15542,7 +16028,8 @@
         "status": "unaccepted",
         "valid_name": "Synprosphyma xichangensis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-a61051f4-0d77-5e62-8981-6bf9baba0ef8"
   },
   {
     "id": "TAX-f8693b13-6eea-5e32-a9f4-fbdc95102dc8",
@@ -15578,7 +16065,8 @@
       "original_literature_text": "Grego, J. & Szekeres, M. (2011). New taxa of Asiatic Clausiliidae (Mollusca: Gastropoda). Visaya. 3(2), 4-22.",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-f8693b13-6eea-5e32-a9f4-fbdc95102dc8"
   },
   {
     "id": "TAX-5781ad60-4426-5c3d-bdb4-af9fb291219e",
@@ -15621,7 +16109,8 @@
         "name": "Clausilia broderseni",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "unaccepted",
-        "valid_name": "Tauphaedusa broderseni"
+        "valid_name": "Tauphaedusa broderseni",
+        "tax_id": "TAX-d9274d1d-84c8-5d07-ac87-9bb9bbc03aba"
       },
       {
         "aphia_id": 1366237,
@@ -15637,7 +16126,8 @@
         "status": "unaccepted",
         "valid_name": "Tauphaedusa broderseni"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5781ad60-4426-5c3d-bdb4-af9fb291219e"
   },
   {
     "id": "TAX-aacbd787-8f1f-5634-bf50-41f49a8176f7",
@@ -15680,7 +16170,8 @@
         "name": "Clausilia (Stereophaedusa) ponsonbyi",
         "authority": "O. Boettger, 1883",
         "status": "unaccepted",
-        "valid_name": "Tauphaedusa ponsonbyi"
+        "valid_name": "Tauphaedusa ponsonbyi",
+        "tax_id": "TAX-d10dd286-9fdb-5f1a-8c91-66eb949619ea"
       },
       {
         "aphia_id": 1366260,
@@ -15696,7 +16187,8 @@
         "status": "unaccepted",
         "valid_name": "Tauphaedusa ponsonbyi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-aacbd787-8f1f-5634-bf50-41f49a8176f7"
   },
   {
     "id": "TAX-cdb8d8c0-2367-5ad3-9b22-f22f4e5a6d3b",
@@ -15779,7 +16271,8 @@
         "name": "Clausilia tau",
         "authority": "O. Boettger, 1877",
         "status": "unaccepted",
-        "valid_name": "Tauphaedusa tau"
+        "valid_name": "Tauphaedusa tau",
+        "tax_id": "TAX-357a1058-8ec2-5d71-bd46-9c13579b8679"
       },
       {
         "aphia_id": 1375900,
@@ -15816,7 +16309,8 @@
         "status": "junior subjective synonym",
         "valid_name": "Tauphaedusa tau"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-cdb8d8c0-2367-5ad3-9b22-f22f4e5a6d3b"
   },
   {
     "id": "TAX-1c8fc1e2-1b3c-52a3-b7ea-febd2bc8a84b",
@@ -15859,7 +16353,8 @@
         "name": "Clausilia faberi",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "superseded combination",
-        "valid_name": "Telophaedusa faberi"
+        "valid_name": "Telophaedusa faberi",
+        "tax_id": "TAX-fec19293-4c43-566d-bb16-2b627a8e4ce0"
       },
       {
         "aphia_id": 1366309,
@@ -15875,7 +16370,8 @@
         "status": "superseded combination",
         "valid_name": "Telophaedusa faberi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-1c8fc1e2-1b3c-52a3-b7ea-febd2bc8a84b"
   },
   {
     "id": "TAX-2dd8caa3-258d-5d4c-827e-057c842efa31",
@@ -15933,7 +16429,8 @@
         "name": "Clausilia filippina",
         "authority": "Heude, 1882",
         "status": "superseded combination",
-        "valid_name": "Telophaedusa filippina"
+        "valid_name": "Telophaedusa filippina",
+        "tax_id": "TAX-07e8ddfa-8f6c-59b7-a7f2-5a03055e88f3"
       },
       {
         "aphia_id": 1366311,
@@ -15963,7 +16460,8 @@
         "status": "superseded combination",
         "valid_name": "Telophaedusa filippina"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-2dd8caa3-258d-5d4c-827e-057c842efa31"
   },
   {
     "id": "TAX-33455c90-8b3a-5430-9608-ff17850eefbc",
@@ -16006,7 +16504,8 @@
         "name": "Clausilia latilunellaris",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "superseded combination",
-        "valid_name": "Telophaedusa latilunellaris"
+        "valid_name": "Telophaedusa latilunellaris",
+        "tax_id": "TAX-6314efef-949c-51a3-a086-57fa9130b15b"
       },
       {
         "aphia_id": 1366315,
@@ -16022,7 +16521,8 @@
         "status": "superseded combination",
         "valid_name": "Telophaedusa latilunellaris"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-33455c90-8b3a-5430-9608-ff17850eefbc"
   },
   {
     "id": "TAX-5e93d369-5802-53ce-98f2-79208172015f",
@@ -16065,7 +16565,8 @@
         "name": "Clausilia (Phaedusa) lea",
         "authority": "Gredler, 1892",
         "status": "superseded combination",
-        "valid_name": "Telophaedusa lea"
+        "valid_name": "Telophaedusa lea",
+        "tax_id": "TAX-42b935f4-d049-5236-9352-3589f4071e2f"
       },
       {
         "aphia_id": 1366317,
@@ -16081,7 +16582,8 @@
         "status": "superseded combination",
         "valid_name": "Telophaedusa lea"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-5e93d369-5802-53ce-98f2-79208172015f"
   },
   {
     "id": "TAX-6235d1c6-8ab0-56e5-bce8-842b5f6a453a",
@@ -16124,7 +16626,8 @@
         "name": "Clausilia longurio",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "superseded combination",
-        "valid_name": "Telophaedusa longurio"
+        "valid_name": "Telophaedusa longurio",
+        "tax_id": "TAX-6059b1ad-b1a5-51d3-9dac-44f8446f81e0"
       },
       {
         "aphia_id": 1366319,
@@ -16140,7 +16643,8 @@
         "status": "superseded combination",
         "valid_name": "Telophaedusa longurio"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-6235d1c6-8ab0-56e5-bce8-842b5f6a453a"
   },
   {
     "id": "TAX-31f65ef7-62bb-5540-b327-5cc6679e2232",
@@ -16183,7 +16687,8 @@
         "name": "Clausilia tetsui",
         "authority": "O. Boettger & Schmacker, 1894",
         "status": "superseded combination",
-        "valid_name": "Telophaedusa tetsui"
+        "valid_name": "Telophaedusa tetsui",
+        "tax_id": "TAX-a19f9a6b-8977-5d4c-acd0-d24df3be17b4"
       },
       {
         "aphia_id": 1366328,
@@ -16199,7 +16704,8 @@
         "status": "superseded combination",
         "valid_name": "Telophaedusa tetsui"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-31f65ef7-62bb-5540-b327-5cc6679e2232"
   },
   {
     "id": "TAX-98f4d145-482c-59b9-a5bd-3473773b5a03",
@@ -16244,9 +16750,11 @@
         "name": "Euhadra amphidroma",
         "authority": "von Möllendorff, 1899",
         "status": "unaccepted",
-        "valid_name": "Trichocathaica amphidroma"
+        "valid_name": "Trichocathaica amphidroma",
+        "tax_id": "TAX-177697cc-b8cd-58df-89ac-c080e452db29"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-98f4d145-482c-59b9-a5bd-3473773b5a03"
   },
   {
     "id": "TAX-2caca73a-f750-5c2a-b413-3ce30448c539",
@@ -16284,7 +16792,8 @@
       "original_literature_text": "Wu, M. (2001). On new species of Chinese endemic snails of Trichocathaica (Gastropoda: Stylommatophora: Bradybaenidae).\nActa Zootaxonomica Sinica.\n26(3): 292–296.[中国特有陆生贝类毛华蜗牛属一新种 (腹足纲 :柄眼目 :巴蜗牛科 )]",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-2caca73a-f750-5c2a-b413-3ce30448c539"
   },
   {
     "id": "TAX-6bc3f151-28b9-5dd3-b72f-085b945751f2",
@@ -16324,7 +16833,8 @@
       "original_literature_text": "",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-6bc3f151-28b9-5dd3-b72f-085b945751f2"
   },
   {
     "id": "TAX-676ea4ad-aae8-53c6-b4fe-754bde14f048",
@@ -16376,7 +16886,8 @@
         "name": "Cathaica (Trichocathaica) lyonsae",
         "authority": "Gude, 1919",
         "status": "unaccepted",
-        "valid_name": "Trichocathaica lyonsae"
+        "valid_name": "Trichocathaica lyonsae",
+        "tax_id": "TAX-9062e8f6-66e6-549c-9bb1-250b0fd9fb80"
       },
       {
         "aphia_id": 1316901,
@@ -16385,7 +16896,8 @@
         "status": "unaccepted",
         "valid_name": "Trichocathaica lyonsae"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-676ea4ad-aae8-53c6-b4fe-754bde14f048"
   },
   {
     "id": "TAX-3c1f9f1a-ea2e-57a2-a792-7cab818c2dfa",
@@ -16430,9 +16942,11 @@
         "name": "Bradybaena (Trichocathaica) rugosobasis",
         "authority": "Pilsbry, 1934",
         "status": "unaccepted",
-        "valid_name": "Trichocathaica rugosobasis"
+        "valid_name": "Trichocathaica rugosobasis",
+        "tax_id": "TAX-ba8378af-5c1a-5e6a-afd1-634730691d07"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-3c1f9f1a-ea2e-57a2-a792-7cab818c2dfa"
   },
   {
     "id": "TAX-9ebdd78b-799a-5d8e-8f94-da3fd7cb0e0c",
@@ -16456,7 +16970,8 @@
     "source_uses": {
       "296449": "original description"
     },
-    "parent_aphia_id": 1360644
+    "parent_aphia_id": 1360644,
+    "valid_tax_id": "TAX-9c541941-203f-5f9a-9679-c57e7f7c4d4e"
   },
   {
     "id": "TAX-81cde14b-f6c9-599c-b2c2-5287b50bee3d",
@@ -16480,7 +16995,8 @@
     "source_uses": {
       "296389": "original description"
     },
-    "parent_aphia_id": 1360644
+    "parent_aphia_id": 1360644,
+    "valid_tax_id": "TAX-0a9421b3-4807-5f4a-9a92-ec21224b9ff8"
   },
   {
     "id": "TAX-90d17bcd-801c-5e0c-9ff7-50736607d451",
@@ -16504,7 +17020,8 @@
     "source_uses": {
       "296389": "original description"
     },
-    "parent_aphia_id": 1360644
+    "parent_aphia_id": 1360644,
+    "valid_tax_id": "TAX-1b9b9ca6-cbe6-50e3-b3b2-d75c302035ae"
   },
   {
     "id": "TAX-d50fad54-4485-512d-a648-0fa33c4d5fe0",
@@ -16528,7 +17045,8 @@
     "source_uses": {
       "296389": "original description"
     },
-    "parent_aphia_id": 1360644
+    "parent_aphia_id": 1360644,
+    "valid_tax_id": "TAX-716e8a62-3104-53d9-9152-1ab08ecabb09"
   },
   {
     "id": "TAX-b120649d-0e85-52eb-af21-367a6d2ffe56",
@@ -16552,7 +17070,8 @@
     "source_uses": {
       "292761": "original description"
     },
-    "parent_aphia_id": 1360644
+    "parent_aphia_id": 1360644,
+    "valid_tax_id": "TAX-9b2514d0-1a9b-5d38-a23c-854c222d9720"
   },
   {
     "id": "TAX-ea9b7f3c-e2e8-5a4d-bd87-de307b3277ee",
@@ -16588,7 +17107,8 @@
       "original_literature_text": "Qiu, L. [Lu]. (2021). Two new Tropidauchenia species (Gastropoda: Clausiliidae: Garnieriinae) from Guangxi, China. Folia Malacologica. 29(3):147–152.page(s): 150, Figs 3, 6, 9, 12",
       "synonyms_text": "",
       "classification_change": ""
-    }
+    },
+    "valid_tax_id": "TAX-ea9b7f3c-e2e8-5a4d-bd87-de307b3277ee"
   },
   {
     "id": "TAX-b76cc43f-daa8-5a5b-8246-f031c3443a5c",
@@ -16631,7 +17151,8 @@
         "name": "Nenia orientalis",
         "authority": "Mabille, 1887",
         "status": "unaccepted",
-        "valid_name": "Tropidauchenia orientalis"
+        "valid_name": "Tropidauchenia orientalis",
+        "tax_id": "TAX-64fdcb4c-2b65-563f-aa86-75c8cd6284aa"
       },
       {
         "aphia_id": 1321071,
@@ -16647,7 +17168,8 @@
         "status": "unaccepted",
         "valid_name": "Tropidauchenia orientalis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-b76cc43f-daa8-5a5b-8246-f031c3443a5c"
   },
   {
     "id": "TAX-e093453c-cdbf-5a39-9b0e-4fdafa9bd249",
@@ -16683,7 +17205,8 @@
       "original_literature_text": "Two New Tropidauchenia Species\n(Gastropoda: Clausiliidae: Garnieriinae)\nfrom Guangxi, China",
       "synonyms_text": "",
       "classification_change": "不详"
-    }
+    },
+    "valid_tax_id": "TAX-e093453c-cdbf-5a39-9b0e-4fdafa9bd249"
   },
   {
     "id": "TAX-0a4380c7-90f7-5721-8f55-b046a5de3290",
@@ -16721,7 +17244,8 @@
       "original_literature_text": "New Clausiliidae Mollusca Gastropoda From China",
       "synonyms_text": "",
       "classification_change": "不详"
-    }
+    },
+    "valid_tax_id": "TAX-0a4380c7-90f7-5721-8f55-b046a5de3290"
   },
   {
     "id": "TAX-daec7707-2139-5032-9e62-d0c91b958379",
@@ -16819,9 +17343,11 @@
         "name": "Ganesella virgo",
         "authority": "Pilsbry, 1927",
         "status": "superseded combination",
-        "valid_name": "Virginihelix virgo"
+        "valid_name": "Virginihelix virgo",
+        "tax_id": "TAX-e369acab-2774-527b-a7be-83c21d5b9a71"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-daec7707-2139-5032-9e62-d0c91b958379"
   },
   {
     "id": "TAX-11c80f41-307f-581b-8ab1-78f184fd4b6c",
@@ -16866,7 +17392,8 @@
         "name": "Clausilia (Laciniaria) exilis",
         "authority": "H. Adams, 1866",
         "status": "unaccepted",
-        "valid_name": "Zaptyx exilis"
+        "valid_name": "Zaptyx exilis",
+        "tax_id": "TAX-1d020e7f-2053-576b-a5e2-eda3a838b667"
       },
       {
         "aphia_id": 1358203,
@@ -16889,7 +17416,8 @@
         "status": "alternative representation",
         "valid_name": "Zaptyx exilis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-11c80f41-307f-581b-8ab1-78f184fd4b6c"
   },
   {
     "id": "TAX-8452393d-aa06-50ff-b573-301071cf5fe9",
@@ -16915,7 +17443,8 @@
       "353739": "basis of record",
       "296389": "original description"
     },
-    "parent_aphia_id": 996182
+    "parent_aphia_id": 996182,
+    "valid_tax_id": "TAX-8452393d-aa06-50ff-b573-301071cf5fe9"
   },
   {
     "id": "TAX-8fed5435-82c8-58b5-b5c9-2fd347956478",
@@ -16958,7 +17487,8 @@
         "name": "Oospira (Distortiphaedusa) zhaoyifani sigridae",
         "authority": "H. Nordsieck, 2012",
         "status": "superseded combination",
-        "valid_name": "Distortiphaedusa zhaoyifani sigridae"
+        "valid_name": "Distortiphaedusa zhaoyifani sigridae",
+        "tax_id": "TAX-fe3281a4-7d13-55a4-a205-1deb21222140"
       },
       {
         "aphia_id": 1643338,
@@ -16967,7 +17497,8 @@
         "status": "superseded combination",
         "valid_name": "Distortiphaedusa zhaoyifani sigridae"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-8fed5435-82c8-58b5-b5c9-2fd347956478"
   },
   {
     "id": "TAX-d0b563d2-b0ba-5efc-9191-bc8a810df1ba",
@@ -17003,7 +17534,8 @@
       "original_literature_text": "Li, D.-H., Luo, T.-C. & Chen, D.-N. (2003). A new species of land snail from Guizhou Province, China (Pulmonata, Stylommatophora, Clausiliidae). Acta Zoologica Sinica. 28 (3): 446-447.",
       "synonyms_text": "–\nEuphaedusa libonensis\nD.-H. Li, T.-C. Luo & D.-N. Chen, 2003 · unaccepted (original description)",
       "classification_change": "Euphaedusa\n（原始文献）——\nFormosana\n（Nordsieck, 2012）"
-    }
+    },
+    "valid_tax_id": "TAX-d0b563d2-b0ba-5efc-9191-bc8a810df1ba"
   },
   {
     "id": "TAX-9c541941-203f-5f9a-9679-c57e7f7c4d4e",
@@ -17048,9 +17580,11 @@
         "name": "Tropidauchenia (Grandinenia) cinderella",
         "authority": "H. Nordsieck, 2002",
         "status": "unaccepted",
-        "valid_name": "Grandinenia fuchsi cinderella"
+        "valid_name": "Grandinenia fuchsi cinderella",
+        "tax_id": "TAX-9ebdd78b-799a-5d8e-8f94-da3fd7cb0e0c"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-9c541941-203f-5f9a-9679-c57e7f7c4d4e"
   },
   {
     "id": "TAX-6d2d3809-0bbe-5c4a-987c-e772e21531ca",
@@ -17110,7 +17644,8 @@
         "status": "unaccepted",
         "valid_name": "Grandinenia fuchsi fuchsi"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-6d2d3809-0bbe-5c4a-987c-e772e21531ca"
   },
   {
     "id": "TAX-bf673c5f-2ee6-5a3e-b3d7-acd9f7ded3ab",
@@ -17134,7 +17669,8 @@
     "source_uses": {
       "296389": "original description"
     },
-    "parent_aphia_id": 1358207
+    "parent_aphia_id": 1358207,
+    "valid_tax_id": "TAX-52c91a22-9f12-5731-8182-52658b1efabc"
   },
   {
     "id": "TAX-87356591-e71e-5fa1-b787-39d7c34b4bcc",
@@ -17181,7 +17717,8 @@
         "status": "alternative representation",
         "valid_name": "Hemiphaedusa pluviatilis pluviatilis"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-87356591-e71e-5fa1-b787-39d7c34b4bcc"
   },
   {
     "id": "TAX-65607820-3e84-5b74-9ada-bf4311491d6b",
@@ -17226,7 +17763,8 @@
         "status": "unaccepted",
         "valid_name": "Margaritiphaedusa rusticana rusticana"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-65607820-3e84-5b74-9ada-bf4311491d6b"
   },
   {
     "id": "TAX-cb101a03-ab52-5ed0-a7a2-5a3559aa57a2",
@@ -17264,7 +17802,8 @@
       "original_literature_text": "Ancey, C. F. (1883). Sur les mollusques des parties centrales de l’Asie (Chine et Thibet).",
       "synonyms_text": "–\nBuliminus armandi\nAncey, 1882 · unaccepted (original combination)\n–\nBuliminus (Mirus) armandi\n: Möllendorff, 1901: 320.",
       "classification_change": "Genus\nBuliminus\n（原始文献）——Genus\nBuliminus (Mirus)\n（Möllendorff, 1901）——Genus\nMirus"
-    }
+    },
+    "valid_tax_id": "TAX-cb101a03-ab52-5ed0-a7a2-5a3559aa57a2"
   },
   {
     "id": "TAX-a251bcbe-a4b2-5254-ad4e-3b6cbb030f0b",
@@ -17315,7 +17854,8 @@
         "status": "unaccepted",
         "valid_name": "Moellendorffia trisinuata trisinuata"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-a251bcbe-a4b2-5254-ad4e-3b6cbb030f0b"
   },
   {
     "id": "TAX-fe3281a4-7d13-55a4-a205-1deb21222140",
@@ -17339,7 +17879,8 @@
     "source_uses": {
       "296342": "original description"
     },
-    "parent_aphia_id": 1355415
+    "parent_aphia_id": 1355415,
+    "valid_tax_id": "TAX-8fed5435-82c8-58b5-b5c9-2fd347956478"
   },
   {
     "id": "TAX-1dc14151-3653-5159-844d-cf5e5eda02a9",
@@ -17384,7 +17925,8 @@
         "status": "alternative representation",
         "valid_name": "Phaedusa bocki bocki"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-1dc14151-3653-5159-844d-cf5e5eda02a9"
   },
   {
     "id": "TAX-74a9692a-8fd8-5bfc-986a-db109231812b",
@@ -17429,7 +17971,8 @@
         "status": "alternative representation",
         "valid_name": "Phaedusa elisabethae elisabethae"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-74a9692a-8fd8-5bfc-986a-db109231812b"
   },
   {
     "id": "TAX-576d588c-c87c-52b5-b184-b2130f9f67ca",
@@ -17474,7 +18017,8 @@
         "status": "alternative representation",
         "valid_name": "Phaedusa lypra lypra"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-576d588c-c87c-52b5-b184-b2130f9f67ca"
   },
   {
     "id": "TAX-6f12c75f-37f1-5ad4-9ad8-4b230494200b",
@@ -17498,7 +18042,8 @@
     "source_uses": {
       "259926": "original description"
     },
-    "parent_aphia_id": 933191
+    "parent_aphia_id": 933191,
+    "valid_tax_id": "TAX-3473c2d3-a79f-58ad-8a27-7c1ee20d4f9c"
   },
   {
     "id": "TAX-3473c2d3-a79f-58ad-8a27-7c1ee20d4f9c",
@@ -17541,9 +18086,11 @@
         "name": "Synprosphyma (Synprosphyma) gibbosula basalifera",
         "authority": "H. Nordsieck, 2016",
         "status": "unaccepted",
-        "valid_name": "Synprosphyma gibbosula basalifera"
+        "valid_name": "Synprosphyma gibbosula basalifera",
+        "tax_id": "TAX-6f12c75f-37f1-5ad4-9ad8-4b230494200b"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-3473c2d3-a79f-58ad-8a27-7c1ee20d4f9c"
   },
   {
     "id": "TAX-52c91a22-9f12-5731-8182-52658b1efabc",
@@ -17586,7 +18133,8 @@
         "name": "Hemiphaedusa (Hemizaptyx) hemmeni hemmeni",
         "authority": "H. Nordsieck, 2005",
         "status": "unaccepted",
-        "valid_name": "Zaptyx hemmeni hemmeni"
+        "valid_name": "Zaptyx hemmeni hemmeni",
+        "tax_id": "TAX-bf673c5f-2ee6-5a3e-b3d7-acd9f7ded3ab"
       },
       {
         "aphia_id": 1334418,
@@ -17595,7 +18143,8 @@
         "status": "alternative representation",
         "valid_name": "Zaptyx hemmeni hemmeni"
       }
-    ]
+    ],
+    "valid_tax_id": "TAX-52c91a22-9f12-5731-8182-52658b1efabc"
   },
   {
     "id": "TAX-b5090588-2467-572f-8278-ef6ca885a96a",
@@ -17619,7 +18168,8 @@
     "source_uses": {
       "3": "basis of record"
     },
-    "parent_aphia_id": 1
+    "parent_aphia_id": 1,
+    "valid_tax_id": "TAX-b5090588-2467-572f-8278-ef6ca885a96a"
   },
   {
     "id": "TAX-87f0c603-ac3a-54a1-ae7d-cad00c3aefb0",
@@ -17643,7 +18193,8 @@
     "source_uses": {
       "3": "basis of record"
     },
-    "parent_aphia_id": 1
+    "parent_aphia_id": 1,
+    "valid_tax_id": "TAX-87f0c603-ac3a-54a1-ae7d-cad00c3aefb0"
   },
   {
     "id": "TAX-934689a6-b084-5967-aa02-768880c6dae3",
@@ -17667,7 +18218,8 @@
     "source_uses": {
       "162813": "original description"
     },
-    "parent_aphia_id": 884213
+    "parent_aphia_id": 884213,
+    "valid_tax_id": "TAX-284ae432-4a2f-52c7-b8ce-cdd880a4ec11"
   },
   {
     "id": "TAX-ac1aa891-ffbe-59b1-932a-19c66c05a6f2",
@@ -17693,7 +18245,8 @@
       "196048": "original description",
       "287860": "basis of record"
     },
-    "parent_aphia_id": 1057257
+    "parent_aphia_id": 1057257,
+    "valid_tax_id": "TAX-ac1aa891-ffbe-59b1-932a-19c66c05a6f2"
   },
   {
     "id": "TAX-a1994b1f-3040-516e-af0e-bbf0d4202fc0",
@@ -17717,7 +18270,8 @@
     "source_uses": {
       "287860": "basis of record"
     },
-    "parent_aphia_id": 994701
+    "parent_aphia_id": 994701,
+    "valid_tax_id": "TAX-a1994b1f-3040-516e-af0e-bbf0d4202fc0"
   },
   {
     "id": "TAX-19fadbb9-c9de-5faf-aace-3b7f26e94ef4",
@@ -17743,7 +18297,8 @@
       "567717": "original description",
       "6852": "basis of record"
     },
-    "parent_aphia_id": 1057250
+    "parent_aphia_id": 1057250,
+    "valid_tax_id": "TAX-19fadbb9-c9de-5faf-aace-3b7f26e94ef4"
   },
   {
     "id": "TAX-7cbdb761-4772-55d2-903b-51e3989bd6be",
@@ -17769,7 +18324,8 @@
       "487444": "original description",
       "287860": "basis of record"
     },
-    "parent_aphia_id": 14712
+    "parent_aphia_id": 14712,
+    "valid_tax_id": "TAX-7cbdb761-4772-55d2-903b-51e3989bd6be"
   },
   {
     "id": "TAX-ee30482a-dbb2-5031-881e-96e9b53e5d43",
@@ -17801,7 +18357,8 @@
       "66736": "original description",
       "6852": "basis of record"
     },
-    "parent_aphia_id": 51
+    "parent_aphia_id": 51,
+    "valid_tax_id": "TAX-ee30482a-dbb2-5031-881e-96e9b53e5d43"
   },
   {
     "id": "TAX-e1f9f5d5-07dd-58f3-88af-7d65b4bec74f",
@@ -17827,7 +18384,8 @@
       "297607": "original description",
       "287860": "basis of record"
     },
-    "parent_aphia_id": 447
+    "parent_aphia_id": 447,
+    "valid_tax_id": "TAX-e1f9f5d5-07dd-58f3-88af-7d65b4bec74f"
   },
   {
     "id": "TAX-379b5a72-8763-502e-8cb5-7e72718b7396",
@@ -17855,7 +18413,8 @@
       "278658": "taxonomy source",
       "467367": "context source (MSBIAS)"
     },
-    "parent_aphia_id": 1057261
+    "parent_aphia_id": 1057261,
+    "valid_tax_id": "TAX-379b5a72-8763-502e-8cb5-7e72718b7396"
   },
   {
     "id": "TAX-012c22ea-9b3c-5eab-b85e-bc673563a454",
@@ -17879,7 +18438,8 @@
     "source_uses": {
       "287860": "basis of record"
     },
-    "parent_aphia_id": 994701
+    "parent_aphia_id": 994701,
+    "valid_tax_id": "TAX-012c22ea-9b3c-5eab-b85e-bc673563a454"
   },
   {
     "id": "TAX-883ad372-206b-5a93-ab79-040579ed8486",
@@ -17905,7 +18465,8 @@
       "287860": "additional source",
       "157436": "original description"
     },
-    "parent_aphia_id": 101
+    "parent_aphia_id": 101,
+    "valid_tax_id": "TAX-883ad372-206b-5a93-ab79-040579ed8486"
   },
   {
     "id": "TAX-a056e4eb-243f-541d-9999-2e26dd6c66f3",
@@ -17935,7 +18496,8 @@
       "142452": "additional source",
       "3": "basis of record"
     },
-    "parent_aphia_id": 2
+    "parent_aphia_id": 2,
+    "valid_tax_id": "TAX-a056e4eb-243f-541d-9999-2e26dd6c66f3"
   },
   {
     "id": "TAX-f8ac75df-429d-5606-8ef6-6ce2c359d67b",
@@ -17965,7 +18527,8 @@
       "392910": "status source",
       "390124": "original description"
     },
-    "parent_aphia_id": 1057256
+    "parent_aphia_id": 1057256,
+    "valid_tax_id": "TAX-f8ac75df-429d-5606-8ef6-6ce2c359d67b"
   },
   {
     "id": "TAX-309eef08-0d02-5f0e-931d-d6684ca3c1db",
@@ -17991,7 +18554,8 @@
       "287860": "basis of record",
       "392910": "status source"
     },
-    "parent_aphia_id": 994701
+    "parent_aphia_id": 994701,
+    "valid_tax_id": "TAX-309eef08-0d02-5f0e-931d-d6684ca3c1db"
   },
   {
     "id": "TAX-94120424-4f0e-582f-b942-ec2a105ee10a",
@@ -18017,7 +18581,8 @@
       "336542": "additional source",
       "298165": "original description"
     },
-    "parent_aphia_id": 1375318
+    "parent_aphia_id": 1375318,
+    "valid_tax_id": "TAX-22ef2217-16cd-5eab-af1b-881cef19d328"
   },
   {
     "id": "TAX-86a08729-83a1-5df3-a940-e759a7bc4dda",
@@ -18043,7 +18608,8 @@
       "297738": "original description",
       "287860": "basis of record"
     },
-    "parent_aphia_id": 412657
+    "parent_aphia_id": 412657,
+    "valid_tax_id": "TAX-86a08729-83a1-5df3-a940-e759a7bc4dda"
   },
   {
     "id": "TAX-ec1dd776-6f66-59ab-af16-4d7426d3f1a5",
@@ -18067,7 +18633,8 @@
     "source_uses": {
       "287860": "basis of record"
     },
-    "parent_aphia_id": 1057247
+    "parent_aphia_id": 1057247,
+    "valid_tax_id": "TAX-ec1dd776-6f66-59ab-af16-4d7426d3f1a5"
   },
   {
     "id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
@@ -18087,7 +18654,8 @@
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=1889292",
     "lit_ids": [],
     "source_uses": {},
-    "parent_aphia_id": 996164
+    "parent_aphia_id": 996164,
+    "valid_tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f"
   },
   {
     "id": "TAX-332adcac-ff57-44f3-83eb-8eca7021811e",
@@ -18127,7 +18695,8 @@
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=1375604",
     "lit_ids": [],
     "source_uses": {},
-    "parent_aphia_id": 933054
+    "parent_aphia_id": 933054,
+    "valid_tax_id": "TAX-e6f4a0fb-712b-4cd8-950b-fd51719773b9"
   },
   {
     "id": "TAX-07f38629-637e-4c5d-bc48-ac326cc86533",
@@ -18147,6 +18716,7 @@
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=1356078",
     "lit_ids": [],
     "source_uses": {},
-    "parent_aphia_id": 933054
+    "parent_aphia_id": 933054,
+    "valid_tax_id": "TAX-07f38629-637e-4c5d-bc48-ac326cc86533"
   }
 ]
