@@ -26845,8 +26845,106 @@
       "ITS1": 26,
       "ITS2": 23
     },
-    "taxonomic_changes": [],
-    "taxonomic_descriptions": [],
+    "taxonomic_changes": [
+      {
+        "change_type": "new_species",
+        "taxon_name": "Formosana kaluluanensis",
+        "rank": "species",
+        "related_names": [],
+        "page": 19,
+        "marker": "sp. n.",
+        "context": "sp. n. is geographically distributed between F. swinhoei and the clade containing F. lingchuanensis, and has an intermediate ancestral range between the two clades (Figure 5). On the other hand, Formosana kaluluanensis sp. n. has a parapatric distribution between eastern and southern clades. The monophyly of mitochondrial haplotypes of the same species, and estimated divergence date suggest that the two cases of incongruity at species level are more likely ancient introgressive hybridisations during the Late Plioc"
+      },
+      {
+        "change_type": "new_species",
+        "taxon_name": "Formosana nanaoensis",
+        "rank": "species",
+        "related_names": [],
+        "page": 33,
+        "marker": "sp. n.",
+        "context": "group is confined to Taoyuan, and Hsinchu County. The two groups are separated by the Tamsui River. No morphological features can distinguish the two groups, so they are treated as the same species. Formosana nanaoensis sp. n. (urn:lsid:zoobank.org:act:5F3B0BD1-275E-4B91-8543-1608C02FBE65) (Figures S5–6, S7D–F, S8D–E; Tables S7–8) Holotype. Type locality, leg. CC Hwang, dry shell and dissected soft part in ethanol, SH 31.8 mm, SW 7.3 mm, W 11.0 (NMNS 8469-042). Paratypes. Same data as holotype, 1 shell and dissecte"
+      },
+      {
+        "change_type": "new_species",
+        "taxon_name": "Formosana hsuehshanensis",
+        "rank": "species",
+        "related_names": [],
+        "page": 37,
+        "marker": "sp. n.",
+        "context": "atric individuals. The spiral lines on the shell surface of F. lingchuanensis are formed by coloured lines of the periostracum rather than structural striae/grooves seen on the shell of F. taiwanica and F. tianchihensis sp. n. Formosana hsuehshanensis sp. n. (urn:lsid:zoobank.org:act:C7FA477A-E4A4-45F9-9E5F-4F6A3102CD92) (Figures S5–6, S7J–L, S8H–I; Tables S7–8) Holotype. Type locality, leg. SP Wu, dry shell and dissected soft part in ethanol, SH 28.0 mm, SW 7.6 mm, W 9.5 (NMNS 8469-001). Paratypes. Maanliao, Dongs"
+      },
+      {
+        "change_type": "new_species",
+        "taxon_name": "Formosana lilongshanensis",
+        "rank": "species",
+        "related_names": [],
+        "page": 41,
+        "marker": "sp. n.",
+        "context": "grooves (Figure 6G) seen in F. taiwanica and F. tianchihensis sp. n. The riblets of F. albiapex appeared wavy after the v-notches have weathered; however, wavy riblets were not seen in F. taiwanica and F. tianchihensis sp. n. Formosana lilongshanensis sp. n. (urn:lsid:zoobank.org:act:BDE528D0-48FE-43C8-AB4A-010043337753) (Figures S5–6, S9C–D, S10C–D; Tables S7–8) Holotype. Type locality, leg. SP Wu, dry shell and dissected soft part in ethanol, SH 30.2 mm, SW 7.5 mm, W 9.5 (NMNS 8469-033). Paratypes. Type locality"
+      },
+      {
+        "change_type": "new_species",
+        "taxon_name": "Formosana katipulensis",
+        "rank": "species",
+        "related_names": [],
+        "page": 43,
+        "marker": "sp. n.",
+        "context": "f diverticulum to apical and basal pedunculus than F. albiapex (Figure S6, Table S8). The v-notched riblets, if present, were never aligned as spiral lines as seen in F. albiapex. The apical whorls of F. lilongshanensis sp. n. were pale to dark brown, and never as whitish as seen in F. albiapex. Formosana katipulensis sp. n. (urn:lsid:zoobank.org:act:5A4C2E17-887E-417F-81BA-8C5051C0E568) (Figures S5–6, S9E–G, S10E–F; Tables S7–8) Formosana albiapex Chang & Ookubo, 1994: 5–11 (part). Holotype. Type locality, leg. CC"
+      },
+      {
+        "change_type": "new_species",
+        "taxon_name": "Formosana tianchihensis",
+        "rank": "species",
+        "related_names": [],
+        "page": 49,
+        "marker": "sp. n.",
+        "context": "c status was not questioned. Its genetic distances of COI to other species was as low as 0.113, which revealed a working baseline for delineating species using DNA barcoding and genetic distance. Formosana tianchihensis sp. n. (urn:lsid:zoobank.org:act:99B52FC6-68DB-4E68-9AA4-968EF6A68326) (Figures S5–6, S11E–G, S12C–D; Tables S7–8) Holotype. Type locality, leg. CC Hwang, dry shell and dissected soft part in ethanol, SH >33.6, SW 8.5, W >8.0 (NMNS 8469-048). Paratypes. Same data as holotype, 3 dry shells and soft p"
+      }
+    ],
+    "taxonomic_descriptions": [
+      {
+        "taxon_name": "Formosana kaluluanensis",
+        "page": 19,
+        "fields": {
+          "treatment_snippet": "Formosana kaluluanensis sp. n. (urn:lsid:zoobank. org:act: 8D6920D2-A790-44EF-B9AD-16B89ED132D1; Figures S5–S6, S9H–I, S10G–H; Tables S7–S8). Formosana taiwanica (Pilsbry, 1909; Figures S5–S6, S11A–D, S12A–B; Tables S7–S8). Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships based on molecular markers from different organelles or loci has been increasingly reported, after the growing use of multilocus molecular data (Choleva et al., 2014; Mallet, 2007). Such incongruity is being recorded with increasing frequency in animals and plants (Dowling & Secor, 1997; Zhou et al., 2017), including several lineages of land snails, e.g. Mandarina, Euhadra, Ainohelix, and Ezohelix of the family Camaenidae (Chiba, 2005; Morii et al., 2015; Shimizu & Ueshima, 2000), Xerocrassa of the family Geomit"
+        }
+      },
+      {
+        "taxon_name": "Formosana nanaoensis",
+        "page": 18,
+        "fields": {
+          "treatment_snippet": "Formosana nanaoensis sp. n. (urn:lsid:zoobank.org:act: 5F3B0BD1-275E-4B91-8543-1608C02FBE65; Figures S5– S6, S7D–F, S8D–E; Tables S7–S8). Formosana lingchuanensis Chang, 1989 (Figures S5– S6, S7G–I, S8F–G; Tables S7–S8). FIGURE 4 Time-calibrated molecular phylogeny based on the concatenated dataset of four genes. The numbers beside nodes correspond to the median age inferred in the BEAST analysis. Horizontal bars at the nodes mean 95% height posterior distribution (HPD) of the age. The red arrows indicate the three calibration points used in the dating analyses FIGURE 3 Phylogenetic relationships of Formosana species based on Bayesian analysis of four molecular markers. Numbers at nodes correspond to Bayesian posterior probability (left) greater than 0.7 and maximum likelihood bootstrap support values (right) greater than 50%. The photographs are F. f. formosensis (above) and F. taiwanica (below) 18 | HWANG et al. Formosana hsuehshanensis sp. n. (urn:lsid:zoobank. org:act: C7FA477A-E4A4-45F9-9E5F-4F6A3102CD92; Figures S5–S6, S7J–L, S8H–I; Tables S7–S8). Formosana albiapex Chang & Ookubo, 1994 (Figures S5–S6, S9A–B, S10A–B; Tables S7–S8). Formosana lilongshanensis sp. n. (urn:lsid:z"
+        }
+      },
+      {
+        "taxon_name": "Formosana hsuehshanensis",
+        "page": 19,
+        "fields": {
+          "treatment_snippet": "Formosana hsuehshanensis sp. n. (urn:lsid:zoobank. org:act: C7FA477A-E4A4-45F9-9E5F-4F6A3102CD92; Figures S5–S6, S7J–L, S8H–I; Tables S7–S8). Formosana albiapex Chang & Ookubo, 1994 (Figures S5–S6, S9A–B, S10A–B; Tables S7–S8). Formosana lilongshanensis sp. n. (urn:lsid:zoobank. org:act: BDE528D0-48FE-43C8-AB4A-010043337753; Figures S5–S6, S9C–D, S10C–D; Tables S7–S8). Formosana katipulensis sp. n. (urn:lsid:zoobank. org:act: 5A4C2E17-887E-417F-81BA-8C5051C0E568; Figures S5–S6, S9E–G, S10E–F; Tables S7–S8). Formosana kaluluanensis sp. n. (urn:lsid:zoobank. org:act: 8D6920D2-A790-44EF-B9AD-16B89ED132D1; Figures S5–S6, S9H–I, S10G–H; Tables S7–S8). Formosana taiwanica (Pilsbry, 1909; Figures S5–S6, S11A–D, S12A–B; Tables S7–S8). Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships base"
+        }
+      },
+      {
+        "taxon_name": "Formosana lilongshanensis",
+        "page": 19,
+        "fields": {
+          "treatment_snippet": "Formosana lilongshanensis sp. n. (urn:lsid:zoobank. org:act: BDE528D0-48FE-43C8-AB4A-010043337753; Figures S5–S6, S9C–D, S10C–D; Tables S7–S8). Formosana katipulensis sp. n. (urn:lsid:zoobank. org:act: 5A4C2E17-887E-417F-81BA-8C5051C0E568; Figures S5–S6, S9E–G, S10E–F; Tables S7–S8). Formosana kaluluanensis sp. n. (urn:lsid:zoobank. org:act: 8D6920D2-A790-44EF-B9AD-16B89ED132D1; Figures S5–S6, S9H–I, S10G–H; Tables S7–S8). Formosana taiwanica (Pilsbry, 1909; Figures S5–S6, S11A–D, S12A–B; Tables S7–S8). Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships based on molecular markers from different organelles or loci has been increasingly reported, after the growing use of multilocus molecular data (Choleva et al., 2014; Mallet, 2007). Such incongruity is being recorded with increasing"
+        }
+      },
+      {
+        "taxon_name": "Formosana katipulensis",
+        "page": 19,
+        "fields": {
+          "treatment_snippet": "Formosana katipulensis sp. n. (urn:lsid:zoobank. org:act: 5A4C2E17-887E-417F-81BA-8C5051C0E568; Figures S5–S6, S9E–G, S10E–F; Tables S7–S8). Formosana kaluluanensis sp. n. (urn:lsid:zoobank. org:act: 8D6920D2-A790-44EF-B9AD-16B89ED132D1; Figures S5–S6, S9H–I, S10G–H; Tables S7–S8). Formosana taiwanica (Pilsbry, 1909; Figures S5–S6, S11A–D, S12A–B; Tables S7–S8). Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships based on molecular markers from different organelles or loci has been increasingly reported, after the growing use of multilocus molecular data (Choleva et al., 2014; Mallet, 2007). Such incongruity is being recorded with increasing frequency in animals and plants (Dowling & Secor, 1997; Zhou et al., 2017), including several lineages of land snails, e.g. Mandarina, Euhadra,"
+        }
+      },
+      {
+        "taxon_name": "Formosana tianchihensis",
+        "page": 19,
+        "fields": {
+          "treatment_snippet": "Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships based on molecular markers from different organelles or loci has been increasingly reported, after the growing use of multilocus molecular data (Choleva et al., 2014; Mallet, 2007). Such incongruity is being recorded with increasing frequency in animals and plants (Dowling & Secor, 1997; Zhou et al., 2017), including several lineages of land snails, e.g. Mandarina, Euhadra, Ainohelix, and Ezohelix of the family Camaenidae (Chiba, 2005; Morii et al., 2015; Shimizu & Ueshima, 2000), Xerocrassa of the family Geomitridae (Sauer & Hausdorf, 2012), and Breviphaedusa, Mesophaedusa, and Montenegrina of the family Clausiliidae (Mason et al., 2020; Motochin et al., 2017). Introgressive hybridisation and incomplete lineage sorting are general"
+        }
+      }
+    ],
     "generic_description_blocks": [
       {
         "page": 30,
@@ -30815,9 +30913,9 @@
     ],
     "misc": {},
     "counts": {
-      "taxonomic_changes": 0,
-      "new_taxa": 0,
-      "taxonomic_descriptions": 0,
+      "taxonomic_changes": 6,
+      "new_taxa": 6,
+      "taxonomic_descriptions": 6,
       "vouchers": 19,
       "molecular_accessions": 314,
       "nucleotide": 314,
@@ -34717,18 +34815,18 @@
         "taxon_name": "Cathaica multicostata",
         "rank": "species",
         "related_names": [],
-        "page": 5,
-        "marker": "n. sp.",
-        "context": ". 4 F HBUMM8144-spec. 5. Supplementary Figure 4. Shells of Cathaica leei Yen, 1935 A SDNU.Gas.313.01.01; B SDNU.Gas.289.01.03; C SDNU.Gas.289.01.01. Supplementary Figure 5. Type specimens of Cathaica multicostata Zhang, n. sp. A SDNU.Gas.194.01.01, paratype; B SDNU.Gas.193.01.01, holotype; C SDNU.Gas.194.01.02, paratype. Supplementary Figure 6. Genital and soft body of Cathaica fohuiensis Zhang, n. sp. A–B General view of genitalia, both sides; C the view of mucous glands; D anterior part of animal, dorsal view, sh"
+        "page": 13,
+        "marker": "sp. n.",
+        "context": "imal, dorsal view, showing the head gland between ommatophore tentacles B the view of mucous glands C–D General view of genitalia, both sides. Supplementary Figure 13. Type specimens of Cathaica multicostata Zhang & Wu, sp. n. A SDNU.Gas.194.01.01, paratype; B SDNU.Gas.193.01.01, holotype; C SDNU.Gas.194.01.02, paratype. Supplementary Figure 14. Genital and soft body of Cathaica fohuiensis Zhang n. sp. A–B General view of genitalia, both sides. Supplementary Figure 15. Soft body of Pliocathaica buvigneri (Deshayes,"
       },
       {
         "change_type": "new_species",
         "taxon_name": "Cathaica fohuiensis",
         "rank": "species",
         "related_names": [],
-        "page": 6,
+        "page": 14,
         "marker": "n. sp.",
-        "context": "pecimens of Cathaica multicostata Zhang, n. sp. A SDNU.Gas.194.01.01, paratype; B SDNU.Gas.193.01.01, holotype; C SDNU.Gas.194.01.02, paratype. Supplementary Figure 6. Genital and soft body of Cathaica fohuiensis Zhang, n. sp. A–B General view of genitalia, both sides; C the view of mucous glands; D anterior part of animal, dorsal view, showing the head gland between ommatophore tentacles absent. Supplementary Figure 7. Shells of Pliocathaica buvigneri (Deshayes, 1873) A SMF23386; B–D BMNH Ex Salisbury Acc. No. 204"
+        "context": "ens of Cathaica multicostata Zhang & Wu, sp. n. A SDNU.Gas.194.01.01, paratype; B SDNU.Gas.193.01.01, holotype; C SDNU.Gas.194.01.02, paratype. Supplementary Figure 14. Genital and soft body of Cathaica fohuiensis Zhang n. sp. A–B General view of genitalia, both sides. Supplementary Figure 15. Soft body of Pliocathaica buvigneri (Deshayes, 1873), A The length of dart sac is close to body length B anterior part of animal, dorsal view, showing the head gland between ommatophore tentacles C–D the leaf-shaped appendage"
       }
     ],
     "taxonomic_descriptions": [
@@ -49280,8 +49378,56 @@
     "dctm_lit_id": null,
     "markers": [],
     "marker_counts": {},
-    "taxonomic_changes": [],
-    "taxonomic_descriptions": [],
+    "taxonomic_changes": [
+      {
+        "change_type": "new_species",
+        "taxon_name": "Serina xirong",
+        "rank": "species",
+        "related_names": [],
+        "page": 2,
+        "marker": "sp. n.",
+        "context": "WU: Laboratory of Xiao-Ping Wu, Nanchang University. RESULTS Family Enidae Woodward, 1903 Genus Serina Gredler, 1898 Type species. Serina ser Gredler, 1898, by original designation. Serina xirong Chen, Dai, Wu & Ouyang, sp. n. https://zoobank.org/9CD136A2-DB2D-407D-8F2B-B714F1466B00 2 Animal Taxonomy and Ecology Brought to you by Nanchang University | Unauthenticated | Downloaded 06/19/24 02:37 AM UTC Figures 1A–B, 3A Type material: Holotype: 21_NCU_XPWU_SX01, Shuanghe Town [双河镇], Jiuzhaigou County [九寨沟县], Aba Tibe"
+      },
+      {
+        "change_type": "new_species",
+        "taxon_name": "Turanena jiuzhaigouensis",
+        "rank": "species",
+        "related_names": [],
+        "page": 3,
+        "marker": "sp. n.",
+        "context": "2). It inhabits on the cliff wall facing the river in the dry-hot valley and often co-occur with Fig. 1. A–B, Serina xirong sp. n., holotype (21_NCU_XPWU_SX01), paratype (21_NCU_XPWU_SX02); C–D, Turanena jiuzhaigouensis sp. n., holotype (21_NCU_XPWU_TJ01), paratype (21_NCU_XPWU_TJ02) Animal Taxonomy and Ecology 3 Brought to you by Nanchang University | Unauthenticated | Downloaded 06/19/24 02:37 AM UTC Subzebrinus beresowskii (Möllendorff, 1901), Laeocathaica distinguenda Möllendorff, 1899 and Pupinidius sp. (Fig."
+      }
+    ],
+    "taxonomic_descriptions": [
+      {
+        "taxon_name": "Serina xirong",
+        "page": 1,
+        "fields": {
+          "type_material": "Holotype: 21_NCU_XPWU_SX01, Shuanghe Town [双河镇], Jiuzhaigou County [九寨沟县], Aba Tibetan and Qiang Autonomous Prefecture [阿坝藏族羌族自治 州], Sichuan Province [四川省], China, 10481505300E, 338905700N, leg. Zhong-Guang Chen & Yan-Shu Guo, July, 2021. Paratypes: 21_NCU_XPWU_SX02–10, other information same as holotype; 23_NCU_XPWU_SX01–10 leg. Zhong-Guang Chen, Meng-Hua Li & Jin-Sheng Mou, August 2023, other information same as holotype",
+          "measurements": "Shell height 9.7–11.0 mm, shell breadth 4.6–4.9 mm",
+          "diagnosis": "Teleoconch ribbed (vs. smooth in all other congeneric species)",
+          "description": "Shell turreted with apex not abruptly pointed; shell most swollen (broadest) at body whorl; dextral; solid; semitranslucent; matte; ribbed; not speckled; not spirally grooved; with 7–7.5 whorls. Whorls flattened. Protoconch whorls smooth; polished. Teleoconch ribbed. Growth lines indistinct. Suture well impressed, with a narrow and indistinct defined band on beneath whorl. Body whorl gradually ascending towards aperture; rounded at periphery; without spiral peripheral depression. Aperture in a plane; ovate; oblique; without tooth; with angular tubercle. The peristome insertions connected, with a shallow channel at upper insertion. Peristome yellowish white and reflexed; sharp. Parietal callus distinct. Columellar margin reflected. Columella vertical; without tooth. Umbilicus narrowly open. Shell multicoloured, with reddish brown background and whitish ribs",
+          "etymology": "The species is named after Xirong, a tribe of ancient China, refer to there is a 2500-year-old rock painting of Xirong on the cliff it inhabits. Vernacular name: 西戎金丝雀螺xi rong jin si que luo. Distribution and",
+          "ecology": "This species is only known from the type locality (Fig. 2). It inhabits on the cliff wall facing the river in the dry-hot valley and often co-occur with Fig. 1. A–B, Serina xirong sp. n., holotype (21_NCU_XPWU_SX01), paratype (21_NCU_XPWU_SX02); C–D, Turanena jiuzhaigouensis sp. n., holotype (21_NCU_XPWU_TJ01), paratype (21_NCU_XPWU_TJ02) Animal Taxonomy and Ecology 3 Brought to you by Nanchang University | Unauthenticated | Downloaded 06/19/24 02:37 AM UTC Subzebrinus beresowskii (Möllendorff, 1901), Laeocathaica distinguenda Möllendorff, 1899 and Pupinidius sp. (Fig. 3)",
+          "remarks": "The assignment of the new species in Serina is supported by its morphology: shell small, turreted, absence of the palatal tooth, peristome connected. Although the genitalia of type specimens are too small and difficult to dissect, its unique shell morphology distinguishes it from all other enid species in China. Only three Chinese Enidae have a ribbed shell: Clausiliopsis Fig. 3. Living specimens of Serina xirong sp. n. and Turanena jiuzhaigouensis sp. n. A, Serina xirong sp. n.; B, Turanena jiuzhaigouensis sp. n Fig. 2. Type localities of Serina xirong sp. n. and Turanena jiuzhaigouensis sp. n 4 Animal Taxonomy and Ecology Brought to you by Nanchang University | Unauthenticated | Downloaded 06/19/24 02:37 AM UTC clathratus (Möllendorff, 1901), Clausiliopsis senckenbergianus Yen, 1939 and Holcauchen multicostatus Chen, Xie, Wang & Wu, 2024 (Wu 2018, Chen et al. 2024). Serina xirong sp. n. can be easily distinguished from them by absence of any tooth (vs. presence) and the different shell shape. Genus Turanena Lindholm, 1922 Type species. Buliminus (Pseudonapaeus) herzi Boettger, 1889, by original designation. Turanena jiuzhaigouensis Chen, Dai, Wu & Ouyang, sp. n. https://zoobank.org/7C69A144-E14A-45BD-8608-F831FB619ED9 Figures 1C–D, 3B",
+          "treatment_snippet": "Serina xirong Chen, Dai, Wu & Ouyang sp. n. and Turanena jiuzhaigouensis Chen, Dai, Wu & Ouyang sp. n., are described from Jiuzhaigou County, Sichuan Province, China based on conchological morphology. Serina xirong can be distinguished from congeneric species by its ribbed teleoconch, and Turanena jiuzhaigouensis can be distinguished from congeneric species by its micro, conic, weakly keeled shell without color stripes before body whorl. This discovery further enhances our understanding of the enid species diversity in Sichuan Province. KEYWORDS Conchology, morphology, taxonomy, land snails p Corresponding author. E-mail: ouys1963@qq.com Academic editor: Barna Páll-Gergely Animal Taxonomy and Ecology DOI: 10.1556/1777.2024.00026 https://zoobank.org/D1792A52-6470-472B-AC74-BB67203C0186 Brought to you by Nanchang University | Unauthenticated | Downloaded 06/19/24 02:37 AM UTC INTRODUCTION The family Enidae Woodward, 1903, comprises small to large land snails widely distributed in Eurasia, northern Africa and northern Australia (Wu 2018). Sichuan Province is located in southwest China and is one of the most biodiverse regions of Enidae in the country, with approximately 70 recorded sp"
+        }
+      },
+      {
+        "taxon_name": "Turanena jiuzhaigouensis",
+        "page": 1,
+        "fields": {
+          "type_material": "Holotype: 21_NCU_XPWU_SX01, Shuanghe Town [双河镇], Jiuzhaigou County [九寨沟县], Aba Tibetan and Qiang Autonomous Prefecture [阿坝藏族羌族自治 州], Sichuan Province [四川省], China, 10481505300E, 338905700N, leg. Zhong-Guang Chen & Yan-Shu Guo, July, 2021. Paratypes: 21_NCU_XPWU_SX02–10, other information same as holotype; 23_NCU_XPWU_SX01–10 leg. Zhong-Guang Chen, Meng-Hua Li & Jin-Sheng Mou, August 2023, other information same as holotype",
+          "measurements": "Shell height 9.7–11.0 mm, shell breadth 4.6–4.9 mm",
+          "diagnosis": "Teleoconch ribbed (vs. smooth in all other congeneric species)",
+          "description": "Shell turreted with apex not abruptly pointed; shell most swollen (broadest) at body whorl; dextral; solid; semitranslucent; matte; ribbed; not speckled; not spirally grooved; with 7–7.5 whorls. Whorls flattened. Protoconch whorls smooth; polished. Teleoconch ribbed. Growth lines indistinct. Suture well impressed, with a narrow and indistinct defined band on beneath whorl. Body whorl gradually ascending towards aperture; rounded at periphery; without spiral peripheral depression. Aperture in a plane; ovate; oblique; without tooth; with angular tubercle. The peristome insertions connected, with a shallow channel at upper insertion. Peristome yellowish white and reflexed; sharp. Parietal callus distinct. Columellar margin reflected. Columella vertical; without tooth. Umbilicus narrowly open. Shell multicoloured, with reddish brown background and whitish ribs",
+          "etymology": "The species is named after Xirong, a tribe of ancient China, refer to there is a 2500-year-old rock painting of Xirong on the cliff it inhabits. Vernacular name: 西戎金丝雀螺xi rong jin si que luo. Distribution and",
+          "ecology": "This species is only known from the type locality (Fig. 2). It inhabits on the cliff wall facing the river in the dry-hot valley and often co-occur with Fig. 1. A–B, Serina xirong sp. n., holotype (21_NCU_XPWU_SX01), paratype (21_NCU_XPWU_SX02); C–D, Turanena jiuzhaigouensis sp. n., holotype (21_NCU_XPWU_TJ01), paratype (21_NCU_XPWU_TJ02) Animal Taxonomy and Ecology 3 Brought to you by Nanchang University | Unauthenticated | Downloaded 06/19/24 02:37 AM UTC Subzebrinus beresowskii (Möllendorff, 1901), Laeocathaica distinguenda Möllendorff, 1899 and Pupinidius sp. (Fig. 3)",
+          "remarks": "The assignment of the new species in Serina is supported by its morphology: shell small, turreted, absence of the palatal tooth, peristome connected. Although the genitalia of type specimens are too small and difficult to dissect, its unique shell morphology distinguishes it from all other enid species in China. Only three Chinese Enidae have a ribbed shell: Clausiliopsis Fig. 3. Living specimens of Serina xirong sp. n. and Turanena jiuzhaigouensis sp. n. A, Serina xirong sp. n.; B, Turanena jiuzhaigouensis sp. n Fig. 2. Type localities of Serina xirong sp. n. and Turanena jiuzhaigouensis sp. n 4 Animal Taxonomy and Ecology Brought to you by Nanchang University | Unauthenticated | Downloaded 06/19/24 02:37 AM UTC clathratus (Möllendorff, 1901), Clausiliopsis senckenbergianus Yen, 1939 and Holcauchen multicostatus Chen, Xie, Wang & Wu, 2024 (Wu 2018, Chen et al. 2024). Serina xirong sp. n. can be easily distinguished from them by absence of any tooth (vs. presence) and the different shell shape. Genus Turanena Lindholm, 1922 Type species. Buliminus (Pseudonapaeus) herzi Boettger, 1889, by original designation. Turanena jiuzhaigouensis Chen, Dai, Wu & Ouyang, sp. n. https://zoobank.org/7C69A144-E14A-45BD-8608-F831FB619ED9 Figures 1C–D, 3B",
+          "treatment_snippet": "Turanena jiuzhaigouensis Chen, Dai, Wu & Ouyang sp. n., are described from Jiuzhaigou County, Sichuan Province, China based on conchological morphology. Serina xirong can be distinguished from congeneric species by its ribbed teleoconch, and Turanena jiuzhaigouensis can be distinguished from congeneric species by its micro, conic, weakly keeled shell without color stripes before body whorl. This discovery further enhances our understanding of the enid species diversity in Sichuan Province. KEYWORDS Conchology, morphology, taxonomy, land snails p Corresponding author. E-mail: ouys1963@qq.com Academic editor: Barna Páll-Gergely Animal Taxonomy and Ecology DOI: 10.1556/1777.2024.00026 https://zoobank.org/D1792A52-6470-472B-AC74-BB67203C0186 Brought to you by Nanchang University | Unauthenticated | Downloaded 06/19/24 02:37 AM UTC INTRODUCTION The family Enidae Woodward, 1903, comprises small to large land snails widely distributed in Eurasia, northern Africa and northern Australia (Wu 2018). Sichuan Province is located in southwest China and is one of the most biodiverse regions of Enidae in the country, with approximately 70 recorded species and subspecies, and new species being disc"
+        }
+      }
+    ],
     "generic_description_blocks": [
       {
         "page": 3,
@@ -49345,9 +49491,9 @@
       ]
     },
     "counts": {
-      "taxonomic_changes": 0,
-      "new_taxa": 0,
-      "taxonomic_descriptions": 0,
+      "taxonomic_changes": 2,
+      "new_taxa": 2,
+      "taxonomic_descriptions": 2,
       "vouchers": 0,
       "molecular_accessions": 0,
       "nucleotide": 0,
@@ -53133,8 +53279,58 @@
       "16S": 12,
       "ITS2": 11
     },
-    "taxonomic_changes": [],
-    "taxonomic_descriptions": [],
+    "taxonomic_changes": [
+      {
+        "change_type": "new_species",
+        "taxon_name": "Camaena feichenyui",
+        "rank": "species",
+        "related_names": [],
+        "page": 8,
+        "marker": "sp. n.",
+        "context": "6502 KU586459 KU586540 Ding et al. (2016) Animal Taxonomy and Ecology 7 Unauthenticated | Downloaded 09/13/24 08:54 AM UTC monophyletic group with the other five dextral species with darker umbilicus. Camaena feichenyui sp. n. was a sister species of C. poyuensis, while Camaena qinghuai sp. n. formed a distinct branch within the sinistral species. The phylogenetic results show that the genus Camaena is not a monophyletic group, with Camaenella Pilsbry, 1893 located within the genus but with relatively not-so-high s"
+      },
+      {
+        "change_type": "new_species",
+        "taxon_name": "Camaena qiannanensis",
+        "rank": "species",
+        "related_names": [],
+        "page": 9,
+        "marker": "sp. n.",
+        "context": "r, the critical revision of the genus-specific traits need clarification, as many species with various morphological traits are included in this genus (MolluscaBase Eds. 2024) Camaena qiannanensis Chen, Dai, Wu & Ouyang sp. n. https://zoobank.org/047789F3-98A3-459C-9483-2F2648BE7085 Figs 1, 2A, 3, 4 Fig. 2. Holotypes of three new species. A, Camaena qiannanensis sp. n.; B, Camaena feichenyui sp. n.; C, Camaena qinghuai sp. n. Scale bar: 20 mm Animal Taxonomy and Ecology 9 Unauthenticated | Downloaded 09/13/24 08:54"
+      },
+      {
+        "change_type": "new_species",
+        "taxon_name": "Camaena qinghuai",
+        "rank": "species",
+        "related_names": [],
+        "page": 9,
+        "marker": "sp. n.",
+        "context": "Dai, Wu & Ouyang sp. n. https://zoobank.org/047789F3-98A3-459C-9483-2F2648BE7085 Figs 1, 2A, 3, 4 Fig. 2. Holotypes of three new species. A, Camaena qiannanensis sp. n.; B, Camaena feichenyui sp. n.; C, Camaena qinghuai sp. n. Scale bar: 20 mm Animal Taxonomy and Ecology 9 Unauthenticated | Downloaded 09/13/24 08:54 AM UTC Fig. 4. Distribution of three new Camaena species Fig. 3. Genital anatomy of Camaena qiannanensis sp. n. A, the whole genitalia, scale bar: 5 mm; B, anatomy of penis, scale bar: 1 mm 10 Animal Ta"
+      }
+    ],
+    "taxonomic_descriptions": [
+      {
+        "taxon_name": "Camaena feichenyui",
+        "page": 1,
+        "fields": {
+          "treatment_snippet": "Camaena feichenyui Chen, Dai, Wu & Ouyang sp. n. and Camaena qinghuai Chen, Dai, Wu & Ouyang sp. n. are described from Guizhou and Guangxi of southern China based on shell and genital morphology, and molecular phylogeny. The phylogenetic result shows that the genus Camaena is not a monophyletic group, with Camaenella located within it. The discovery enhances the species diversity of Camaena in Southern China and fills the gap between distribution areas of known species. KEYWORDS biodiversity, taxonomy, phylogeny, morphology, land snails p Corresponding author. E-mail: xchuang@ncu.edu.cn pp Corresponding author. E-mail: ouys1963@qq.com †These authors contributed equally to this work. Academic editor: Barna Páll-Gergely Animal Taxonomy and Ecology DOI: 10.1556/1777.2024.00030 https://zoobank.org/0F06BA28-30FF-4CD4-8909-E6D01238C348 Unauthenticated | Downloaded 09/13/24 08:54 AM UTC INTRODUCTION Southern China is one of the regions with the richest species diversity of land snails in the world. Among the numerous groups, the largest and most common one is Camaena Albers, 1850. The genus comprises comparatively large land snails widely distributed in southern China, Indochina, Eastern"
+        }
+      },
+      {
+        "taxon_name": "Camaena qiannanensis",
+        "page": 1,
+        "fields": {
+          "treatment_snippet": "Camaena qiannanensis Chen, Dai, Wu & Ouyang sp. n., Camaena feichenyui Chen, Dai, Wu & Ouyang sp. n. and Camaena qinghuai Chen, Dai, Wu & Ouyang sp. n. are described from Guizhou and Guangxi of southern China based on shell and genital morphology, and molecular phylogeny. The phylogenetic result shows that the genus Camaena is not a monophyletic group, with Camaenella located within it. The discovery enhances the species diversity of Camaena in Southern China and fills the gap between distribution areas of known species. KEYWORDS biodiversity, taxonomy, phylogeny, morphology, land snails p Corresponding author. E-mail: xchuang@ncu.edu.cn pp Corresponding author. E-mail: ouys1963@qq.com †These authors contributed equally to this work. Academic editor: Barna Páll-Gergely Animal Taxonomy and Ecology DOI: 10.1556/1777.2024.00030 https://zoobank.org/0F06BA28-30FF-4CD4-8909-E6D01238C348 Unauthenticated | Downloaded 09/13/24 08:54 AM UTC INTRODUCTION Southern China is one of the regions with the richest species diversity of land snails in the world. Among the numerous groups, the largest and most common one is Camaena Albers, 1850. The genus comprises comparatively large land snails widel"
+        }
+      },
+      {
+        "taxon_name": "Camaena qinghuai",
+        "page": 1,
+        "fields": {
+          "treatment_snippet": "Camaena qinghuai Chen, Dai, Wu & Ouyang sp. n. are described from Guizhou and Guangxi of southern China based on shell and genital morphology, and molecular phylogeny. The phylogenetic result shows that the genus Camaena is not a monophyletic group, with Camaenella located within it. The discovery enhances the species diversity of Camaena in Southern China and fills the gap between distribution areas of known species. KEYWORDS biodiversity, taxonomy, phylogeny, morphology, land snails p Corresponding author. E-mail: xchuang@ncu.edu.cn pp Corresponding author. E-mail: ouys1963@qq.com †These authors contributed equally to this work. Academic editor: Barna Páll-Gergely Animal Taxonomy and Ecology DOI: 10.1556/1777.2024.00030 https://zoobank.org/0F06BA28-30FF-4CD4-8909-E6D01238C348 Unauthenticated | Downloaded 09/13/24 08:54 AM UTC INTRODUCTION Southern China is one of the regions with the richest species diversity of land snails in the world. Among the numerous groups, the largest and most common one is Camaena Albers, 1850. The genus comprises comparatively large land snails widely distributed in southern China, Indochina, Eastern India, Philippines, and Indonesia (Chen & Gao 1987, C"
+        }
+      }
+    ],
     "generic_description_blocks": [],
     "vouchers": [
       {
@@ -54888,9 +55084,9 @@
       ]
     },
     "counts": {
-      "taxonomic_changes": 0,
-      "new_taxa": 0,
-      "taxonomic_descriptions": 0,
+      "taxonomic_changes": 3,
+      "new_taxa": 3,
+      "taxonomic_descriptions": 3,
       "vouchers": 1,
       "molecular_accessions": 141,
       "nucleotide": 141,

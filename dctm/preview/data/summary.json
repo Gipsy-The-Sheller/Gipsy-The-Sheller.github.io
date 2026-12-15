@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T15:58:55",
+  "generated_at": "2026-12-15T20:08:59",
   "papers": 97,
   "unique_documents": 97,
   "duplicate_aliases": {
@@ -22,8 +22,8 @@
     "2023/6-C-m2-Nord-Clausiliidae.pdf"
   ],
   "counts": {
-    "taxonomic_changes": 223,
-    "new_taxa": 199,
+    "taxonomic_changes": 234,
+    "new_taxa": 210,
     "molecular_resources": 2540,
     "nucleotide": 2534,
     "genome_assembly": 0,
@@ -32,6 +32,6 @@
     "sra": 2,
     "bold": 0,
     "vouchers": 1517,
-    "descriptions": 926
+    "descriptions": 951
   }
 }

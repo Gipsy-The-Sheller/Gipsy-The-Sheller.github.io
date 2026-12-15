@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T15:58:55",
+  "generated_at": "2026-12-15T20:08:59",
   "source_dir": "E:\\Codes\\DCTM-work\\out\\literature_2019_2024",
   "counts": {
     "papers": 97,
@@ -7,9 +7,9 @@
     "papers_with_doi": 60,
     "papers_matched_dctm": 19,
     "supplements": 9,
-    "changes": 223,
-    "new_taxa": 199,
-    "new_species": 189,
+    "changes": 234,
+    "new_taxa": 210,
+    "new_species": 200,
     "new_combination": 23,
     "new_genus": 10,
     "new_synonym": 1,
@@ -21,9 +21,9 @@
     "sra_run": 2,
     "vouchers": 1517,
     "vouchers_typed": 683,
-    "descriptions": 926,
-    "description_taxa": 212,
-    "review_items": 5303
+    "descriptions": 951,
+    "description_taxa": 223,
+    "review_items": 5339
   },
   "papers_by_year": [
     {
@@ -56,7 +56,7 @@
       "type": "new_species",
       "label_zh": "新种",
       "label_en": "new species",
-      "count": 189
+      "count": 200
     },
     {
       "type": "new_combination",
@@ -92,7 +92,7 @@
     },
     {
       "year": "2022",
-      "count": 21
+      "count": 27
     },
     {
       "year": "2023",
@@ -100,7 +100,7 @@
     },
     {
       "year": "2024",
-      "count": 37
+      "count": 42
     }
   ],
   "top_genera": [
@@ -115,6 +115,10 @@
     {
       "name": "Laeocathaica",
       "count": 12
+    },
+    {
+      "name": "Formosana",
+      "count": 10
     },
     {
       "name": "Oospira",
@@ -138,10 +142,6 @@
     },
     {
       "name": "Satsuma",
-      "count": 4
-    },
-    {
-      "name": "Formosana",
       "count": 4
     },
     {
@@ -406,31 +406,31 @@
   "description_fields": [
     {
       "field": "treatment_snippet",
-      "count": 212
+      "count": 223
+    },
+    {
+      "field": "diagnosis",
+      "count": 103
     },
     {
       "field": "distribution",
       "count": 102
     },
     {
-      "field": "diagnosis",
-      "count": 101
-    },
-    {
       "field": "description",
-      "count": 95
+      "count": 97
     },
     {
       "field": "type_material",
-      "count": 91
+      "count": 93
     },
     {
       "field": "remarks",
-      "count": 86
+      "count": 88
     },
     {
       "field": "etymology",
-      "count": 82
+      "count": 84
     },
     {
       "field": "type_locality",
@@ -442,19 +442,19 @@
     },
     {
       "field": "measurements",
-      "count": 18
+      "count": 20
     },
     {
       "field": "discussion",
       "count": 15
     },
     {
-      "field": "habitat",
+      "field": "ecology",
       "count": 14
     },
     {
-      "field": "ecology",
-      "count": 12
+      "field": "habitat",
+      "count": 14
     },
     {
       "field": "chinese_name",
@@ -503,7 +503,7 @@
       },
       {
         "year": "2022",
-        "count": 21
+        "count": 27
       },
       {
         "year": "2023",
@@ -511,7 +511,7 @@
       },
       {
         "year": "2024",
-        "count": 37
+        "count": 42
       }
     ],
     "molecular": [
@@ -581,7 +581,7 @@
       },
       {
         "year": "2022",
-        "count": 59
+        "count": 65
       },
       {
         "year": "2023",
@@ -589,7 +589,7 @@
       },
       {
         "year": "2024",
-        "count": 134
+        "count": 153
       }
     ]
   },
