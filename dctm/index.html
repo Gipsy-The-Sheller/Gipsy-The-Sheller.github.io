@@ -26,7 +26,7 @@
         <div class="page-title-row">
           <div>
             <h1>{{ L('中国陆贝数据库 · DCTM', 'DCTM Database') }}</h1>
-            <p class="page-lede">{{ L('以 LITid / TAXid / SMPid 三级体系组织中国陆生贝类数据：数据总览与 D3 图表、文献/分类/样本卡片浏览、双击查看详情，以及从最早文献开始的母级文献关联网络与分类变更时间线。', 'A LITid / TAXid / SMPid data system for Chinese terrestrial molluscs: overview with D3 charts and a locality heatmap, card browsing for literature/taxa/specimens with double-click details, and a mother-literature network and taxonomic change timeline built from the earliest publications.') }}</p>
+            <p class="page-lede">{{ L('以 LITid / TAXid / SMPid 三级体系组织中国陆生贝类数据：数据总览与 D3 图表、文献/分类/样本卡片浏览、双击查看详情（每个 TAXid 含分类变更时间线），以及从最早文献开始的母级文献关联网络。', 'A LITid / TAXid / SMPid data system for Chinese terrestrial molluscs: overview with D3 charts and a locality heatmap, card browsing for literature/taxa/specimens with double-click details (each TAXid includes a taxonomic change timeline), and a mother-literature network built from the earliest publications.') }}</p>
           </div>
           <span class="placeholder-chip">LITid · TAXid · SMPid</span>
         </div>
@@ -231,6 +231,29 @@
                 <p>{{ selected_item.description }}</p>
               </div>
               <button class="btn btn-ghost" @click="openModal(selected_item, 'taxonomy')">{{ L('打开完整详情浮窗', 'Open full detail window') }}</button>
+              <div class="detail-block">
+                <h3>{{ L('分类变更时间线', 'Taxonomic change timeline') }}</h3>
+                <div v-if="taxonTimeline(selected_item).length" class="timeline">
+                  <div class="timeline-item" v-for="(ev, ti) in taxonTimeline(selected_item)" :key="ti">
+                    <div class="timeline-year">{{ ev.year || '—' }}</div>
+                    <div class="timeline-dot" :class="{ accent: ev.isChange }"></div>
+                    <div class="timeline-card">
+                      <span class="tag sm" :class="{ accent: ev.isChange }">{{ ev.use }}</span>
+                      <template v-if="ev.chains.length">
+                        <div class="tl-meta" v-for="(chain, ci) in ev.chains" :key="ci">
+                          <span class="tl-chain">{{ chain.join(' → ') }}</span>
+                        </div>
+                      </template>
+                      <div v-else class="tl-meta"><strong>{{ ev.taxonName }}</strong></div>
+                      <div class="tl-meta" v-if="ev.lit_id">
+                        <a v-if="litById[ev.lit_id]" href="#" @click.prevent="openLiteratureById(ev.lit_id)">{{ litTitle(ev.lit_id) }}</a>
+                        <span v-else class="lit-id-code">{{ ev.lit_id }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p v-else class="state-line">{{ L('暂无分类变更记录', 'No taxonomic change records') }}</p>
+              </div>
             </div>
             <div v-else>
               <p class="panel-desc">{{ L('点击左侧分类卡片查看简要信息；双击卡片打开完整详情浮窗（含命名、描述、文献与旧站遗产）。', 'Click a card for a quick summary; double-click to open the full detail window.') }}</p>
@@ -426,50 +449,6 @@
               </div>
             </aside>
           </div>
-
-          <section class="section">
-            <div class="section-head">
-              <h2>{{ L('分类变更时间线', 'Taxonomic change timeline') }}</h2>
-              <span class="sub">Timeline</span>
-            </div>
-
-            <div class="panel acrylic">
-              <div class="dctm-toolbar">
-                <button class="chip-btn" :class="{ active: timelineMode === 'changes' }" @click="timelineMode = 'changes'; timelinePage = 1">{{ L('学名/分类变更', 'Name changes') }}</button>
-                <button class="chip-btn" :class="{ active: timelineMode === 'all' }" @click="timelineMode = 'all'; timelinePage = 1">{{ L('全部文献关联', 'All literature links') }}</button>
-                <span style="flex: 1;"></span>
-                <button class="chip-btn" :class="{ active: timelineFamily === 'all' }" @click="timelineFamily = 'all'; timelinePage = 1">{{ L('全部科', 'All families') }}</button>
-                <button class="chip-btn" :class="{ active: timelineFamily === 'Clausiliidae' }" @click="timelineFamily = 'Clausiliidae'; timelinePage = 1">{{ L('烟管螺科', 'Clausiliidae') }}</button>
-                <button class="chip-btn" :class="{ active: timelineFamily === 'Camaenidae' }" @click="timelineFamily = 'Camaenidae'; timelinePage = 1">{{ L('坚螺科', 'Camaenidae') }}</button>
-                <button class="chip-btn" :class="{ active: timelineFamily === 'Enidae' }" @click="timelineFamily = 'Enidae'; timelinePage = 1">{{ L('艾纳螺科', 'Enidae') }}</button>
-              </div>
-
-              <p v-if="timelineError" class="state-line">{{ timelineError }}</p>
-              <p v-else-if="filteredTimeline.length === 0" class="state-line">{{ L('暂无时间线事件', 'No timeline events') }}</p>
-              <div v-else class="timeline">
-                <div class="timeline-item" v-for="(event, index) in pagedTimeline" :key="index">
-                  <div class="timeline-year">{{ event.year || '—' }}</div>
-                  <div class="timeline-dot" :class="{ accent: event.isChange }"></div>
-                  <div class="timeline-card">
-                    <strong>{{ event.taxon_name }}</strong>
-                    <span class="tag sm" :class="{ accent: event.isChange }" style="margin-left: 6px;">{{ event.relation || event.use || 'link' }}</span>
-                    <div class="tl-meta" v-if="event.chain && event.chain.length > 1">
-                      <span class="tl-chain">{{ event.chain.join(' → ') }}</span>
-                    </div>
-                    <div class="tl-meta">
-                      <a href="#" @click.prevent="selectLiterature(event.lit_id)">{{ litTitle(event.lit_id) }}</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="pagination" v-if="filteredTimeline.length > timelinePageSize">
-                <button class="btn btn-ghost" :disabled="timelinePage <= 1" @click="timelinePage--">{{ L('上一页', 'Prev') }}</button>
-                <span>{{ timelinePage }} / {{ timelineTotalPages }}</span>
-                <button class="btn btn-ghost" :disabled="timelinePage >= timelineTotalPages" @click="timelinePage++">{{ L('下一页', 'Next') }}</button>
-              </div>
-            </div>
-          </section>
         </div>
       </div>
     </main>
@@ -606,6 +585,29 @@
               <label>MolluscaBase AphiaID:</label>
               <span><a :href="modalItem.molluscabase_url || ('https://www.molluscabase.org/aphia.php?p=taxdetails&id=' + modalItem.aphia_id)" target="_blank" rel="noopener">{{ modalItem.aphia_id }}</a></span>
             </div>
+            <div class="detail-block">
+              <h3>{{ L('分类变更时间线', 'Taxonomic change timeline') }}</h3>
+              <div v-if="taxonTimeline(modalItem).length" class="timeline">
+                <div class="timeline-item" v-for="(ev, ti) in taxonTimeline(modalItem)" :key="ti">
+                  <div class="timeline-year">{{ ev.year || '—' }}</div>
+                  <div class="timeline-dot" :class="{ accent: ev.isChange }"></div>
+                  <div class="timeline-card">
+                    <span class="tag sm" :class="{ accent: ev.isChange }">{{ ev.use }}</span>
+                    <template v-if="ev.chains.length">
+                      <div class="tl-meta" v-for="(chain, ci) in ev.chains" :key="ci">
+                        <span class="tl-chain">{{ chain.join(' → ') }}</span>
+                      </div>
+                    </template>
+                    <div v-else class="tl-meta"><strong>{{ ev.taxonName }}</strong></div>
+                    <div class="tl-meta" v-if="ev.lit_id">
+                      <a v-if="litById[ev.lit_id]" href="#" @click.prevent="openLiteratureById(ev.lit_id)">{{ litTitle(ev.lit_id) }}</a>
+                      <span v-else class="lit-id-code">{{ ev.lit_id }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p v-else class="state-line">{{ L('暂无分类变更记录', 'No taxonomic change records') }}</p>
+            </div>
             <div v-if="modalItem.description" class="detail-item">
               <label>{{ L('描述', 'Description') }}:</label>
               <p>{{ modalItem.description }}</p>
@@ -716,11 +718,6 @@
           page: 1,
           pageSize: 30,
           selectedLitId: null,
-          timelineMode: 'changes',
-          timelineFamily: 'all',
-          timelinePage: 1,
-          timelinePageSize: 30,
-          timelineError: '',
           modalItem: null,
           modalType: ''
         };
@@ -837,54 +834,6 @@
         selectedLiterature() {
           if (!this.selectedLitId) return null;
           return this.litById[this.selectedLitId] || null;
-        },
-        allTimelineEvents() {
-          const events = [];
-          for (const nc of this.nameChanges) {
-            events.push({
-              year: nc.year,
-              taxon_id: nc.taxon_id,
-              taxon_name: nc.accepted_name || nc.taxon_name || '',
-              chain: (nc.chain_names || []).filter(Boolean),
-              relation: nc.use || 'taxonomic change',
-              lit_id: nc.lit_id,
-              source_id: nc.source_id,
-              isChange: true,
-              family: (this.taxaById[nc.taxon_id] || {}).family || ''
-            });
-          }
-          if (this.timelineMode === 'all' && this.network) {
-            for (const ev of this.network.timeline || []) {
-              events.push({
-                year: ev.year,
-                taxon_id: ev.taxon_id,
-                taxon_name: ev.taxon_name || '',
-                chain: [],
-                relation: ev.relation || 'literature link',
-                lit_id: ev.lit_id,
-                mother_lit_id: ev.mother_lit_id,
-                source_id: ev.source_id,
-                isChange: false,
-                family: (this.taxaById[ev.taxon_id] || {}).family || ''
-              });
-            }
-          }
-          return events;
-        },
-        filteredTimeline() {
-          const list = this.allTimelineEvents.filter((ev) => {
-            if (this.timelineFamily !== 'all' && ev.family !== this.timelineFamily) return false;
-            return true;
-          });
-          return list.sort((a, b) => (a.year || 9999) - (b.year || 9999) || String(a.taxon_name).localeCompare(String(b.taxon_name)));
-        },
-        timelineTotalPages() {
-          return Math.max(1, Math.ceil(this.filteredTimeline.length / this.timelinePageSize));
-        },
-        pagedTimeline() {
-          const current = Math.min(Math.max(1, this.timelinePage), this.timelineTotalPages);
-          const start = (current - 1) * this.timelinePageSize;
-          return this.filteredTimeline.slice(start, start + this.timelinePageSize);
         }
       },
       watch: {
@@ -987,7 +936,6 @@
             if (!this.selectedLitId && this.filteredLiterature.length) {
               this.selectedLitId = this.filteredLiterature[0].id;
             }
-            this.timelineError = this.network ? '' : this.L('文献连接数据未加载', 'Literature network data is not loaded');
           }
           if (tab === 'overview') this.scheduleOverviewRender();
           try {
@@ -1085,6 +1033,54 @@
               genus: gen,
               taxa: groups[fam][gen].sort((a, b) => String(a.taxon.name).localeCompare(String(b.taxon.name)))
             }))
+          }));
+        },
+        taxonTimeline(taxon) {
+          if (!taxon) return [];
+          const events = [];
+          const byKey = new Map();
+          const addEvent = (year, use, litId, chain, fallbackName) => {
+            const key = [year || '', use || '', litId || ''].join('|');
+            let ev = byKey.get(key);
+            if (!ev) {
+              ev = { year: year, use: use || 'taxonomic change', lit_id: litId || '', chains: [], taxonName: fallbackName || taxon.name };
+              byKey.set(key, ev);
+              events.push(ev);
+            }
+            if (chain && chain.length) {
+              const names = chain.filter(Boolean);
+              if (names.length) {
+                const sig = names.join('|');
+                if (!ev.chains.some((c) => c.join('|') === sig)) ev.chains.push(names);
+              }
+            }
+          };
+          for (const nc of this.nameChanges) {
+            if (nc.taxon_id !== taxon.id) continue;
+            const chain = (nc.chain_names && nc.chain_names.length)
+              ? nc.chain_names
+              : [nc.orig_name, nc.accepted_name].filter(Boolean);
+            addEvent(nc.year, nc.use || 'taxonomic change', nc.lit_id, chain, nc.accepted_name || taxon.name);
+          }
+          for (const ev of (this.network && this.network.timeline) || []) {
+            if (ev.taxon_id !== taxon.id) continue;
+            addEvent(ev.year, ev.relation || 'literature link', ev.lit_id, [], ev.taxon_name || taxon.name);
+          }
+          if (!events.length && taxon.lit_id) {
+            const lit = this.litById[taxon.lit_id];
+            const lYear = lit ? this.litYearNumber(lit) : 9999;
+            addEvent(lYear === 9999 ? '' : lYear, taxon.type || 'original description', taxon.lit_id, [taxon.name], taxon.name);
+          }
+          const useOrder = ['original description', 'new taxon', 'new combination', 'source of synonymy', 'additional source', 'basis of record', 'literature link'];
+          return events.sort((a, b) => {
+            const ya = a.year || 9999;
+            const yb = b.year || 9999;
+            if (ya !== yb) return ya - yb;
+            const ua = useOrder.indexOf(a.use);
+            const ub = useOrder.indexOf(b.use);
+            return (ua === -1 ? 99 : ua) - (ub === -1 ? 99 : ub) || String(a.use).localeCompare(String(b.use));
+          }).map((ev) => Object.assign(ev, {
+            isChange: /original description|source of synonymy|new combination|new taxon|taxonomic change/i.test(ev.use)
           }));
         },
         nameChangesForLit(litId) {
