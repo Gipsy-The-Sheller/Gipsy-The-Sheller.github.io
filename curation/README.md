@@ -1,0 +1,27 @@
+# DCTM curation ledger
+
+Text-only curation data used by the DCTM main site and `scripts/merge_overlay.py`.
+
+- `verifications.json` — item-level verification (★) ledger keyed by `dataset:id`:
+  ```json
+  {"schema_version":1,"items":{"taxonomy:TAX-...":{"verified":true,"by":"C-0001","at":"2026-12-15T...","basis":"...","record_hash":"sha256:..."}}}
+  ```
+  `record_hash` is SHA-256 of the stable JSON serialization of the canonical record
+  (sorted keys, compact separators, UTF-8) after excluding `contributors`,
+  `provenance`, `verification` and `verifications`. If the record changes later,
+  the hash no longer matches and the site displays ☆（待复核）.
+- `contributors.json` — public contributor registry (name / ORCID / affiliation only;
+  do **not** store private emails or phone numbers here).
+- `reviews.jsonl` — append-only review event log written by `merge_overlay.py`
+  (`approved` / `unsure` / `rejected` + note + reviewer + timestamp).
+
+Browser edits in 审核 / 维护 mode stay in IndexedDB and are exported as
+`dctm-overlay-*.json`, then applied locally with:
+
+```bash
+python scripts/merge_overlay.py --overlay dctm-overlay.json --repo . --dry-run
+python scripts/merge_overlay.py --overlay dctm-overlay.json --repo .
+```
+
+Accepted field edits / custom fields also add `contributors` and `provenance` to
+the modified entry.
