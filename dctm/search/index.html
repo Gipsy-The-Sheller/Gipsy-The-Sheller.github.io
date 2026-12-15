@@ -132,7 +132,9 @@
                   <span class="tag sm accent">{{ entry.linkedTaxon ? entry.linkedTaxon.name : '—' }}</span>
                 </div>
                 <div class="adv-result-meta">{{ L('分类ID', 'Taxon ID') }}: {{ entry.record.tax_id }} · {{ L('采集者', 'Collector') }}: {{ entry.record.collector || '—' }} · {{ L('纬度', 'Lat') }} {{ entry.record.latitude }}, {{ L('经度', 'Lon') }} {{ entry.record.longitude }}</div>
-                <div class="adv-result-tags" v-if="entry.provinces.length || entry.localityText">
+                <div class="adv-result-tags" v-if="entry.provinces.length || entry.localityText || entry.record.bioproject || entry.record.biosample">
+                  <span v-if="entry.record.bioproject" class="tag sm">BioProject: {{ entry.record.bioproject }}</span>
+                  <span v-if="entry.record.biosample" class="tag sm">BioSample: {{ entry.record.biosample }}</span>
                   <span class="tag sm" v-for="p in entry.provinces" :key="p">{{ p }}</span>
                   <span v-if="entry.localityText" class="form-hint">{{ truncate(entry.localityText, 110) }}</span>
                 </div>
@@ -226,7 +228,7 @@
             return 'title/ti · author/au · journal/jo · year/py · doi · abstract/ab · litid/id · species/taxon · family · genus · province/locality · taxid';
           }
           if (this.database === 'sample') {
-            return 'smid/id · taxid · collector · latitude/lat · longitude/lon · locality/province · species/taxon · family · genus · description';
+            return 'smid/id · taxid · collector · bioproject · biosample · latitude/lat · longitude/lon · locality/province · species/taxon · family · genus · description';
           }
           return 'family · genus · species/name/taxon · chinese · taxid · litid · province/locality · level/rank · type · authority · aphia · status · year';
         },
@@ -419,6 +421,8 @@
               smid: s.id || '',
               taxid: s.tax_id || '',
               collector: s.collector || '',
+              bioproject: s.bioproject || '',
+              biosample: s.biosample || '',
               latitude: s.latitude !== undefined && s.latitude !== null ? String(s.latitude) : '',
               longitude: s.longitude !== undefined && s.longitude !== null ? String(s.longitude) : '',
               locality: localityText,
@@ -431,7 +435,7 @@
               year: ''
             };
             const allText = [
-              s.id, s.tax_id, s.collector, s.latitude, s.longitude, s.description, localityText,
+              s.id, s.tax_id, s.collector, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
               t ? t.name : '', t ? t.chinese_name : '', t ? t.family : '', t ? t.genus : '', provinces.join(' ')
             ].filter(Boolean).join(' ').toLowerCase();
             return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText };
@@ -486,6 +490,8 @@
             aphia: 'aphia', aphiaid: 'aphia', aphia_id: 'aphia',
             status: 'status',
             collector: 'collector', '采集者': 'collector',
+            bioproject: 'bioproject', '生物项目': 'bioproject',
+            biosample: 'biosample', '生物样本': 'biosample',
             latitude: 'latitude', lat: 'latitude', '纬度': 'latitude',
             longitude: 'longitude', lon: 'longitude', lng: 'longitude', '经度': 'longitude',
             description: 'description', desc: 'description', '描述': 'description',

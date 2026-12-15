@@ -88,10 +88,17 @@
                 <span class="id-badge">{{ r.id }}</span>
                 <h3 class="card-title">{{ r.title || r.accession || r.id }}</h3>
               </div>
-              <p class="card-desc"><strong>{{ L('类型', 'Type') }}:</strong> <span class="tag sm accent">{{ typeLabel(r.type) }}</span> · {{ r.database }} · {{ r.accession || '—' }}</p>
+              <p class="card-desc"><strong>{{ L('类型', 'Type') }}:</strong> <span class="tag sm accent">{{ typeLabel(r.type) }}</span> · {{ r.database }} · {{ r.accession || '—' }}<span v-if="r.source === 'zjxc'" class="tag sm" style="margin-left: 5px;">ZJXC</span></p>
               <div class="adv-result-tags" v-if="r.smp_ids.length">
                 <span class="form-hint">{{ L('关联 SMPid', 'Linked SMPid') }}:</span>
                 <span class="tag sm" v-for="sid in r.smp_ids" :key="sid">{{ sid }}</span>
+              </div>
+              <div class="adv-result-tags" v-if="r.zjxc_ids.length">
+                <span class="form-hint">{{ L('关联 ZJXC', 'Linked ZJXC') }}:</span>
+                <a class="tag sm" v-for="(zid, zi) in r.zjxc_ids" :key="zid" :href="zjxcHref(zid)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" @click.stop>{{ r.zjxc_labels[zi] || zid }}</a>
+                <span class="form-hint" v-if="r.zjxc_species">{{ r.zjxc_species }}</span>
+                <a v-if="r.biosample" class="tag sm" :href="biosampleHref(r.biosample)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" @click.stop>BioSample: {{ r.biosample }}</a>
+                <a v-if="r.bioproject" class="tag sm" :href="bioprojectHref(r.bioproject)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" @click.stop>BioProject: {{ r.bioproject }}</a>
               </div>
               <div class="adv-result-tags" v-if="r.allGenes.length">
                 <span class="form-hint">{{ L('Ortholog 标签', 'Ortholog tags') }}:</span>
@@ -170,6 +177,7 @@
           <div v-if="modalType === 'resource'">
             <h3 class="modal-title">{{ modalItem.title || modalItem.accession || modalItem.id }}</h3>
             <div class="detail-item"><label>MOLid:</label><span>{{ modalItem.id }}</span></div>
+            <div class="detail-item"><label>{{ L('来源', 'Source') }}:</label><span>{{ modalItem.source === 'zjxc' ? 'ZJXC' : 'DCTM molecular_resources.json' }}</span></div>
             <div class="detail-item"><label>{{ L('类型', 'Type') }}:</label><span>{{ typeLabel(modalItem.type) }}</span></div>
             <div class="detail-item">
               <label>{{ L('数据库 / 登录号', 'Database / accession') }}:</label>
@@ -185,6 +193,20 @@
                 <div class="link-row" v-for="sid in modalItem.smp_ids" :key="sid">
                   <a class="name-change-link" :href="smpHref(sid)">{{ sid }}</a>
                   <span v-if="sampleById[sid]"> · {{ sampleById[sid].collector || '' }}<span v-if="sampleTaxonName(sid)"> · {{ sampleTaxonName(sid) }}</span></span>
+                </div>
+              </div>
+            </div>
+            <div v-if="modalItem.zjxc_ids.length" class="detail-item">
+              <label>{{ L('关联 ZJXC 标本', 'Linked ZJXC specimen') }}:</label>
+              <div class="link-list">
+                <div class="link-row" v-for="(zid, zi) in modalItem.zjxc_ids" :key="zid">
+                  <a class="name-change-link" :href="zjxcHref(zid)">{{ modalItem.zjxc_labels[zi] || zid }}</a>
+                  <span v-if="modalItem.zjxc_species"> · {{ modalItem.zjxc_species }}</span>
+                  <span class="form-hint"> · {{ zid }}</span>
+                  <div v-if="modalItem.biosample || modalItem.bioproject" class="zjxc-zh">
+                    <span v-if="modalItem.biosample">BioSample: <a :href="biosampleHref(modalItem.biosample)" target="_blank" rel="noopener">{{ modalItem.biosample }}</a></span>
+                    <span v-if="modalItem.bioproject" style="margin-left: 10px;">BioProject: <a :href="bioprojectHref(modalItem.bioproject)" target="_blank" rel="noopener">{{ modalItem.bioproject }}</a></span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -353,16 +375,18 @@
       methods: {
         async loadAll() {
           try {
-            const [geneRes, molRes, sampleRes, taxRes] = await Promise.all([
+            const [geneRes, molRes, sampleRes, taxRes, zjxcRes] = await Promise.all([
               fetch('../../orthologs.json', { cache: 'no-store' }),
               fetch('../../molecular_resources.json', { cache: 'no-store' }),
               fetch('../../sample.json', { cache: 'no-store' }).catch(() => null),
-              fetch('../../taxonomy.json', { cache: 'no-store' }).catch(() => null)
+              fetch('../../taxonomy.json', { cache: 'no-store' }).catch(() => null),
+              fetch('../../zjxc.json', { cache: 'no-store' }).catch(() => null)
             ]);
             if (!geneRes.ok) throw new Error('orthologs.json HTTP ' + geneRes.status);
             if (!molRes.ok) throw new Error('molecular_resources.json HTTP ' + molRes.status);
             const geneJson = await geneRes.json();
             const molJson = await molRes.json();
+            const zjxcJson = zjxcRes && zjxcRes.ok ? await zjxcRes.json() : null;
             this.samples = sampleRes && sampleRes.ok ? await sampleRes.json() : [];
             this.taxonomy = taxRes && taxRes.ok ? await taxRes.json() : [];
             const rawGenes = Array.isArray(geneJson) ? geneJson : (geneJson.orthologs || geneJson.genes || []);
@@ -381,7 +405,29 @@
             });
             this.buildGeneLookup();
             const rawResources = Array.isArray(molJson) ? molJson : (molJson.resources || molJson.entries || []);
-            this.resources = rawResources.map((r, i) => this.normalizeResource(r, i));
+            const resources = rawResources.map((r, i) => this.normalizeResource(r, i));
+            const zjxcResources = [];
+            const zjxcSpecimens = zjxcJson && Array.isArray(zjxcJson.specimens) ? zjxcJson.specimens : [];
+            for (const spec of zjxcSpecimens) {
+              const mols = spec && Array.isArray(spec.molecular_resources) ? spec.molecular_resources : [];
+              const label = spec.number !== null && spec.number !== undefined ? ('ZJXC' + spec.number) : (spec && spec.id ? spec.id : 'ZJXC');
+              mols.forEach((m, mi) => {
+                if (!m || typeof m !== 'object') return;
+                const raw = Object.assign({}, m);
+                if (!raw.id) raw.id = 'ZMOL-' + (spec.number !== null && spec.number !== undefined ? spec.number : spec.id) + '-' + (mi + 1);
+                const norm = this.normalizeResource(raw, resources.length + zjxcResources.length);
+                norm.source = 'zjxc';
+                norm.zjxc_ids = spec.id ? [spec.id] : [];
+                norm.zjxc_labels = [label];
+                norm.zjxc_species = spec.species || '';
+                if (!norm.tax_id && spec.tax_id) norm.tax_id = spec.tax_id;
+                norm.biosample = spec.biosample || '';
+                norm.bioproject = spec.bioproject || '';
+                norm.allText = (norm.allText + ' ' + [spec.id || '', label, spec.species || '', spec.species_zh || '', spec.biosample || '', spec.bioproject || ''].join(' ')).toLowerCase();
+                zjxcResources.push(norm);
+              });
+            }
+            this.resources = resources.concat(zjxcResources);
           } catch (e) {
             this.error = this.L('加载分子资源失败：' + e.message, 'Could not load molecular resources: ' + e.message);
           } finally {
@@ -505,6 +551,12 @@
             notes: notes,
             tax_id: taxId,
             smp_ids: smpIds,
+            source: raw.source || 'dctm',
+            zjxc_ids: [],
+            zjxc_labels: [],
+            zjxc_species: '',
+            biosample: raw.biosample || '',
+            bioproject: raw.bioproject || '',
             features: features,
             allGenes: allGenes,
             allGeneKeys: allGenes.filter((g) => g.known).map((g) => g.id),
@@ -525,6 +577,15 @@
         },
         smpHref(smpId) {
           return '../?smid=' + encodeURIComponent(smpId) + '#samples';
+        },
+        zjxcHref(specimenId) {
+          return '../../zjxc/#spec-' + encodeURIComponent(specimenId);
+        },
+        biosampleHref(id) {
+          return 'https://www.ncbi.nlm.nih.gov/biosample/?term=' + encodeURIComponent(String(id || '').trim());
+        },
+        bioprojectHref(id) {
+          return 'https://www.ncbi.nlm.nih.gov/bioproject/?term=' + encodeURIComponent(String(id || '').trim());
         },
         sampleTaxonName(smpId) {
           const sample = this.sampleById[smpId];

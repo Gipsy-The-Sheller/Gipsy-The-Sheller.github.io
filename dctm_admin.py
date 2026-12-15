@@ -1,0 +1,713 @@
+DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DCTM 管理后台</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <style>
+    .admin-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .admin-tabs button {
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      background: var(--glass);
+      color: var(--text-soft);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+    .admin-tabs button.active {
+      background: var(--ink-600);
+      border-color: var(--ink-600);
+      color: #fff;
+      font-weight: 600;
+    }
+    .admin-tabs .count {
+      opacity: .72;
+      font-size: 11px;
+      margin-left: 3px;
+    }
+    .admin-table-wrap {
+      max-height: 68vh;
+      overflow: auto;
+    }
+    .admin-table tbody tr.selected {
+      background: rgba(78, 105, 154, .12);
+    }
+    .admin-table td.clip {
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .admin-toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .admin-toolbar .input {
+      flex: 1;
+      min-width: 180px;
+    }
+    .admin-form .field {
+      margin-bottom: 10px;
+    }
+    .admin-form label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink-800);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .admin-form .input,
+    .admin-form select,
+    .admin-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .admin-form textarea {
+      resize: vertical;
+    }
+    .admin-check-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 6px 8px;
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      background: var(--glass);
+    }
+    .admin-check-list label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      font-weight: 400;
+      font-size: 12px;
+    }
+    .admin-feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr auto;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+    .admin-feature-row input {
+      min-width: 0;
+    }
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .admin-editor-title {
+      margin: 0 0 8px;
+      color: var(--ink-800);
+      font-size: 1rem;
+    }
+    @media (max-width: 1000px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-copy">
+          <span class="brand-name">徐志杰</span>
+          <span class="brand-sub">DCTM Admin · localhost only</span>
+        </span>
+      </a>
+      <nav class="site-nav" style="display: flex; margin-left: auto; gap: 14px; flex-wrap: wrap;">
+        <a class="nav-link" href="/dctm/">DCTM</a>
+        <a class="nav-link" href="/dctm/molecular/">Molecular</a>
+        <a class="nav-link" href="/zjxc/admin">ZJXC Admin</a>
+        <a class="nav-link" href="/">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <header class="page-head">
+      <div class="crumbs">
+        <a href="/">首页</a><span class="sep">/</span>
+        <a href="/dctm/">DCTM</a><span class="sep">/</span>
+        <span>管理后台</span>
+      </div>
+      <div class="page-title-row">
+        <div>
+          <h1>DCTM 管理后台</h1>
+          <p class="page-lede">仅本机 127.0.0.1 可访问。管理 SMPid（含 BioProject / BioSample）、Molecular resources、Orthologs、Literature 与 Taxonomy 的 JSON 数据。</p>
+        </div>
+        <span class="placeholder-chip">Localhost only</span>
+      </div>
+    </header>
+
+    <div class="admin-tabs" id="adminTabs"></div>
+    <p id="adminMsg" class="state-line"></p>
+
+    <div class="admin-layout">
+      <section class="panel acrylic">
+        <div class="panel-head">
+          <h2 id="listTitle">SMPid</h2>
+          <span class="panel-latin" id="listCount"></span>
+        </div>
+        <div class="admin-toolbar">
+          <input id="searchInput" class="input" type="search" placeholder="搜索当前列表...">
+          <button type="button" class="btn btn-primary" id="newBtn">+ 新建</button>
+        </div>
+        <div id="tableWrap" class="table-wrap admin-table-wrap"></div>
+      </section>
+
+      <section class="panel acrylic">
+        <div class="panel-head">
+          <h2 id="editorHead">编辑</h2>
+          <span class="panel-latin">JSON editor</span>
+        </div>
+        <div id="editorWrap"></div>
+      </section>
+    </div>
+    <datalist id="adminTaxList"></datalist>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 徐志杰 · DCTM Admin</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const ENTITIES = {
+        samples: {
+          label: 'SMPid',
+          titleField: 'id',
+          searchKeys: ['id', 'tax_id', 'collector', 'bioproject', 'biosample', 'description', 'latitude', 'longitude'],
+          columns: [
+            { key: 'id', label: 'SMPid' },
+            { key: 'tax_id', label: 'TAXid' },
+            { key: 'bioproject', label: 'BioProject' },
+            { key: 'biosample', label: 'BioSample' },
+            { key: 'collector', label: 'Collector' },
+            { key: 'description', label: 'Description', clip: true }
+          ],
+          fields: [
+            { key: 'id', label: 'SMPid', hint: '留空自动生成 SMP-UUID' },
+            { key: 'tax_id', label: 'TAXid', type: 'tax-select' },
+            { key: 'bioproject', label: 'BioProject', placeholder: 'PRJNA...' },
+            { key: 'biosample', label: 'BioSample', placeholder: 'SAMN...' },
+            { key: 'collector', label: 'Collector' },
+            { key: 'latitude', label: 'Latitude', type: 'number' },
+            { key: 'longitude', label: 'Longitude', type: 'number' },
+            { key: 'description', label: 'Description', type: 'textarea' }
+          ]
+        },
+        molecular: {
+          label: 'Molecular resources',
+          titleField: 'id',
+          searchKeys: ['id', 'type', 'database', 'accession', 'title', 'notes', 'smp_ids', 'tags', 'features'],
+          columns: [
+            { key: 'id', label: 'ID' },
+            { key: 'type', label: 'Type' },
+            { key: 'database', label: 'Database' },
+            { key: 'accession', label: 'Accession' },
+            { key: 'smp_ids', label: 'SMPid', format: function (v) { return Array.isArray(v) ? v.join(', ') : (v || ''); } },
+            { key: 'title', label: 'Title', clip: true }
+          ],
+          fields: [
+            { key: 'id', label: 'MOLid', hint: '留空自动生成 MOL-0001' },
+            { key: 'type', label: 'Type', type: 'select', options: [['dna_barcode', 'DNA barcode'], ['genome_assembly', 'Genome assembly'], ['sra', 'SRA']] },
+            { key: 'database', label: 'Database', placeholder: 'INSDC / RefSeq / SRA / BOLD' },
+            { key: 'accession', label: 'Accession *', required: true },
+            { key: 'title', label: 'Title' },
+            { key: 'smp_ids', label: 'Linked SMPid', type: 'comma-list', hint: '多个 SMPid 用逗号分隔，例如 SMP-...,SMP-...' },
+            { key: 'tags', label: 'Ortholog tags (entry-level)', type: 'gene-checkboxes' },
+            { key: 'features', label: 'Features', type: 'features' },
+            { key: 'notes', label: 'Notes', type: 'textarea' }
+          ]
+        },
+        orthologs: {
+          label: 'Orthologs',
+          titleField: 'id',
+          searchKeys: ['id', 'abbreviation', 'full_name', 'aliases', 'type', 'description', 'genetic_compartments'],
+          columns: [
+            { key: 'id', label: 'ID' },
+            { key: 'abbreviation', label: 'Abbreviation' },
+            { key: 'full_name', label: 'Full name' },
+            { key: 'genetic_compartments', label: 'Compartment', format: function (v) { return Array.isArray(v) ? v.join(', ') : (v || ''); } },
+            { key: 'type', label: 'Type' }
+          ],
+          fields: [
+            { key: 'id', label: 'Gene ID', hint: '留空自动生成 GENE-0001' },
+            { key: 'abbreviation', label: 'Abbreviation *', required: true },
+            { key: 'full_name', label: 'Full name *', required: true },
+            { key: 'genetic_compartments', label: 'Genetic compartments', type: 'compartment-checkboxes' },
+            { key: 'aliases', label: 'Aliases', type: 'comma-list' },
+            { key: 'type', label: 'Type', placeholder: 'protein_coding / rRNA / non_coding' },
+            { key: 'description', label: 'Description', type: 'textarea' }
+          ]
+        },
+        literature: {
+          label: 'Literature',
+          titleField: 'title',
+          searchKeys: ['id', 'title', 'authors', 'journal', 'year', 'doi', 'abstract'],
+          columns: [
+            { key: 'id', label: 'LITid' },
+            { key: 'year', label: 'Year' },
+            { key: 'title', label: 'Title', clip: true },
+            { key: 'authors', label: 'Authors', clip: true },
+            { key: 'is_oa', label: 'OA', format: function (v) { return v ? 'OA' : ''; } }
+          ],
+          fields: [
+            { key: 'id', label: 'LITid', hint: '留空自动生成 LIT-UUID' },
+            { key: 'title', label: 'Title *', required: true, type: 'textarea' },
+            { key: 'authors', label: 'Authors' },
+            { key: 'journal', label: 'Journal' },
+            { key: 'year', label: 'Year' },
+            { key: 'doi', label: 'DOI' },
+            { key: 'url', label: 'URL' },
+            { key: 'is_oa', label: 'Open Access', type: 'checkbox' },
+            { key: 'abstract', label: 'Abstract', type: 'textarea' }
+          ]
+        },
+        taxonomy: {
+          label: 'Taxonomy',
+          titleField: 'name',
+          searchKeys: ['id', 'name', 'chinese_name', 'level', 'type', 'family', 'genus', 'authority', 'lit_id', 'description'],
+          columns: [
+            { key: 'id', label: 'TAXid' },
+            { key: 'name', label: 'Name' },
+            { key: 'chinese_name', label: '中文名' },
+            { key: 'level', label: 'Level' },
+            { key: 'family', label: 'Family' },
+            { key: 'lit_id', label: 'LITid' }
+          ],
+          fields: [
+            { key: 'id', label: 'TAXid', hint: '留空自动生成 TAX-UUID' },
+            { key: 'name', label: 'Name *', required: true },
+            { key: 'chinese_name', label: '中文名' },
+            { key: 'level', label: 'Level' },
+            { key: 'type', label: 'Type' },
+            { key: 'family', label: 'Family' },
+            { key: 'genus', label: 'Genus' },
+            { key: 'authority', label: 'Authority' },
+            { key: 'lit_id', label: 'LITid' },
+            { key: 'parent_tax_id', label: 'Parent TAXid' },
+            { key: 'description', label: 'Description', type: 'textarea' }
+          ]
+        }
+      };
+
+      const state = {
+        entity: 'samples',
+        data: { samples: [], molecular: [], orthologs: [], literature: [], taxonomy: [] },
+        editing: null,
+        isNew: false,
+        search: ''
+      };
+      const $ = function (id) { return document.getElementById(id); };
+
+      function esc(value) {
+        return String(value === null || value === undefined ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj || {}));
+      }
+
+      function setMsg(text, isError) {
+        const el = $('adminMsg');
+        el.textContent = text || '';
+        el.style.color = isError ? 'var(--seal-600)' : '';
+      }
+
+      function rowText(record, entity) {
+        return JSON.stringify(record || {}).toLowerCase();
+      }
+
+      function filteredRows() {
+        const cfg = ENTITIES[state.entity];
+        const q = state.search.trim().toLowerCase();
+        const rows = (state.data[state.entity] || []).slice();
+        if (!q) return rows;
+        return rows.filter(function (r) {
+          return cfg.searchKeys.some(function (k) {
+            const val = r[k];
+            return String(val === null || val === undefined ? '' : val).toLowerCase().includes(q);
+          }) || rowText(r, state.entity).includes(q);
+        });
+      }
+
+      function renderTabs() {
+        $('adminTabs').innerHTML = Object.keys(ENTITIES).map(function (key) {
+          const count = (state.data[key] || []).length;
+          return '<button type="button" data-entity="' + key + '" class="' + (key === state.entity ? 'active' : '') + '">' +
+            esc(ENTITIES[key].label) + '<span class="count">' + count + '</span></button>';
+        }).join('');
+        Array.prototype.forEach.call($('adminTabs').querySelectorAll('button'), function (btn) {
+          btn.addEventListener('click', function () {
+            state.entity = btn.getAttribute('data-entity');
+            state.editing = null;
+            state.isNew = false;
+            state.search = '';
+            $('searchInput').value = '';
+            setMsg('');
+            renderTabs();
+            renderList();
+            renderEditor();
+          });
+        });
+      }
+
+      function renderTable() {
+        const cfg = ENTITIES[state.entity];
+        const rows = filteredRows();
+        $('listTitle').textContent = cfg.label;
+        $('listCount').textContent = rows.length + ' / ' + (state.data[state.entity] || []).length;
+        if (!rows.length) {
+          $('tableWrap').innerHTML = '<p class="state-line" style="padding: 14px;">暂无记录</p>';
+          return;
+        }
+        const head = cfg.columns.map(function (c) { return '<th>' + esc(c.label) + '</th>'; }).join('');
+        const body = rows.map(function (r) {
+          const selected = state.editing && !state.isNew && state.editing.id === r.id ? ' class="selected"' : '';
+          const cells = cfg.columns.map(function (c) {
+            let val = r[c.key];
+            if (c.format) val = c.format(val);
+            else if (Array.isArray(val)) val = val.join(', ');
+            else if (val === null || val === undefined) val = '';
+            return '<td' + (c.clip ? ' class="clip"' : '') + '>' + esc(val) + '</td>';
+          }).join('');
+          return '<tr data-id="' + esc(r.id || '') + '"' + selected + '>' + cells + '</tr>';
+        }).join('');
+        $('tableWrap').innerHTML = '<table class="zjxc-table admin-table"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>';
+        Array.prototype.forEach.call($('tableWrap').querySelectorAll('tbody tr'), function (tr) {
+          tr.style.cursor = 'pointer';
+          tr.addEventListener('click', function () {
+            const id = tr.getAttribute('data-id');
+            const rec = (state.data[state.entity] || []).find(function (x) { return x.id === id; });
+            if (rec) {
+              state.editing = clone(rec);
+              state.isNew = false;
+              setMsg('');
+              renderList();
+              renderEditor();
+            }
+          });
+        });
+      }
+
+      function renderList() {
+        renderTable();
+      }
+
+      function geneMatches(gene, value) {
+        const refs = Array.isArray(value) ? value : (value ? [value] : []);
+        const wanted = [gene.id, gene.abbreviation].concat(gene.aliases || []).filter(Boolean).map(function (x) { return String(x).toLowerCase(); });
+        return refs.some(function (ref) { return wanted.includes(String(ref).toLowerCase()); });
+      }
+
+      function featureRowHtml(f) {
+        const feat = f || {};
+        const refs = feat.gene_ids || feat.ortholog_ids || feat.tags || feat.genes || [];
+        return '<div class="admin-feature-row">' +
+          '<input class="input feat-name" placeholder="name e.g. COX1" value="' + esc(feat.name || feat.label || '') + '">' +
+          '<input class="input feat-location" placeholder="location e.g. 1..650" value="' + esc(feat.location || feat.coordinates || '') + '">' +
+          '<input class="input feat-genes" placeholder="gene IDs/abbr (comma separated)" value="' + esc(Array.isArray(refs) ? refs.join(', ') : refs) + '">' +
+          '<button type="button" class="btn btn-ghost remove-feature" title="Remove">×</button>' +
+          '</div>';
+      }
+
+      function fieldHtml(field, record) {
+        const value = record[field.key];
+        const required = field.required ? ' required' : '';
+        const readonly = (!state.isNew && field.key === 'id') ? ' readonly' : '';
+        const hint = field.hint ? '<div class="form-hint">' + esc(field.hint) + '</div>' : '';
+        if (field.type === 'textarea') {
+          return '<div class="field"><label>' + esc(field.label) + '</label><textarea class="input" data-field="' + field.key + '" rows="3"' + required + readonly + '>' + esc(value || '') + '</textarea>' + hint + '</div>';
+        }
+        if (field.type === 'select') {
+          const opts = field.options.map(function (pair) {
+            return '<option value="' + esc(pair[0]) + '"' + (String(value || '') === pair[0] ? ' selected' : '') + '>' + esc(pair[1]) + '</option>';
+          }).join('');
+          return '<div class="field"><label>' + esc(field.label) + '</label><select class="input" data-field="' + field.key + '">' + opts + '</select>' + hint + '</div>';
+        }
+        if (field.type === 'checkbox') {
+          return '<div class="field"><label><input type="checkbox" data-field="' + field.key + '"' + (value ? ' checked' : '') + '> ' + esc(field.label) + '</label></div>';
+        }
+        if (field.type === 'tax-select') {
+          return '<div class="field"><label>' + esc(field.label) + '</label><input class="input" list="adminTaxList" data-field="' + field.key + '" value="' + esc(value || '') + '"' + required + '>' + hint + '</div>';
+        }
+        if (field.type === 'comma-list') {
+          const text = Array.isArray(value) ? value.join(', ') : (value || '');
+          return '<div class="field"><label>' + esc(field.label) + '</label><input class="input" data-field="' + field.key + '" value="' + esc(text) + '">' + hint + '</div>';
+        }
+        if (field.type === 'compartment-checkboxes') {
+          const vals = Array.isArray(value) ? value : (value ? [value] : []);
+          return '<div class="field"><label>' + esc(field.label) + '</label><div class="admin-check-list">' +
+            ['nuclear', 'mitogenomic'].map(function (c) {
+              return '<label><input type="checkbox" data-multi="' + field.key + '" value="' + c + '"' + (vals.includes(c) ? ' checked' : '') + '> ' + c + '</label>';
+            }).join('') + '</div>' + hint + '</div>';
+        }
+        if (field.type === 'gene-checkboxes') {
+          const genes = state.data.orthologs || [];
+          return '<div class="field"><label>' + esc(field.label) + '</label><div class="admin-check-list">' +
+            genes.map(function (g) {
+              const checked = geneMatches(g, value);
+              return '<label><input type="checkbox" data-gene-tag value="' + esc(g.id) + '"' + (checked ? ' checked' : '') + '> ' + esc((g.abbreviation || '') + ' · ' + g.id) + '</label>';
+            }).join('') + '</div>' + hint + '</div>';
+        }
+        if (field.type === 'features') {
+          const feats = Array.isArray(value) ? value : [];
+          return '<div class="field"><label>' + esc(field.label) + '</label><div id="featureRows">' +
+            (feats.length ? feats.map(featureRowHtml).join('') : featureRowHtml({})) +
+            '</div><button type="button" class="btn btn-ghost" id="addFeatureBtn">+ Add feature</button>' +
+            '<div class="form-hint">每行一个 INSDC / RefSeq feature；gene IDs/abbr 可填 GENE-0001 或 COX1，多个用逗号分隔。</div></div>';
+        }
+        return '<div class="field"><label>' + esc(field.label) + '</label><input class="input" data-field="' + field.key + '" type="' + (field.type === 'number' ? 'number' : 'text') + '" step="any" value="' + esc(value === null || value === undefined ? '' : value) + '" placeholder="' + esc(field.placeholder || '') + '"' + required + readonly + '>' + hint + '</div>';
+      }
+
+      function bindEditorEvents() {
+        const addBtn = $('addFeatureBtn');
+        if (addBtn) {
+          addBtn.addEventListener('click', function () {
+            const wrap = $('featureRows');
+            if (!wrap) return;
+            const tmp = document.createElement('div');
+            tmp.innerHTML = featureRowHtml({});
+            wrap.appendChild(tmp.firstElementChild);
+            bindFeatureRemove();
+          });
+        }
+        bindFeatureRemove();
+      }
+
+      function bindFeatureRemove() {
+        Array.prototype.forEach.call(document.querySelectorAll('#featureRows .remove-feature'), function (btn) {
+          if (btn.dataset.bound === '1') return;
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', function () {
+            const rows = document.querySelectorAll('#featureRows .admin-feature-row');
+            if (rows.length <= 1) {
+              rows.forEach(function (row) {
+                Array.prototype.forEach.call(row.querySelectorAll('input'), function (inp) { inp.value = ''; });
+              });
+            } else {
+              btn.closest('.admin-feature-row').remove();
+            }
+          });
+        });
+      }
+
+      function renderEditor() {
+        const cfg = ENTITIES[state.entity];
+        const wrap = $('editorWrap');
+        if (!state.editing) {
+          $('editorHead').textContent = '编辑';
+          wrap.innerHTML = '<p class="panel-desc">点击左侧记录或点击“新建”开始编辑。</p>';
+          return;
+        }
+        const record = state.editing;
+        $('editorHead').textContent = state.isNew ? '新建 ' + cfg.label : '编辑 ' + (record[cfg.titleField] || record.id || '');
+        const fieldsHtml = cfg.fields.map(function (f) { return fieldHtml(f, record); }).join('');
+        wrap.innerHTML = '<form id="editorForm" class="admin-form">' + fieldsHtml +
+          '<div class="admin-actions">' +
+          '<button type="submit" class="btn btn-primary">保存</button>' +
+          (state.isNew ? '' : '<button type="button" class="btn btn-ghost" id="deleteBtn">删除</button>') +
+          '</div></form>';
+        bindEditorEvents();
+        $('editorForm').addEventListener('submit', saveRecord);
+        const delBtn = $('deleteBtn');
+        if (delBtn) delBtn.addEventListener('click', deleteRecord);
+      }
+
+      function readEditorValue() {
+        const cfg = ENTITIES[state.entity];
+        const original = state.isNew ? {} : clone(state.editing);
+        const out = clone(original);
+        cfg.fields.forEach(function (field) {
+          if (field.type === 'checkbox') {
+            const el = document.querySelector('[data-field="' + field.key + '"]');
+            out[field.key] = !!(el && el.checked);
+          } else if (field.type === 'compartment-checkboxes') {
+            out[field.key] = Array.prototype.slice.call(document.querySelectorAll('[data-multi="' + field.key + '"]:checked')).map(function (el) { return el.value; });
+          } else if (field.type === 'gene-checkboxes') {
+            out[field.key] = Array.prototype.slice.call(document.querySelectorAll('input[data-gene-tag]:checked')).map(function (el) { return el.value; });
+          } else if (field.type === 'features') {
+            const rows = Array.prototype.slice.call(document.querySelectorAll('#featureRows .admin-feature-row'));
+            out[field.key] = rows.map(function (row) {
+              const name = row.querySelector('.feat-name').value.trim();
+              const location = row.querySelector('.feat-location').value.trim();
+              const genes = row.querySelector('.feat-genes').value.trim();
+              const geneIds = genes ? genes.split(/[;,]+/).map(function (x) { return x.trim(); }).filter(Boolean) : [];
+              if (!name && !location && !geneIds.length) return null;
+              const feat = { name: name, location: location, gene_ids: geneIds };
+              return feat;
+            }).filter(Boolean);
+          } else if (field.type === 'comma-list') {
+            const el = document.querySelector('[data-field="' + field.key + '"]');
+            const raw = el ? el.value.trim() : '';
+            out[field.key] = raw ? raw.split(',').map(function (x) { return x.trim(); }).filter(Boolean) : [];
+          } else if (field.type === 'number') {
+            const el = document.querySelector('[data-field="' + field.key + '"]');
+            const raw = el ? el.value.trim() : '';
+            out[field.key] = raw === '' ? null : Number(raw);
+          } else {
+            const el = document.querySelector('[data-field="' + field.key + '"]');
+            if (el) out[field.key] = el.value;
+          }
+        });
+        return out;
+      }
+
+      async function saveRecord(event) {
+        event.preventDefault();
+        setMsg('');
+        let payload;
+        try {
+          payload = readEditorValue();
+        } catch (e) {
+          setMsg('读取表单失败：' + e.message, true);
+          return;
+        }
+        try {
+          const res = await fetch('/api/dctm/admin/' + state.entity, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok) {
+            setMsg('保存失败：' + (data.error || ('HTTP ' + res.status)), true);
+            return;
+          }
+          setMsg('已保存：' + (data.id || ''));
+          await reloadAll();
+          const id = data.id;
+          const rec = (state.data[state.entity] || []).find(function (x) { return x.id === id; });
+          if (rec) {
+            state.editing = clone(rec);
+            state.isNew = false;
+          }
+          renderTabs();
+          renderList();
+          renderEditor();
+        } catch (e) {
+          setMsg('保存失败：' + e.message, true);
+        }
+      }
+
+      async function deleteRecord() {
+        if (!state.editing || state.isNew) return;
+        const id = state.editing.id;
+        if (!confirm('确定删除 ' + id + '？此操作会写入本地 JSON 文件。')) return;
+        try {
+          const res = await fetch('/api/dctm/admin/' + state.entity + '/' + encodeURIComponent(id), { method: 'DELETE' });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok) {
+            setMsg('删除失败：' + (data.error || ('HTTP ' + res.status)), true);
+            return;
+          }
+          state.editing = null;
+          state.isNew = false;
+          setMsg('已删除：' + id);
+          await reloadAll();
+          renderTabs();
+          renderList();
+          renderEditor();
+        } catch (e) {
+          setMsg('删除失败：' + e.message, true);
+        }
+      }
+
+      function renderTaxDatalist() {
+        $('adminTaxList').innerHTML = (state.data.taxonomy || []).map(function (t) {
+          return '<option value="' + esc(t.id || '') + '">' + esc((t.name || '') + ' · ' + (t.level || '')) + '</option>';
+        }).join('');
+      }
+
+      async function reloadAll() {
+        const keys = Object.keys(ENTITIES);
+        const results = await Promise.all(keys.map(function (k) {
+          return fetch('/api/dctm/admin/' + k, { cache: 'no-store' }).then(function (r) {
+            if (!r.ok) throw new Error(k + ' HTTP ' + r.status);
+            return r.json();
+          });
+        }));
+        keys.forEach(function (k, i) { state.data[k] = results[i] || []; });
+        renderTaxDatalist();
+      }
+
+      function startNew() {
+        const cfg = ENTITIES[state.entity];
+        const blank = {};
+        cfg.fields.forEach(function (f) {
+          if (f.type === 'compartment-checkboxes' || f.type === 'gene-checkboxes' || f.type === 'features' || f.type === 'comma-list') blank[f.key] = [];
+          else if (f.type === 'checkbox') blank[f.key] = false;
+          else if (f.type === 'select') blank[f.key] = f.options && f.options.length ? f.options[0][0] : '';
+          else blank[f.key] = '';
+        });
+        if (state.entity === 'samples') {
+          blank.latitude = 0;
+          blank.longitude = 0;
+          blank.bioproject = '';
+          blank.biosample = '';
+        }
+        if (state.entity === 'molecular') {
+          blank.smp_ids = [];
+          blank.tags = [];
+          blank.features = [{ name: '', location: '', gene_ids: [] }];
+        }
+        state.editing = blank;
+        state.isNew = true;
+        setMsg('');
+        renderList();
+        renderEditor();
+      }
+
+      $('searchInput').addEventListener('input', function () {
+        state.search = this.value;
+        renderList();
+      });
+      $('newBtn').addEventListener('click', startNew);
+
+      async function init() {
+        try {
+          await reloadAll();
+          renderTabs();
+          renderList();
+          renderEditor();
+        } catch (e) {
+          setMsg('加载失败：' + e.message, true);
+        }
+      }
+      init();
+    })();
+  </script>
+</body>
+</html>
+"""

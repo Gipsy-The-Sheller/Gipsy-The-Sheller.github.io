@@ -87,18 +87,27 @@
               <tr>
                 <th>{{ L('编号', 'ID') }}</th>
                 <th>{{ L('物种', 'Species') }}</th>
+                <th>{{ L('BioSample / BioProject', 'BioSample / BioProject') }}</th>
                 <th>{{ L('采集地', 'Locality') }}</th>
                 <th>{{ L('时间', 'Time') }}</th>
                 <th>{{ L('采集者', 'Collector') }}</th>
                 <th>{{ L('DCTM 分类', 'DCTM taxonomy') }}</th>
+                <th>{{ L('分子资源', 'Molecular resources') }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="specimen in filteredSpecimens" :key="specimen.id">
+              <tr v-for="specimen in filteredSpecimens" :key="specimen.id" :id="'spec-' + specimen.id">
                 <td class="id-cell">{{ specimen.label }}</td>
                 <td>
                   <div class="zjxc-species">{{ specimen.species || '—' }}</div>
                   <div class="zjxc-zh" v-if="specimen.species_zh">{{ specimen.species_zh }}</div>
+                </td>
+                <td>
+                  <template v-if="specimen.biosample || specimen.bioproject">
+                    <div v-if="specimen.biosample"><a :href="biosampleHref(specimen.biosample)" target="_blank" rel="noopener">{{ specimen.biosample }}</a></div>
+                    <div v-if="specimen.bioproject"><a :href="bioprojectHref(specimen.bioproject)" target="_blank" rel="noopener">{{ specimen.bioproject }}</a></div>
+                  </template>
+                  <template v-else>—</template>
                 </td>
                 <td>
                   <template v-if="hasCipher(specimen.locality)">
@@ -119,6 +128,16 @@
                   <template v-if="specimen.taxonomy">
                     <span class="tag">{{ specimen.taxonomy.name }}</span>
                     <div class="zjxc-zh">{{ specimen.taxonomy.id }}</div>
+                  </template>
+                  <template v-else>—</template>
+                </td>
+                <td>
+                  <template v-if="specimen.molecular_resources && specimen.molecular_resources.length">
+                    <div v-for="m in specimen.molecular_resources" :key="m.id" style="line-height: 1.5;">
+                      <span class="tag sm">{{ molecularTypeLabel(m.type) }}</span>
+                      <span>{{ m.accession || m.id }}</span>
+                      <div v-if="m.features && m.features.length" class="zjxc-zh">{{ featureSummary(m) }}</div>
+                    </div>
                   </template>
                   <template v-else>—</template>
                 </td>
@@ -186,11 +205,14 @@
               s.number,
               s.species,
               s.species_zh,
+              s.biosample,
+              s.bioproject,
               s.time,
               s.taxonomy && s.taxonomy.name,
               s.taxonomy && s.taxonomy.id,
               this.localities[s.id],
-              this.collectors[s.id]
+              this.collectors[s.id],
+              s.molecular_resources ? JSON.stringify(s.molecular_resources) : ''
             ];
             return values.some((v) => v !== null && v !== undefined && String(v).toLowerCase().includes(q));
           });
@@ -260,6 +282,25 @@
         },
         hasCipher(value) {
           return !!(value && typeof value === 'object' && value.iv && value.ct);
+        },
+        biosampleHref(id) {
+          return 'https://www.ncbi.nlm.nih.gov/biosample/?term=' + encodeURIComponent(String(id || '').trim());
+        },
+        bioprojectHref(id) {
+          return 'https://www.ncbi.nlm.nih.gov/bioproject/?term=' + encodeURIComponent(String(id || '').trim());
+        },
+        molecularTypeLabel(type) {
+          if (type === 'genome_assembly') return this.L('基因组组装', 'Genome assembly');
+          if (type === 'sra') return 'SRA';
+          return this.L('DNA 条形码', 'DNA barcode');
+        },
+        featureSummary(mol) {
+          const feats = Array.isArray(mol.features) ? mol.features : [];
+          return feats.map((f) => {
+            const name = f.name || f.label || f.feature || '';
+            const genes = (f.gene_ids || f.ortholog_ids || f.tags || []).join('/');
+            return name + (genes ? ' [' + genes + ']' : '');
+          }).filter(Boolean).join('; ');
         },
         async unlock() {
           this.unlockError = '';

@@ -28,7 +28,10 @@
             <h1>{{ L('中国陆贝数据库 · DCTM', 'DCTM Database') }}</h1>
             <p class="page-lede">{{ L('以 LITid / TAXid / SMPid 三级体系组织中国陆生贝类数据：数据总览与 D3 图表、文献/分类/样本卡片浏览、双击查看详情（每个 TAXid 含分类变更时间线），以及从最早文献开始的母级文献关联网络。', 'A LITid / TAXid / SMPid data system for Chinese terrestrial molluscs: overview with D3 charts and a locality heatmap, card browsing for literature/taxa/specimens with double-click details (each TAXid includes a taxonomic change timeline), and a mother-literature network built from the earliest publications.') }}</p>
           </div>
-          <span class="placeholder-chip">LITid · TAXid · SMPid</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="placeholder-chip">LITid · TAXid · SMPid</span>
+            <a v-if="adminAvailable" class="btn btn-primary" href="/dctm/admin">{{ L('管理后台', 'Admin') }}</a>
+          </div>
         </div>
       </header>
 
@@ -296,6 +299,8 @@
                 <p class="card-desc"><strong>{{ L('采集者', 'Collector') }}:</strong> {{ sample.collector || '—' }}</p>
                 <p class="card-desc"><strong>{{ L('纬度', 'Latitude') }}:</strong> {{ sample.latitude }}</p>
                 <p class="card-desc"><strong>{{ L('经度', 'Longitude') }}:</strong> {{ sample.longitude }}</p>
+                <p class="card-desc"><strong>BioProject:</strong> <a v-if="sample.bioproject" :href="bioprojectHref(sample.bioproject)" target="_blank" rel="noopener">{{ sample.bioproject }}</a><span v-else>—</span></p>
+                <p class="card-desc"><strong>BioSample:</strong> <a v-if="sample.biosample" :href="biosampleHref(sample.biosample)" target="_blank" rel="noopener">{{ sample.biosample }}</a><span v-else>—</span></p>
               </article>
             </div>
           </section>
@@ -312,6 +317,8 @@
               <div class="detail-item"><label>{{ L('采集者', 'Collector') }}:</label><span>{{ selected_item.collector || '—' }}</span></div>
               <div class="detail-item"><label>{{ L('纬度', 'Latitude') }}:</label><span>{{ selected_item.latitude }}</span></div>
               <div class="detail-item"><label>{{ L('经度', 'Longitude') }}:</label><span>{{ selected_item.longitude }}</span></div>
+              <div class="detail-item"><label>BioProject:</label><span><a v-if="selected_item.bioproject" :href="bioprojectHref(selected_item.bioproject)" target="_blank" rel="noopener">{{ selected_item.bioproject }}</a><span v-else>—</span></span></div>
+              <div class="detail-item"><label>BioSample:</label><span><a v-if="selected_item.biosample" :href="biosampleHref(selected_item.biosample)" target="_blank" rel="noopener">{{ selected_item.biosample }}</a><span v-else>—</span></span></div>
               <div v-if="selected_item.description" class="detail-item">
                 <label>{{ L('描述', 'Description') }}:</label>
                 <p>{{ selected_item.description }}</p>
@@ -698,6 +705,8 @@
             <div class="detail-item"><label>{{ L('采集者', 'Collector') }}:</label><span>{{ modalItem.collector || '—' }}</span></div>
             <div class="detail-item"><label>{{ L('纬度', 'Latitude') }}:</label><span>{{ modalItem.latitude }}</span></div>
             <div class="detail-item"><label>{{ L('经度', 'Longitude') }}:</label><span>{{ modalItem.longitude }}</span></div>
+            <div class="detail-item"><label>BioProject:</label><span><a v-if="modalItem.bioproject" :href="bioprojectHref(modalItem.bioproject)" target="_blank" rel="noopener">{{ modalItem.bioproject }}</a><span v-else>—</span></span></div>
+            <div class="detail-item"><label>BioSample:</label><span><a v-if="modalItem.biosample" :href="biosampleHref(modalItem.biosample)" target="_blank" rel="noopener">{{ modalItem.biosample }}</a><span v-else>—</span></span></div>
             <div v-if="modalItem.description" class="detail-item">
               <label>{{ L('描述', 'Description') }}:</label>
               <p>{{ modalItem.description }}</p>
@@ -735,7 +744,8 @@
           pageSize: 30,
           selectedLitId: null,
           modalItem: null,
-          modalType: ''
+          modalType: '',
+          adminAvailable: false
         };
       },
       computed: {
@@ -812,7 +822,7 @@
         legacyFilteredSamples() {
           const term = (this.sampleSearch || '').trim().toLowerCase();
           if (!term) return this.samples;
-          const fields = ['id', 'tax_id', 'collector', 'latitude', 'longitude', 'description'];
+          const fields = ['id', 'tax_id', 'collector', 'latitude', 'longitude', 'bioproject', 'biosample', 'description'];
           return this.samples.filter((item) => fields.some((f) => String(item[f] || '').toLowerCase().includes(term)));
         },
         filteredLiterature() {
@@ -872,6 +882,7 @@
         };
         window.addEventListener('keydown', this._onKey);
         window.addEventListener('resize', this._onResize);
+        this.checkAdmin();
         this.loadAll();
       },
       beforeUnmount() {
@@ -879,6 +890,16 @@
         window.removeEventListener('resize', this._onResize);
       },
       methods: {
+        async checkAdmin() {
+          try {
+            const res = await fetch('/api/dctm/status', { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            this.adminAvailable = !!data.local_admin;
+          } catch (e) {
+            this.adminAvailable = false;
+          }
+        },
         async loadAll() {
           try {
             const [litRes, taxRes, sampleRes, netRes, ovRes, geoRes] = await Promise.all([
@@ -1191,6 +1212,12 @@
             }
           }
           return '';
+        },
+        bioprojectHref(id) {
+          return 'https://www.ncbi.nlm.nih.gov/bioproject/?term=' + encodeURIComponent(String(id || '').trim());
+        },
+        biosampleHref(id) {
+          return 'https://www.ncbi.nlm.nih.gov/biosample/?term=' + encodeURIComponent(String(id || '').trim());
         },
         risAuthors(authors) {
           const raw = String(authors || '').trim();
