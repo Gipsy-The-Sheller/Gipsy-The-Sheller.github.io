@@ -133,7 +133,8 @@
                 <div class="dctm-card-head">
                   <span class="id-badge">LITid: {{ lit.id }}</span>
                   <h3 class="card-title">
-                    <img v-if="lit.is_oa" src="../open-access.svg" alt="Open Access" class="oa-icon">{{ lit.title }}
+                    <img v-if="lit.is_oa" src="../open-access.svg" alt="Open Access" title="Open Access" class="oa-icon">
+                    <a v-if="bhlHref(lit)" :href="bhlHref(lit)" target="_blank" rel="noopener" title="Biodiversity Heritage Library (BHL)" @click.stop><img src="../bhl.svg" alt="BHL" class="oa-icon bhl-icon"></a>{{ lit.title }}
                   </h3>
                 </div>
                 <p class="card-desc"><strong>{{ L('作者', 'Authors') }}:</strong> {{ lit.authors }}</p>
@@ -149,7 +150,10 @@
               <span class="panel-latin">LITid</span>
             </div>
             <div v-if="selected_item && selected_item_type === 'literature'">
-              <h3>{{ selected_item.title }}</h3>
+              <h3>
+                <img v-if="selected_item.is_oa" src="../open-access.svg" alt="Open Access" title="Open Access" class="oa-icon">
+                <a v-if="bhlHref(selected_item)" :href="bhlHref(selected_item)" target="_blank" rel="noopener" title="Biodiversity Heritage Library (BHL)"><img src="../bhl.svg" alt="BHL" class="oa-icon bhl-icon"></a>{{ selected_item.title }}
+              </h3>
               <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
               <button type="button" class="btn btn-ghost" style="margin: 4px 0 10px;" @click="exportLiteratureRIS(selected_item)">{{ L('导出 RIS', 'Export RIS') }}</button>
               <div class="detail-item"><label>{{ L('作者', 'Authors') }}:</label><span>{{ selected_item.authors }}</span></div>
@@ -368,7 +372,10 @@
                 >
                   <div class="lit-year">{{ litYear(lit) }}</div>
                   <div>
-                    <div class="lit-title">{{ lit.title }}</div>
+                    <div class="lit-title">
+                      <img v-if="lit.is_oa" src="../open-access.svg" alt="Open Access" title="Open Access" class="oa-icon">
+                      <a v-if="bhlHref(lit)" :href="bhlHref(lit)" target="_blank" rel="noopener" title="Biodiversity Heritage Library (BHL)" @click.stop><img src="../bhl.svg" alt="BHL" class="oa-icon bhl-icon"></a>{{ lit.title }}
+                    </div>
                     <div class="lit-meta">{{ lit.authors }}<span v-if="lit.journal"> · {{ lit.journal }}</span><span v-if="lit.year"> · {{ lit.year }}</span></div>
                     <div class="lit-tags">
                       <span class="tag sm" v-if="lit.molluscabase_source_id">MolluscaBase #{{ lit.molluscabase_source_id }}</span>
@@ -394,7 +401,10 @@
               </div>
 
               <div v-if="selectedLiterature">
-                <h3>{{ selectedLiterature.title }}</h3>
+                <h3>
+                  <img v-if="selectedLiterature.is_oa" src="../open-access.svg" alt="Open Access" title="Open Access" class="oa-icon">
+                  <a v-if="bhlHref(selectedLiterature)" :href="bhlHref(selectedLiterature)" target="_blank" rel="noopener" title="Biodiversity Heritage Library (BHL)"><img src="../bhl.svg" alt="BHL" class="oa-icon bhl-icon"></a>{{ selectedLiterature.title }}
+                </h3>
                 <p class="lit-meta">{{ selectedLiterature.authors }}<span v-if="selectedLiterature.journal"> · {{ selectedLiterature.journal }}</span></p>
                 <p class="lit-meta">{{ selectedLiterature.year }}</p>
 
@@ -467,7 +477,10 @@
           <!-- Literature modal -->
           <div v-if="modalType === 'literature'">
             <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
-              <h3 class="modal-title">{{ modalItem.title }}</h3>
+              <h3 class="modal-title">
+                <img v-if="modalItem.is_oa" src="../open-access.svg" alt="Open Access" title="Open Access" class="oa-icon">
+                <a v-if="bhlHref(modalItem)" :href="bhlHref(modalItem)" target="_blank" rel="noopener" title="Biodiversity Heritage Library (BHL)"><img src="../bhl.svg" alt="BHL" class="oa-icon bhl-icon"></a>{{ modalItem.title }}
+              </h3>
               <button type="button" class="btn btn-ghost" style="flex: none;" @click="exportLiteratureRIS(modalItem)">{{ L('导出 RIS', 'Export RIS') }}</button>
             </div>
             <div class="detail-item"><label>LITid:</label><span>{{ modalItem.id }}</span></div>
@@ -1165,6 +1178,19 @@
         doiHref(lit) {
           if (lit.doi) return lit.doi.startsWith('http') ? lit.doi : 'https://doi.org/' + lit.doi;
           return lit.url || '#';
+        },
+        bhlHref(lit) {
+          const candidates = [lit && lit.url, lit && lit.link, lit && lit.fulltext, lit && lit.doi];
+          for (const raw of candidates) {
+            const s = String(raw || '').trim();
+            if (!s) continue;
+            if (/biodiversitylibrary\.org/i.test(s)) return s;
+            if (/10\.5962\/bhl\./i.test(s)) {
+              const doi = s.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '');
+              return 'https://doi.org/' + doi;
+            }
+          }
+          return '';
         },
         risAuthors(authors) {
           const raw = String(authors || '').trim();

@@ -110,7 +110,10 @@
             <div v-else-if="database === 'literature'" class="adv-result-list">
               <a v-for="entry in pagedEntries" :key="entry.record.id" class="adv-result" :href="detailHref(entry)">
                 <div class="adv-result-head">
-                  <div class="adv-result-title">{{ entry.record.title }}</div>
+                  <div class="adv-result-title">
+                    <img v-if="entry.record.is_oa" src="../../open-access.svg" alt="Open Access" title="Open Access" class="oa-icon">
+                    <img v-if="bhlHref(entry.record)" src="../../bhl.svg" alt="BHL" title="Biodiversity Heritage Library (BHL)" class="oa-icon bhl-icon">{{ entry.record.title }}
+                  </div>
                   <span class="tag sm">{{ litYear(entry.record) }}</span>
                 </div>
                 <div class="adv-result-meta">{{ entry.record.authors }}<span v-if="entry.record.journal"> · {{ entry.record.journal }}</span><span v-if="entry.record.year"> · {{ entry.record.year }}</span> · LITid: {{ entry.record.id }}</div>
@@ -687,6 +690,19 @@
           if (entry.db === 'taxonomy') return '../?taxid=' + id + '#taxonomy';
           if (entry.db === 'literature') return '../?litid=' + id + '#literature';
           return '../?smid=' + id + '#samples';
+        },
+        bhlHref(lit) {
+          const candidates = [lit && lit.url, lit && lit.link, lit && lit.fulltext, lit && lit.doi];
+          for (const raw of candidates) {
+            const s = String(raw || '').trim();
+            if (!s) continue;
+            if (/biodiversitylibrary\.org/i.test(s)) return s;
+            if (/10\.5962\/bhl\./i.test(s)) {
+              const doi = s.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '');
+              return 'https://doi.org/' + doi;
+            }
+          }
+          return '';
         },
         litYearNumber(lit) {
           if (!lit) return 0;
