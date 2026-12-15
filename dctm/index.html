@@ -114,6 +114,7 @@
             </div>
             <div class="dctm-toolbar">
               <input class="input" type="search" v-model="literatureSearch" :placeholder="L('搜索文献...', 'Search literature...')">
+              <button type="button" class="btn btn-primary" :disabled="legacyFilteredLiterature.length === 0" @click="exportLiteratureRIS(legacyFilteredLiterature)">{{ L('导出 RIS', 'Export RIS') }} ({{ legacyFilteredLiterature.length }})</button>
               <span class="form-hint">{{ L('双击卡片查看完整详情', 'Double-click a card for full details') }}</span>
             </div>
             <p v-if="legacyFilteredLiterature.length === 0" class="state-line">{{ L('没有匹配的文献', 'No matching literature') }}</p>
@@ -147,6 +148,7 @@
             <div v-if="selected_item && selected_item_type === 'literature'">
               <h3>{{ selected_item.title }}</h3>
               <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
+              <button type="button" class="btn btn-ghost" style="margin: 4px 0 10px;" @click="exportLiteratureRIS(selected_item)">{{ L('导出 RIS', 'Export RIS') }}</button>
               <div class="detail-item"><label>{{ L('作者', 'Authors') }}:</label><span>{{ selected_item.authors }}</span></div>
               <div class="detail-item"><label>{{ L('期刊', 'Journal') }}:</label><span>{{ selected_item.journal || '—' }}</span></div>
               <div class="detail-item"><label>{{ L('年份', 'Year') }}:</label><span>{{ selected_item.year || '—' }}</span></div>
@@ -376,6 +378,7 @@
                     <a :href="doiHref(selectedLiterature)" target="_blank" rel="noopener" style="color: inherit;">DOI / URL</a>
                   </span>
                   <span class="tag sm accent" style="cursor:pointer;" @click="openModal(selectedLiterature, 'literature')">{{ L('双击卡片 / 打开详情', 'Open detail') }}</span>
+                  <button type="button" class="btn btn-ghost" style="padding: 3px 9px; font-size: 12px;" @click="exportLiteratureRIS(selectedLiterature)">{{ L('导出 RIS', 'Export RIS') }}</button>
                 </div>
 
                 <div class="detail-block">
@@ -481,7 +484,10 @@
         <div class="modal-body">
           <!-- Literature modal -->
           <div v-if="modalType === 'literature'">
-            <h3 class="modal-title">{{ modalItem.title }}</h3>
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+              <h3 class="modal-title">{{ modalItem.title }}</h3>
+              <button type="button" class="btn btn-ghost" style="flex: none;" @click="exportLiteratureRIS(modalItem)">{{ L('导出 RIS', 'Export RIS') }}</button>
+            </div>
             <div class="detail-item"><label>LITid:</label><span>{{ modalItem.id }}</span></div>
             <div class="detail-item"><label>{{ L('作者', 'Authors') }}:</label><span>{{ modalItem.authors }}</span></div>
             <div class="detail-item"><label>{{ L('期刊', 'Journal') }}:</label><span>{{ modalItem.journal || '—' }}</span></div>
@@ -1121,6 +1127,73 @@
         doiHref(lit) {
           if (lit.doi) return lit.doi.startsWith('http') ? lit.doi : 'https://doi.org/' + lit.doi;
           return lit.url || '#';
+        },
+        risAuthors(authors) {
+          const raw = String(authors || '').trim();
+          if (!raw) return [];
+          let parts = raw.split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
+          if (parts.length === 1) {
+            const andParts = raw.split(/\s+and\s+/i).map((s) => s.trim()).filter(Boolean);
+            if (andParts.length > 1) parts = andParts;
+          }
+          return parts;
+        },
+        risYear(lit) {
+          const y = String(this.litYear(lit) || '');
+          const m = y.match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/);
+          return m ? m[1] : y;
+        },
+        risDoi(lit) {
+          const d = String(lit.doi || '').trim();
+          return d.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').trim();
+        },
+        risRecord(lit) {
+          const lines = ['TY  - JOUR'];
+          const add = (tag, value) => {
+            if (value === undefined || value === null) return;
+            const text = String(value).replace(/\s*\r?\n\s*/g, ' ').trim();
+            if (!text) return;
+            lines.push(tag.padEnd(4, ' ') + '- ' + text);
+          };
+          add('ID', lit.id);
+          add('TI', lit.title);
+          const authors = this.risAuthors(lit.authors);
+          if (authors.length) authors.forEach((author) => add('AU', author));
+          add('JO', lit.journal);
+          add('PY', this.risYear(lit));
+          add('DO', this.risDoi(lit));
+          if (lit.url) add('UR', lit.url);
+          else if (lit.doi) add('UR', this.doiHref(lit));
+          add('AB', lit.abstract);
+          const notes = [];
+          if (lit.id) notes.push('DCTM LITid: ' + lit.id);
+          if (lit.molluscabase_source_id) notes.push('MolluscaBase source: ' + lit.molluscabase_source_id);
+          const linked = this.taxaByLitId[lit.id] || [];
+          if (linked.length) notes.push('Linked taxa: ' + linked.map((t) => t.name).join('; '));
+          notes.forEach((note) => add('N1', note));
+          lines.push('ER  - ');
+          return lines.join('\r\n');
+        },
+        exportLiteratureRIS(items) {
+          const list = (Array.isArray(items) ? items : [items]).filter(Boolean);
+          if (!list.length) return;
+          const text = list.map((lit) => this.risRecord(lit)).join('\r\n\r\n') + '\r\n';
+          const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          if (list.length === 1) {
+            const safeId = String(list[0].id || 'literature').replace(/[^A-Za-z0-9._-]+/g, '_');
+            a.download = safeId + '.ris';
+          } else {
+            const now = new Date();
+            const stamp = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+            a.download = 'dctm-literature-' + stamp + '.ris';
+          }
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
         },
         selectLiterature(litId) {
           this.selectedLitId = litId;
