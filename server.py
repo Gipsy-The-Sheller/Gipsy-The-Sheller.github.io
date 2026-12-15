@@ -1193,7 +1193,7 @@ ADMIN_HTML = r"""<!DOCTYPE html>
         }
         const body = rows.map(function (s) {
           const tax = s.taxonomy
-            ? '<span class="tag">' + esc(s.taxonomy.name) + '</span><div class="zjxc-zh">' + esc(s.taxonomy.id) + '</div>'
+            ? '<a href="/dctm/?taxid=' + encodeURIComponent(s.taxonomy.id) + '#taxonomy" target="_blank" rel="noopener" style="text-decoration: none; color: inherit; display: inline-block;"><span class="tag">' + esc(s.taxonomy.name) + '</span><div class="zjxc-zh">' + esc(s.taxonomy.id) + '</div></a>'
             : '—';
           const mols = Array.isArray(s.molecular_resources) ? s.molecular_resources : [];
           const molHtml = mols.length ? mols.map(function (m) {

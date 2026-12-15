@@ -126,8 +126,10 @@
                 </td>
                 <td>
                   <template v-if="specimen.taxonomy">
-                    <span class="tag">{{ specimen.taxonomy.name }}</span>
-                    <div class="zjxc-zh">{{ specimen.taxonomy.id }}</div>
+                    <a :href="taxonHref(specimen.taxonomy.id)" target="_blank" rel="noopener" :title="L('在 DCTM 中打开该 TAXid', 'Open this TAXid in DCTM')" style="text-decoration: none; color: inherit; display: inline-block;">
+                      <span class="tag">{{ specimen.taxonomy.name }}</span>
+                      <div class="zjxc-zh">{{ specimen.taxonomy.id }}</div>
+                    </a>
                   </template>
                   <template v-else>—</template>
                 </td>
@@ -155,7 +157,7 @@
 
         <div v-if="taxonomyGroups.length" class="card-grid cols-3">
           <article class="entry-card" v-for="group in taxonomyGroups" :key="group.taxonomy.id">
-            <h3>{{ group.taxonomy.name }}</h3>
+            <h3><a :href="taxonHref(group.taxonomy.id)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" :title="L('在 DCTM 中打开该 TAXid', 'Open this TAXid in DCTM')">{{ group.taxonomy.name }}</a></h3>
             <p class="card-desc">{{ group.taxonomy.id }} · {{ group.taxonomy.level }} · {{ group.taxonomy.type }}</p>
             <div class="card-meta">
               <span class="tag" v-for="specimen in group.specimens" :key="specimen.id">{{ specimen.label }}</span>
@@ -284,6 +286,9 @@
         },
         hasCipher(value) {
           return !!(value && typeof value === 'object' && value.iv && value.ct);
+        },
+        taxonHref(id) {
+          return '/dctm/?taxid=' + encodeURIComponent(id) + '#taxonomy';
         },
         biosampleHref(id) {
           return 'https://www.ncbi.nlm.nih.gov/biosample/?term=' + encodeURIComponent(String(id || '').trim());
