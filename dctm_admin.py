@@ -255,7 +255,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         samples: {
           label: 'SMPid',
           titleField: 'id',
-          searchKeys: ['id', 'tax_id', 'type_status', 'country', 'province', 'collector', 'bioproject', 'biosample', 'description', 'latitude', 'longitude'],
+          searchKeys: ['id', 'tax_id', 'type_status', 'country', 'province', 'verbatim_locality', 'collector', 'bioproject', 'biosample', 'description', 'latitude', 'longitude'],
           columns: [
             { key: 'id', label: 'SMPid' },
             { key: 'tax_id', label: 'TAXid' },
@@ -272,6 +272,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'tax_id', label: 'TAXid', type: 'taxon-ref', hint: '输入学名/中文名/TAXid 搜索并点选；只有点选有效 TAXid 才会保存' },
             { key: 'country', label: 'Country', type: 'select', options: [['China', 'China'], ['Other', '其他国家 / Other']] },
             { key: 'province', label: 'Province / 直辖市 / 自治区', type: 'select', options: CHINA_PROVINCES.map(function (p) { return [p, p]; }), showIf: { key: 'country', value: 'China' } },
+            { key: 'verbatim_locality', label: 'Original locality description', type: 'textarea', hint: '原始采集地点描述；尽量使用源语言（原始文献 / 标本标签语言）记录，可收纳无法核实的地名。' },
             { key: 'bioproject', label: 'BioProject', placeholder: 'PRJNA...' },
             { key: 'biosample', label: 'BioSample', placeholder: 'SAMN...' },
             { key: 'voucher', label: 'Voucher', type: 'voucher-json', hint: 'JSON 数组：[{"institution":"INST-...","number":"XXXXX"}]；主站维护界面提供嵌套编辑。' },

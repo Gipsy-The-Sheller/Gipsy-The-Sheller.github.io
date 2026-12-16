@@ -41,6 +41,8 @@ nested voucher entry → institution id/abbreviation/institution → number.
 SMPid `type_status` radio choices are `holotype` (正模), `paratype` (副模),
 `non_type` (非模式标本), and `lectotype` (选模); `syntype` is intentionally
 excluded because syntypes are treated as holotypes at publication.
+SMPid `verbatim_locality` stores the original locality description (source
+language preferred) for unverified or non-standardized place names.
 Optional ZooBank URNs live in the `zoobank` field of literature and taxonomy
 records. The create-entry dialog also offers TSV templates and batch upload with
 an editable preview table; unknown template columns become `custom_fields`, and

@@ -140,6 +140,7 @@
                   <span class="tag sm" v-for="p in entry.provinces" :key="p">{{ p }}</span>
                   <span v-if="entry.localityText" class="form-hint">{{ truncate(entry.localityText, 110) }}</span>
                 </div>
+                <div class="adv-result-snippet" v-if="entry.record.verbatim_locality"><strong>{{ L('原始采集地点描述', 'Original locality') }}:</strong> {{ entry.record.verbatim_locality }}</div>
                 <div class="adv-result-snippet" v-if="entry.record.description">{{ entry.record.description }}</div>
               </a>
             </div>
@@ -482,6 +483,7 @@
               type_status: typeStatusKey + ' ' + typeStatusLabel,
               country: s.country || '',
               province: provinces.join(' '),
+              verbatim_locality: s.verbatim_locality || '',
               collector: s.collector || '',
               voucher: voucherSearch,
               bioproject: s.bioproject || '',
@@ -498,7 +500,7 @@
               year: ''
             };
             const allText = [
-              s.id, s.tax_id, typeStatusKey, typeStatusLabel, s.country, s.province, s.collector, voucherSearch, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
+              s.id, s.tax_id, typeStatusKey, typeStatusLabel, s.country, s.province, s.verbatim_locality, s.collector, voucherSearch, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
               t ? t.name : '', t ? t.chinese_name : '', t ? t.family : '', t ? t.genus : '', provinces.join(' ')
             ].filter(Boolean).join(' ').toLowerCase();
             return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText, voucherText: voucherSearch, typeStatusLabel: typeStatusLabel };
@@ -556,6 +558,7 @@
             collector: 'collector', '采集者': 'collector',
             voucher: 'voucher', vouchers: 'voucher', '凭证': 'voucher', '凭证标本': 'voucher',
             type_status: 'type_status', typestatus: 'type_status', '模式状态': 'type_status', '模式': 'type_status',
+            verbatim_locality: 'verbatim_locality', original_locality: 'verbatim_locality', '原始采集地点': 'verbatim_locality', '原始采集地点描述': 'verbatim_locality', '原始地点': 'verbatim_locality',
             bioproject: 'bioproject', '生物项目': 'bioproject',
             biosample: 'biosample', '生物样本': 'biosample',
             latitude: 'latitude', lat: 'latitude', '纬度': 'latitude',

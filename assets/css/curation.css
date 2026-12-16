@@ -1465,3 +1465,7 @@ textarea.curation-input {
   color: var(--ink-800, #27365a);
   font-weight: 600;
 }
+
+.curation-field-hint {
+  margin-top: 3px;
+}

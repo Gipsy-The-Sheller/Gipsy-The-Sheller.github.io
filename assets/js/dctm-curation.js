@@ -116,6 +116,7 @@
       { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'taxon_ref', full: true },
       { key: 'country', labelZh: '国家', labelEn: 'Country', type: 'select', options: ['China', 'Other'], optionLabels: { Other: ['其他国家', 'Other countries / regions'] } },
       { key: 'province', labelZh: '省 / 直辖市 / 自治区', labelEn: 'Province / municipality / autonomous region', type: 'select', options: CHINA_PROVINCES, showIf: { key: 'country', value: 'China' } },
+      { key: 'verbatim_locality', labelZh: '原始采集地点描述', labelEn: 'Original locality description', type: 'textarea', full: true, placeholder: '尽量使用源语言记录原始地名（可包含无法核实的地名）', hintZh: '尽量使用源语言（原始文献 / 标本标签中的语言）记录；用于收纳无法核实或未标准化的地名。', hintEn: 'Use the source language whenever possible; store unverified or non-standardized place names verbatim here.' },
       { key: 'voucher', labelZh: '凭证标本（voucher）', labelEn: 'Voucher', type: 'voucher', full: true },
       { key: 'type_status', labelZh: '模式状态', labelEn: 'Type status', type: 'radio', defaultValue: 'non_type', full: true, options: ['holotype', 'paratype', 'non_type', 'lectotype'], optionLabels: { holotype: ['正模', 'Holotype'], paratype: ['副模', 'Paratype'], non_type: ['非模式标本', 'Non-type'], lectotype: ['选模', 'Lectotype'] } },
       { key: 'collector', labelZh: '采集者', labelEn: 'Collector', type: 'text' },
@@ -3068,7 +3069,7 @@
                     <div class="curation-field-label">
                       <label>{{ $root.L(field.labelZh, field.labelEn) }}</label>
                     </div>
-                    <textarea v-if="field.type === 'textarea'" class="input curation-input" v-model="form[field.key]"></textarea>
+                    <textarea v-if="field.type === 'textarea'" class="input curation-input" rows="2" v-model="form[field.key]" :placeholder="field.placeholder || ''"></textarea>
                     <select v-else-if="field.type === 'select'" class="input curation-input" v-model="form[field.key]">
                       <option v-if="field.options.indexOf(form[field.key]) === -1" :value="form[field.key]">{{ form[field.key] ? form[field.key] + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
                       <option v-for="opt in field.options" :key="opt" :value="opt">{{ $root.fieldOptionLabel(field, opt) }}</option>
@@ -3146,6 +3147,7 @@
                     </div>
                     <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')">
                     <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" v-model="form[field.key]" :placeholder="field.placeholder || ''">
+                    <p v-if="field.hintZh || field.hintEn" class="form-hint curation-field-hint">{{ $root.L(field.hintZh || field.hintEn, field.hintEn || field.hintZh) }}</p>
                   </div>
                 </div>
                 <div class="curation-add-actions">
@@ -3428,7 +3430,7 @@
                 <button v-if="fieldDirty(field)" type="button" class="curation-reset-field" @click.stop="resetField(field)">{{ $root.L('还原', 'Reset') }}</button>
                 <span v-if="fieldDirty(field)" class="curation-dirty-dot" :title="$root.L('本机已修改', 'Edited locally')"></span>
               </div>
-              <textarea v-if="field.type === 'textarea'" class="input curation-input" :value="fieldValue(field)" @change="onFieldChange(field, $event)"></textarea>
+              <textarea v-if="field.type === 'textarea'" class="input curation-input" rows="2" :value="fieldValue(field)" :placeholder="field.placeholder || ''" @change="onFieldChange(field, $event)"></textarea>
               <select v-else-if="field.type === 'boolean'" class="input curation-input" :value="booleanSelectValue(field)" @change="onBooleanChange(field, $event)">
                 <option value="true">{{ $root.L('是', 'Yes') }}</option>
                 <option value="false">{{ $root.L('否', 'No') }}</option>
@@ -3523,6 +3525,7 @@
               </div>
               <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @change="onListChange(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')">
               <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :value="fieldValue(field)" @change="onFieldChange(field, $event)" :placeholder="field.placeholder || ''">
+              <p v-if="field.hintZh || field.hintEn" class="form-hint curation-field-hint">{{ $root.L(field.hintZh || field.hintEn, field.hintEn || field.hintZh) }}</p>
             </div>
           </div>
 
