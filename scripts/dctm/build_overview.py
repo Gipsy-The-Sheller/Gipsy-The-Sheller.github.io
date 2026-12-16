@@ -4,9 +4,9 @@ import os
 import re
 import json
 from collections import Counter
+from pathlib import Path
 
-WORK = r'E:/Codes/DCTM-work'
-REPO = r'E:/Codes/Gipsy-The-Sheller.github.io'
+REPO = str(Path(__file__).resolve().parents[2])
 
 PROV_ALIASES = {
     '北京市': ['北京'],

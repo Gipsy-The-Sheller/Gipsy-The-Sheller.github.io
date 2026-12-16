@@ -486,6 +486,8 @@
         normalizeType(raw, accession) {
           const tr = String(raw.type || raw.resource_type || raw.kind || '').toLowerCase();
           if (tr) {
+            if (tr.includes('bioproject')) return 'bioproject';
+            if (tr.includes('biosample')) return 'biosample';
             if (tr.includes('sra') || tr.includes('read')) return 'sra';
             if (tr.includes('assembly') || tr.includes('genome')) return 'genome_assembly';
             if (tr.includes('barcode') || tr.includes('dna') || tr.includes('sequence') || tr.includes('nucleotide') || tr.includes('insdc')) return 'dna_barcode';
@@ -509,6 +511,8 @@
           const acc = encodeURIComponent(accession);
           if (type === 'genome_assembly') return 'https://www.ncbi.nlm.nih.gov/datasets/genome/' + acc + '/';
           if (type === 'sra') return 'https://www.ncbi.nlm.nih.gov/sra/?term=' + acc;
+          if (type === 'bioproject') return 'https://www.ncbi.nlm.nih.gov/bioproject/?term=' + acc;
+          if (type === 'biosample') return 'https://www.ncbi.nlm.nih.gov/biosample/?term=' + acc;
           return 'https://www.ncbi.nlm.nih.gov/nuccore/' + acc;
         },
         normalizeResource(raw, index) {
@@ -567,6 +571,8 @@
         typeLabel(type) {
           if (type === 'genome_assembly') return this.L('基因组组装', 'Genome assembly');
           if (type === 'sra') return 'SRA';
+          if (type === 'bioproject') return 'BioProject';
+          if (type === 'biosample') return 'BioSample';
           return this.L('DNA 条形码', 'DNA barcode');
         },
         typeCount(type) {

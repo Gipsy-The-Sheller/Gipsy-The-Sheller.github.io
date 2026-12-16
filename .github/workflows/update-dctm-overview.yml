@@ -1,0 +1,47 @@
+name: Update DCTM overview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - literature.json
+      - taxonomy.json
+      - sample.json
+      - zjxc.json
+      - assets/data/china-provinces.json
+      - scripts/dctm/build_overview.py
+      - .github/workflows/update-dctm-overview.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-overview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Rebuild dctm_overview.json
+        run: python scripts/dctm/build_overview.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- dctm_overview.json; then
+            echo "dctm_overview.json is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dctm_overview.json
+          git commit -m "Update dctm_overview.json [skip ci]"
+          git push origin HEAD:main

@@ -1,7 +1,7 @@
 {
   "counts": {
-    "literature": 239,
-    "taxa": 460,
+    "literature": 305,
+    "taxa": 675,
     "samples": 2,
     "zjxc_specimens": 145,
     "localities_considered": 0,
@@ -11,22 +11,22 @@
     {
       "family": "Clausiliidae",
       "label_zh": "烟管螺科",
-      "count": 241
+      "count": 264
     },
     {
       "family": "Camaenidae",
       "label_zh": "坚螺科",
-      "count": 136
+      "count": 178
     },
     {
       "family": "Enidae",
       "label_zh": "艾纳螺科",
-      "count": 65
+      "count": 70
     },
     {
       "family": "Other",
       "label_zh": "其他 / 高级分类",
-      "count": 18
+      "count": 163
     }
   ],
   "literature_by_decade": [
@@ -108,11 +108,11 @@
     },
     {
       "decade": "2010",
-      "count": 39
+      "count": 52
     },
     {
       "decade": "2020",
-      "count": 43
+      "count": 96
     }
   ],
   "provinces": [

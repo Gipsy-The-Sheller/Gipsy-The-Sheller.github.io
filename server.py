@@ -704,8 +704,8 @@ def dctm_admin_save(entity):
             if not str(record.get('tax_id') or '').strip():
                 return jsonify({'error': 'tax_id is required'}), 400
         elif entity == 'molecular':
-            if str(record.get('type') or '') not in ('dna_barcode', 'genome_assembly', 'sra'):
-                return jsonify({'error': 'type must be dna_barcode, genome_assembly or sra'}), 400
+            if str(record.get('type') or '') not in ('dna_barcode', 'genome_assembly', 'sra', 'bioproject', 'biosample'):
+                return jsonify({'error': 'type must be dna_barcode, genome_assembly, sra, bioproject or biosample'}), 400
             if not str(record.get('accession') or '').strip():
                 return jsonify({'error': 'accession is required'}), 400
             if 'features' in record and not isinstance(record['features'], list):
