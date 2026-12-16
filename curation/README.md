@@ -33,9 +33,11 @@ exported under `creations[]` in the same overlay JSON and applied by
 (`taxonomists.json`); their `name` is stored as given name + surname and
 referenced from semicolon-delimited `authors` fields alongside plain-string
 authors; RIS export resolves `AUTH-` ids to citation form. Institution records
-live in `institutions.json` keyed by institution code/ID (e.g. `IZ CAS` →
-`中国科学院动物所`); SMPid `voucher` entries store `{institution, number}` objects
-and render as nested voucher entry → institution id/institution → number.
+live in `institutions.json` with a random standard `INST-` id, a primary
+`abbreviation` (e.g. `IZ CAS` → `中国科学院动物所`), and `aliases` for other
+abbreviations used in the literature; SMPid `voucher` entries store the
+canonical INSTid plus number as `{institution, number}` objects and render as
+nested voucher entry → institution id/abbreviation/institution → number.
 Optional ZooBank URNs live in the `zoobank` field of literature and taxonomy
 records. The create-entry dialog also offers TSV templates and batch upload with
 an editable preview table; unknown template columns become `custom_fields`, and

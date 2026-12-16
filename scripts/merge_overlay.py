@@ -300,8 +300,8 @@ def record_field_edit_error(store: DatasetStore, dataset: str, record_id: str, f
             return err
     if dataset == "taxonomist" and field == "name" and not str(value or "").strip():
         return "taxonomist name is required"
-    if dataset == "institution" and field == "name" and not str(value or "").strip():
-        return "institution name is required"
+    if dataset == "institution" and field in ("abbreviation", "name") and not str(value or "").strip():
+        return f"institution {field} is required"
     return None
 
 
@@ -493,6 +493,10 @@ def creation_structural_error(dataset: str, record: dict) -> str | None:
         if not str(record.get("name") or "").strip():
             return "name is required"
     elif dataset == "institution":
+        if not re.match(r"^INST-", str(record.get("id") or "")):
+            return "institution id must start with INST-"
+        if not str(record.get("abbreviation") or "").strip():
+            return "primary abbreviation is required"
         if not str(record.get("name") or "").strip():
             return "name is required"
     return None

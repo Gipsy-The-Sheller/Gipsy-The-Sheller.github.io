@@ -47,7 +47,7 @@ BUILD_DATASETS = [
     },
     {
         "name": "institution", "file": "institutions.json", "id_field": "id",
-        "meta_fields": ["id", "name", "name_en", "aliases", "kind", "country"],
+        "meta_fields": ["id", "abbreviation", "name", "name_en", "aliases", "kind", "country"],
     },
     {
         "name": "molecular", "file": "molecular_resources.json", "id_field": "id",

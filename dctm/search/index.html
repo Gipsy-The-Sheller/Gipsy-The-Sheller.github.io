@@ -332,15 +332,16 @@
           const instMap = {};
           (this.institutions || []).forEach((inst) => {
             if (!inst) return;
-            [inst.id, inst.name, inst.name_en].concat(Array.isArray(inst.aliases) ? inst.aliases : []).forEach((key) => {
+            [inst.id, inst.abbreviation, inst.name, inst.name_en].concat(Array.isArray(inst.aliases) ? inst.aliases : []).forEach((key) => {
               if (key) instMap[String(key).toLowerCase()] = inst;
             });
           });
           return entries.map((entry) => {
             const key = String(entry.institution || '').toLowerCase();
             const inst = key ? instMap[key] : null;
-            const label = inst ? (inst.name || inst.name_en || entry.institution) : (entry.institution || 'personal');
-            return (inst ? '[' + entry.institution + ' → ' + label + '](' + entry.number + ')' : (entry.institution ? '[' + entry.institution + '](' + entry.number + ')' : '(' + entry.number + ')'));
+            const label = inst ? (inst.abbreviation || inst.name || inst.name_en || entry.institution) : (entry.institution || 'personal');
+            const full = inst && inst.name && inst.name !== label ? (label + ' → ' + inst.name) : label;
+            return (inst ? '[' + full + '](' + entry.number + ')' : (entry.institution ? '[' + entry.institution + '](' + entry.number + ')' : '(' + entry.number + ')'));
           }).join('; ');
         },
         buildIndexes() {

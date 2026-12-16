@@ -303,20 +303,22 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         },
         institutions: {
           label: 'Institutions',
-          titleField: 'name',
-          searchKeys: ['id', 'name', 'name_en', 'aliases', 'kind', 'country', 'notes'],
+          titleField: 'abbreviation',
+          searchKeys: ['id', 'abbreviation', 'name', 'name_en', 'aliases', 'kind', 'country', 'notes'],
           columns: [
-            { key: 'id', label: 'Institution ID' },
+            { key: 'id', label: 'INSTid' },
+            { key: 'abbreviation', label: 'Primary abbreviation' },
             { key: 'name', label: 'Name' },
             { key: 'name_en', label: 'English name', clip: true },
             { key: 'kind', label: 'Kind' },
             { key: 'country', label: 'Country' }
           ],
           fields: [
-            { key: 'id', label: 'Institution ID', hint: '机构代码，例如 IZ CAS（留空自动生成 INST-UUID）；SMPid voucher 用此 ID 引用' },
+            { key: 'id', label: 'INSTid', hint: '标准随机标识符 INST-UUID（留空自动生成）；不要填机构缩写' },
+            { key: 'abbreviation', label: 'Primary abbreviation *', required: true, hint: '主要缩写，例如 IZ CAS' },
             { key: 'name', label: 'Name *', required: true, hint: '例如 中国科学院动物所' },
             { key: 'name_en', label: 'English name' },
-            { key: 'aliases', label: 'Aliases / other codes', type: 'semicolon-list', hint: '分号分隔；例如 IZCAS; IOZ; 中国科学院动物研究所' },
+            { key: 'aliases', label: 'Aliases / other abbreviations', type: 'semicolon-list', hint: '分号分隔；用于识别其他写法，例如 IZCAS; IZ CA; IOZ; 中国科学院动物研究所' },
             { key: 'kind', label: 'Kind', type: 'select', options: [['institution', 'Institution'], ['personal', 'Personal collection']] },
             { key: 'country', label: 'Country / region' },
             { key: 'notes', label: 'Notes', type: 'textarea' }

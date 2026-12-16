@@ -717,6 +717,10 @@ def dctm_admin_save(entity):
             if 'aliases' in record and not isinstance(record['aliases'], list):
                 return jsonify({'error': 'aliases must be a list'}), 400
         elif entity == 'institutions':
+            if not re.match(r'^INST-', str(record.get('id') or '')):
+                return jsonify({'error': 'institution id must be a standard INST- identifier'}), 400
+            if not str(record.get('abbreviation') or '').strip():
+                return jsonify({'error': 'primary abbreviation is required'}), 400
             if not str(record.get('name') or '').strip():
                 return jsonify({'error': 'name is required'}), 400
             if str(record.get('kind') or 'institution') not in ('institution', 'personal'):

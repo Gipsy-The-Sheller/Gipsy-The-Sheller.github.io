@@ -1,10 +1,12 @@
 [
   {
-    "id": "IZ CAS",
+    "id": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+    "abbreviation": "IZ CAS",
     "name": "中国科学院动物所",
     "name_en": "Institute of Zoology, Chinese Academy of Sciences",
     "aliases": [
       "IZCAS",
+      "IZ CA",
       "IOZ",
       "中国科学院动物研究所"
     ],

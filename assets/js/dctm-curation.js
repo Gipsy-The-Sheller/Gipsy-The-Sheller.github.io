@@ -47,7 +47,7 @@
     sample: ['tax_id', 'country'],
     molecular: ['type', 'accession'],
     taxonomist: ['name'],
-    institution: ['name']
+    institution: ['abbreviation', 'name']
   };
   const TSV_REF_FIELDS = {
     taxonomy: {
@@ -104,6 +104,7 @@
       { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true }
     ],
     institution: [
+      { key: 'abbreviation', labelZh: '主要缩写', labelEn: 'Primary abbreviation', type: 'text', full: true, placeholder: 'e.g. IZ CAS' },
       { key: 'name', labelZh: '机构名称（中文）', labelEn: 'Institution name (zh)', type: 'text', full: true, placeholder: 'e.g. 中国科学院动物所' },
       { key: 'name_en', labelZh: '英文名称', labelEn: 'English name', type: 'text', full: true },
       { key: 'aliases', labelZh: '别名 / 其他代码（分号分隔）', labelEn: 'Aliases / other codes (semicolon separated)', type: 'list', listSeparator: ';', full: true, placeholder: 'IZCAS; IOZ; 中国科学院动物研究所' },
@@ -452,7 +453,7 @@
         (list || []).forEach((inst) => {
           if (!inst) return;
           const aliases = Array.isArray(inst.aliases) ? inst.aliases : (inst.aliases ? String(inst.aliases).split(/[;\n]+/) : []);
-          [inst.id, inst.name, inst.name_en].concat(aliases).forEach((key) => {
+          [inst.id, inst.abbreviation, inst.name, inst.name_en].concat(aliases).forEach((key) => {
             const n = this.normalizeInstitutionKey(key);
             if (n && !map[n]) map[n] = inst;
           });
@@ -486,7 +487,7 @@
         (list || []).forEach((inst) => {
           if (!inst) return;
           const aliases = Array.isArray(inst.aliases) ? inst.aliases : (inst.aliases ? String(inst.aliases).split(/[;\n]+/) : []);
-          [inst.id, inst.name, inst.name_en].concat(aliases).forEach((code) => {
+          [inst.id, inst.abbreviation, inst.name, inst.name_en].concat(aliases).forEach((code) => {
             const c = String(code === null || code === undefined ? '' : code).trim();
             if (c) candidates.push({ code: c, inst: inst });
           });
@@ -569,8 +570,9 @@
             return entry.institution + (entry.number ? '; ' + entry.number : '');
           }
           const inst = this.resolveInstitution(entry.institution, list);
-          if (inst && String(inst.id) === String(entry.institution)) {
-            return [entry.institution, entry.number].filter(Boolean).join(' ');
+          if (inst) {
+            const label = String(inst.abbreviation || inst.name || entry.institution).trim();
+            return [label, entry.number].filter(Boolean).join(' ');
           }
           return entry.institution + (entry.number ? ': ' + entry.number : '');
         }).filter(Boolean).join('; ');
@@ -585,13 +587,14 @@
           return {
             known: true,
             id: String(inst.id !== undefined && inst.id !== null ? inst.id : id),
+            abbreviation: String(inst.abbreviation || ''),
             name: String(inst.name || ''),
             name_en: String(inst.name_en || ''),
             kind: String(inst.kind || 'institution'),
             country: String(inst.country || '')
           };
         }
-        return { known: false, id: id, name: '', name_en: '', kind: 'personal', country: '' };
+        return { known: false, id: id, abbreviation: '', name: '', name_en: '', kind: 'personal', country: '' };
       },
       curationDisplayValue(entry, field) {
         if (!entry) return '';
@@ -1192,6 +1195,8 @@
         } else if (dataset === 'taxonomist') {
           if (!String(rec.name || '').trim()) return this.L('分类学家标准姓名不能为空', 'Taxonomist standard name is required');
         } else if (dataset === 'institution') {
+          if (!/^INST-/.test(id)) return this.L('机构 ID 必须是 INST- 开头的标准标识符（如 INST-...）', 'Institution ID must be a standard identifier starting with INST-');
+          if (!String(rec.abbreviation || '').trim()) return this.L('机构主要缩写不能为空', 'Institution primary abbreviation is required');
           if (!String(rec.name || '').trim()) return this.L('机构名称不能为空', 'Institution name is required');
         }
         return '';
@@ -1424,9 +1429,7 @@
             warnings.id = this.L('批次内 ID 重复：' + row.rowId, 'Duplicate ID in batch: ' + row.rowId);
           } else if (row.mode === 'new') {
             if (row.rawId && prefix && row.rawId.indexOf(prefix) !== 0) {
-              if (dataset !== 'institution') {
-                warnings.id = this.L('临时 ID 必须以 ' + prefix + ' 开头', 'Temporary ID must start with ' + prefix);
-              }
+              warnings.id = this.L('临时 ID 必须以 ' + prefix + ' 开头', 'Temporary ID must start with ' + prefix);
             }
             if (row.autoId && existingMap.has(row.autoId)) {
               warnings.id = this.L('自动分配的 ID 已存在', 'Auto-generated ID already exists');
@@ -2318,13 +2321,13 @@
         if (q) {
           list = list.filter((inst) => {
             if (!inst) return false;
-            const hay = [inst.id, inst.name, inst.name_en]
+            const hay = [inst.id, inst.abbreviation, inst.name, inst.name_en]
               .concat(Array.isArray(inst.aliases) ? inst.aliases : [])
               .filter(Boolean).join(' ');
             return this.norm(hay).indexOf(q) !== -1;
           });
         }
-        return list.slice().sort((a, b) => String(a.id || '').localeCompare(String(b.id || ''))).slice(0, 30);
+        return list.slice().sort((a, b) => String(a.abbreviation || a.name || a.id || '').localeCompare(String(b.abbreviation || b.name || b.id || ''))).slice(0, 30);
       },
       rowInstMatches() {
         if (this.activeIdx < 0) return [];
@@ -2333,13 +2336,13 @@
         if (q) {
           list = list.filter((inst) => {
             if (!inst) return false;
-            const hay = [inst.id, inst.name, inst.name_en]
+            const hay = [inst.id, inst.abbreviation, inst.name, inst.name_en]
               .concat(Array.isArray(inst.aliases) ? inst.aliases : [])
               .filter(Boolean).join(' ');
             return this.norm(hay).indexOf(q) !== -1;
           });
         }
-        return list.slice().sort((a, b) => String(a.id || '').localeCompare(String(b.id || ''))).slice(0, 30);
+        return list.slice().sort((a, b) => String(a.abbreviation || a.name || a.id || '').localeCompare(String(b.abbreviation || b.name || b.id || ''))).slice(0, 30);
       }
     },
     methods: {
@@ -2350,7 +2353,7 @@
         const id = typeof value === 'string' ? value : ((value && (value.institution !== undefined ? value.institution : value.institution_id)) || '');
         return typeof this.$root.voucherInstitutionInfo === 'function'
           ? this.$root.voucherInstitutionInfo(id)
-          : { known: false, id: String(id || ''), name: '', name_en: '', kind: 'personal' };
+          : { known: false, id: String(id || ''), abbreviation: '', name: '', name_en: '', kind: 'personal' };
       },
       resolveInst(value) {
         if (typeof this.$root.resolveInstitution !== 'function') return null;
@@ -2366,10 +2369,16 @@
       copyEntries() {
         return this.entries.map((entry) => ({ institution: entry.institution, number: entry.number }));
       },
+      rowInstLabel(entry) {
+        if (!entry) return '';
+        const info = this.instInfo(entry.institution);
+        if (info.known) return info.abbreviation || info.name || info.id;
+        return entry.institution || '';
+      },
       openRowPicker(idx) {
         const entry = this.entries[idx];
         this.activeIdx = idx;
-        this.instQuery = entry ? entry.institution : '';
+        this.instQuery = entry ? this.rowInstLabel(entry) : '';
       },
       onRowInstInput(idx, event) {
         this.activeIdx = idx;
@@ -2467,7 +2476,7 @@
                   class="input curation-input voucher-inst-input"
                   type="text"
                   autocomplete="off"
-                  :value="activeIdx === idx ? instQuery : entry.institution"
+                  :value="activeIdx === idx ? instQuery : rowInstLabel(entry)"
                   :placeholder="$root.L('输入或选择机构 ID（如 IZ CAS），或输入个人收藏名称', 'Type/select institution ID (e.g. IZ CAS) or a personal collection label')"
                   @focus="openRowPicker(idx)"
                   @input="onRowInstInput(idx, $event)"
@@ -2477,8 +2486,8 @@
                 >
                 <div v-if="activeIdx === idx" class="curation-taxon-menu" role="listbox">
                   <button type="button" class="curation-taxon-option" v-for="inst in rowInstMatches" :key="inst.id" @mousedown.prevent="pickRowInstitution(idx, inst)">
-                    <span class="curation-taxon-name">{{ inst.id }}</span><span v-if="inst.name" class="curation-taxon-zh"> · {{ inst.name }}</span>
-                    <span class="curation-taxon-meta">{{ [inst.name_en, inst.kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution'), (inst.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
+                    <span class="curation-taxon-name">{{ inst.abbreviation || inst.name || inst.id }}</span><span v-if="inst.name" class="curation-taxon-zh"> · {{ inst.name }}</span>
+                    <span class="curation-taxon-meta">{{ [inst.id, inst.name_en, inst.kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution'), (inst.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
                   </button>
                   <button type="button" class="curation-taxon-option" v-if="instQuery.trim()" @mousedown.prevent="pickRowPersonal(idx)">
                     <span class="curation-taxon-name">+ {{ $root.L('作为未登记机构 / 个人收藏', 'Use as unregistered institution / personal collection') }}: {{ instQuery.trim() }}</span>
@@ -2490,6 +2499,7 @@
                 <template v-if="entry.institution">
                   <template v-if="instInfo(entry.institution).known">
                     <span class="tag sm accent">institution id: {{ instInfo(entry.institution).id }}</span>
+                    <span class="voucher-inst-abbr">{{ instInfo(entry.institution).abbreviation }}</span>
                     <span class="voucher-inst-name">{{ instInfo(entry.institution).name || instInfo(entry.institution).name_en }}</span>
                     <span class="tag sm">{{ instInfo(entry.institution).kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution') }}</span>
                   </template>
@@ -2532,8 +2542,8 @@
             >
             <div v-if="newPickerOpen" class="curation-taxon-menu" role="listbox">
               <button type="button" class="curation-taxon-option" v-for="inst in newInstMatches" :key="inst.id" @mousedown.prevent="pickNewInstitution(inst)">
-                <span class="curation-taxon-name">{{ inst.id }}</span><span v-if="inst.name" class="curation-taxon-zh"> · {{ inst.name }}</span>
-                <span class="curation-taxon-meta">{{ [inst.name_en, inst.kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution'), (inst.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
+                <span class="curation-taxon-name">{{ inst.abbreviation || inst.name || inst.id }}</span><span v-if="inst.name" class="curation-taxon-zh"> · {{ inst.name }}</span>
+                <span class="curation-taxon-meta">{{ [inst.id, inst.name_en, inst.kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution'), (inst.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
               </button>
               <button type="button" class="curation-taxon-option" v-if="newInst.trim()" @mousedown.prevent="pickNewPersonal">
                 <span class="curation-taxon-name">+ {{ $root.L('作为未登记机构 / 个人收藏添加', 'Add as unregistered institution / personal collection') }}: {{ newInst.trim() }}</span>
@@ -2570,7 +2580,7 @@
       instInfo(value) {
         return typeof this.$root.voucherInstitutionInfo === 'function'
           ? this.$root.voucherInstitutionInfo(value)
-          : { known: false, id: String(value || ''), name: '', name_en: '', kind: 'personal' };
+          : { known: false, id: String(value || ''), abbreviation: '', name: '', name_en: '', kind: 'personal' };
       }
     },
     template: `
@@ -2582,7 +2592,10 @@
           <div class="voucher-institution-node">
             <div class="voucher-node-sublabel">
               [ institution id: {{ entry.institution || '—' }}
-              <span v-if="instInfo(entry.institution).known" class="voucher-inst-name">· {{ instInfo(entry.institution).name || instInfo(entry.institution).name_en }}</span>
+              <template v-if="instInfo(entry.institution).known">
+                <span class="voucher-inst-abbr">{{ instInfo(entry.institution).abbreviation }}</span>
+                <span class="voucher-inst-name">&nbsp;·&nbsp;{{ instInfo(entry.institution).name || instInfo(entry.institution).name_en }}</span>
+              </template>
               <span v-else class="voucher-inst-personal">· {{ $root.L('未登记机构 / 个人收藏', 'Unregistered / personal collection') }}</span>
             </div>
             <div class="voucher-number-node">
@@ -2621,7 +2634,7 @@
         <span class="curation-create-icon">+</span>
         <span class="curation-create-text">
           <strong>{{ $root.L('创建全新条目', 'Create new entry') }}</strong>
-          <span>{{ $root.L('LITid · TAXid · SMPid · Molecular Resource · AUTHid · INST', 'LITid · TAXid · SMPid · Molecular Resource · AUTHid · INST') }}</span>
+          <span>{{ $root.L('LITid · TAXid · SMPid · Molecular Resource · AUTHid · INSTid', 'LITid · TAXid · SMPid · Molecular Resource · AUTHid · INSTid') }}</span>
         </span>
         <span v-if="createdCount" class="tag sm accent">{{ createdCount }}</span>
       </button>
@@ -2649,7 +2662,7 @@
           { value: 'sample', zh: '样本 SMPid', en: 'Specimen SMPid' },
           { value: 'molecular', zh: '分子资源 Molecular Resource', en: 'Molecular Resource' },
           { value: 'taxonomist', zh: '分类学家 AUTHid', en: 'Taxonomist AUTHid' },
-          { value: 'institution', zh: '收藏机构 INST', en: 'Institution INST' }
+          { value: 'institution', zh: '收藏机构 INSTid', en: 'Institution INSTid' }
         ]
       };
     },
