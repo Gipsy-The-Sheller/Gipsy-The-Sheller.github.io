@@ -31,6 +31,7 @@ DATASETS = {
     "literature": {"file": "literature.json"},
     "taxonomy": {"file": "taxonomy.json"},
     "sample": {"file": "sample.json"},
+    "taxonomist": {"file": "taxonomists.json"},
     "molecular": {"file": "molecular_resources.json"},
     "ortholog": {"file": "orthologs.json"},
     "zjxc": {"file": "zjxc.json", "list_key": "specimens"},
@@ -268,6 +269,39 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
     return None
 
 
+def normalize_author_token(token: str) -> str:
+    tok = str(token or "").strip()
+    if tok.lower().startswith("auth-"):
+        return "AUTH-" + tok[5:].strip()
+    return tok
+
+
+def author_tokens(value) -> list[str]:
+    return [normalize_author_token(p) for p in re.split(r"[;\n]+", str(value or "")) if p.strip()]
+
+
+def authors_reference_error(store: DatasetStore, value) -> str | None:
+    taxonomists = store.records.get("taxonomist", {})
+    for token in author_tokens(value):
+        if token.lower().startswith("auth-") and token not in taxonomists:
+            return f"authors references unknown AUTHid: {token}"
+    return None
+
+
+def record_field_edit_error(store: DatasetStore, dataset: str, record_id: str, field: str, value) -> str | None:
+    if dataset == "taxonomy":
+        err = taxonomy_edit_error(store, record_id, field, value)
+        if err:
+            return err
+    if dataset in ("literature", "taxonomy") and field == "authors":
+        err = authors_reference_error(store, value)
+        if err:
+            return err
+    if dataset == "taxonomist" and field == "name" and not str(value or "").strip():
+        return "taxonomist name is required"
+    return None
+
+
 def normalize_edit_op(op: str) -> str:
     val = str(op or "set").strip()
     if val not in ("set", "add_field", "remove_field"):
@@ -375,14 +409,13 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                         })
                         continue
                 value = edit.get("new_value") if edit.get("new_value") is not None else edit.get("value")
-                if dataset == "taxonomy":
-                    err = taxonomy_edit_error(store, record_id, field, value)
-                    if err:
-                        report["conflicts"].append({
-                            "type": "edit", "reason": err,
-                            "dataset": dataset, "id": record_id, "field": field, "value": value
-                        })
-                        continue
+                err = record_field_edit_error(store, dataset, record_id, field, value)
+                if err:
+                    report["conflicts"].append({
+                        "type": "edit", "reason": err,
+                        "dataset": dataset, "id": record_id, "field": field, "value": value
+                    })
+                    continue
                 if not exists and op == "set" and expected_old is None and not is_custom:
                     # Creating a new top-level field via op=set is allowed only if not protected; design uses custom_fields.
                     pass
@@ -409,14 +442,13 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                     })
                     continue
                 value = edit.get("value") if edit.get("value") is not None else edit.get("new_value")
-                if dataset == "taxonomy":
-                    err = taxonomy_edit_error(store, record_id, field, value)
-                    if err:
-                        report["conflicts"].append({
-                            "type": "edit", "reason": err,
-                            "dataset": dataset, "id": record_id, "field": field, "value": value
-                        })
-                        continue
+                err = record_field_edit_error(store, dataset, record_id, field, value)
+                if err:
+                    report["conflicts"].append({
+                        "type": "edit", "reason": err,
+                        "dataset": dataset, "id": record_id, "field": field, "value": value
+                    })
+                    continue
                 record[field] = value
                 at_used = at
             else:
@@ -433,7 +465,7 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
     return edited_keys, explicitly_verified
 
 
-CREATABLE_DATASETS = ("literature", "taxonomy", "sample", "molecular")
+CREATABLE_DATASETS = ("literature", "taxonomy", "sample", "molecular", "taxonomist")
 MOLECULAR_TYPES = {"dna_barcode", "genome_assembly", "sra", "bioproject", "biosample"}
 
 
@@ -454,10 +486,17 @@ def creation_structural_error(dataset: str, record: dict) -> str | None:
             return "accession is required"
         if str(record.get("type") or "") not in MOLECULAR_TYPES:
             return "type must be dna_barcode, genome_assembly, sra, bioproject or biosample"
+    elif dataset == "taxonomist":
+        if not str(record.get("name") or "").strip():
+            return "name is required"
     return None
 
 
 def creation_reference_error(store: DatasetStore, dataset: str, record: dict, record_id: str) -> str | None:
+    if dataset in ("literature", "taxonomy"):
+        err = authors_reference_error(store, record.get("authors"))
+        if err:
+            return err
     if dataset == "taxonomy":
         level = str(record.get("level") or "")
         if level not in TAXONOMY_LEVEL_OPTIONS:

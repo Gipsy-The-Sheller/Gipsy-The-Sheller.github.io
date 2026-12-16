@@ -23,6 +23,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LITERATURE_FILE = os.path.join(BASE_DIR, 'literature.json')
 TAXONOMY_FILE = os.path.join(BASE_DIR, 'taxonomy.json')
 SAMPLE_FILE = os.path.join(BASE_DIR, 'sample.json')
+TAXONOMISTS_FILE = os.path.join(BASE_DIR, 'taxonomists.json')
 ORTHOLOG_FILE = os.path.join(BASE_DIR, 'orthologs.json')
 MOLECULAR_FILE = os.path.join(BASE_DIR, 'molecular_resources.json')
 
@@ -598,6 +599,7 @@ DCTM_ADMIN_ENTITIES = {
     'literature': LITERATURE_FILE,
     'taxonomy': TAXONOMY_FILE,
     'samples': SAMPLE_FILE,
+    'taxonomists': TAXONOMISTS_FILE,
     'molecular': MOLECULAR_FILE,
     'orthologs': ORTHOLOG_FILE,
 }
@@ -675,6 +677,8 @@ def dctm_admin_save(entity):
                 record_id = 'TAX-%s' % uuid.uuid4()
             elif entity == 'samples':
                 record_id = 'SMP-%s' % uuid.uuid4()
+            elif entity == 'taxonomists':
+                record_id = 'AUTH-%s' % uuid.uuid4()
             elif entity == 'molecular':
                 record_id = next_dctm_id(records, 'MOL-')
             elif entity == 'orthologs':
@@ -703,6 +707,11 @@ def dctm_admin_save(entity):
         elif entity == 'samples':
             if not str(record.get('tax_id') or '').strip():
                 return jsonify({'error': 'tax_id is required'}), 400
+        elif entity == 'taxonomists':
+            if not str(record.get('name') or '').strip():
+                return jsonify({'error': 'name is required'}), 400
+            if 'aliases' in record and not isinstance(record['aliases'], list):
+                return jsonify({'error': 'aliases must be a list'}), 400
         elif entity == 'molecular':
             if str(record.get('type') or '') not in ('dna_barcode', 'genome_assembly', 'sra', 'bioproject', 'biosample'):
                 return jsonify({'error': 'type must be dna_barcode, genome_assembly, sra, bioproject or biosample'}), 400
@@ -841,7 +850,7 @@ ADMIN_HTML = r"""<!DOCTYPE html>
       <nav class="site-nav" style="display: flex; margin-left: auto; gap: 14px; flex-wrap: wrap;">
         <a class="nav-link" href="/zjxc/">ZJXC</a>
         <a class="nav-link" href="/dctm/admin">DCTM Admin</a>
-        <a class="nav-link" href="/dctm/molecular/">Molecular</a>
+        <a class="nav-link" href="/dctm/#molecular">Molecular</a>
         <a class="nav-link" href="/">Home</a>
       </nav>
     </div>

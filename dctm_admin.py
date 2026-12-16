@@ -192,7 +192,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
       </a>
       <nav class="site-nav" style="display: flex; margin-left: auto; gap: 14px; flex-wrap: wrap;">
         <a class="nav-link" href="/dctm/">DCTM</a>
-        <a class="nav-link" href="/dctm/molecular/">Molecular</a>
+        <a class="nav-link" href="/dctm/#molecular">Molecular</a>
         <a class="nav-link" href="/zjxc/admin">ZJXC Admin</a>
         <a class="nav-link" href="/">Home</a>
       </nav>
@@ -209,7 +209,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
       <div class="page-title-row">
         <div>
           <h1>DCTM 管理后台</h1>
-          <p class="page-lede">仅本机 127.0.0.1 可访问。管理 SMPid（含 BioProject / BioSample）、Molecular resources、Orthologs、Literature 与 Taxonomy 的 JSON 数据。</p>
+          <p class="page-lede">仅本机 127.0.0.1 可访问。管理 SMPid（含 BioProject / BioSample）、Taxonomists（AUTHid）、Molecular resources、Orthologs、Literature 与 Taxonomy 的 JSON 数据。</p>
         </div>
         <span class="placeholder-chip">Localhost only</span>
       </div>
@@ -279,6 +279,27 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'description', label: 'Description', type: 'textarea' }
           ]
         },
+        taxonomists: {
+          label: 'Taxonomists',
+          titleField: 'name',
+          searchKeys: ['id', 'name', 'full_name', 'aliases', 'orcid', 'zoobank', 'notes'],
+          columns: [
+            { key: 'id', label: 'AUTHid' },
+            { key: 'name', label: 'Standard name' },
+            { key: 'full_name', label: 'Full name' },
+            { key: 'orcid', label: 'ORCID' },
+            { key: 'zoobank', label: 'ZooBank' }
+          ],
+          fields: [
+            { key: 'id', label: 'AUTHid', hint: '留空自动生成 AUTH-UUID' },
+            { key: 'name', label: 'Standard name *', required: true, hint: '用于引文与 RIS 导出，例如 Hwang, C.-C.' },
+            { key: 'full_name', label: 'Full name / 中文名' },
+            { key: 'aliases', label: 'Aliases / variants', type: 'semicolon-list', hint: '分号分隔；姓名中的逗号保留，例如 Chen, D. N.; 陈德牛' },
+            { key: 'orcid', label: 'ORCID' },
+            { key: 'zoobank', label: 'ZooBank author URN', placeholder: 'urn:lsid:zoobank.org:author:...' },
+            { key: 'notes', label: 'Notes', type: 'textarea' }
+          ]
+        },
         molecular: {
           label: 'Molecular resources',
           titleField: 'id',
@@ -327,22 +348,24 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         literature: {
           label: 'Literature',
           titleField: 'title',
-          searchKeys: ['id', 'title', 'authors', 'journal', 'year', 'doi', 'abstract'],
+          searchKeys: ['id', 'title', 'authors', 'journal', 'year', 'doi', 'zoobank', 'abstract'],
           columns: [
             { key: 'id', label: 'LITid' },
             { key: 'year', label: 'Year' },
             { key: 'title', label: 'Title', clip: true },
             { key: 'authors', label: 'Authors', clip: true },
+            { key: 'zoobank', label: 'ZooBank', clip: true },
             { key: 'is_oa', label: 'OA', format: function (v) { return v ? 'OA' : ''; } }
           ],
           fields: [
             { key: 'id', label: 'LITid', hint: '留空自动生成 LIT-UUID' },
             { key: 'title', label: 'Title *', required: true, type: 'textarea' },
-            { key: 'authors', label: 'Authors' },
+            { key: 'authors', label: 'Authors', hint: '以 ; 分隔作者；AUTHid（如 AUTH-...）可替代或混用普通作者字符串' },
             { key: 'journal', label: 'Journal' },
             { key: 'year', label: 'Year' },
             { key: 'doi', label: 'DOI' },
             { key: 'url', label: 'URL' },
+            { key: 'zoobank', label: 'ZooBank URN', placeholder: 'urn:lsid:zoobank.org:pub:...' },
             { key: 'is_oa', label: 'Open Access', type: 'checkbox' },
             { key: 'abstract', label: 'Abstract', type: 'textarea' }
           ]
@@ -350,7 +373,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         taxonomy: {
           label: 'Taxonomy',
           titleField: 'name',
-          searchKeys: ['id', 'name', 'chinese_name', 'level', 'type', 'family', 'genus', 'authority', 'lit_id', 'description'],
+          searchKeys: ['id', 'name', 'chinese_name', 'level', 'type', 'family', 'genus', 'authority', 'lit_id', 'zoobank', 'description'],
           columns: [
             { key: 'id', label: 'TAXid' },
             { key: 'name', label: 'Name' },
@@ -366,6 +389,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'level', label: 'Level', type: 'select', options: [['Species', 'Species'], ['Subspecies', 'Subspecies'], ['Variety', 'Variety'], ['Genus', 'Genus'], ['Tribe', 'Tribe'], ['Subfamily', 'Subfamily'], ['Family', 'Family'], ['Superfamily', 'Superfamily'], ['Order', 'Order'], ['Subclass', 'Subclass']] },
             { key: 'type', label: 'Type', type: 'select', options: [['new taxon', 'new taxon'], ['new combination', 'new combination'], ['new status', 'new status'], ['new nomen', 'new nomen']] },
             { key: 'authority', label: 'Authority' },
+            { key: 'zoobank', label: 'ZooBank URN', placeholder: 'urn:lsid:zoobank.org:act:...' },
             { key: 'lit_id', label: 'Mother literature LITid', type: 'lit-ref', hint: '输入题名/作者/年份/LITid 搜索并点选；只有点选有效 LITid 才会保存' },
             { key: 'parent_tax_id', label: 'Parent TAXid', type: 'taxon-ref', hint: '输入学名/中文名/TAXid 搜索并点选；只有点选有效 TAXid 才会保存' },
             { key: 'description', label: 'Description', type: 'textarea' }
@@ -375,7 +399,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
 
       const state = {
         entity: 'samples',
-        data: { samples: [], molecular: [], orthologs: [], literature: [], taxonomy: [] },
+        data: { samples: [], taxonomists: [], molecular: [], orthologs: [], literature: [], taxonomy: [] },
         editing: null,
         isNew: false,
         search: ''
@@ -550,6 +574,10 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         }
         if (field.type === 'comma-list') {
           const text = Array.isArray(value) ? value.join(', ') : (value || '');
+          return '<div class="field"><label>' + esc(field.label) + '</label><input class="input" data-field="' + field.key + '" value="' + esc(text) + '">' + hint + '</div>';
+        }
+        if (field.type === 'semicolon-list') {
+          const text = Array.isArray(value) ? value.join('; ') : (value || '');
           return '<div class="field"><label>' + esc(field.label) + '</label><input class="input" data-field="' + field.key + '" value="' + esc(text) + '">' + hint + '</div>';
         }
         if (field.type === 'compartment-checkboxes') {
@@ -785,6 +813,10 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             const el = document.querySelector('[data-field="' + field.key + '"]');
             const raw = el ? el.value.trim() : '';
             out[field.key] = raw ? raw.split(',').map(function (x) { return x.trim(); }).filter(Boolean) : [];
+          } else if (field.type === 'semicolon-list') {
+            const el = document.querySelector('[data-field="' + field.key + '"]');
+            const raw = el ? el.value.trim() : '';
+            out[field.key] = raw ? raw.split(/;\s*|\n+/).map(function (x) { return x.trim(); }).filter(Boolean) : [];
           } else if (field.type === 'number') {
             const el = document.querySelector('[data-field="' + field.key + '"]');
             const raw = el ? el.value.trim() : '';
@@ -898,7 +930,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         const cfg = ENTITIES[state.entity];
         const blank = {};
         cfg.fields.forEach(function (f) {
-          if (f.type === 'compartment-checkboxes' || f.type === 'gene-checkboxes' || f.type === 'features' || f.type === 'comma-list') blank[f.key] = [];
+          if (f.type === 'compartment-checkboxes' || f.type === 'gene-checkboxes' || f.type === 'features' || f.type === 'comma-list' || f.type === 'semicolon-list') blank[f.key] = [];
           else if (f.type === 'checkbox') blank[f.key] = false;
           else if (f.type === 'select') blank[f.key] = f.options && f.options.length ? f.options[0][0] : '';
           else blank[f.key] = '';

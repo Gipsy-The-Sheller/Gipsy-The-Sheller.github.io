@@ -92,9 +92,7 @@ def main():
     lit_dec = Counter()
     tax_dec = Counter()
     sample_dec = Counter()
-    new_taxa_dec = Counter()
-    new_comb_dec = Counter()
-    other_new_dec = Counter()
+    taxa_type_dec = {}
     for l in lit:
         bump(lit_dec, lit_year(l))
     for t in tax:
@@ -103,12 +101,9 @@ def main():
         y = tax_year_by_id.get(str(t.get('id')))
         bump(tax_dec, y)
         ttype = str(t.get('type') or '').strip()
-        if ttype == 'new taxon':
-            bump(new_taxa_dec, y)
-        elif ttype == 'new combination':
-            bump(new_comb_dec, y)
-        elif ttype.startswith('new '):
-            bump(other_new_dec, y)
+        if ttype not in taxa_type_dec:
+            taxa_type_dec[ttype] = Counter()
+        bump(taxa_type_dec[ttype], y)
     for s in samples:
         if not isinstance(s, dict):
             continue
@@ -122,14 +117,23 @@ def main():
     def decade_map(counter):
         return {str(d): int(counter[d]) for d in sorted(counter)}
 
+    # Every TAXid type (new taxon / new combination / higher taxon / ...) is
+    # exposed as its own series instead of collapsing "other new treatments".
+    type_priority = ['new taxon', 'new combination', 'new status', 'new nomen', 'higher taxon']
+    ordered_types = [t for t in type_priority if t in taxa_type_dec]
+    ordered_types += sorted(t for t in taxa_type_dec if t not in type_priority and t != '')
+    if '' in taxa_type_dec:
+        ordered_types.append('')
+    taxa_types = {t: decade_map(taxa_type_dec[t]) for t in ordered_types}
+
     by_decade = [{'decade': str(d), 'count': lit_dec[d]} for d in sorted(lit_dec)]
     decade_series = {
         'literature': decade_map(lit_dec),
         'taxa': decade_map(tax_dec),
         'samples': decade_map(sample_dec),
-        'new_taxa': decade_map(new_taxa_dec),
-        'new_combination': decade_map(new_comb_dec),
-        'other_new': decade_map(other_new_dec),
+        'new_taxa': decade_map(taxa_type_dec.get('new taxon', Counter())),
+        'new_combination': decade_map(taxa_type_dec.get('new combination', Counter())),
+        'taxa_types': taxa_types,
     }
 
     fam = Counter(t.get('family') or '其他/高级分类' for t in tax)

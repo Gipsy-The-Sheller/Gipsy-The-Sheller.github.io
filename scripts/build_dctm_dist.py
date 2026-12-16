@@ -42,6 +42,10 @@ BUILD_DATASETS = [
         "meta_fields": ["id", "tax_id", "collector", "latitude", "longitude", "bioproject", "biosample"],
     },
     {
+        "name": "taxonomist", "file": "taxonomists.json", "id_field": "id",
+        "meta_fields": ["id", "name", "full_name", "aliases", "orcid", "zoobank"],
+    },
+    {
         "name": "molecular", "file": "molecular_resources.json", "id_field": "id",
         "meta_fields": None,
     },

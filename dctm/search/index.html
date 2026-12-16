@@ -116,7 +116,7 @@
                   </div>
                   <span class="tag sm">{{ litYear(entry.record) }}</span>
                 </div>
-                <div class="adv-result-meta">{{ entry.record.authors }}<span v-if="entry.record.journal"> · {{ entry.record.journal }}</span><span v-if="entry.record.year"> · {{ entry.record.year }}</span> · LITid: {{ entry.record.id }}</div>
+                <div class="adv-result-meta">{{ authorDisplay(entry.record.authors) }}<span v-if="entry.record.journal"> · {{ entry.record.journal }}</span><span v-if="entry.record.year"> · {{ entry.record.year }}</span> · LITid: {{ entry.record.id }}</div>
                 <div class="adv-result-tags" v-if="entry.linkedTaxa.length">
                   <span class="tag sm" v-for="t in entry.linkedTaxa.slice(0, 8)" :key="t.id">{{ t.name }}</span>
                   <span v-if="entry.linkedTaxa.length > 8" class="form-hint">+{{ entry.linkedTaxa.length - 8 }}</span>
@@ -173,6 +173,7 @@
           taxonomy: [],
           literature: [],
           samples: [],
+          taxonomists: [],
           provinceAliases: {},
           taxaIndex: [],
           literatureIndex: [],
@@ -180,6 +181,13 @@
         };
       },
       computed: {
+        taxonomistById() {
+          const map = {};
+          for (const t of this.taxonomists) {
+            if (t && t.id) map[String(t.id)] = t;
+          }
+          return map;
+        },
         currentEntries() {
           if (this.database === 'literature') return this.literatureIndex;
           if (this.database === 'sample') return this.sampleIndex;
@@ -266,11 +274,12 @@
       methods: {
         async loadAll() {
           try {
-            const [taxRes, litRes, sampleRes, provRes] = await Promise.all([
+            const [taxRes, litRes, sampleRes, provRes, authRes] = await Promise.all([
               fetch('../../taxonomy.json', { cache: 'no-store' }),
               fetch('../../literature.json', { cache: 'no-store' }),
               fetch('../../sample.json', { cache: 'no-store' }),
-              fetch('../../assets/data/province-aliases.json', { cache: 'no-store' })
+              fetch('../../assets/data/province-aliases.json', { cache: 'no-store' }),
+              fetch('../../taxonomists.json', { cache: 'no-store' }).catch(() => null)
             ]);
             if (!taxRes.ok) throw new Error('taxonomy.json HTTP ' + taxRes.status);
             if (!litRes.ok) throw new Error('literature.json HTTP ' + litRes.status);
@@ -278,6 +287,7 @@
             this.taxonomy = await taxRes.json();
             this.literature = await litRes.json();
             this.samples = await sampleRes.json();
+            this.taxonomists = authRes && authRes.ok ? await authRes.json() : [];
             this.provinceAliases = provRes && provRes.ok ? await provRes.json() : {};
             this.buildIndexes();
             const params = new URLSearchParams(location.search);
@@ -292,6 +302,14 @@
           } finally {
             this.loading = false;
           }
+        },
+        authorDisplay(authors) {
+          const map = this.taxonomistById || {};
+          return String(authors || '').split(/[;\n]+/).map((s) => s.trim()).filter(Boolean).map((token) => {
+            const norm = /^auth-/i.test(token) ? 'AUTH-' + token.slice(5).trim() : token;
+            if (/^AUTH-/i.test(norm) && map[norm]) return String(map[norm].name || norm);
+            return norm;
+          }).join('; ');
         },
         buildIndexes() {
           const taxonById = {};
@@ -384,9 +402,11 @@
             const locality = linkedTaxa
               .map((t) => [(t.legacy || {}).locality, (t.legacy || {}).type_locality].filter(Boolean).join(' '))
               .filter(Boolean).join(' | ');
+            const resolvedAuthors = this.authorDisplay(lit.authors);
+            const authorsSearch = [lit.authors || '', resolvedAuthors].filter(Boolean).join(' ');
             const fields = {
               title: lit.title || '',
-              authors: lit.authors || '',
+              authors: authorsSearch,
               journal: lit.journal || '',
               year: lit.year || (lit.year_int ? String(lit.year_int) : ''),
               doi: lit.doi || '',
@@ -400,10 +420,10 @@
               taxid: taxids,
               locality: locality,
               province: provinces.join(' '),
-              lit: [lit.title, lit.authors, lit.journal, lit.year].filter(Boolean).join(' ')
+              lit: [lit.title, authorsSearch, lit.journal, lit.year].filter(Boolean).join(' ')
             };
             const allText = [
-              lit.id, lit.title, lit.authors, lit.journal, lit.year, lit.doi, lit.abstract, lit.reference, lit.suffix, lit.source, lit.link, lit.zoobank,
+              lit.id, lit.title, authorsSearch, lit.journal, lit.year, lit.doi, lit.abstract, lit.reference, lit.suffix, lit.source, lit.link, lit.zoobank,
               names, chinese, families, genera, provinces.join(' '), locality
             ].filter(Boolean).join(' ').toLowerCase();
             return { db: 'literature', record: lit, fields: fields, provinces: provinces, linkedTaxa: linkedTaxa, allText: allText };

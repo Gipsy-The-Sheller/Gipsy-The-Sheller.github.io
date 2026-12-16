@@ -19,6 +19,7 @@
     literature: ['文献', 'Literature'],
     taxonomy: ['分类单元', 'Taxa'],
     sample: ['样本', 'Specimens'],
+    taxonomist: ['分类学家', 'Taxonomists'],
     molecular: ['分子资源', 'Molecular resources'],
     ortholog: ['Ortholog', 'Ortholog'],
     zjxc: ['ZJXC 标本', 'ZJXC specimens']
@@ -38,12 +39,13 @@
     '云南省', '西藏自治区', '陕西省', '甘肃省', '青海省', '宁夏回族自治区', '新疆维吾尔自治区',
     '台湾省', '香港特别行政区', '澳门特别行政区'
   ];
-  const ID_PREFIXES = { literature: 'LIT-', taxonomy: 'TAX-', sample: 'SMP-', molecular: 'MOL-' };
+  const ID_PREFIXES = { literature: 'LIT-', taxonomy: 'TAX-', sample: 'SMP-', molecular: 'MOL-', taxonomist: 'AUTH-' };
   const TSV_REQUIRED_FIELDS = {
     literature: ['title'],
     taxonomy: ['name', 'level', 'type'],
     sample: ['tax_id', 'country'],
-    molecular: ['type', 'accession']
+    molecular: ['type', 'accession'],
+    taxonomist: ['name']
   };
   const TSV_REF_FIELDS = {
     taxonomy: {
@@ -59,15 +61,17 @@
       smp_ids: { dataset: 'sample', prefix: 'SMP-', list: true }
     }
   };
+  const CREATE_DATASETS = ['literature', 'taxonomy', 'sample', 'molecular', 'taxonomist'];
 
   const FIELD_SCHEMAS = {
     literature: [
       { key: 'title', labelZh: '题名', labelEn: 'Title', type: 'textarea', full: true },
-      { key: 'authors', labelZh: '作者', labelEn: 'Authors', type: 'text', full: true },
+      { key: 'authors', labelZh: '作者（; 分隔，可填 AUTHid）', labelEn: 'Authors (semicolon-delimited; AUTHid allowed)', type: 'authors', full: true },
       { key: 'journal', labelZh: '期刊', labelEn: 'Journal', type: 'text' },
       { key: 'year', labelZh: '年份', labelEn: 'Year', type: 'number' },
       { key: 'doi', labelZh: 'DOI', labelEn: 'DOI', type: 'text' },
       { key: 'url', labelZh: 'URL', labelEn: 'URL', type: 'url' },
+      { key: 'zoobank', labelZh: 'ZooBank URN', labelEn: 'ZooBank URN', type: 'text', full: true, placeholder: 'urn:lsid:zoobank.org:pub:...' },
       { key: 'is_oa', labelZh: 'Open Access', labelEn: 'Open Access', type: 'boolean' },
       { key: 'abstract', labelZh: '摘要', labelEn: 'Abstract', type: 'textarea', full: true },
       { key: 'reference', labelZh: 'MolluscaBase 引用文本', labelEn: 'MolluscaBase reference', type: 'textarea', full: true }
@@ -83,10 +87,19 @@
       { key: 'aphia_id', labelZh: 'MolluscaBase AphiaID', labelEn: 'MolluscaBase AphiaID', type: 'text' },
       { key: 'valid_aphia_id', labelZh: '有效 AphiaID', labelEn: 'Valid AphiaID', type: 'text' },
       { key: 'valid_tax_id', labelZh: '有效名称 TAXid', labelEn: 'Valid TAXid', type: 'text' },
+      { key: 'zoobank', labelZh: 'ZooBank URN', labelEn: 'ZooBank URN', type: 'text', full: true, placeholder: 'urn:lsid:zoobank.org:act:...' },
       { key: 'molluscabase_url', labelZh: 'MolluscaBase URL', labelEn: 'MolluscaBase URL', type: 'url', full: true },
       { key: 'lit_id', labelZh: '母级文献（LITid）', labelEn: 'Mother literature (LITid)', type: 'lit_ref', full: true },
       { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref', full: true },
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true }
+    ],
+    taxonomist: [
+      { key: 'name', labelZh: '标准姓名（用于引文与 RIS）', labelEn: 'Standard name (citation / RIS)', type: 'text', full: true, placeholder: 'e.g. Hwang, C.-C.' },
+      { key: 'full_name', labelZh: '全名 / 中文名', labelEn: 'Full name / Chinese name', type: 'text', full: true },
+      { key: 'aliases', labelZh: '别名 / 其他写法（分号分隔）', labelEn: 'Aliases / variants (semicolon separated)', type: 'list', listSeparator: ';', full: true, placeholder: 'Chen, D. N.; 陈德牛; Chen Deniu' },
+      { key: 'orcid', labelZh: 'ORCID', labelEn: 'ORCID', type: 'text' },
+      { key: 'zoobank', labelZh: 'ZooBank Author URN', labelEn: 'ZooBank author URN', type: 'text' },
+      { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true }
     ],
     sample: [
       { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'text' },
@@ -194,7 +207,7 @@
         curationToast: '',
         curationOverlay: { reviews: {}, verifications: {}, edits: {}, creations: {} },
         curationReviewer: { name: '', contact: '' },
-        curationFilters: { literature: 'all', taxonomy: 'all', sample: 'all', molecular: 'all', ortholog: 'all', zjxc: 'all' },
+        curationFilters: { literature: 'all', taxonomy: 'all', sample: 'all', taxonomist: 'all', molecular: 'all', ortholog: 'all', zjxc: 'all' },
         curationBaseVerifications: {},
         curationBaseContributors: {},
         curationBaseHashes: {},
@@ -289,7 +302,7 @@
           const sp = splitKey(key); if (!sp.dataset) return;
           ensure(sp.dataset).created += 1;
         });
-        const order = ['literature', 'taxonomy', 'sample', 'molecular', 'ortholog', 'zjxc'];
+        const order = ['literature', 'taxonomy', 'sample', 'taxonomist', 'molecular', 'ortholog', 'zjxc'];
         return Object.keys(map).sort((a, b) => {
           const ia = order.indexOf(a); const ib = order.indexOf(b);
           return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
@@ -359,6 +372,53 @@
           return Array.isArray(pair) ? this.L(pair[0], pair[1]) : String(pair);
         }
         return opt;
+      },
+      splitListFieldValue(field, raw) {
+        const val = String(raw === null || raw === undefined ? '' : raw).trim();
+        if (!val) return [];
+        if (field && field.listSeparator === ';') return val.split(/;\s*|\n+/).map((x) => x.trim()).filter(Boolean);
+        return val.split(/[,;]+/).map((x) => x.trim()).filter(Boolean);
+      },
+      joinListFieldValue(field, value) {
+        const arr = Array.isArray(value) ? value : (value ? [value] : []);
+        return arr.join(field && field.listSeparator === ';' ? '; ' : ', ');
+      },
+      normalizeAuthorToken(token) {
+        const s = String(token === null || token === undefined ? '' : token).trim();
+        if (/^auth-/i.test(s)) return 'AUTH-' + s.slice(5).trim();
+        return s;
+      },
+      parseAuthorsField(value) {
+        const raw = String(value === null || value === undefined ? '' : value);
+        return raw.split(/[;\n]+/).map((s) => s.trim()).filter(Boolean).map((token) => {
+          const norm = this.normalizeAuthorToken(token);
+          const isAuth = /^AUTH-/i.test(norm);
+          return { raw: norm, kind: isAuth ? 'auth' : 'text', id: isAuth ? norm : '', value: norm };
+        });
+      },
+      joinAuthorsField(tokens) {
+        if (!Array.isArray(tokens)) return '';
+        return tokens.map((t) => {
+          if (typeof t === 'string') return t;
+          return (t && (t.raw || t.value || t.id)) || '';
+        }).map((s) => this.normalizeAuthorToken(s)).filter(Boolean).join('; ');
+      },
+      resolveAuthorName(token, taxMap) {
+        const norm = this.normalizeAuthorToken(token);
+        if (!/^AUTH-/i.test(norm)) return norm;
+        const map = taxMap || {};
+        const who = map[norm] || map[String(token || '').trim()] || null;
+        return who ? String(who.name || norm) : norm;
+      },
+      authorDisplayText(value, taxMap) {
+        return this.parseAuthorsField(value).map((t) => this.resolveAuthorName(t.raw, taxMap)).join('; ');
+      },
+      zoobankHref(value) {
+        const s = String(value === null || value === undefined ? '' : value).trim();
+        if (!s) return '';
+        const bare = s.match(/(?:zoobank\.org\/(?:urn:lsid:zoobank\.org:(?:pub|act|author):)?|urn:lsid:zoobank\.org:(?:pub|act|author):)?([0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})/i);
+        if (bare) return 'https://zoobank.org/' + bare[1];
+        return '';
       },
       curationDisplayValue(entry, field) {
         if (!entry) return '';
@@ -463,8 +523,7 @@
       openCurationSubmit() { this.curationSubmitOpen = true; },
       closeCurationSubmit() { this.curationSubmitOpen = false; },
       openCurationCreate(dataset) {
-        const allowed = ['literature', 'taxonomy', 'sample', 'molecular'];
-        if (allowed.indexOf(dataset) !== -1) this.curationCreateDataset = dataset;
+        if (CREATE_DATASETS.indexOf(dataset) !== -1) this.curationCreateDataset = dataset;
         this.curationCreateOpen = true;
       },
       closeCurationCreate() { this.curationCreateOpen = false; },
@@ -502,7 +561,7 @@
           const prop = this.curationHostArrayPropOverride(dataset);
           if (prop) return prop;
         }
-        return { literature: 'literature', taxonomy: 'taxonomy', sample: 'samples', molecular: 'molecularResources' }[dataset] || '';
+        return { literature: 'literature', taxonomy: 'taxonomy', sample: 'samples', molecular: 'molecularResources', taxonomist: 'taxonomists' }[dataset] || '';
       },
       buildCurationDatasetItems(dataset, canonicalItems) {
         const items = Array.isArray(canonicalItems) ? canonicalItems.slice() : [];
@@ -753,6 +812,9 @@
         return editsEntry && editsEntry.fields ? Object.keys(editsEntry.fields).length : 0;
       },
       setFieldEdit(dataset, id, field, newValue) {
+        if (field === 'authors') {
+          newValue = this.joinAuthorsField(this.parseAuthorsField(newValue));
+        }
         if (dataset === 'taxonomy') {
           if (field === 'parent_tax_id') {
             // Only an existing TAXid selected from the picker may be saved as parent.
@@ -852,8 +914,7 @@
         });
       },
       generateCurationId(dataset) {
-        const prefixes = { literature: 'LIT-', taxonomy: 'TAX-', sample: 'SMP-', molecular: 'MOL-' };
-        const prefix = prefixes[dataset] || 'REC-';
+        const prefix = ID_PREFIXES[dataset] || 'REC-';
         const make = () => {
           let uid = '';
           if (window.crypto && typeof window.crypto.randomUUID === 'function') {
@@ -896,10 +957,11 @@
           record.features = [];
           record.tags = [];
         }
+        if (dataset === 'taxonomist') record.aliases = [];
         return record;
       },
       validateCurationRecord(dataset, record) {
-        if (['literature', 'taxonomy', 'sample', 'molecular'].indexOf(dataset) === -1) {
+        if (CREATE_DATASETS.indexOf(dataset) === -1) {
           return this.L('不支持的条目类型', 'Unsupported entry type');
         }
         const rec = record || {};
@@ -950,6 +1012,8 @@
             const taxMap = this._curationEntries && this._curationEntries.taxonomy;
             if (!taxMap || !taxMap.has(taxId)) return this.L('关联分类 TAXid 必须存在', 'Linked taxon TAXid must exist');
           }
+        } else if (dataset === 'taxonomist') {
+          if (!String(rec.name || '').trim()) return this.L('分类学家标准姓名不能为空', 'Taxonomist standard name is required');
         }
         return '';
       },
@@ -967,6 +1031,10 @@
             const parent = this._curationEntries && this._curationEntries.taxonomy && this._curationEntries.taxonomy.get(String(rec.parent_tax_id));
             if (parent && parent.family) rec.family = parent.family;
           }
+        }
+        if (rec.authors !== undefined) rec.authors = this.joinAuthorsField(this.parseAuthorsField(rec.authors));
+        if (dataset === 'taxonomist' && !Array.isArray(rec.aliases)) {
+          rec.aliases = this.splitListFieldValue({ listSeparator: ';' }, rec.aliases);
         }
         if (!this.curationOverlay.creations) this.curationOverlay.creations = {};
         const key = this.curationKey(dataset, rec.id);
@@ -1206,6 +1274,16 @@
               if (val !== '' && this.parseTsvBoolean(val) === null) {
                 warnings[key] = this.L('布尔值应为 true/false / yes/no / 1/0', 'Boolean must be true/false, yes/no, or 1/0');
               }
+            } else if (field.type === 'authors') {
+              const authTokens = this.parseAuthorsField(val);
+              for (const tok of authTokens) {
+                if (tok.kind !== 'auth') continue;
+                const resolved = refExists('taxonomist', tok.raw);
+                if (!resolved && row.mode === 'existing') {
+                  warnings[key] = this.L('引用的 AUTHid 尚不存在：' + tok.raw, 'Referenced AUTHid does not exist yet: ' + tok.raw);
+                  break;
+                }
+              }
             }
             if (dataset === 'sample' && key === 'province' && cell('country') !== 'China' && val !== '') {
               warnings[key] = this.L('仅当国家为 China 时可填写省份', 'Province is only allowed when country is China');
@@ -1213,7 +1291,7 @@
             const ref = TSV_REF_FIELDS[dataset] && TSV_REF_FIELDS[dataset][key];
             if (ref) {
               const tokens = field.type === 'list'
-                ? val.split(/[,;]+/).map((x) => x.trim()).filter(Boolean)
+                ? this.splitListFieldValue(field, val)
                 : (val ? [val] : []);
               for (const token of tokens) {
                 if (dataset === 'taxonomy' && key === 'parent_tax_id' && token === row.rowId) {
@@ -1263,7 +1341,10 @@
           return b === null ? false : b;
         }
         if (field.type === 'list') {
-          return val ? val.split(/[,;]+/).map((x) => x.trim()).filter(Boolean) : [];
+          return val ? this.splitListFieldValue(field, val) : [];
+        }
+        if (field.type === 'authors') {
+          return this.joinAuthorsField(this.parseAuthorsField(val));
         }
         return val;
       },
@@ -1849,6 +1930,178 @@
     `
   };
 
+  const AuthorField = {
+    name: 'CurationAuthorField',
+    props: { modelValue: { type: String, default: '' } },
+    data() {
+      return { query: '', pickerOpen: false };
+    },
+    computed: {
+      taxonomists() {
+        const list = this.$root.taxonomists;
+        return Array.isArray(list) ? list : [];
+      },
+      taxonomistMap() {
+        const map = {};
+        this.taxonomists.forEach((t) => { if (t && t.id) map[String(t.id)] = t; });
+        return map;
+      },
+      tokens() {
+        const raw = String(this.modelValue || '');
+        return raw.split(/[;\n]+/).map((s) => s.trim()).filter(Boolean).map((token) => {
+          const norm = this.normalizeToken(token);
+          const isAuth = /^AUTH-/i.test(norm);
+          const who = isAuth ? (this.taxonomistMap[norm] || null) : null;
+          return {
+            raw: norm,
+            kind: isAuth ? 'auth' : 'text',
+            id: isAuth ? norm : '',
+            known: !isAuth || !!who,
+            name: who ? String(who.name || who.full_name || norm) : ''
+          };
+        });
+      },
+      queryMatches() {
+        const q = this.norm(this.query);
+        if (!q) return [];
+        return this.taxonomists.filter((t) => {
+          if (!t || !t.id) return false;
+          const hay = [t.id, t.name, t.full_name, t.orcid, t.zoobank]
+            .concat(Array.isArray(t.aliases) ? t.aliases : [])
+            .filter(Boolean).join(' ');
+          return this.norm(hay).indexOf(q) !== -1;
+        }).slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''))).slice(0, 20);
+      }
+    },
+    methods: {
+      norm(value) {
+        return String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+      },
+      normalizeToken(token) {
+        return typeof this.$root.normalizeAuthorToken === 'function'
+          ? this.$root.normalizeAuthorToken(token)
+          : String(token === null || token === undefined ? '' : token).trim();
+      },
+      emitTokens(list) {
+        const out = (list || []).map((t) => {
+          if (typeof t === 'string') return t;
+          return (t && (t.raw || t.value || t.id)) || '';
+        }).map((s) => this.normalizeToken(s)).filter(Boolean);
+        this.$emit('update:modelValue', out.join('; '));
+      },
+      removeToken(idx) {
+        const list = this.tokens.map((t) => t.raw);
+        list.splice(idx, 1);
+        this.emitTokens(list);
+      },
+      onFreeChange(idx, event) {
+        const pieces = String(event.target.value || '').split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
+        const list = this.tokens.map((t) => t.raw);
+        list.splice(idx, 1, ...(pieces.length ? pieces : ['']));
+        this.emitTokens(list.filter((s) => String(s).trim() !== ''));
+      },
+      tokenSuggestions(raw) {
+        const n = this.norm(raw);
+        if (!n) return [];
+        const matches = [];
+        for (const t of this.taxonomists) {
+          if (!t || !t.id) continue;
+          const keys = [t.name, t.full_name]
+            .concat(Array.isArray(t.aliases) ? t.aliases : [])
+            .filter(Boolean).map((x) => this.norm(x));
+          if (keys.indexOf(n) !== -1) matches.push(t);
+          if (matches.length >= 3) break;
+        }
+        return matches;
+      },
+      convertToAuth(idx, taxonomist) {
+        if (!taxonomist || !taxonomist.id) return;
+        const list = this.tokens.map((t) => t.raw);
+        list[idx] = String(taxonomist.id);
+        this.emitTokens(list);
+      },
+      pick(taxonomist) {
+        if (!taxonomist || !taxonomist.id) return;
+        this.emitTokens(this.tokens.map((t) => t.raw).concat([String(taxonomist.id)]));
+        this.query = '';
+        this.pickerOpen = false;
+      },
+      addFreeTokens() {
+        const pieces = String(this.query || '').split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
+        if (!pieces.length) return;
+        this.emitTokens(this.tokens.map((t) => t.raw).concat(pieces));
+        this.query = '';
+        this.pickerOpen = false;
+      },
+      onQueryEnter() {
+        const q = this.norm(this.query);
+        const exact = this.queryMatches.find((t) => this.norm(t.name) === q || this.norm(t.full_name) === q);
+        if (exact) this.pick(exact);
+        else this.addFreeTokens();
+      },
+      onBlur() {
+        const self = this;
+        setTimeout(function () { self.pickerOpen = false; }, 150);
+      }
+    },
+    template: `
+      <div class="author-field">
+        <div v-if="tokens.length" class="author-field-list">
+          <div class="author-token" v-for="(tok, idx) in tokens" :key="idx" :class="tok.kind === 'auth' ? 'is-auth' : 'is-free'">
+            <template v-if="tok.kind === 'auth'">
+              <span class="author-token-badge auth">{{ $root.L('标准', 'AUTH') }}</span>
+              <span class="author-token-id lit-id-code">{{ tok.id }}</span>
+              <span v-if="tok.known" class="author-token-name">{{ tok.name }}</span>
+              <span v-else class="author-token-unknown">{{ $root.L('未登记 AUTHid（临时）', 'Unregistered AUTHid (temp)') }}</span>
+              <button type="button" class="author-token-remove" @click="removeToken(idx)" :title="$root.L('移除', 'Remove')">×</button>
+            </template>
+            <template v-else>
+              <span class="author-token-badge free">{{ $root.L('非标准', 'Free') }}</span>
+              <input
+                class="input author-token-input"
+                type="text"
+                :value="tok.raw"
+                :placeholder="$root.L('直接作者字符串（可用 ; 拆分多个）', 'Plain author string (use ; to split multiple)')"
+                @change="onFreeChange(idx, $event)"
+                @keydown.enter.prevent="$event.target.blur()"
+              >
+              <div v-if="tokenSuggestions(tok.raw).length" class="author-token-suggest">
+                <span class="form-hint">{{ $root.L('匹配到标准作者：', 'Matches standard author:') }}</span>
+                <button type="button" class="btn btn-ghost btn-sm" v-for="t in tokenSuggestions(tok.raw)" :key="t.id" @click="convertToAuth(idx, t)">{{ t.name }} · {{ t.id }}</button>
+              </div>
+              <button type="button" class="author-token-remove" @click="removeToken(idx)" :title="$root.L('移除', 'Remove')">×</button>
+            </template>
+          </div>
+        </div>
+        <p v-else class="form-hint">{{ $root.L('暂无作者；可输入姓名后按 Enter 添加，多个作者用 ; 分隔，或从 AUTHid 中选择标准作者。', 'No authors yet; type names separated by ; and press Enter, or pick a standard AUTHid.') }}</p>
+        <div class="curation-taxon-picker author-add">
+          <input
+            class="input curation-input"
+            type="text"
+            v-model="query"
+            autocomplete="off"
+            @focus="pickerOpen = true"
+            @input="pickerOpen = true"
+            @keydown.enter.prevent="onQueryEnter"
+            @keydown.esc="pickerOpen = false"
+            @blur="onBlur"
+            :placeholder="$root.L('搜索 AUTHid（姓名 / 别名 / ORCID），或输入作者名（; 分隔）后按 Enter 添加', 'Search AUTHid (name / alias / ORCID), or type author names (; separated) and press Enter')"
+          >
+          <div v-if="pickerOpen && query.trim()" class="curation-taxon-menu" role="listbox">
+            <button type="button" class="curation-taxon-option" v-for="t in queryMatches" :key="t.id" @mousedown.prevent="pick(t)">
+              <span class="curation-taxon-name">{{ t.name }}</span><span v-if="t.full_name" class="curation-taxon-zh"> · {{ t.full_name }}</span>
+              <span class="curation-taxon-meta">{{ [t.id, (t.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
+            </button>
+            <button type="button" class="curation-taxon-option" @mousedown.prevent="addFreeTokens">
+              <span class="curation-taxon-name">+ {{ $root.L('作为非标准作者添加', 'Add as free-text author') }}: {{ query.trim() }}</span>
+            </button>
+          </div>
+        </div>
+        <p class="form-hint">{{ $root.L('作者字段仍以 ; 分隔保存；标准作者保存 AUTHid，非标准作者保存直接字符串，导出 RIS 时自动解析 AUTHid 为标准姓名。', 'Authors remain semicolon-delimited; standard authors store AUTHid, non-standard authors store plain strings, and RIS export resolves AUTHid to standard names.') }}</p>
+      </div>
+    `
+  };
+
   const CreateTrigger = {
     name: 'CurationCreateTrigger',
     props: { defaultDataset: { type: String, default: '' } },
@@ -1862,6 +2115,8 @@
         let hint = '';
         if (tab === 'taxonomy') hint = 'taxonomy';
         else if (tab === 'samples') hint = 'sample';
+        else if (tab === 'taxonomists') hint = 'taxonomist';
+        else if (tab === 'molecular') hint = 'molecular';
         else if (tab === 'literature' || tab === 'links') hint = 'literature';
         else if (this.defaultDataset) hint = this.defaultDataset;
         this.$root.openCurationCreate(hint);
@@ -1872,7 +2127,7 @@
         <span class="curation-create-icon">+</span>
         <span class="curation-create-text">
           <strong>{{ $root.L('创建全新条目', 'Create new entry') }}</strong>
-          <span>{{ $root.L('LITid · TAXid · SMPid · Molecular Resource', 'LITid · TAXid · SMPid · Molecular Resource') }}</span>
+          <span>{{ $root.L('LITid · TAXid · SMPid · Molecular Resource · AUTHid', 'LITid · TAXid · SMPid · Molecular Resource · AUTHid') }}</span>
         </span>
         <span v-if="createdCount" class="tag sm accent">{{ createdCount }}</span>
       </button>
@@ -1881,6 +2136,7 @@
 
   const CreateModal = {
     name: 'CurationCreateModal',
+    components: { 'author-field': AuthorField },
     data() {
       return {
         dataset: 'literature',
@@ -1897,7 +2153,8 @@
           { value: 'literature', zh: '文献 LITid', en: 'Literature LITid' },
           { value: 'taxonomy', zh: '分类 TAXid', en: 'Taxonomy TAXid' },
           { value: 'sample', zh: '样本 SMPid', en: 'Specimen SMPid' },
-          { value: 'molecular', zh: '分子资源 Molecular Resource', en: 'Molecular Resource' }
+          { value: 'molecular', zh: '分子资源 Molecular Resource', en: 'Molecular Resource' },
+          { value: 'taxonomist', zh: '分类学家 AUTHid', en: 'Taxonomist AUTHid' }
         ]
       };
     },
@@ -1928,7 +2185,7 @@
         const q = String(this.litQuery || '').trim().toLowerCase();
         let list = this.litCatalog.slice();
         if (q) {
-          list = list.filter((l) => [l.id, l.title, l.authors, l.journal, l.year, l.doi].join(' ').toLowerCase().includes(q));
+          list = list.filter((l) => [l.id, l.title, this.$root.authorDisplay(l.authors), l.authors, l.journal, l.year, l.doi].join(' ').toLowerCase().includes(q));
         }
         list = list.slice().sort((a, b) => String(b.year || '').localeCompare(String(a.year || '')) || String(a.title || '').localeCompare(String(b.title || '')));
         return list.slice(0, 40);
@@ -1962,7 +2219,7 @@
           this.tsvPreview = null;
           this.tsvImporting = false;
           const hint = this.$root.curationCreateDataset || '';
-          this.initForm(['literature', 'taxonomy', 'sample', 'molecular'].indexOf(hint) !== -1 ? hint : this.hintDataset());
+          this.initForm(CREATE_DATASETS.indexOf(hint) !== -1 ? hint : this.hintDataset());
         }
       },
       'form.country'(val) {
@@ -1976,12 +2233,13 @@
         const tab = this.$root.activeTab;
         if (tab === 'taxonomy') return 'taxonomy';
         if (tab === 'samples') return 'sample';
+        if (tab === 'taxonomists') return 'taxonomist';
+        if (tab === 'molecular') return 'molecular';
         if (tab === 'literature' || tab === 'links') return 'literature';
         return 'literature';
       },
       initForm(dataset) {
-        const allowed = ['literature', 'taxonomy', 'sample', 'molecular'];
-        if (allowed.indexOf(dataset) === -1) dataset = 'literature';
+        if (CREATE_DATASETS.indexOf(dataset) === -1) dataset = 'literature';
         this.dataset = dataset;
         this.error = '';
         this.taxonQuery = '';
@@ -2100,11 +2358,10 @@
       },
       listInputValue(field) {
         const v = this.form ? this.form[field.key] : '';
-        return Array.isArray(v) ? v.join(', ') : (v === null || v === undefined ? '' : String(v));
+        return this.$root.joinListFieldValue(field, v);
       },
       onListInput(field, event) {
-        const val = String(event.target.value || '').split(/[,;]+/).map((x) => x.trim()).filter(Boolean);
-        this.form[field.key] = val;
+        this.form[field.key] = this.$root.splitListFieldValue(field, event.target.value);
       },
       formTaxonFor(field) {
         const value = String((this.form && this.form[field.key]) || '').trim();
@@ -2165,7 +2422,9 @@
               if (!Number.isNaN(n)) val = n;
             }
           } else if (field.type === 'list' && !Array.isArray(val)) {
-            val = String(val || '').split(/[,;]+/).map((x) => x.trim()).filter(Boolean);
+            val = this.$root.splitListFieldValue(field, val);
+          } else if (field.type === 'authors') {
+            val = this.$root.joinAuthorsField(this.$root.parseAuthorsField(val));
           } else if (field.type === 'boolean') {
             val = val === true || val === 'true';
           } else if (typeof val === 'string') {
@@ -2317,6 +2576,7 @@
                         </div>
                       </div>
                     </div>
+                    <author-field v-else-if="field.type === 'authors'" :model-value="form[field.key]" @update:model-value="form[field.key] = $event"></author-field>
                     <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
                       <input
                         class="input curation-input"
@@ -2332,7 +2592,7 @@
                       <div v-if="litPickerOpen" class="curation-taxon-menu" role="listbox">
                         <button type="button" class="curation-taxon-option" v-for="l in litMatches" :key="l.id" @mousedown.prevent="selectFormLit(field, l)">
                           <span class="curation-lit-title">{{ l.title || l.id }}</span>
-                          <span class="curation-taxon-meta">{{ [l.authors, l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
+                          <span class="curation-taxon-meta">{{ [$root.authorDisplay(l.authors), l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
                         </button>
                         <div v-if="litMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 LITid', 'No matching LITid') }}</div>
                       </div>
@@ -2367,8 +2627,8 @@
                         <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
                       </div>
                     </div>
-                    <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="$root.L('多个值用逗号分隔', 'Comma separated values')">
-                    <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" v-model="form[field.key]">
+                    <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')">
+                    <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" v-model="form[field.key]" :placeholder="field.placeholder || ''">
                   </div>
                 </div>
                 <div class="curation-add-actions">
@@ -2396,6 +2656,7 @@
 
   const Panel = {
     name: 'CurationPanel',
+    components: { 'author-field': AuthorField },
     props: {
       dataset: { type: String, required: true },
       entry: { type: Object, required: true }
@@ -2468,7 +2729,7 @@
         let list = this.litCatalog.slice();
         if (q) {
           list = list.filter((l) => {
-            const hay = [l.id, l.title, l.authors, l.journal, l.year, l.doi].join(' ').toLowerCase();
+            const hay = [l.id, l.title, l.authors, this.$root.authorDisplay(l.authors), l.journal, l.year, l.doi, l.zoobank].join(' ').toLowerCase();
             return hay.includes(q);
           });
         }
@@ -2524,12 +2785,15 @@
         }
       },
       onNameInput(event) { this.nameQuery = event.target.value; },
+      onAuthorChange(field, value) {
+        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, value);
+      },
       listInputValue(field) {
         const v = this.fieldValue(field);
-        return Array.isArray(v) ? v.join(', ') : (v === null || v === undefined ? '' : String(v));
+        return this.$root.joinListFieldValue(field, v);
       },
       onListChange(field, event) {
-        const arr = String(event.target.value || '').split(/[,;]+/).map((x) => x.trim()).filter(Boolean);
+        const arr = this.$root.splitListFieldValue(field, event.target.value);
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, arr);
       },
       currentTaxonFor(field) {
@@ -2681,7 +2945,7 @@
                     @mousedown.prevent="selectLitRef(field, l)"
                   >
                     <span class="curation-lit-title">{{ l.title || l.id }}</span>
-                    <span class="curation-taxon-meta">{{ [l.authors, l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
+                    <span class="curation-taxon-meta">{{ [$root.authorDisplay(l.authors), l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
                   </button>
                   <div v-if="litMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 LITid', 'No matching LITid') }}</div>
                 </div>
@@ -2726,8 +2990,9 @@
                 </div>
                 <p class="form-hint">{{ $root.L('键入仅用于筛选；只有点选带 TAXid 的选项才会保存修改。', 'Typing only filters; changes are saved only when a TAXid option is clicked.') }}</p>
               </div>
-              <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @change="onListChange(field, $event)" :placeholder="$root.L('多个值用逗号分隔', 'Comma separated values')">
-              <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :value="fieldValue(field)" @change="onFieldChange(field, $event)">
+              <author-field v-else-if="field.type === 'authors'" :model-value="fieldValue(field)" @update:model-value="onAuthorChange(field, $event)"></author-field>
+              <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @change="onListChange(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')">
+              <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :value="fieldValue(field)" @change="onFieldChange(field, $event)" :placeholder="field.placeholder || ''">
             </div>
           </div>
 
@@ -2795,6 +3060,7 @@
       'curation-star': Star,
       'curation-card-actions': CardActions,
       'curation-panel': Panel,
+      'author-field': AuthorField,
       'curation-create-trigger': CreateTrigger,
       'curation-create-modal': CreateModal
     }
