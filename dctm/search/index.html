@@ -228,7 +228,7 @@
             return 'title/ti · author/au · journal/jo · year/py · doi · abstract/ab · litid/id · species/taxon · family · genus · province/locality · taxid';
           }
           if (this.database === 'sample') {
-            return 'smid/id · taxid · collector · bioproject · biosample · latitude/lat · longitude/lon · locality/province · species/taxon · family · genus · description';
+            return 'smid/id · taxid · collector · country · province · bioproject · biosample · latitude/lat · longitude/lon · locality/province · species/taxon · family · genus · description';
           }
           return 'family · genus · species/name/taxon · chinese · taxid · litid · province/locality · level/rank · type · authority · aphia · status · year';
         },
@@ -414,12 +414,15 @@
             const ownLocality = [s.locality, s.location, s.loc].filter(Boolean).join(' ');
             const localityText = [ownLocality, [tLegacy.locality, tLegacy.type_locality].filter(Boolean).join(' ')].filter((x) => String(x).trim()).join(' | ');
             const provinces = [];
+            if (String(s.country || '') === 'China' && s.province) provinces.push(s.province);
             for (const p of (taxonProvinces[s.tax_id] || []).concat(this.detectProvinces(ownLocality + ' ' + (s.description || '')))) {
               if (!provinces.includes(p)) provinces.push(p);
             }
             const fields = {
               smid: s.id || '',
               taxid: s.tax_id || '',
+              country: s.country || '',
+              province: provinces.join(' '),
               collector: s.collector || '',
               bioproject: s.bioproject || '',
               biosample: s.biosample || '',
@@ -435,7 +438,7 @@
               year: ''
             };
             const allText = [
-              s.id, s.tax_id, s.collector, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
+              s.id, s.tax_id, s.country, s.province, s.collector, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
               t ? t.name : '', t ? t.chinese_name : '', t ? t.family : '', t ? t.genus : '', provinces.join(' ')
             ].filter(Boolean).join(' ').toLowerCase();
             return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText };
@@ -483,6 +486,7 @@
             doi: 'doi', do: 'doi',
             abstract: 'abstract', ab: 'abstract', '摘要': 'abstract',
             province: 'province', prov: 'province', '省': 'province', '省份': 'province',
+            country: 'country', '国家': 'country',
             locality: 'locality', loc: 'locality', '产地': 'locality',
             level: 'level', rank: 'level', '级别': 'level',
             type: 'type', '类型': 'type',

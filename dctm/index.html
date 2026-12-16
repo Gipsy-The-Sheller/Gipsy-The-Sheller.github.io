@@ -6,12 +6,12 @@
   <title>中国陆贝数据库 · DCTM</title>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/curation.css?v=20261222">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261223">
+  <link rel="stylesheet" href="../assets/css/curation.css?v=20261223">
   <script src="../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
   <script src="../assets/js/i18n.js?v=20261217"></script>
   <script src="../assets/js/site.js?v=20261217"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261222"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261223"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
 </head>
@@ -95,11 +95,40 @@
 
           <section class="section">
             <div class="section-head">
-              <h2>{{ L('文献发表年代分布', 'Literature by decade') }}</h2>
+              <h2>{{ L('综合年代分布', 'Integrated distribution by decade') }}</h2>
               <span class="sub">D3</span>
             </div>
             <div class="panel acrylic">
+              <div class="dctm-toolbar decade-chart-toolbar">
+                <div class="decade-series-picker">
+                  <button type="button" class="chip-btn decade-series-toggle" :class="{ active: decadeSeriesMenuOpen }" @click="decadeSeriesMenuOpen = !decadeSeriesMenuOpen">
+                    {{ L('曲线选择', 'Series') }} ({{ decadeSeriesSelected.length }}) ▾
+                  </button>
+                  <div v-if="decadeSeriesMenuOpen" class="decade-series-menu">
+                    <label v-for="s in decadeSeriesDefs" :key="s.key" class="decade-series-option">
+                      <input type="checkbox" :value="s.key" v-model="decadeSeriesSelected">
+                      <span class="decade-swatch" :style="{ background: s.color }"></span>
+                      <span>{{ L(s.zh, s.en) }}</span>
+                      <span v-if="s.default" class="decade-option-default">{{ L('默认', 'default') }}</span>
+                    </label>
+                    <div class="decade-series-actions">
+                      <button type="button" @click="decadeSeriesSelected = ['literature', 'new_taxa']">{{ L('恢复默认', 'Default') }}</button>
+                      <button type="button" @click="decadeSeriesSelected = decadeSeriesDefs.map(s => s.key)">{{ L('全选', 'All') }}</button>
+                      <button type="button" @click="decadeSeriesSelected = []">{{ L('清空', 'None') }}</button>
+                    </div>
+                  </div>
+                  <div v-if="decadeSeriesMenuOpen" class="decade-series-backdrop" @click="decadeSeriesMenuOpen = false"></div>
+                </div>
+                <div class="decade-mode-switch" role="group" :aria-label="L('分布类型', 'Distribution type')">
+                  <button type="button" class="chip-btn" :class="{ active: decadeChartMode === 'distribution' }" @click="setDecadeChartMode('distribution')">{{ L('分布律', 'Distribution') }}</button>
+                  <button type="button" class="chip-btn" :class="{ active: decadeChartMode === 'cumulative' }" @click="setDecadeChartMode('cumulative')">{{ L('累积分布', 'Cumulative') }}</button>
+                </div>
+              </div>
+              <div class="decade-chart-legend" v-if="decadeSeriesSelectedDefs.length">
+                <span v-for="s in decadeSeriesSelectedDefs" :key="s.key"><span class="decade-swatch" :style="{ background: s.color }"></span>{{ L(s.zh, s.en) }}</span>
+              </div>
               <div id="d3-decades" class="d3-chart"></div>
+              <p class="form-hint">{{ L('默认勾选文献与 new taxa；可多选曲线叠加显示，曲线下方采用 50% 透明度填充，并可在分布律与累积分布间切换。', 'Literature and new taxa are selected by default; multiple curves can be overlaid with 50% opacity area fill, and switched between distribution and cumulative views.') }}</p>
             </div>
           </section>
 
@@ -326,6 +355,7 @@
                   </div>
                 </div>
                 <p class="card-desc"><strong>{{ L('分类ID', 'Taxon ID') }}:</strong> {{ sample.tax_id }}</p>
+                <p v-if="sample.country || sample.province" class="card-desc"><strong>{{ L('国家 / 省份', 'Country / region') }}:</strong> {{ sample.country === 'Other' ? L('其他国家', 'Other countries / regions') : (sample.country || '—') }}<span v-if="sample.country === 'China' && sample.province"> · {{ sample.province }}</span></p>
                 <p class="card-desc"><strong>{{ L('采集者', 'Collector') }}:</strong> {{ sample.collector || '—' }}</p>
                 <p class="card-desc"><strong>{{ L('纬度', 'Latitude') }}:</strong> {{ sample.latitude }}</p>
                 <p class="card-desc"><strong>{{ L('经度', 'Longitude') }}:</strong> {{ sample.longitude }}</p>
@@ -346,6 +376,8 @@
               <h3>{{ L('样本', 'Specimen') }} {{ selected_item.id }}</h3>
               <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
               <div class="detail-item"><label>{{ L('分类ID', 'Taxon ID') }}:</label><span>{{ selected_item.tax_id }}</span></div>
+              <div v-if="selected_item.country || selected_item.province" class="detail-item"><label>{{ L('国家', 'Country') }}:</label><span>{{ selected_item.country === 'Other' ? L('其他国家', 'Other countries / regions') : (selected_item.country || '—') }}</span></div>
+              <div v-if="selected_item.country === 'China' && selected_item.province" class="detail-item"><label>{{ L('省 / 直辖市 / 自治区', 'Province / municipality / autonomous region') }}:</label><span>{{ selected_item.province }}</span></div>
               <div class="detail-item"><label>{{ L('采集者', 'Collector') }}:</label><span>{{ selected_item.collector || '—' }}</span></div>
               <div class="detail-item"><label>{{ L('纬度', 'Latitude') }}:</label><span>{{ selected_item.latitude }}</span></div>
               <div class="detail-item"><label>{{ L('经度', 'Longitude') }}:</label><span>{{ selected_item.longitude }}</span></div>
@@ -746,6 +778,8 @@
                 <template v-else>{{ modalItem.tax_id }}</template>
               </span>
             </div>
+            <div v-if="modalItem.country || modalItem.province" class="detail-item"><label>{{ L('国家', 'Country') }}:</label><span>{{ modalItem.country === 'Other' ? L('其他国家', 'Other countries / regions') : (modalItem.country || '—') }}</span></div>
+            <div v-if="modalItem.country === 'China' && modalItem.province" class="detail-item"><label>{{ L('省 / 直辖市 / 自治区', 'Province / municipality / autonomous region') }}:</label><span>{{ modalItem.province }}</span></div>
             <div class="detail-item"><label>{{ L('采集者', 'Collector') }}:</label><span>{{ modalItem.collector || '—' }}</span></div>
             <div class="detail-item"><label>{{ L('纬度', 'Latitude') }}:</label><span>{{ modalItem.latitude }}</span></div>
             <div class="detail-item"><label>{{ L('经度', 'Longitude') }}:</label><span>{{ modalItem.longitude }}</span></div>
@@ -890,10 +924,24 @@
           selectedLitId: null,
           modalItem: null,
           modalType: '',
-          adminAvailable: false
+          adminAvailable: false,
+          decadeChartMode: 'distribution',
+          decadeSeriesMenuOpen: false,
+          decadeSeriesSelected: ['literature', 'new_taxa'],
+          decadeSeriesDefs: [
+            { key: 'literature', zh: '文献', en: 'Literature', color: '#4e699a', default: true },
+            { key: 'taxa', zh: 'TAXid', en: 'TAXid', color: '#2f8f83' },
+            { key: 'samples', zh: '样本', en: 'Samples', color: '#8a5aa8' },
+            { key: 'new_taxa', zh: 'new taxa', en: 'new taxa', color: '#ba3e45', default: true },
+            { key: 'new_combination', zh: 'new combination', en: 'new combination', color: '#c98a2b' },
+            { key: 'other_new', zh: '* 其他新处理', en: '* Other new treatments', color: '#6c7a89' }
+          ]
         };
       },
       computed: {
+        decadeSeriesSelectedDefs() {
+          return (this.decadeSeriesDefs || []).filter((s) => this.decadeSeriesSelected.indexOf(s.key) !== -1);
+        },
         taxaById() {
           const map = {};
           for (const t of this.taxonomy) map[t.id] = t;
@@ -973,7 +1021,7 @@
         },
         legacyFilteredSamples() {
           const term = (this.sampleSearch || '').trim().toLowerCase();
-          const fields = ['id', 'tax_id', 'collector', 'latitude', 'longitude', 'bioproject', 'biosample', 'description'];
+          const fields = ['id', 'tax_id', 'country', 'province', 'collector', 'latitude', 'longitude', 'bioproject', 'biosample', 'description'];
           return this.samples.filter((item) => {
             if (!this.curationFilterMatch('sample', item.id, item)) return false;
             if (!term) return true;
@@ -1024,6 +1072,15 @@
         },
         curationMode(val) {
           if (val === 'maintain') this.ensureMolecularDatasetLoaded();
+        },
+        decadeChartMode() {
+          if (this.activeTab === 'overview') this.$nextTick(() => this.drawDecadeChart());
+        },
+        decadeSeriesSelected: {
+          deep: true,
+          handler() {
+            if (this.activeTab === 'overview') this.$nextTick(() => this.drawDecadeChart());
+          }
         }
       },
       mounted() {
@@ -1244,6 +1301,10 @@
         },
         overviewCount(key) {
           return this.overviewData && this.overviewData.counts ? (this.overviewData.counts[key] || 0) : 0;
+        },
+        setDecadeChartMode(mode) {
+          this.decadeChartMode = mode === 'cumulative' ? 'cumulative' : 'distribution';
+          this.$nextTick(() => this.drawDecadeChart());
         },
         switchTab(tab) {
           this.activeTab = tab;
@@ -1637,29 +1698,111 @@
           const el = document.getElementById('d3-decades');
           if (!el) return;
           el.innerHTML = '';
-          const data = this.overviewData.literature_by_decade || [];
-          const width = Math.max(320, el.clientWidth || 900);
-          const height = 250;
-          const margin = { top: 16, right: 16, bottom: 46, left: 40 };
+          const width = Math.max(340, el.clientWidth || 900);
+          const height = 300;
+          const margin = { top: 18, right: 22, bottom: 48, left: 52 };
           const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + width + ' ' + height).attr('height', height);
-          const x = d3.scaleBand().domain(data.map((d) => d.decade)).range([margin.left, width - margin.right]).padding(0.22);
-          const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.count) || 1]).nice().range([height - margin.bottom, margin.top]);
+          let sourceSeries = this.overviewData.decade_series || {};
+          if (!Object.keys(sourceSeries).length && Array.isArray(this.overviewData.literature_by_decade)) {
+            const litMap = {};
+            (this.overviewData.literature_by_decade || []).forEach((d) => { litMap[String(d.decade)] = d.count; });
+            sourceSeries = { literature: litMap };
+          }
+          const defs = this.decadeSeriesDefs || [];
+          const decadeSet = new Set();
+          defs.forEach((def) => {
+            Object.keys(sourceSeries[def.key] || {}).forEach((k) => {
+              const n = Number(k);
+              if (Number.isFinite(n)) decadeSet.add(n);
+            });
+          });
+          const present = Array.from(decadeSet).sort((a, b) => a - b);
+          if (!present.length) {
+            svg.append('text').attr('x', width / 2).attr('y', height / 2).attr('text-anchor', 'middle')
+              .attr('fill', '#78869c').attr('font-size', 12)
+              .text(this.L('暂无年代数据', 'No decade data'));
+            return;
+          }
+          const decades = [];
+          for (let d = present[0]; d <= present[present.length - 1]; d += 10) decades.push(d);
+          const selectedDefs = defs.filter((def) => (this.decadeSeriesSelected || []).indexOf(def.key) !== -1);
+          const seriesData = selectedDefs.map((def) => {
+            const map = sourceSeries[def.key] || {};
+            let running = 0;
+            const values = decades.map((d) => {
+              const v = Number(map[String(d)] || 0);
+              if (this.decadeChartMode === 'cumulative') {
+                running += v;
+                return running;
+              }
+              return v;
+            });
+            return { key: def.key, def: def, values: values, color: def.color };
+          });
+          const maxVal = d3.max(seriesData, (s) => d3.max(s.values)) || 1;
+          const minDecade = decades[0];
+          const maxDecade = decades[decades.length - 1];
+          const x = d3.scaleLinear()
+            .domain([minDecade, maxDecade === minDecade ? minDecade + 10 : maxDecade])
+            .range([margin.left, width - margin.right]);
+          const y = d3.scaleLinear().domain([0, maxVal]).nice().range([height - margin.bottom, margin.top]);
           svg.append('g').attr('transform', 'translate(' + margin.left + ',0)')
-            .call(d3.axisLeft(y).ticks(4).tickSize(-(width - margin.left - margin.right)))
+            .call(d3.axisLeft(y).ticks(5).tickSize(-(width - margin.left - margin.right)))
             .call((g) => g.select('.domain').remove())
             .call((g) => g.selectAll('line').attr('stroke', 'rgba(78,105,154,.15)'))
             .call((g) => g.selectAll('text').attr('fill', '#78869c').attr('font-size', 10));
-          svg.append('g').selectAll('rect').data(data).join('rect')
-            .attr('x', (d) => x(d.decade)).attr('y', (d) => y(d.count))
-            .attr('width', x.bandwidth()).attr('height', (d) => height - margin.bottom - y(d.count))
-            .attr('rx', 3).attr('fill', '#4e699a');
-          svg.append('g').selectAll('text.xlabel').data(data).join('text')
-            .attr('x', (d) => x(d.decade) + x.bandwidth() / 2).attr('y', height - margin.bottom + 14)
-            .attr('text-anchor', 'end').attr('transform', (d) => 'rotate(-35 ' + (x(d.decade) + x.bandwidth() / 2) + ' ' + (height - margin.bottom + 14) + ')')
-            .attr('fill', '#78869c').attr('font-size', 10).text((d) => d.decade + 's');
-          svg.append('g').selectAll('text.v').data(data).join('text')
-            .attr('x', (d) => x(d.decade) + x.bandwidth() / 2).attr('y', (d) => y(d.count) - 4)
-            .attr('text-anchor', 'middle').attr('fill', '#3f577f').attr('font-size', 8).text((d) => d.count);
+          const tickStep = Math.max(1, Math.ceil(decades.length / 9));
+          const tickValues = decades.filter((d, i) => i % tickStep === 0 || i === decades.length - 1);
+          svg.append('g').attr('transform', 'translate(0,' + (height - margin.bottom) + ')')
+            .call(d3.axisBottom(x).tickValues(tickValues).tickFormat((d) => d + 's').tickSizeOuter(0))
+            .call((g) => g.selectAll('text')
+              .attr('fill', '#78869c').attr('font-size', 10)
+              .attr('transform', 'rotate(-32)').attr('text-anchor', 'end')
+              .attr('dx', '-2').attr('dy', '8'))
+            .call((g) => g.selectAll('line').attr('stroke', 'rgba(78,105,154,.25)'));
+          const area = d3.area()
+            .x((d, i) => x(decades[i]))
+            .y0(y(0))
+            .y1((d) => y(d))
+            .curve(d3.curveMonotoneX);
+          const line = d3.line()
+            .x((d, i) => x(decades[i]))
+            .y((d) => y(d))
+            .curve(d3.curveMonotoneX);
+          if (!seriesData.length) {
+            svg.append('text').attr('x', width / 2).attr('y', (margin.top + height - margin.bottom) / 2)
+              .attr('text-anchor', 'middle').attr('fill', '#78869c').attr('font-size', 12)
+              .text(this.L('请在“曲线选择”中至少勾选一项', 'Select at least one series in “Series”'));
+            return;
+          }
+          const gSeries = svg.append('g');
+          seriesData.forEach((s) => {
+            gSeries.append('path').datum(s.values)
+              .attr('class', 'decade-area decade-series-' + s.key)
+              .attr('d', area)
+              .attr('fill', s.color)
+              .attr('fill-opacity', 0.5)
+              .attr('stroke', 'none');
+            gSeries.append('path').datum(s.values)
+              .attr('class', 'decade-line decade-series-' + s.key)
+              .attr('d', line)
+              .attr('fill', 'none')
+              .attr('stroke', s.color)
+              .attr('stroke-width', 2.2)
+              .attr('stroke-linejoin', 'round')
+              .attr('stroke-linecap', 'round');
+            const label = this.L(s.def.zh, s.def.en);
+            gSeries.selectAll('circle.decade-point-' + s.key).data(s.values).join('circle')
+              .attr('class', 'decade-point decade-point-' + s.key)
+              .attr('cx', (d, i) => x(decades[i]))
+              .attr('cy', (d) => y(d))
+              .attr('r', 2.4)
+              .attr('fill', s.color)
+              .attr('stroke', '#fff')
+              .attr('stroke-width', 1)
+              .append('title')
+              .text((d, i) => label + ' · ' + decades[i] + 's: ' + d);
+          });
         },
         drawProvinceMap() {
           const el = document.getElementById('d3-map');

@@ -250,14 +250,17 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
 
   <script>
     (function () {
+      const CHINA_PROVINCES = ['北京市', '天津市', '河北省', '山西省', '内蒙古自治区', '辽宁省', '吉林省', '黑龙江省', '上海市', '江苏省', '浙江省', '安徽省', '福建省', '江西省', '山东省', '河南省', '湖北省', '湖南省', '广东省', '广西壮族自治区', '海南省', '重庆市', '四川省', '贵州省', '云南省', '西藏自治区', '陕西省', '甘肃省', '青海省', '宁夏回族自治区', '新疆维吾尔自治区', '台湾省', '香港特别行政区', '澳门特别行政区'];
       const ENTITIES = {
         samples: {
           label: 'SMPid',
           titleField: 'id',
-          searchKeys: ['id', 'tax_id', 'collector', 'bioproject', 'biosample', 'description', 'latitude', 'longitude'],
+          searchKeys: ['id', 'tax_id', 'country', 'province', 'collector', 'bioproject', 'biosample', 'description', 'latitude', 'longitude'],
           columns: [
             { key: 'id', label: 'SMPid' },
             { key: 'tax_id', label: 'TAXid' },
+            { key: 'country', label: 'Country' },
+            { key: 'province', label: 'Province' },
             { key: 'bioproject', label: 'BioProject' },
             { key: 'biosample', label: 'BioSample' },
             { key: 'collector', label: 'Collector' },
@@ -266,6 +269,8 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           fields: [
             { key: 'id', label: 'SMPid', hint: '留空自动生成 SMP-UUID' },
             { key: 'tax_id', label: 'TAXid', type: 'tax-select' },
+            { key: 'country', label: 'Country', type: 'select', options: [['China', 'China'], ['Other', '其他国家 / Other']] },
+            { key: 'province', label: 'Province / 直辖市 / 自治区', type: 'select', options: CHINA_PROVINCES.map(function (p) { return [p, p]; }), showIf: { key: 'country', value: 'China' } },
             { key: 'bioproject', label: 'BioProject', placeholder: 'PRJNA...' },
             { key: 'biosample', label: 'BioSample', placeholder: 'SAMN...' },
             { key: 'collector', label: 'Collector' },
@@ -508,7 +513,8 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           const opts = field.options.map(function (pair) {
             return '<option value="' + esc(pair[0]) + '"' + (currentVal === String(pair[0]) ? ' selected' : '') + '>' + esc(pair[1]) + '</option>';
           }).join('');
-          return '<div class="field"><label>' + esc(field.label) + '</label><select class="input" data-field="' + field.key + '">' + legacy + opts + '</select>' + hint + '</div>';
+          const showAttr = field.showIf ? ' data-show-if-key="' + esc(field.showIf.key) + '" data-show-if-value="' + esc(field.showIf.value) + '"' : '';
+          return '<div class="field"' + showAttr + '><label>' + esc(field.label) + '</label><select class="input" data-field="' + field.key + '">' + legacy + opts + '</select>' + hint + '</div>';
         }
         if (field.type === 'checkbox') {
           return '<div class="field"><label><input type="checkbox" data-field="' + field.key + '"' + (value ? ' checked' : '') + '> ' + esc(field.label) + '</label></div>';
@@ -586,6 +592,30 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         bindFeatureRemove();
         bindTaxonRefPickers();
         bindLitRefPickers();
+        bindConditionalFields();
+      }
+
+      function bindConditionalFields() {
+        const form = $('editorForm');
+        if (!form) return;
+        function applyConditional() {
+          Array.prototype.forEach.call(form.querySelectorAll('[data-show-if-key]'), function (wrap) {
+            const key = wrap.getAttribute('data-show-if-key');
+            const expected = wrap.getAttribute('data-show-if-value');
+            const ctrl = form.querySelector('[data-field="' + key + '"]');
+            wrap.style.display = ctrl && String(ctrl.value) === expected ? '' : 'none';
+          });
+        }
+        applyConditional();
+        Array.prototype.forEach.call(form.querySelectorAll('select[data-field]'), function (sel) {
+          sel.addEventListener('change', function () {
+            if (sel.getAttribute('data-field') === 'country' && sel.value !== 'China') {
+              const prov = form.querySelector('select[data-field="province"]');
+              if (prov) prov.value = '';
+            }
+            applyConditional();
+          });
+        });
       }
 
       function bindLitRefPickers() {
@@ -874,6 +904,8 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           else blank[f.key] = '';
         });
         if (state.entity === 'samples') {
+          blank.country = 'China';
+          blank.province = '';
           blank.latitude = 0;
           blank.longitude = 0;
           blank.bioproject = '';

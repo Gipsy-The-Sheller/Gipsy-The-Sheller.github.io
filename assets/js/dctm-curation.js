@@ -31,6 +31,13 @@
   const TAXONOMY_TYPE_OPTIONS = [
     'new taxon', 'new combination', 'new status', 'new nomen'
   ];
+  const CHINA_PROVINCES = [
+    '北京市', '天津市', '河北省', '山西省', '内蒙古自治区', '辽宁省', '吉林省', '黑龙江省',
+    '上海市', '江苏省', '浙江省', '安徽省', '福建省', '江西省', '山东省', '河南省',
+    '湖北省', '湖南省', '广东省', '广西壮族自治区', '海南省', '重庆市', '四川省', '贵州省',
+    '云南省', '西藏自治区', '陕西省', '甘肃省', '青海省', '宁夏回族自治区', '新疆维吾尔自治区',
+    '台湾省', '香港特别行政区', '澳门特别行政区'
+  ];
 
   const FIELD_SCHEMAS = {
     literature: [
@@ -62,6 +69,8 @@
     ],
     sample: [
       { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'text' },
+      { key: 'country', labelZh: '国家', labelEn: 'Country', type: 'select', options: ['China', 'Other'], optionLabels: { Other: ['其他国家', 'Other countries / regions'] } },
+      { key: 'province', labelZh: '省 / 直辖市 / 自治区', labelEn: 'Province / municipality / autonomous region', type: 'select', options: CHINA_PROVINCES, showIf: { key: 'country', value: 'China' } },
       { key: 'collector', labelZh: '采集者', labelEn: 'Collector', type: 'text' },
       { key: 'latitude', labelZh: '纬度', labelEn: 'Latitude', type: 'number' },
       { key: 'longitude', labelZh: '经度', labelEn: 'Longitude', type: 'number' },
@@ -316,6 +325,19 @@
       },
       curationFields(dataset) {
         return FIELD_SCHEMAS[dataset] || [];
+      },
+      curationFieldVisible(field, record) {
+        if (!field || !field.showIf) return true;
+        const rec = record || {};
+        return String(rec[field.showIf.key] === null || rec[field.showIf.key] === undefined ? '' : rec[field.showIf.key]) === String(field.showIf.value);
+      },
+      fieldOptionLabel(field, opt) {
+        const labels = field && field.optionLabels;
+        if (labels && labels[opt]) {
+          const pair = labels[opt];
+          return Array.isArray(pair) ? this.L(pair[0], pair[1]) : String(pair);
+        }
+        return opt;
       },
       curationDisplayValue(entry, field) {
         if (!entry) return '';
@@ -843,6 +865,10 @@
           record.level = 'Species';
           record.type = 'new taxon';
         }
+        if (dataset === 'sample') {
+          record.country = 'China';
+          record.province = '';
+        }
         if (dataset === 'molecular') {
           record.type = 'dna_barcode';
           record.smp_ids = [];
@@ -886,6 +912,9 @@
           }
         } else if (dataset === 'sample') {
           if (!String(rec.tax_id || '').trim()) return this.L('样本必须填写分类 TAXid', 'Specimen tax_id is required');
+          if (String(rec.country || '') === 'China' && !String(rec.province || '').trim()) {
+            return this.L('国家为 China 时必须选择省份 / 直辖市 / 自治区', 'Select a province / municipality / autonomous region when country is China');
+          }
         } else if (dataset === 'molecular') {
           if (!String(rec.accession || '').trim()) return this.L('Accession 不能为空', 'Accession is required');
           const molTypes = ['dna_barcode', 'genome_assembly', 'sra', 'bioproject', 'biosample'];
@@ -1564,7 +1593,10 @@
     },
     computed: {
       open() { return !!this.$root.curationCreateOpen; },
-      fields() { return this.$root.curationFields(this.dataset) || []; },
+      fields() {
+        const all = this.$root.curationFields(this.dataset) || [];
+        return all.filter((field) => this.$root.curationFieldVisible(field, this.form));
+      },
       taxonCatalog() {
         const list = this.$root.taxonomy;
         return Array.isArray(list) ? list : [];
@@ -1604,6 +1636,11 @@
         if (val) {
           const hint = this.$root.curationCreateDataset || '';
           this.initForm(['literature', 'taxonomy', 'sample', 'molecular'].indexOf(hint) !== -1 ? hint : this.hintDataset());
+        }
+      },
+      'form.country'(val) {
+        if (this.dataset === 'sample' && val !== 'China' && this.form && this.form.province) {
+          this.form.province = '';
         }
       }
     },
@@ -1778,7 +1815,8 @@
                   </div>
                   <textarea v-if="field.type === 'textarea'" class="input curation-input" v-model="form[field.key]"></textarea>
                   <select v-else-if="field.type === 'select'" class="input curation-input" v-model="form[field.key]">
-                    <option v-for="opt in field.options" :key="opt" :value="opt">{{ opt }}</option>
+                    <option v-if="field.options.indexOf(form[field.key]) === -1" :value="form[field.key]">{{ form[field.key] ? form[field.key] + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
+                    <option v-for="opt in field.options" :key="opt" :value="opt">{{ $root.fieldOptionLabel(field, opt) }}</option>
                   </select>
                   <label v-else-if="field.type === 'boolean'" class="curation-create-check">
                     <input type="checkbox" v-model="form[field.key]"> {{ $root.L('是', 'Yes') }}
@@ -1892,7 +1930,10 @@
       this.nameQuery = this.entry && this.entry.name ? String(this.entry.name) : '';
     },
     computed: {
-      fields() { return this.$root.curationFields(this.dataset); },
+      fields() {
+        const all = this.$root.curationFields(this.dataset) || [];
+        return all.filter((field) => this.$root.curationFieldVisible(field, this.entry));
+      },
       mode() { return this.$root.curationMode; },
       review() { return this.$root.reviewInfo(this.dataset, this.entry.id); },
       decision() { return this.$root.reviewDecision(this.dataset, this.entry.id); },
@@ -1990,7 +2031,11 @@
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, event.target.value === 'true');
       },
       onSelectChange(field, event) {
-        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, event.target.value);
+        const val = event.target.value;
+        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, val);
+        if (this.dataset === 'sample' && field.key === 'country' && val !== 'China') {
+          this.$root.setFieldEdit('sample', this.entry.id, 'province', '');
+        }
       },
       onNameInput(event) { this.nameQuery = event.target.value; },
       listInputValue(field) {
@@ -2116,8 +2161,8 @@
                 <option value="false">{{ $root.L('否', 'No') }}</option>
               </select>
               <select v-else-if="field.type === 'select'" class="input curation-input" :value="fieldValue(field)" @change="onSelectChange(field, $event)">
-                <option v-if="field.options.indexOf(fieldValue(field)) === -1" :value="fieldValue(field)">{{ fieldValue(field) ? fieldValue(field) + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
-                <option v-for="opt in field.options" :key="opt" :value="opt">{{ opt }}</option>
+                <option v-if="field.options.indexOf(fieldValue(field)) === -1" :value="fieldValue(field)">{{ fieldValue(field) ? $root.fieldOptionLabel(field, fieldValue(field)) + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
+                <option v-for="opt in field.options" :key="opt" :value="opt">{{ $root.fieldOptionLabel(field, opt) }}</option>
               </select>
               <div v-else-if="field.key === 'name' && dataset === 'taxonomy'" class="curation-name-field">
                 <input class="input curation-input" type="text" :value="nameQuery" @input="onNameInput($event)" @change="onFieldChange(field, $event)">

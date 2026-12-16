@@ -2724,3 +2724,113 @@ textarea.input {
 .mol-linked-smp {
   word-break: break-all;
 }
+
+/* ---------- DCTM integrated decade distribution chart ---------- */
+
+.decade-chart-toolbar {
+  align-items: center;
+  gap: 10px;
+}
+
+.decade-series-picker {
+  position: relative;
+}
+
+.decade-series-toggle {
+  white-space: nowrap;
+}
+
+.decade-series-menu {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 250px;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: rgba(250, 252, 255, 0.98);
+  box-shadow: var(--shadow-2);
+}
+
+.decade-series-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  color: var(--ink-800);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.decade-series-option:hover {
+  background: rgba(78, 105, 154, 0.08);
+}
+
+.decade-series-option input {
+  accent-color: var(--ink-600);
+}
+
+.decade-swatch {
+  flex: none;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.decade-option-default {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.66rem;
+}
+
+.decade-series-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.decade-series-actions button {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-700);
+  font: inherit;
+  font-size: 0.72rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.decade-series-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: transparent;
+}
+
+.decade-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.decade-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 8px 10px 0;
+  color: var(--text-soft);
+  font-size: 0.75rem;
+}
+
+.decade-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}

@@ -63,13 +63,74 @@ def main():
     geo = load_json(os.path.join(REPO, 'assets', 'data', 'china-provinces.json'))
     prov_names = [f['properties'].get('name') for f in geo.get('features', []) if f.get('properties', {}).get('name')]
 
-    # literature by decade
-    dec = Counter()
+    def lit_year(item):
+        if not isinstance(item, dict):
+            return None
+        y = item.get('year_int')
+        if isinstance(y, int):
+            return y
+        if isinstance(y, str) and y.isdigit():
+            return int(y)
+        return parse_year(item.get('year'))
+
+    lit_by_id = {str(l.get('id')): l for l in lit if isinstance(l, dict)}
+    tax_year_by_id = {}
+    for t in tax:
+        if not isinstance(t, dict):
+            continue
+        linked = lit_by_id.get(str(t.get('lit_id') or ''))
+        y = lit_year(linked) if linked else None
+        if not y:
+            y = parse_year(t.get('authority'))
+        tax_year_by_id[str(t.get('id'))] = y
+
+    def bump(counter, year):
+        if year:
+            counter[(year // 10) * 10] += 1
+
+    # Decade counts for the integrated overview line chart
+    lit_dec = Counter()
+    tax_dec = Counter()
+    sample_dec = Counter()
+    new_taxa_dec = Counter()
+    new_comb_dec = Counter()
+    other_new_dec = Counter()
     for l in lit:
-        y = l.get('year_int') or parse_year(l.get('year'))
-        if y:
-            dec[(y // 10) * 10] += 1
-    by_decade = [{'decade': str(d), 'count': dec[d]} for d in sorted(dec)]
+        bump(lit_dec, lit_year(l))
+    for t in tax:
+        if not isinstance(t, dict):
+            continue
+        y = tax_year_by_id.get(str(t.get('id')))
+        bump(tax_dec, y)
+        ttype = str(t.get('type') or '').strip()
+        if ttype == 'new taxon':
+            bump(new_taxa_dec, y)
+        elif ttype == 'new combination':
+            bump(new_comb_dec, y)
+        elif ttype.startswith('new '):
+            bump(other_new_dec, y)
+    for s in samples:
+        if not isinstance(s, dict):
+            continue
+        y = parse_year(s.get('year') or s.get('date') or s.get('collection_date'))
+        if not y and s.get('year_int') is not None:
+            y = parse_year(s.get('year_int'))
+        if not y:
+            y = tax_year_by_id.get(str(s.get('tax_id') or ''))
+        bump(sample_dec, y)
+
+    def decade_map(counter):
+        return {str(d): int(counter[d]) for d in sorted(counter)}
+
+    by_decade = [{'decade': str(d), 'count': lit_dec[d]} for d in sorted(lit_dec)]
+    decade_series = {
+        'literature': decade_map(lit_dec),
+        'taxa': decade_map(tax_dec),
+        'samples': decade_map(sample_dec),
+        'new_taxa': decade_map(new_taxa_dec),
+        'new_combination': decade_map(new_comb_dec),
+        'other_new': decade_map(other_new_dec),
+    }
 
     fam = Counter(t.get('family') or '其他/高级分类' for t in tax)
     families = []
@@ -81,8 +142,10 @@ def main():
         families.append({'family': 'Other', 'label_zh': '其他 / 高级分类', 'count': other})
 
     # localities -> province heatmap
-    # Only use locality text from registered SMPid records (sample.json).
+    # Only use locality text / China province field from registered SMPid records (sample.json).
     def sample_locality(item):
+        if str(item.get('country') or '') == 'China' and str(item.get('province') or '').strip():
+            return str(item.get('province')).strip()
         for key in ('locality', 'location', 'loc', 'site'):
             value = item.get(key)
             if isinstance(value, str) and value.strip():
@@ -128,8 +191,9 @@ def main():
         },
         'families': families,
         'literature_by_decade': by_decade,
+        'decade_series': decade_series,
         'provinces': provinces,
-        'localities_source': 'registered SMPid locality fields (sample.json)',
+        'localities_source': 'registered SMPid locality / China province fields (sample.json)',
     }
     out = os.path.join(REPO, 'dctm_overview.json')
     json.dump(overview, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
