@@ -697,3 +697,244 @@ textarea.curation-input {
     flex-basis: 100%;
   }
 }
+
+/* ---------- Maintain mode: Details VBox, create entry modal, duplicate assist ---------- */
+
+.detail-panel.curation-details-vbox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-panel.curation-details-vbox > .panel-head {
+  margin-bottom: 0;
+}
+
+.curation-create-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px dashed var(--ink-500);
+  border-radius: 11px;
+  background: rgba(78, 105, 154, 0.06);
+  color: var(--ink-800);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--ease);
+}
+
+.curation-create-trigger:hover,
+.curation-create-trigger:focus-visible {
+  border-color: var(--ink-600);
+  background: rgba(78, 105, 154, 0.12);
+  outline: none;
+}
+
+.curation-create-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--ink-600);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.curation-create-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.curation-create-text strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.curation-create-text > span {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.curation-name-field {
+  position: relative;
+}
+
+.curation-dup-suggest {
+  margin-top: 6px;
+  padding: 8px 9px;
+  border: 1px solid var(--seal-600);
+  border-radius: 9px;
+  background: rgba(186, 62, 69, 0.05);
+}
+
+.curation-dup-head {
+  margin-bottom: 3px;
+  color: var(--seal-700);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.curation-dup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-top: 1px dashed rgba(186, 62, 69, 0.25);
+  font-size: 0.76rem;
+}
+
+.curation-dup-row:first-of-type {
+  border-top: 0;
+}
+
+.curation-dup-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-800);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.curation-dup-edit {
+  flex: none;
+  padding: 3px 8px;
+  font-size: 0.7rem;
+}
+
+.curation-create-panel {
+  width: min(780px, 94vw);
+  max-width: 780px;
+}
+
+.curation-create-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.curation-create-type-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ease);
+}
+
+.curation-create-type-btn:hover {
+  border-color: var(--ink-400);
+  color: var(--ink-800);
+}
+
+.curation-create-type-btn.active {
+  border-color: var(--ink-600);
+  background: var(--ink-600);
+  color: #fff;
+}
+
+.curation-create-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.curation-create-grid .curation-field.full {
+  grid-column: 1 / -1;
+}
+
+.curation-create-id-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.curation-create-id-row .curation-input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.curation-create-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+}
+
+.curation-create-panel .curation-add-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.curation-create-existing {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 0.78rem;
+}
+
+.curation-create-existing > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.curation-existing-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 9px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.curation-existing-meta {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.curation-existing-label {
+  flex: 1;
+  min-width: 120px;
+  color: var(--ink-800);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.curation-existing-actions {
+  display: flex;
+  gap: 4px;
+}
+
+@media (max-width: 700px) {
+  .curation-create-grid {
+    grid-template-columns: 1fr;
+  }
+}

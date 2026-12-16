@@ -68,6 +68,17 @@
       { key: 'bioproject', labelZh: 'BioProject', labelEn: 'BioProject', type: 'text' },
       { key: 'biosample', labelZh: 'BioSample', labelEn: 'BioSample', type: 'text' },
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true }
+    ],
+    molecular: [
+      { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: ['dna_barcode', 'genome_assembly', 'sra', 'bioproject', 'biosample'] },
+      { key: 'accession', labelZh: 'Accession', labelEn: 'Accession', type: 'text' },
+      { key: 'database', labelZh: '数据库', labelEn: 'Database', type: 'text' },
+      { key: 'title', labelZh: '题名 / 物种', labelEn: 'Title / species', type: 'text', full: true },
+      { key: 'markers', labelZh: 'Markers', labelEn: 'Markers', type: 'text', full: true },
+      { key: 'smp_ids', labelZh: '关联 SMPid（逗号分隔）', labelEn: 'Linked SMPid (comma separated)', type: 'list', full: true },
+      { key: 'tax_id', labelZh: '关联分类（TAXid）', labelEn: 'Linked taxon (TAXid)', type: 'taxon_ref', full: true },
+      { key: 'lit_id', labelZh: '来源文献（LITid）', labelEn: 'Source literature (LITid)', type: 'lit_ref', full: true },
+      { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true }
     ]
   };
 
@@ -148,8 +159,10 @@
         curationMode: 'browse',
         curationReady: false,
         curationSubmitOpen: false,
+        curationCreateOpen: false,
+        curationCreateDataset: 'literature',
         curationToast: '',
-        curationOverlay: { reviews: {}, verifications: {}, edits: {} },
+        curationOverlay: { reviews: {}, verifications: {}, edits: {}, creations: {} },
         curationReviewer: { name: '', contact: '' },
         curationFilters: { literature: 'all', taxonomy: 'all', sample: 'all', molecular: 'all', ortholog: 'all', zjxc: 'all' },
         curationBaseVerifications: {},
@@ -164,6 +177,7 @@
         Object.keys(this.curationOverlay.reviews).forEach((k) => keys.add(k));
         Object.keys(this.curationOverlay.verifications).forEach((k) => keys.add(k));
         Object.keys(this.curationOverlay.edits).forEach((k) => keys.add(k));
+        Object.keys(this.curationOverlay.creations || {}).forEach((k) => keys.add(k));
         return keys.size;
       },
       curationCounts() {
@@ -192,12 +206,14 @@
           const n = Object.keys(fields).length;
           if (n) { editedRecords += 1; editedFields += n; }
         });
+        const created = Object.keys(this.curationOverlay.creations || {}).length;
         return {
           reviewsTotal: Object.keys(reviews).length,
           approved: approved, unsure: unsure, rejected: rejected, noted: noted,
           verificationsTotal: Object.keys(verifications).length,
           verified: verified, unverified: unverified,
-          editedRecords: editedRecords, editedFields: editedFields
+          editedRecords: editedRecords, editedFields: editedFields,
+          created: created
         };
       },
       curationDatasetStats() {
@@ -208,7 +224,7 @@
               dataset: ds,
               total: this.curationDatasetCounts[ds] || 0,
               reviews: 0, approved: 0, unsure: 0, rejected: 0,
-              verified: 0, edited: 0
+              verified: 0, edited: 0, created: 0
             };
           }
           return map[ds];
@@ -239,6 +255,10 @@
           const fields = (this.curationOverlay.edits[key] && this.curationOverlay.edits[key].fields) || {};
           if (Object.keys(fields).length) row.edited += 1;
         });
+        Object.keys(this.curationOverlay.creations || {}).forEach((key) => {
+          const sp = splitKey(key); if (!sp.dataset) return;
+          ensure(sp.dataset).created += 1;
+        });
         const order = ['literature', 'taxonomy', 'sample', 'molecular', 'ortholog', 'zjxc'];
         return Object.keys(map).sort((a, b) => {
           const ia = order.indexOf(a); const ib = order.indexOf(b);
@@ -264,10 +284,11 @@
           '- 涉及记录：' + this.curationOverlayEntryCount + ' 条',
           '- 审核决定：' + counts.reviewsTotal + ' 条（通过 ' + counts.approved + ' / 存疑 ' + counts.unsure + ' / 拒绝 ' + counts.rejected + '），含备注 ' + counts.noted + ' 条',
           '- 核验标记：' + counts.verificationsTotal + ' 条（标记已核验 ' + counts.verified + ' / 取消或待复核 ' + counts.unverified + '）',
-          '- 字段修改：' + counts.editedRecords + ' 条记录，共 ' + counts.editedFields + ' 个字段'
+          '- 字段修改：' + counts.editedRecords + ' 条记录，共 ' + counts.editedFields + ' 个字段',
+          '- 本机新建：' + counts.created + ' 条'
         ];
         this.curationDatasetStats.forEach((row) => {
-          lines.push('- ' + this.datasetLabel(row.dataset) + '：审核 ' + row.reviews + ' / 核验 ' + row.verified + ' / 修改 ' + row.edited + '（共 ' + row.total + '）');
+          lines.push('- ' + this.datasetLabel(row.dataset) + '：审核 ' + row.reviews + ' / 核验 ' + row.verified + ' / 修改 ' + row.edited + ' / 新建 ' + row.created + '（共 ' + row.total + '）');
         });
         lines.push('- 贡献者：' + name + (contact ? '（' + contact + '）' : ''));
         lines.push('');
@@ -343,7 +364,8 @@
           this.curationOverlay = {
             reviews: overlay.reviews && typeof overlay.reviews === 'object' ? overlay.reviews : {},
             verifications: overlay.verifications && typeof overlay.verifications === 'object' ? overlay.verifications : {},
-            edits: overlay.edits && typeof overlay.edits === 'object' ? overlay.edits : {}
+            edits: overlay.edits && typeof overlay.edits === 'object' ? overlay.edits : {},
+            creations: overlay.creations && typeof overlay.creations === 'object' ? overlay.creations : {}
           };
         }
         if (profile && typeof profile === 'object') {
@@ -397,6 +419,12 @@
       },
       openCurationSubmit() { this.curationSubmitOpen = true; },
       closeCurationSubmit() { this.curationSubmitOpen = false; },
+      openCurationCreate(dataset) {
+        const allowed = ['literature', 'taxonomy', 'sample', 'molecular'];
+        if (allowed.indexOf(dataset) !== -1) this.curationCreateDataset = dataset;
+        this.curationCreateOpen = true;
+      },
+      closeCurationCreate() { this.curationCreateOpen = false; },
       notifyCuration(message) {
         if (typeof this.notify === 'function') { this.notify(message); return; }
         this.curationToast = message;
@@ -425,6 +453,47 @@
         this.curationDatasetCounts[dataset] = (items || []).length;
         this.syncDatasetView(dataset);
         this.refreshCurationHashes();
+      },
+      curationHostArrayProp(dataset) {
+        if (typeof this.curationHostArrayPropOverride === 'function') {
+          const prop = this.curationHostArrayPropOverride(dataset);
+          if (prop) return prop;
+        }
+        return { literature: 'literature', taxonomy: 'taxonomy', sample: 'samples', molecular: 'molecularResources' }[dataset] || '';
+      },
+      buildCurationDatasetItems(dataset, canonicalItems) {
+        const items = Array.isArray(canonicalItems) ? canonicalItems.slice() : [];
+        const seen = new Set(items.map((item) => String(item && item.id)));
+        const creations = (this.curationOverlay && this.curationOverlay.creations) || {};
+        Object.keys(creations).forEach((key) => {
+          const c = creations[key];
+          if (!c || c.dataset !== dataset || !c.id || !c.record) return;
+          const id = String(c.id);
+          if (seen.has(id)) return;
+          seen.add(id);
+          items.push(clone(c.record));
+        });
+        return items;
+      },
+      applyCurationCreations(dataset, canonicalItems) {
+        if (!this._curationCanonicalItems) this._curationCanonicalItems = {};
+        this._curationCanonicalItems[dataset] = Array.isArray(canonicalItems) ? canonicalItems.slice() : [];
+        return this.buildCurationDatasetItems(dataset, this._curationCanonicalItems[dataset]);
+      },
+      refreshCurationDatasetView(dataset) {
+        if (!this._curationCanonicalItems || !Object.prototype.hasOwnProperty.call(this._curationCanonicalItems, dataset)) return;
+        const items = this.buildCurationDatasetItems(dataset, this._curationCanonicalItems[dataset]);
+        const prop = this.curationHostArrayProp(dataset);
+        if (prop && Array.isArray(this[prop])) this[prop] = items;
+        this.registerCurationDataset(dataset, items);
+      },
+      refreshAllCurationViews() {
+        if (!this._curationCanonicalItems) {
+          this.syncAllRegisteredViews();
+          return;
+        }
+        Object.keys(this._curationCanonicalItems).forEach((dataset) => this.refreshCurationDatasetView(dataset));
+        if (typeof this.onCurationViewsRefreshed === 'function') this.onCurationViewsRefreshed();
       },
       syncAllRegisteredViews() {
         if (!this._curationEntries) return;
@@ -657,6 +726,21 @@
             if (TAXONOMY_TYPE_OPTIONS.indexOf(String(newValue)) === -1) return;
           }
         }
+        if (dataset === 'molecular') {
+          if (field === 'tax_id') {
+            const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
+            if (value) {
+              const entryMap = this._curationEntries && this._curationEntries.taxonomy;
+              if (!entryMap || !entryMap.has(value)) return;
+            }
+          } else if (field === 'lit_id') {
+            const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
+            if (value) {
+              const litMap = this._curationEntries && this._curationEntries.literature;
+              if (!litMap || !litMap.has(value)) return;
+            }
+          }
+        }
         const baseMap = this._curationBase && this._curationBase[dataset];
         const base = baseMap && baseMap.get(String(id));
         if (!base) return;
@@ -697,6 +781,242 @@
         delete this.curationOverlay.edits[key];
         this.syncEntryView(dataset, id);
         this.persistCurationOverlay();
+      },
+
+      /* ---------- new entry creation & duplicate assistance ---------- */
+
+      ensureCurationDatasetReady(dataset) {
+        if (typeof this.onCurationDatasetNeeded === 'function') {
+          try { return Promise.resolve(this.onCurationDatasetNeeded(dataset)).catch(() => {}); } catch (e) { return Promise.resolve(); }
+        }
+        return Promise.resolve();
+      },
+      isCurationCreation(dataset, id) {
+        return !!(this.curationOverlay.creations && this.curationOverlay.creations[this.curationKey(dataset, id)]);
+      },
+      curationCreationList() {
+        const creations = (this.curationOverlay && this.curationOverlay.creations) || {};
+        return Object.keys(creations).sort().map((key) => {
+          const c = creations[key] || {};
+          const rec = c.record || {};
+          let label = rec.title || rec.name || rec.accession || rec.id || c.id || '';
+          if (c.dataset === 'taxonomy' && rec.name) label = rec.name + (rec.chinese_name ? ' · ' + rec.chinese_name : '');
+          if (c.dataset === 'literature' && rec.title) label = rec.title;
+          return {
+            key: key, dataset: c.dataset || splitKey(key).dataset, id: c.id || splitKey(key).id,
+            record: rec, label: String(label || ''), created_at: c.created_at || ''
+          };
+        });
+      },
+      generateCurationId(dataset) {
+        const prefixes = { literature: 'LIT-', taxonomy: 'TAX-', sample: 'SMP-', molecular: 'MOL-' };
+        const prefix = prefixes[dataset] || 'REC-';
+        const make = () => {
+          let uid = '';
+          if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+            uid = window.crypto.randomUUID();
+          } else {
+            uid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (ch) => {
+              const r = Math.random() * 16 | 0;
+              const v = ch === 'x' ? r : ((r & 0x3) | 0x8);
+              return v.toString(16);
+            });
+          }
+          return prefix + uid;
+        };
+        const entryMap = this._curationEntries && this._curationEntries[dataset];
+        let id = make();
+        let guard = 0;
+        while (entryMap && entryMap.has(id) && guard < 20) { id = make(); guard += 1; }
+        return id;
+      },
+      curationBlankRecord(dataset) {
+        const record = {};
+        (this.curationFields(dataset) || []).forEach((field) => {
+          if (field.type === 'boolean') record[field.key] = false;
+          else if (field.type === 'select') record[field.key] = field.options && field.options.length ? field.options[0] : '';
+          else if (field.type === 'list') record[field.key] = [];
+          else if (field.type === 'number') record[field.key] = '';
+          else record[field.key] = '';
+        });
+        if (dataset === 'taxonomy') {
+          record.level = 'Species';
+          record.type = 'new taxon';
+        }
+        if (dataset === 'molecular') {
+          record.type = 'dna_barcode';
+          record.smp_ids = [];
+          record.features = [];
+          record.tags = [];
+        }
+        return record;
+      },
+      validateCurationRecord(dataset, record) {
+        if (['literature', 'taxonomy', 'sample', 'molecular'].indexOf(dataset) === -1) {
+          return this.L('不支持的条目类型', 'Unsupported entry type');
+        }
+        const rec = record || {};
+        const id = String(rec.id === null || rec.id === undefined ? '' : rec.id).trim();
+        if (!id) return this.L('ID 不能为空', 'ID is required');
+        const entryMap = this._curationEntries && this._curationEntries[dataset];
+        if (entryMap && entryMap.has(id)) {
+          return this.L('ID 已存在：' + id, 'ID already exists: ' + id);
+        }
+        if (dataset === 'literature') {
+          if (!String(rec.title || '').trim()) return this.L('文献题名不能为空', 'Literature title is required');
+        } else if (dataset === 'taxonomy') {
+          if (!String(rec.name || '').trim()) return this.L('学名不能为空', 'Taxon name is required');
+          if (TAXONOMY_LEVEL_OPTIONS.indexOf(String(rec.level || '')) === -1) {
+            return this.L('请选择有效的 Level', 'Select a valid Level');
+          }
+          if (TAXONOMY_TYPE_OPTIONS.indexOf(String(rec.type || '')) === -1) {
+            return this.L('请选择有效的 Type', 'Select a valid Type');
+          }
+          const litId = String(rec.lit_id || '').trim();
+          if (litId) {
+            const litMap = this._curationEntries && this._curationEntries.literature;
+            if (!litMap || !litMap.has(litId)) return this.L('母级文献 LITid 必须存在', 'Mother literature LITid must exist');
+          }
+          const parentId = String(rec.parent_tax_id || '').trim();
+          if (parentId) {
+            const taxMap = this._curationEntries && this._curationEntries.taxonomy;
+            if (parentId === id || !taxMap || !taxMap.has(parentId)) {
+              return this.L('上一级分类 TAXid 必须存在且不能是自己', 'Parent TAXid must exist and cannot be itself');
+            }
+          }
+        } else if (dataset === 'sample') {
+          if (!String(rec.tax_id || '').trim()) return this.L('样本必须填写分类 TAXid', 'Specimen tax_id is required');
+        } else if (dataset === 'molecular') {
+          if (!String(rec.accession || '').trim()) return this.L('Accession 不能为空', 'Accession is required');
+          const molTypes = ['dna_barcode', 'genome_assembly', 'sra', 'bioproject', 'biosample'];
+          if (molTypes.indexOf(String(rec.type || '')) === -1) return this.L('请选择有效的分子资源类型', 'Select a valid molecular resource type');
+          const litId = String(rec.lit_id || '').trim();
+          if (litId) {
+            const litMap = this._curationEntries && this._curationEntries.literature;
+            if (!litMap || !litMap.has(litId)) return this.L('来源文献 LITid 必须存在', 'Source literature LITid must exist');
+          }
+          const taxId = String(rec.tax_id || '').trim();
+          if (taxId) {
+            const taxMap = this._curationEntries && this._curationEntries.taxonomy;
+            if (!taxMap || !taxMap.has(taxId)) return this.L('关联分类 TAXid 必须存在', 'Linked taxon TAXid must exist');
+          }
+        }
+        return '';
+      },
+      createCurationEntry(dataset, record) {
+        const rec = clone(record || {});
+        rec.id = String(rec.id === null || rec.id === undefined ? '' : rec.id).trim();
+        const error = this.validateCurationRecord(dataset, rec);
+        if (error) return { ok: false, error: error };
+        if (dataset === 'taxonomy') {
+          if (!rec.genus && rec.name) {
+            if (rec.level === 'Genus') rec.genus = rec.name;
+            else if (['Species', 'Subspecies', 'Variety'].indexOf(rec.level) !== -1) rec.genus = String(rec.name).split(/\s+/)[0] || '';
+          }
+          if (!rec.family && rec.parent_tax_id) {
+            const parent = this._curationEntries && this._curationEntries.taxonomy && this._curationEntries.taxonomy.get(String(rec.parent_tax_id));
+            if (parent && parent.family) rec.family = parent.family;
+          }
+        }
+        if (!this.curationOverlay.creations) this.curationOverlay.creations = {};
+        const key = this.curationKey(dataset, rec.id);
+        this.curationOverlay.creations[key] = {
+          dataset: dataset,
+          id: rec.id,
+          record: clone(rec),
+          created_at: nowIso()
+        };
+        if (!this._curationCanonicalItems) this._curationCanonicalItems = {};
+        if (!Object.prototype.hasOwnProperty.call(this._curationCanonicalItems, dataset)) {
+          this._curationCanonicalItems[dataset] = [];
+        }
+        this.refreshCurationDatasetView(dataset);
+        if (typeof this.onCurationViewsRefreshed === 'function') this.onCurationViewsRefreshed();
+        this.persistCurationOverlayNow();
+        return { ok: true, id: rec.id };
+      },
+      deleteCurationEntry(dataset, id) {
+        const key = this.curationKey(dataset, id);
+        let changed = false;
+        if (this.curationOverlay.creations && this.curationOverlay.creations[key]) {
+          delete this.curationOverlay.creations[key];
+          changed = true;
+        }
+        if (this.curationOverlay.edits && this.curationOverlay.edits[key]) {
+          delete this.curationOverlay.edits[key];
+          changed = true;
+        }
+        if (this.curationOverlay.reviews && this.curationOverlay.reviews[key]) {
+          delete this.curationOverlay.reviews[key];
+          changed = true;
+        }
+        if (this.curationOverlay.verifications && this.curationOverlay.verifications[key]) {
+          delete this.curationOverlay.verifications[key];
+          changed = true;
+        }
+        if (changed) {
+          this.refreshCurationDatasetView(dataset);
+          if (typeof this.onCurationViewsRefreshed === 'function') this.onCurationViewsRefreshed();
+          this.persistCurationOverlay();
+        }
+        return changed;
+      },
+      normalizeTaxonNameForCompare(value) {
+        return String(value || '')
+          .normalize('NFD').replace(/[̀-ͯ]/g, '')
+          .toLowerCase().replace(/[^a-z0-9一-鿿]+/g, ' ').trim();
+      },
+      similarTaxaUnderLit(query, litId, excludeId) {
+        const q = this.normalizeTaxonNameForCompare(query);
+        const lid = String(litId || '').trim();
+        if (!lid || q.length < 3) return [];
+        const entryMap = this._curationEntries && this._curationEntries.taxonomy;
+        if (!entryMap) return [];
+        const levenshtein = (a, b) => {
+          if (a === b) return 0;
+          if (!a.length) return b.length;
+          if (!b.length) return a.length;
+          let prev = [];
+          for (let j = 0; j <= b.length; j += 1) prev[j] = j;
+          for (let i = 1; i <= a.length; i += 1) {
+            const cur = [i];
+            for (let j = 1; j <= b.length; j += 1) {
+              const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+              cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+            }
+            prev = cur;
+          }
+          return prev[b.length];
+        };
+        const scored = [];
+        entryMap.forEach((t, id) => {
+          if (!t || !t.id || String(t.id) === String(excludeId || '')) return;
+          const lids = [t.lit_id].concat(t.lit_ids || []).filter(Boolean).map((x) => String(x));
+          if (lids.indexOf(lid) === -1) return;
+          const name = this.normalizeTaxonNameForCompare(t.name);
+          if (!name) return;
+          let score = 0;
+          if (name === q) score = 100;
+          else if (name.indexOf(q) === 0 || q.indexOf(name) === 0) score = 90 - Math.min(Math.abs(name.length - q.length) * 0.05, 10);
+          else if (name.indexOf(q) !== -1 || q.indexOf(name) !== -1) score = 80;
+          else {
+            const maxLen = Math.max(name.length, q.length);
+            const sim = maxLen ? 1 - levenshtein(name, q) / maxLen : 0;
+            if (sim >= 0.72) score = sim * 70;
+          }
+          if (score > 0) scored.push({ taxon: t, id: id, score: score });
+        });
+        scored.sort((a, b) => b.score - a.score || String(a.taxon.name || '').localeCompare(String(b.taxon.name || '')));
+        return scored.slice(0, 5).map((x) => x.taxon);
+      },
+      goToCurationEntry(dataset, id) {
+        if (typeof this.openCurationEntry === 'function') {
+          this.openCurationEntry(dataset, id);
+          return;
+        }
+        if (this._curationEntries && this._curationEntries[dataset] && this._curationEntries[dataset].get(String(id))) {
+          this.notifyCuration(this.L('已定位条目：' + id, 'Located entry: ' + id));
+        }
       },
 
       /* ---------- custom fields ---------- */
@@ -888,6 +1208,18 @@
             edits.push(item);
           });
         });
+        const creations = [];
+        Object.keys(this.curationOverlay.creations || {}).sort().forEach((key) => {
+          const sp = splitKey(key);
+          const c = this.curationOverlay.creations[key] || {};
+          if (!c.record) return;
+          creations.push({
+            dataset: c.dataset || sp.dataset,
+            id: c.id || sp.id,
+            record: clone(c.record),
+            at: c.created_at || c.at || ''
+          });
+        });
         const counts = {};
         Object.keys(this.curationDatasetCounts || {}).forEach((ds) => { counts[ds] = this.curationDatasetCounts[ds]; });
         return {
@@ -901,7 +1233,8 @@
           },
           reviews: reviews,
           verifications: verifications,
-          edits: edits
+          edits: edits,
+          creations: creations
         };
       },
       exportCurationOverlay() {
@@ -984,6 +1317,7 @@
             const reviewsMap = {};
             const verificationsMap = {};
             const editsMap = {};
+            const creationsMap = {};
             let count = 0;
             (Array.isArray(parsed.reviews) ? parsed.reviews : []).forEach((r) => {
               if (!r || !r.dataset || !r.id) return;
@@ -1028,6 +1362,19 @@
               editsMap[key].fields[e.field] = fieldOp;
               count += 1;
             });
+            (Array.isArray(parsed.creations) ? parsed.creations : []).forEach((c) => {
+              if (!c || !c.dataset || !c.id || !c.record || typeof c.record !== 'object') return;
+              const rec = Object.assign({}, c.record);
+              const cidValue = String(c.id).trim();
+              if (!cidValue) return;
+              rec.id = cidValue;
+              const key = this.curationKey(c.dataset, cidValue);
+              creationsMap[key] = {
+                dataset: c.dataset, id: cidValue, record: rec,
+                created_at: c.at || c.created_at || nowIso()
+              };
+              count += 1;
+            });
             if (!count) throw new Error(this.L('没有可识别的审核/修改记录', 'No review/edit records found'));
             if (this.curationOverlayEntryCount && !window.confirm(this.L('导入将替换当前浏览器中的全部审核/修改草稿，继续？', 'Importing will replace all current review/edit drafts in this browser. Continue?'))) {
               return;
@@ -1037,7 +1384,8 @@
               if (!this.curationReviewer.contact && typeof parsed.reviewer.contact === 'string') this.curationReviewer.contact = parsed.reviewer.contact;
               this.persistCurationProfile();
             }
-            this.curationOverlay = { reviews: reviewsMap, verifications: verificationsMap, edits: editsMap };
+            this.curationOverlay = { reviews: reviewsMap, verifications: verificationsMap, edits: editsMap, creations: creationsMap };
+            this.refreshAllCurationViews();
             this.syncAllRegisteredViews();
             this.persistCurationOverlayNow();
             this.notifyCuration(this.L('已导入 ' + count + ' 条记录', 'Imported ' + count + ' records'));
@@ -1058,8 +1406,9 @@
           this.notifyCuration(this.L('当前没有审核/修改草稿', 'No drafts to clear'));
           return;
         }
-        if (!window.confirm(this.L('确定清除当前浏览器中的全部审核、核验和字段修改草稿？已保存到原数据的修改不受影响。', 'Clear all review, verification, and field-edit drafts stored in this browser? Canonical data is unaffected.'))) return;
-        this.curationOverlay = { reviews: {}, verifications: {}, edits: {} };
+        if (!window.confirm(this.L('确定清除当前浏览器中的全部审核、核验、字段修改和本机新建条目草稿？已保存到原数据的修改不受影响。', 'Clear all review, verification, field-edit, and locally created entry drafts stored in this browser? Canonical data is unaffected.'))) return;
+        this.curationOverlay = { reviews: {}, verifications: {}, edits: {}, creations: {} };
+        this.refreshAllCurationViews();
         this.syncAllRegisteredViews();
         this.persistCurationOverlayNow();
         this.notifyCuration(this.L('已清除全部本机草稿', 'Cleared all local drafts'));
@@ -1163,6 +1512,364 @@
     `
   };
 
+  const CreateTrigger = {
+    name: 'CurationCreateTrigger',
+    props: { defaultDataset: { type: String, default: '' } },
+    computed: {
+      mode() { return this.$root.curationMode; },
+      createdCount() { return Object.keys((this.$root.curationOverlay && this.$root.curationOverlay.creations) || {}).length; }
+    },
+    methods: {
+      open() {
+        const tab = this.$root.activeTab;
+        let hint = '';
+        if (tab === 'taxonomy') hint = 'taxonomy';
+        else if (tab === 'samples') hint = 'sample';
+        else if (tab === 'literature' || tab === 'links') hint = 'literature';
+        else if (this.defaultDataset) hint = this.defaultDataset;
+        this.$root.openCurationCreate(hint);
+      }
+    },
+    template: `
+      <button v-if="mode === 'maintain'" type="button" class="curation-create-trigger" @click.stop="open">
+        <span class="curation-create-icon">+</span>
+        <span class="curation-create-text">
+          <strong>{{ $root.L('创建全新条目', 'Create new entry') }}</strong>
+          <span>{{ $root.L('LITid · TAXid · SMPid · Molecular Resource', 'LITid · TAXid · SMPid · Molecular Resource') }}</span>
+        </span>
+        <span v-if="createdCount" class="tag sm accent">{{ createdCount }}</span>
+      </button>
+    `
+  };
+
+  const CreateModal = {
+    name: 'CurationCreateModal',
+    data() {
+      return {
+        dataset: 'literature',
+        recordId: '',
+        form: {},
+        error: '',
+        taxonQuery: '',
+        taxonPickerOpen: false,
+        litQuery: '',
+        litPickerOpen: false,
+        datasetOptions: [
+          { value: 'literature', zh: '文献 LITid', en: 'Literature LITid' },
+          { value: 'taxonomy', zh: '分类 TAXid', en: 'Taxonomy TAXid' },
+          { value: 'sample', zh: '样本 SMPid', en: 'Specimen SMPid' },
+          { value: 'molecular', zh: '分子资源 Molecular Resource', en: 'Molecular Resource' }
+        ]
+      };
+    },
+    computed: {
+      open() { return !!this.$root.curationCreateOpen; },
+      fields() { return this.$root.curationFields(this.dataset) || []; },
+      taxonCatalog() {
+        const list = this.$root.taxonomy;
+        return Array.isArray(list) ? list : [];
+      },
+      litCatalog() {
+        const list = this.$root.literature;
+        return Array.isArray(list) ? list : [];
+      },
+      taxonMatches() {
+        const q = String(this.taxonQuery || '').trim().toLowerCase();
+        let list = this.taxonCatalog.slice();
+        if (q) {
+          list = list.filter((t) => [t.name, t.chinese_name, t.family, t.genus, t.authority, t.level, t.id].join(' ').toLowerCase().includes(q));
+        }
+        list = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        return list.slice(0, 40);
+      },
+      litMatches() {
+        const q = String(this.litQuery || '').trim().toLowerCase();
+        let list = this.litCatalog.slice();
+        if (q) {
+          list = list.filter((l) => [l.id, l.title, l.authors, l.journal, l.year, l.doi].join(' ').toLowerCase().includes(q));
+        }
+        list = list.slice().sort((a, b) => String(b.year || '').localeCompare(String(a.year || '')) || String(a.title || '').localeCompare(String(b.title || '')));
+        return list.slice(0, 40);
+      },
+      dupSuggestions() {
+        if (this.dataset !== 'taxonomy' || !this.form.lit_id) return [];
+        return this.$root.similarTaxaUnderLit(this.form.name || '', this.form.lit_id, '');
+      },
+      createdList() {
+        return typeof this.$root.curationCreationList === 'function' ? this.$root.curationCreationList() : [];
+      }
+    },
+    watch: {
+      open(val) {
+        if (val) {
+          const hint = this.$root.curationCreateDataset || '';
+          this.initForm(['literature', 'taxonomy', 'sample', 'molecular'].indexOf(hint) !== -1 ? hint : this.hintDataset());
+        }
+      }
+    },
+    methods: {
+      hintDataset() {
+        const tab = this.$root.activeTab;
+        if (tab === 'taxonomy') return 'taxonomy';
+        if (tab === 'samples') return 'sample';
+        if (tab === 'literature' || tab === 'links') return 'literature';
+        return 'literature';
+      },
+      initForm(dataset) {
+        const allowed = ['literature', 'taxonomy', 'sample', 'molecular'];
+        if (allowed.indexOf(dataset) === -1) dataset = 'literature';
+        this.dataset = dataset;
+        this.error = '';
+        this.taxonQuery = '';
+        this.taxonPickerOpen = false;
+        this.litQuery = '';
+        this.litPickerOpen = false;
+        this.recordId = this.$root.generateCurationId(dataset);
+        this.form = this.$root.curationBlankRecord(dataset);
+        if (typeof this.$root.ensureCurationDatasetReady === 'function') this.$root.ensureCurationDatasetReady(dataset);
+        const si = this.$root.selected_item;
+        const st = this.$root.selected_item_type;
+        if ((dataset === 'taxonomy' || dataset === 'molecular') && st === 'literature' && si && si.id) {
+          this.form.lit_id = String(si.id);
+        }
+        if ((dataset === 'sample' || dataset === 'molecular') && st === 'taxonomy' && si && si.id) {
+          this.form.tax_id = String(si.id);
+        }
+        if (dataset === 'molecular' && st === 'sample' && si && si.id) {
+          this.form.smp_ids = [String(si.id)];
+        }
+      },
+      switchDataset(dataset) {
+        this.initForm(dataset);
+        this.$root.curationCreateDataset = dataset;
+      },
+      close() { this.$root.closeCurationCreate(); },
+      listInputValue(field) {
+        const v = this.form ? this.form[field.key] : '';
+        return Array.isArray(v) ? v.join(', ') : (v === null || v === undefined ? '' : String(v));
+      },
+      onListInput(field, event) {
+        const val = String(event.target.value || '').split(/[,;]+/).map((x) => x.trim()).filter(Boolean);
+        this.form[field.key] = val;
+      },
+      formTaxonFor(field) {
+        const value = String((this.form && this.form[field.key]) || '').trim();
+        if (!value) return null;
+        if (this.$root.taxaById && this.$root.taxaById[value]) return this.$root.taxaById[value];
+        return this.taxonCatalog.find((t) => String(t.id) === value) || null;
+      },
+      formLitFor(field) {
+        const value = String((this.form && this.form[field.key]) || '').trim();
+        if (!value) return null;
+        if (this.$root.litById && this.$root.litById[value]) return this.$root.litById[value];
+        return this.litCatalog.find((l) => String(l.id) === value) || null;
+      },
+      openTaxonPicker() { this.taxonPickerOpen = true; },
+      onTaxonQueryInput() { this.taxonPickerOpen = true; },
+      closeTaxonPicker() { this.taxonPickerOpen = false; },
+      onTaxonBlur() {
+        const self = this;
+        setTimeout(function () { self.taxonPickerOpen = false; self.taxonQuery = ''; }, 150);
+      },
+      selectFormTaxon(field, taxon) {
+        if (!field || !taxon || !taxon.id) return;
+        this.form[field.key] = taxon.id;
+        this.taxonQuery = '';
+        this.taxonPickerOpen = false;
+      },
+      openLitPicker() { this.litPickerOpen = true; },
+      onLitQueryInput() { this.litPickerOpen = true; },
+      closeLitPicker() { this.litPickerOpen = false; },
+      onLitBlur() {
+        const self = this;
+        setTimeout(function () { self.litPickerOpen = false; self.litQuery = ''; }, 150);
+      },
+      selectFormLit(field, lit) {
+        if (!field || !lit || !lit.id) return;
+        this.form[field.key] = lit.id;
+        this.litQuery = '';
+        this.litPickerOpen = false;
+      },
+      goEditSuggestion(taxon) {
+        if (!taxon || !taxon.id) return;
+        this.close();
+        this.$root.goToCurationEntry('taxonomy', taxon.id);
+      },
+      async submit() {
+        this.error = '';
+        if (typeof this.$root.ensureCurationDatasetReady === 'function') {
+          await this.$root.ensureCurationDatasetReady(this.dataset);
+        }
+        const rec = clone(this.form || {});
+        rec.id = String(this.recordId || '').trim();
+        this.fields.forEach((field) => {
+          let val = rec[field.key];
+          if (field.type === 'number') {
+            if (val === '' || val === null || val === undefined) val = '';
+            else {
+              const n = Number(val);
+              if (!Number.isNaN(n)) val = n;
+            }
+          } else if (field.type === 'list' && !Array.isArray(val)) {
+            val = String(val || '').split(/[,;]+/).map((x) => x.trim()).filter(Boolean);
+          } else if (field.type === 'boolean') {
+            val = val === true || val === 'true';
+          } else if (typeof val === 'string') {
+            val = val.trim();
+          }
+          rec[field.key] = val;
+        });
+        const result = this.$root.createCurationEntry(this.dataset, rec);
+        if (!result || !result.ok) {
+          this.error = (result && result.error) || this.$root.L('创建失败', 'Could not create entry');
+          return;
+        }
+        if (typeof this.$root.persistCurationOverlayNow === 'function') {
+          try { await this.$root.persistCurationOverlayNow(); } catch (e) { /* ignore */ }
+        }
+        this.$root.notifyCuration(this.$root.L('已在本机新建条目：' + result.id, 'Created local entry: ' + result.id));
+        this.close();
+        this.$nextTick(() => {
+          this.$root.goToCurationEntry(this.dataset, result.id);
+        });
+      },
+      openCreated(item) {
+        if (!item) return;
+        this.close();
+        this.$root.goToCurationEntry(item.dataset, item.id);
+      },
+      removeCreated(item) {
+        if (!item) return;
+        const ok = window.confirm(this.$root.L('确定删除本机新建条目 ' + item.id + ' 及其本机修改？', 'Delete local new entry ' + item.id + ' and its local edits?'));
+        if (!ok) return;
+        this.$root.deleteCurationEntry(item.dataset, item.id);
+      }
+    },
+    template: `
+      <teleport to="body">
+        <div v-if="open" class="modal-backdrop curation-create-backdrop" @click.self="close">
+          <div class="modal-panel curation-create-panel" role="dialog" aria-modal="true">
+            <div class="modal-head">
+              <h2>{{ $root.L('创建全新条目', 'Create new entry') }}</h2>
+              <button type="button" class="modal-close" @click="close" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+              <div class="curation-create-types" role="tablist">
+                <button
+                  type="button"
+                  v-for="opt in datasetOptions"
+                  :key="opt.value"
+                  class="curation-create-type-btn"
+                  :class="{ active: dataset === opt.value }"
+                  @click="switchDataset(opt.value)"
+                >{{ $root.L(opt.zh, opt.en) }}</button>
+              </div>
+              <div class="curation-create-grid">
+                <div class="curation-field full">
+                  <div class="curation-field-label"><label>{{ $root.L('条目 ID', 'Entry ID') }}</label></div>
+                  <div class="curation-create-id-row">
+                    <input class="input curation-input" type="text" v-model="recordId" spellcheck="false" autocomplete="off">
+                    <button type="button" class="btn btn-ghost btn-sm" @click="recordId = $root.generateCurationId(dataset)">{{ $root.L('重新生成', 'Regenerate') }}</button>
+                  </div>
+                </div>
+                <div class="curation-field" v-for="field in fields" :key="field.key" :class="{ full: field.full }">
+                  <div class="curation-field-label">
+                    <label>{{ $root.L(field.labelZh, field.labelEn) }}</label>
+                  </div>
+                  <textarea v-if="field.type === 'textarea'" class="input curation-input" v-model="form[field.key]"></textarea>
+                  <select v-else-if="field.type === 'select'" class="input curation-input" v-model="form[field.key]">
+                    <option v-for="opt in field.options" :key="opt" :value="opt">{{ opt }}</option>
+                  </select>
+                  <label v-else-if="field.type === 'boolean'" class="curation-create-check">
+                    <input type="checkbox" v-model="form[field.key]"> {{ $root.L('是', 'Yes') }}
+                  </label>
+                  <div v-else-if="field.key === 'name' && dataset === 'taxonomy'" class="curation-name-field">
+                    <input class="input curation-input" type="text" v-model="form[field.key]" autocomplete="off">
+                    <div v-if="dupSuggestions.length" class="curation-dup-suggest">
+                      <div class="curation-dup-head">{{ $root.L('同一 LITid 下已有相似学名：', 'Similar names already registered under this LITid:') }}</div>
+                      <div class="curation-dup-row" v-for="s in dupSuggestions" :key="s.id">
+                        <span class="curation-dup-name">{{ s.name }}<span v-if="s.chinese_name"> · {{ s.chinese_name }}</span></span>
+                        <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @click="goEditSuggestion(s)">{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
+                    <input
+                      class="input curation-input"
+                      type="text"
+                      v-model="litQuery"
+                      autocomplete="off"
+                      @focus="openLitPicker"
+                      @input="onLitQueryInput"
+                      @keydown.esc="closeLitPicker"
+                      @blur="onLitBlur"
+                      :placeholder="$root.L('输入题名 / 作者 / 年份 / LITid 搜索并点选...', 'Type title / authors / year / LITid to search and select...')"
+                    >
+                    <div v-if="litPickerOpen" class="curation-taxon-menu" role="listbox">
+                      <button type="button" class="curation-taxon-option" v-for="l in litMatches" :key="l.id" @mousedown.prevent="selectFormLit(field, l)">
+                        <span class="curation-lit-title">{{ l.title || l.id }}</span>
+                        <span class="curation-taxon-meta">{{ [l.authors, l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
+                      </button>
+                      <div v-if="litMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 LITid', 'No matching LITid') }}</div>
+                    </div>
+                    <div class="curation-taxon-current">
+                      <template v-if="formLitFor(field)"><strong class="curation-lit-current-title">{{ formLitFor(field).title }}</strong> <span class="lit-id-code">{{ formLitFor(field).id }}</span></template>
+                      <span v-else-if="form[field.key]" class="lit-id-code">{{ form[field.key] }}</span>
+                      <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
+                    </div>
+                  </div>
+                  <div v-else-if="field.type === 'taxon_ref'" class="curation-taxon-picker">
+                    <input
+                      class="input curation-input"
+                      type="text"
+                      v-model="taxonQuery"
+                      autocomplete="off"
+                      @focus="openTaxonPicker"
+                      @input="onTaxonQueryInput"
+                      @keydown.esc="closeTaxonPicker"
+                      @blur="onTaxonBlur"
+                      :placeholder="$root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')"
+                    >
+                    <div v-if="taxonPickerOpen" class="curation-taxon-menu" role="listbox">
+                      <button type="button" class="curation-taxon-option" v-for="t in taxonMatches" :key="t.id" @mousedown.prevent="selectFormTaxon(field, t)">
+                        <span class="curation-taxon-name">{{ t.name }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
+                        <span class="curation-taxon-meta">{{ t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
+                      </button>
+                      <div v-if="taxonMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 TAXid', 'No matching TAXid') }}</div>
+                    </div>
+                    <div class="curation-taxon-current">
+                      <template v-if="formTaxonFor(field)"><strong>{{ formTaxonFor(field).name }}</strong> <span class="lit-id-code">{{ formTaxonFor(field).id }}</span></template>
+                      <span v-else-if="form[field.key]" class="lit-id-code">{{ form[field.key] }}</span>
+                      <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
+                    </div>
+                  </div>
+                  <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="$root.L('多个值用逗号分隔', 'Comma separated values')">
+                  <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" v-model="form[field.key]">
+                </div>
+              </div>
+              <p v-if="error" class="curation-add-error">{{ error }}</p>
+              <div class="curation-add-actions">
+                <button type="button" class="btn btn-primary" @click="submit">{{ $root.L('创建条目', 'Create entry') }}</button>
+                <button type="button" class="btn btn-ghost" @click="close">{{ $root.L('取消', 'Cancel') }}</button>
+              </div>
+              <details v-if="createdList.length" class="curation-create-existing">
+                <summary>{{ $root.L('本机已创建条目', 'Locally created entries') }} ({{ createdList.length }})</summary>
+                <div class="curation-existing-row" v-for="item in createdList" :key="item.key">
+                  <span class="curation-existing-meta">{{ $root.datasetLabel(item.dataset) }} · {{ item.id }}</span>
+                  <span class="curation-existing-label">{{ item.label }}</span>
+                  <div class="curation-existing-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" @click="openCreated(item)">Edit</button>
+                    <button type="button" class="btn btn-ghost btn-sm" @click="removeCreated(item)">{{ $root.L('删除', 'Delete') }}</button>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </teleport>
+    `
+  };
+
   const Panel = {
     name: 'CurationPanel',
     props: {
@@ -1177,8 +1884,12 @@
         taxonQuery: '',
         taxonPickerOpen: false,
         litQuery: '',
-        litPickerOpen: false
+        litPickerOpen: false,
+        nameQuery: ''
       };
+    },
+    created() {
+      this.nameQuery = this.entry && this.entry.name ? String(this.entry.name) : '';
     },
     computed: {
       fields() { return this.$root.curationFields(this.dataset); },
@@ -1236,6 +1947,11 @@
         }
         list = list.slice().sort((a, b) => String(b.year || '').localeCompare(String(a.year || '')) || String(a.title || '').localeCompare(String(b.title || '')));
         return list.slice(0, 40);
+      },
+      nameSuggestions() {
+        if (this.dataset !== 'taxonomy' || !this.entry) return [];
+        const q = this.nameQuery !== '' ? this.nameQuery : (this.entry.name || '');
+        return this.$root.similarTaxaUnderLit(q, this.entry.lit_id, this.entry.id);
       }
     },
     watch: {
@@ -1246,6 +1962,10 @@
         this.taxonPickerOpen = false;
         this.litQuery = '';
         this.litPickerOpen = false;
+        this.nameQuery = this.entry && this.entry.name ? String(this.entry.name) : '';
+      },
+      'entry.name'(val) {
+        this.nameQuery = val === null || val === undefined ? '' : String(val);
       }
     },
     methods: {
@@ -1272,6 +1992,27 @@
       onSelectChange(field, event) {
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, event.target.value);
       },
+      onNameInput(event) { this.nameQuery = event.target.value; },
+      listInputValue(field) {
+        const v = this.fieldValue(field);
+        return Array.isArray(v) ? v.join(', ') : (v === null || v === undefined ? '' : String(v));
+      },
+      onListChange(field, event) {
+        const arr = String(event.target.value || '').split(/[,;]+/).map((x) => x.trim()).filter(Boolean);
+        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, arr);
+      },
+      currentTaxonFor(field) {
+        const value = String(this.fieldValue(field) || '').trim();
+        if (!value) return null;
+        if (this.$root.taxaById && this.$root.taxaById[value]) return this.$root.taxaById[value];
+        return this.taxonCatalog.find((t) => String(t.id) === value) || null;
+      },
+      currentLitFor(field) {
+        const value = String(this.fieldValue(field) || '').trim();
+        if (!value) return null;
+        if (this.$root.litById && this.$root.litById[value]) return this.$root.litById[value];
+        return this.litCatalog.find((l) => String(l.id) === value) || null;
+      },
       resetField(field) { this.$root.clearFieldEdit(this.dataset, this.entry.id, field.key); },
       resetEntry() { this.$root.resetEntryEdits(this.dataset, this.entry.id); },
       openTaxonPicker() { this.taxonPickerOpen = true; },
@@ -1284,9 +2025,9 @@
           self.taxonQuery = '';
         }, 150);
       },
-      selectParentTaxon(taxon) {
-        if (!taxon || !taxon.id) return;
-        this.$root.setFieldEdit('taxonomy', this.entry.id, 'parent_tax_id', taxon.id);
+      selectTaxonRef(field, taxon) {
+        if (!field || !taxon || !taxon.id) return;
+        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, taxon.id);
         this.taxonQuery = '';
         this.taxonPickerOpen = false;
       },
@@ -1300,9 +2041,9 @@
           self.litQuery = '';
         }, 150);
       },
-      selectLit(lit) {
-        if (!lit || !lit.id) return;
-        this.$root.setFieldEdit('taxonomy', this.entry.id, 'lit_id', lit.id);
+      selectLitRef(field, lit) {
+        if (!field || !lit || !lit.id) return;
+        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, lit.id);
         this.litQuery = '';
         this.litPickerOpen = false;
       },
@@ -1341,6 +2082,7 @@
             <span v-if="star.by && star.state === 'verified'" class="curation-star-meta">· {{ star.by }}<span v-if="star.at"> · {{ String(star.at).slice(0, 10) }}</span></span>
           </div>
           <div class="curation-panel-badges">
+            <span v-if="$root.isCurationCreation(dataset, entry.id)" class="tag sm accent">{{ $root.L('本机新建', 'New draft') }}</span>
             <span v-if="decision" class="curation-review-badge" :class="decision">{{ $root.reviewLabel(decision) }}</span>
             <span v-if="dirtyCount" class="curation-dirty-badge">{{ $root.L('本机修改', 'Local edits') }} {{ dirtyCount }}</span>
           </div>
@@ -1377,6 +2119,16 @@
                 <option v-if="field.options.indexOf(fieldValue(field)) === -1" :value="fieldValue(field)">{{ fieldValue(field) ? fieldValue(field) + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
                 <option v-for="opt in field.options" :key="opt" :value="opt">{{ opt }}</option>
               </select>
+              <div v-else-if="field.key === 'name' && dataset === 'taxonomy'" class="curation-name-field">
+                <input class="input curation-input" type="text" :value="nameQuery" @input="onNameInput($event)" @change="onFieldChange(field, $event)">
+                <div v-if="nameSuggestions.length" class="curation-dup-suggest">
+                  <div class="curation-dup-head">{{ $root.L('同一 LITid 下已有相似学名：', 'Similar names already registered under this LITid:') }}</div>
+                  <div class="curation-dup-row" v-for="s in nameSuggestions" :key="s.id">
+                    <span class="curation-dup-name">{{ s.name }}<span v-if="s.chinese_name"> · {{ s.chinese_name }}</span></span>
+                    <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @mousedown.prevent="$root.goToCurationEntry('taxonomy', s.id)" @click.stop>{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
+                  </div>
+                </div>
+              </div>
               <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
                 <input
                   class="input curation-input"
@@ -1395,7 +2147,7 @@
                     class="curation-taxon-option"
                     v-for="l in litMatches"
                     :key="l.id"
-                    @mousedown.prevent="selectLit(l)"
+                    @mousedown.prevent="selectLitRef(field, l)"
                   >
                     <span class="curation-lit-title">{{ l.title || l.id }}</span>
                     <span class="curation-taxon-meta">{{ [l.authors, l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
@@ -1403,9 +2155,9 @@
                   <div v-if="litMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 LITid', 'No matching LITid') }}</div>
                 </div>
                 <div class="curation-taxon-current">
-                  <span class="curation-taxon-current-label">{{ $root.L('当前母级文献', 'Current mother literature') }}:</span>
-                  <template v-if="currentLit"><strong class="curation-lit-current-title">{{ currentLit.title }}</strong> <span class="lit-id-code">{{ currentLit.id }}</span></template>
-                  <span v-else-if="currentLitId" class="lit-id-code">{{ currentLitId }}</span>
+                  <span class="curation-taxon-current-label">{{ dataset === 'taxonomy' ? $root.L('当前母级文献', 'Current mother literature') : $root.L('当前文献', 'Current literature') }}:</span>
+                  <template v-if="currentLitFor(field)"><strong class="curation-lit-current-title">{{ currentLitFor(field).title }}</strong> <span class="lit-id-code">{{ currentLitFor(field).id }}</span></template>
+                  <span v-else-if="fieldValue(field)" class="lit-id-code">{{ fieldValue(field) }}</span>
                   <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
                 </div>
                 <p class="form-hint">{{ $root.L('键入仅用于筛选；只有点选带 LITid 的选项才会保存修改。', 'Typing only filters; changes are saved only when a LITid option is clicked.') }}</p>
@@ -1428,7 +2180,7 @@
                     class="curation-taxon-option"
                     v-for="t in taxonMatches"
                     :key="t.id"
-                    @mousedown.prevent="selectParentTaxon(t)"
+                    @mousedown.prevent="selectTaxonRef(field, t)"
                   >
                     <span class="curation-taxon-name">{{ t.name }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
                     <span class="curation-taxon-meta">{{ t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
@@ -1436,13 +2188,14 @@
                   <div v-if="taxonMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 TAXid', 'No matching TAXid') }}</div>
                 </div>
                 <div class="curation-taxon-current">
-                  <span class="curation-taxon-current-label">{{ $root.L('当前上级', 'Current parent') }}:</span>
-                  <template v-if="currentParentTaxon"><strong>{{ currentParentTaxon.name }}</strong> <span class="lit-id-code">{{ currentParentTaxon.id }}</span></template>
-                  <span v-else-if="parentId" class="lit-id-code">{{ parentId }}</span>
+                  <span class="curation-taxon-current-label">{{ field.key === 'parent_tax_id' ? $root.L('当前上级', 'Current parent') : $root.L('当前 TAXid', 'Current TAXid') }}:</span>
+                  <template v-if="currentTaxonFor(field)"><strong>{{ currentTaxonFor(field).name }}</strong> <span class="lit-id-code">{{ currentTaxonFor(field).id }}</span></template>
+                  <span v-else-if="fieldValue(field)" class="lit-id-code">{{ fieldValue(field) }}</span>
                   <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
                 </div>
                 <p class="form-hint">{{ $root.L('键入仅用于筛选；只有点选带 TAXid 的选项才会保存修改。', 'Typing only filters; changes are saved only when a TAXid option is clicked.') }}</p>
               </div>
+              <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @change="onListChange(field, $event)" :placeholder="$root.L('多个值用逗号分隔', 'Comma separated values')">
               <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :value="fieldValue(field)" @change="onFieldChange(field, $event)">
             </div>
           </div>
@@ -1510,7 +2263,9 @@
       'curation-filter-select': FilterSelect,
       'curation-star': Star,
       'curation-card-actions': CardActions,
-      'curation-panel': Panel
+      'curation-panel': Panel,
+      'curation-create-trigger': CreateTrigger,
+      'curation-create-modal': CreateModal
     }
   };
 })();

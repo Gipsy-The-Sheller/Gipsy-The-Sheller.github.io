@@ -25,3 +25,7 @@ python scripts/merge_overlay.py --overlay dctm-overlay.json --repo .
 
 Accepted field edits / custom fields also add `contributors` and `provenance` to
 the modified entry.
+
+Maintain mode can also create brand-new locally drafted entries (`literature`,
+`taxonomy`, `sample`, `molecular`); these are exported under `creations[]` in the
+same overlay JSON and applied by `merge_overlay.py` before edits/verifications.

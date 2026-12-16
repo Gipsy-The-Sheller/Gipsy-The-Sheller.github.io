@@ -7,11 +7,11 @@
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/components.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/curation.css?v=20261221">
+  <link rel="stylesheet" href="../assets/css/curation.css?v=20261222">
   <script src="../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
   <script src="../assets/js/i18n.js?v=20261217"></script>
   <script src="../assets/js/site.js?v=20261217"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261221"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261222"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
 </head>
@@ -157,11 +157,12 @@
             </div>
           </section>
 
-          <aside class="panel acrylic detail-panel">
+          <aside class="panel acrylic detail-panel curation-details-vbox">
             <div class="panel-head">
               <h2>{{ L('详细信息', 'Details') }}</h2>
               <span class="panel-latin">LITid</span>
             </div>
+            <curation-create-trigger></curation-create-trigger>
             <div v-if="selected_item && selected_item_type === 'literature'">
               <h3>
                 <img v-if="selected_item.is_oa" src="../open-access.svg" alt="Open Access" title="Open Access" class="oa-icon">
@@ -238,11 +239,12 @@
             </div>
           </section>
 
-          <aside class="panel acrylic detail-panel">
+          <aside class="panel acrylic detail-panel curation-details-vbox">
             <div class="panel-head">
               <h2>{{ L('详细信息', 'Details') }}</h2>
               <span class="panel-latin">TAXid</span>
             </div>
+            <curation-create-trigger></curation-create-trigger>
             <div v-if="selected_item && selected_item_type === 'taxonomy'">
               <h3>{{ selected_item.name }}</h3>
               <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
@@ -334,11 +336,12 @@
             </div>
           </section>
 
-          <aside class="panel acrylic detail-panel">
+          <aside class="panel acrylic detail-panel curation-details-vbox">
             <div class="panel-head">
               <h2>{{ L('详细信息', 'Details') }}</h2>
               <span class="panel-latin">SMPid</span>
             </div>
+            <curation-create-trigger></curation-create-trigger>
             <div v-if="selected_item && selected_item_type === 'sample'">
               <h3>{{ L('样本', 'Specimen') }} {{ selected_item.id }}</h3>
               <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
@@ -431,11 +434,12 @@
               </div>
             </section>
 
-            <aside class="panel acrylic detail-panel">
+            <aside class="panel acrylic detail-panel curation-details-vbox">
               <div class="panel-head">
                 <h2>{{ L('详情', 'Details') }}</h2>
                 <span class="panel-latin">LITid / TAXid</span>
               </div>
+              <curation-create-trigger></curation-create-trigger>
 
               <div v-if="selectedLiterature">
                 <h3>
@@ -753,6 +757,23 @@
             </div>
           </div>
 
+          <!-- Molecular resource modal -->
+          <div v-if="modalType === 'molecular'">
+            <h3 class="modal-title">{{ modalItem.title || modalItem.accession || modalItem.id }}</h3>
+            <div class="detail-item"><label>MOLid:</label><span>{{ modalItem.id }}</span></div>
+            <div class="detail-item"><label>{{ L('类型', 'Type') }}:</label><span>{{ modalItem.type || '—' }}</span></div>
+            <div class="detail-item"><label>Accession:</label><span>{{ modalItem.accession || '—' }}</span></div>
+            <div class="detail-item"><label>{{ L('数据库', 'Database') }}:</label><span>{{ modalItem.database || '—' }}</span></div>
+            <div v-if="modalItem.markers" class="detail-item"><label>Markers:</label><span>{{ modalItem.markers }}</span></div>
+            <div v-if="modalItem.lit_id" class="detail-item"><label>LITid:</label><span>{{ modalItem.lit_id }}</span></div>
+            <div v-if="modalItem.tax_id" class="detail-item"><label>TAXid:</label><span>{{ modalItem.tax_id }}</span></div>
+            <div v-if="modalItem.smp_ids && modalItem.smp_ids.length" class="detail-item"><label>SMPid:</label><span>{{ modalItem.smp_ids.join(', ') }}</span></div>
+            <div v-if="modalItem.notes" class="detail-item">
+              <label>{{ L('备注', 'Notes') }}:</label>
+              <p>{{ modalItem.notes }}</p>
+            </div>
+          </div>
+
           <curation-panel v-if="modalItem && modalType" :dataset="modalType" :entry="modalItem"></curation-panel>
         </div>
       </div>
@@ -796,7 +817,7 @@
               <div class="curation-submit-stat"><span class="n">{{ curationCounts.editedRecords }} / {{ curationCounts.editedFields }}</span><span class="l">{{ L('修改记录 / 字段', 'Edited records / fields') }}</span></div>
             </div>
             <div class="curation-submit-cat-list">
-              <span class="tag sm" v-for="row in curationDatasetStats" :key="'cur-' + row.dataset">{{ datasetLabel(row.dataset) }}: 审核 {{ row.reviews }} · 核验 {{ row.verified }} · 修改 {{ row.edited }} / {{ row.total }}</span>
+              <span class="tag sm" v-for="row in curationDatasetStats" :key="'cur-' + row.dataset">{{ datasetLabel(row.dataset) }}: 审核 {{ row.reviews }} · 核验 {{ row.verified }} · 修改 {{ row.edited }} · 新建 {{ row.created }} / {{ row.total }}</span>
             </div>
             <p v-if="curationOverlayEntryCount === 0" class="curation-add-error">{{ L('当前还没有审核/修改草稿。请先进入审核或维护模式，对条目进行标记、核验或编辑字段。', 'No review/edit drafts yet. Switch to Review or Maintain mode, then mark, verify, or edit some entries.') }}</p>
           </div>
@@ -833,6 +854,8 @@
       </div>
     </div>
 
+    <curation-create-modal></curation-create-modal>
+
     <div class="curation-toast" v-if="curationToast">{{ curationToast }}</div>
 
     <site-footer></site-footer>
@@ -851,6 +874,7 @@
           literature: [],
           taxonomy: [],
           samples: [],
+          molecularResources: [],
           network: null,
           overviewData: null,
           chinaGeo: null,
@@ -926,6 +950,7 @@
           if (this.modalType === 'literature') return this.L('文献详情', 'Literature details');
           if (this.modalType === 'taxonomy') return this.L('分类详情', 'Taxon details');
           if (this.modalType === 'sample') return this.L('样本详情', 'Specimen details');
+          if (this.modalType === 'molecular') return this.L('分子资源详情', 'Molecular resource details');
           return '';
         },
         legacyFilteredLiterature() {
@@ -996,6 +1021,9 @@
       watch: {
         lang() {
           if (this.activeTab === 'overview') this.scheduleOverviewRender();
+        },
+        curationMode(val) {
+          if (val === 'maintain') this.ensureMolecularDatasetLoaded();
         }
       },
       mounted() {
@@ -1005,7 +1033,8 @@
         }
         this._onKey = (e) => {
           if (e.key !== 'Escape') return;
-          if (this.modalItem) this.closeModal();
+          if (this.curationCreateOpen) this.closeCurationCreate();
+          else if (this.modalItem) this.closeModal();
           else if (this.curationSubmitOpen) this.closeCurationSubmit();
         };
         this._onResize = () => {
@@ -1017,6 +1046,7 @@
         window.addEventListener('resize', this._onResize);
         this.checkAdmin();
         this.loadAll();
+        if (this.curationMode === 'maintain') this.ensureMolecularDatasetLoaded();
       },
       beforeUnmount() {
         window.removeEventListener('keydown', this._onKey);
@@ -1048,16 +1078,17 @@
               fetch('../dctm_overview.json', { cache: 'no-store' }).catch(() => null),
               fetch('../assets/data/china-provinces.json', { cache: 'no-store' }).catch(() => null)
             ]);
-            this.literature = litData;
-            this.taxonomy = taxData;
-            this.samples = sampleData;
             this.network = netRes && netRes.ok ? await netRes.json() : null;
             this.overviewData = ovRes && ovRes.ok ? await ovRes.json() : null;
             this.chinaGeo = geoRes && geoRes.ok ? this.rewindGeoJson(await geoRes.json()) : null;
             await this.whenCurationReady();
+            this.literature = this.applyCurationCreations('literature', litData);
+            this.taxonomy = this.applyCurationCreations('taxonomy', taxData);
+            this.samples = this.applyCurationCreations('sample', sampleData);
             this.registerCurationDataset('literature', this.literature);
             this.registerCurationDataset('taxonomy', this.taxonomy);
             this.registerCurationDataset('sample', this.samples);
+            if (this.curationMode === 'maintain') this.ensureMolecularDatasetLoaded();
             await this.loadCurationLedger('../curation/');
             const params = new URLSearchParams(location.search);
             const taxid = params.get('taxid');
@@ -1100,6 +1131,85 @@
           } finally {
             this.loading = false;
           }
+        },
+        ensureMolecularDatasetLoaded() {
+          if (this._molecularLoaded) return Promise.resolve(true);
+          if (this._molecularLoading) return this._molecularLoading;
+          this._molecularLoading = fetch('../molecular_resources.json', { cache: 'no-store' })
+            .then((res) => (res.ok ? res.json() : []))
+            .catch(() => [])
+            .then(async (data) => {
+              await this.whenCurationReady();
+              const list = Array.isArray(data) ? data : [];
+              this.molecularResources = this.applyCurationCreations('molecular', list);
+              this.registerCurationDataset('molecular', this.molecularResources);
+              this._molecularLoaded = true;
+              return true;
+            });
+          return this._molecularLoading;
+        },
+        onCurationDatasetNeeded(dataset) {
+          if (dataset === 'molecular') return this.ensureMolecularDatasetLoaded();
+          return Promise.resolve(true);
+        },
+        onCurationViewsRefreshed() {
+          const findRecord = (dataset, id) => {
+            const sid = String(id);
+            if (dataset === 'literature') return this.literature.find((x) => String(x.id) === sid) || null;
+            if (dataset === 'taxonomy') return this.taxonomy.find((x) => String(x.id) === sid) || null;
+            if (dataset === 'sample') return this.samples.find((x) => String(x.id) === sid) || null;
+            if (dataset === 'molecular') return (this.molecularResources || []).find((x) => String(x.id) === sid) || null;
+            return null;
+          };
+          if (this.selected_item && this.selected_item_type) {
+            const found = findRecord(this.selected_item_type, this.selected_item.id);
+            if (found) this.selected_item = found;
+            else { this.selected_item = null; this.selected_item_type = ''; }
+          }
+          if (this.modalItem && this.modalType) {
+            const found = findRecord(this.modalType, this.modalItem.id);
+            if (found) this.modalItem = found;
+            else { this.modalItem = null; this.modalType = ''; }
+          }
+          if (this.selectedLitId && !this.litById[this.selectedLitId]) this.selectedLitId = null;
+        },
+        openCurationEntry(dataset, id) {
+          if (!id) return;
+          if (dataset === 'molecular') {
+            this.ensureMolecularDatasetLoaded().then(() => {
+              const rec = (this.molecularResources || []).find((x) => String(x.id) === String(id));
+              if (rec) {
+                this.closeModal();
+                this.openModal(rec, 'molecular');
+              }
+            });
+            return;
+          }
+          let item = null;
+          let tab = '';
+          if (dataset === 'taxonomy') {
+            item = this.taxaById[id] || this.taxonomy.find((x) => String(x.id) === String(id));
+            tab = 'taxonomy';
+            this.taxonomySearch = '';
+          } else if (dataset === 'literature') {
+            item = this.litById[id] || this.literature.find((x) => String(x.id) === String(id));
+            tab = 'literature';
+            this.literatureSearch = '';
+          } else if (dataset === 'sample') {
+            item = this.samples.find((x) => String(x.id) === String(id));
+            tab = 'samples';
+            this.sampleSearch = '';
+          }
+          if (!item) return;
+          this.closeModal();
+          this.activeTab = tab;
+          this.selected_item = item;
+          this.selected_item_type = dataset;
+          try { history.replaceState(null, '', '#' + tab); } catch (e) { location.hash = tab; }
+          this.$nextTick(() => {
+            const el = document.querySelector('.dctm-layout .detail-panel');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
         },
         rewindGeoJson(geo) {
           if (!geo || !Array.isArray(geo.features)) return geo;

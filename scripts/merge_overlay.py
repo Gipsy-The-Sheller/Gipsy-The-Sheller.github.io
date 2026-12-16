@@ -11,6 +11,7 @@ The overlay format matches the export from the DCTM main site 审核 / 维护 mo
   verifications[]: {dataset, id, verified, stale, basis, at}
   edits[]:         {op: set|add_field|remove_field, dataset, id, field,
                     old_value, new_value, value, field_type, field_label, at}
+  creations[]:     {dataset, id, record, at}
 
 Conflicts (unknown ids, protected fields, old_value mismatch) are reported and
 skipped rather than overwritten.
@@ -18,6 +19,7 @@ skipped rather than overwritten.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
@@ -431,6 +433,137 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
     return edited_keys, explicitly_verified
 
 
+CREATABLE_DATASETS = ("literature", "taxonomy", "sample", "molecular")
+MOLECULAR_TYPES = {"dna_barcode", "genome_assembly", "sra", "bioproject", "biosample"}
+
+
+def creation_structural_error(dataset: str, record: dict) -> str | None:
+    if dataset not in CREATABLE_DATASETS:
+        return "unsupported dataset for creation"
+    if dataset == "literature":
+        if not str(record.get("title") or "").strip():
+            return "title is required"
+    elif dataset == "taxonomy":
+        if not str(record.get("name") or "").strip():
+            return "name is required"
+    elif dataset == "sample":
+        if not str(record.get("tax_id") or "").strip():
+            return "tax_id is required"
+    elif dataset == "molecular":
+        if not str(record.get("accession") or "").strip():
+            return "accession is required"
+        if str(record.get("type") or "") not in MOLECULAR_TYPES:
+            return "type must be dna_barcode, genome_assembly, sra, bioproject or biosample"
+    return None
+
+
+def creation_reference_error(store: DatasetStore, dataset: str, record: dict, record_id: str) -> str | None:
+    if dataset == "taxonomy":
+        level = str(record.get("level") or "")
+        if level not in TAXONOMY_LEVEL_OPTIONS:
+            return "level must be one of the allowed taxonomy levels"
+        ttype = str(record.get("type") or "")
+        if ttype not in TAXONOMY_TYPE_OPTIONS:
+            return "type must be new taxon, new combination, new status or new nomen"
+        lit_id = str(record.get("lit_id") or "").strip()
+        if lit_id and lit_id not in store.records.get("literature", {}):
+            return "lit_id must be an existing LITid"
+        parent_id = str(record.get("parent_tax_id") or "").strip()
+        if parent_id and (parent_id == str(record_id) or parent_id not in store.records.get("taxonomy", {})):
+            return "parent_tax_id must be an existing TAXid"
+    elif dataset == "molecular":
+        lit_id = str(record.get("lit_id") or "").strip()
+        if lit_id and lit_id not in store.records.get("literature", {}):
+            return "lit_id must be an existing LITid"
+        tax_id = str(record.get("tax_id") or "").strip()
+        if tax_id and tax_id not in store.records.get("taxonomy", {}):
+            return "tax_id must be an existing TAXid"
+    return None
+
+
+def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: dict):
+    creations = overlay.get("creations")
+    if not isinstance(creations, list):
+        return set()
+    prepared = []
+    seen_ids = set()
+    for c in creations:
+        if not isinstance(c, dict):
+            continue
+        dataset = str(c.get("dataset") or "").strip()
+        record = c.get("record")
+        at = str(c.get("at") or c.get("created_at") or now_iso())
+        if dataset not in CREATABLE_DATASETS:
+            report["conflicts"].append({
+                "type": "creation", "reason": "unsupported dataset for creation",
+                "dataset": dataset, "id": str(c.get("id") or "")
+            })
+            continue
+        if not isinstance(record, dict):
+            report["conflicts"].append({
+                "type": "creation", "reason": "record object required",
+                "dataset": dataset, "id": str(c.get("id") or "")
+            })
+            continue
+        record_id = str(c.get("id") or record.get("id") or "").strip()
+        if not record_id:
+            report["conflicts"].append({
+                "type": "creation", "reason": "missing id", "dataset": dataset, "id": ""
+            })
+            continue
+        if (dataset, record_id) in seen_ids:
+            report["conflicts"].append({
+                "type": "creation", "reason": "duplicate id in overlay",
+                "dataset": dataset, "id": record_id
+            })
+            continue
+        if record_id in store.records.get(dataset, {}):
+            report["conflicts"].append({
+                "type": "creation", "reason": "record already exists",
+                "dataset": dataset, "id": record_id
+            })
+            continue
+        rec = copy.deepcopy(record)
+        for meta_key in META_KEYS:
+            rec.pop(meta_key, None)
+        rec["id"] = record_id
+        err = creation_structural_error(dataset, rec)
+        if err:
+            report["conflicts"].append({
+                "type": "creation", "reason": err,
+                "dataset": dataset, "id": record_id
+            })
+            continue
+        if dataset not in store.records:
+            store.records[dataset] = {}
+            store.data[dataset] = []
+        store.records[dataset][record_id] = rec
+        store.data[dataset].append(rec)
+        seen_ids.add((dataset, record_id))
+        prepared.append((dataset, record_id, rec, at))
+
+    applied = 0
+    for dataset, record_id, rec, at in prepared:
+        err = creation_reference_error(store, dataset, rec, record_id)
+        if err:
+            store.records.get(dataset, {}).pop(record_id, None)
+            try:
+                store.data.get(dataset, []).remove(rec)
+            except ValueError:
+                pass
+            report["conflicts"].append({
+                "type": "creation", "reason": err,
+                "dataset": dataset, "id": record_id
+            })
+            continue
+        if cid and cid != "anonymous":
+            cur.add_contributor_provenance(rec, cid, "create", None, at)
+        store.dirty.add(dataset)
+        applied += 1
+    report["counts"]["creations_applied"] = applied
+    return {f"{dataset}:{rid}" for dataset, rid, _, _ in prepared}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--overlay", required=True, help="dctm-overlay JSON exported by the site")
@@ -458,7 +591,7 @@ def main():
         "generated_at": now_iso(),
         "reviewer": overlay.get("reviewer") if isinstance(overlay.get("reviewer"), dict) else {},
         "counts": {
-            "reviews": 0, "edits_applied": 0, "verifications_applied": 0,
+            "reviews": 0, "creations_applied": 0, "edits_applied": 0, "verifications_applied": 0,
             "stale_marked": 0, "conflicts": 0, "dataset_files_changed": [],
         },
         "conflicts": [],
@@ -473,7 +606,11 @@ def main():
     report["contributor"] = cid
     report["new_contributor"] = is_new
 
-    # 1) Reviews -> append-only ledger
+    # 1) Creations -> append new records before reviews/edits/verifications
+    report["_curation"] = cur
+    apply_creations(store, overlay, cid, cur, report)
+
+    # 2) Reviews -> append-only ledger
     reviews = overlay.get("reviews")
     if isinstance(reviews, list):
         for rev in reviews:
@@ -504,12 +641,11 @@ def main():
             cur.review_events.append(event)
             report["counts"]["reviews"] += 1
 
-    # 2) Edits -> canonical records
-    report["_curation"] = cur
+    # 3) Edits -> canonical records
     edited_keys, _ = apply_edits(store, overlay, cid, report)
     report.pop("_curation", None)
 
-    # 3) Verifications -> verification ledger (after edits so hashes reflect merged content)
+    # 4) Verifications -> verification ledger (after edits so hashes reflect merged content)
     verifications = overlay.get("verifications")
     reverified = set()
     verification_applied = 0

@@ -7,9 +7,11 @@
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../../assets/css/base.css?v=20261217">
   <link rel="stylesheet" href="../../assets/css/components.css?v=20261217">
+  <link rel="stylesheet" href="../../assets/css/curation.css?v=20261222">
   <script src="../../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
   <script src="../../assets/js/i18n.js?v=20261217"></script>
   <script src="../../assets/js/site.js?v=20261217"></script>
+  <script src="../../assets/js/dctm-curation.js?v=20261222"></script>
 </head>
 <body>
   <div id="app" v-cloak>
@@ -37,6 +39,7 @@
       <p v-else-if="loading" class="state-line">{{ L('正在加载分子资源...', 'Loading molecular resources...') }}</p>
 
       <div v-else>
+        <curation-mode-bar></curation-mode-bar>
         <div class="dctm-stats">
           <div class="stat-card">
             <div class="num">{{ resources.length }}</div>
@@ -56,65 +59,130 @@
           </div>
         </div>
 
-        <section id="mol-resources" class="panel acrylic">
-          <div class="panel-head">
-            <h2>{{ L('分子资源', 'Molecular resources') }}</h2>
-            <span class="panel-latin">{{ filteredResources.length }} / {{ resources.length }}</span>
-          </div>
+        <div class="dctm-layout">
+          <section id="mol-resources" class="panel acrylic">
+            <div class="panel-head">
+              <h2>{{ L('分子资源', 'Molecular resources') }}</h2>
+              <span class="panel-latin">{{ filteredResources.length }} / {{ resources.length }}</span>
+            </div>
 
-          <div class="dctm-toolbar">
-            <input class="input" type="search" v-model="resourceSearch" :placeholder="L('搜索 accession、SMPid、feature、ortholog...', 'Search accession, SMPid, feature, ortholog...')">
-            <button type="button" class="chip-btn" :class="{ active: searchType === 'all' }" @click="searchType = 'all'">{{ L('全部', 'All') }} ({{ resources.length }})</button>
-            <button type="button" class="chip-btn" :class="{ active: searchType === 'dna_barcode' }" @click="searchType = 'dna_barcode'">{{ L('DNA 条形码', 'DNA barcode') }} ({{ typeCount('dna_barcode') }})</button>
-            <button type="button" class="chip-btn" :class="{ active: searchType === 'genome_assembly' }" @click="searchType = 'genome_assembly'">{{ L('基因组组装', 'Genome assembly') }} ({{ typeCount('genome_assembly') }})</button>
-            <button type="button" class="chip-btn" :class="{ active: searchType === 'sra' }" @click="searchType = 'sra'">SRA ({{ typeCount('sra') }})</button>
-            <select class="input" v-model="searchGene" style="max-width: 190px;">
-              <option value="all">{{ L('全部 ortholog', 'All orthologs') }}</option>
-              <option v-for="g in orthologs" :key="g.id" :value="g.id">{{ g.abbreviation }}</option>
-            </select>
-          </div>
+            <div class="dctm-toolbar">
+              <input class="input" type="search" v-model="resourceSearch" :placeholder="L('搜索 accession、SMPid、feature、ortholog...', 'Search accession, SMPid, feature, ortholog...')">
+              <curation-filter-select dataset="molecular"></curation-filter-select>
+              <button type="button" class="chip-btn" :class="{ active: searchType === 'all' }" @click="searchType = 'all'">{{ L('全部', 'All') }} ({{ resources.length }})</button>
+              <button type="button" class="chip-btn" :class="{ active: searchType === 'dna_barcode' }" @click="searchType = 'dna_barcode'">{{ L('DNA 条形码', 'DNA barcode') }} ({{ typeCount('dna_barcode') }})</button>
+              <button type="button" class="chip-btn" :class="{ active: searchType === 'genome_assembly' }" @click="searchType = 'genome_assembly'">{{ L('基因组组装', 'Genome assembly') }} ({{ typeCount('genome_assembly') }})</button>
+              <button type="button" class="chip-btn" :class="{ active: searchType === 'sra' }" @click="searchType = 'sra'">SRA ({{ typeCount('sra') }})</button>
+              <select class="input" v-model="searchGene" style="max-width: 190px;">
+                <option value="all">{{ L('全部 ortholog', 'All orthologs') }}</option>
+                <option v-for="g in orthologs" :key="g.id" :value="g.id">{{ g.abbreviation }}</option>
+              </select>
+            </div>
 
-          <div v-if="resources.length === 0">
-            <p class="state-line">{{ L('尚无分子资源记录。在 molecular_resources.json 中添加条目后会自动显示在这里。', 'No molecular resource records yet. Add entries to molecular_resources.json and they will appear here.') }}</p>
-            <details>
-              <summary class="form-hint" style="cursor: pointer;">{{ L('查看 JSON 结构示例', 'Show JSON schema example') }}</summary>
-              <pre class="mol-schema">{{ resourceSchemaExample }}</pre>
-            </details>
-          </div>
-          <p v-else-if="filteredResources.length === 0" class="state-line">{{ L('没有匹配的分子资源。', 'No matching molecular resources.') }}</p>
-          <div v-else class="dctm-card-grid">
-            <article class="entry-card dctm-card mol-resource-card" v-for="r in filteredResources" :key="r.id" @click="openResource(r)">
-              <div class="dctm-card-head">
-                <span class="id-badge">{{ r.id }}</span>
-                <h3 class="card-title">{{ r.title || r.accession || r.id }}</h3>
-              </div>
-              <p class="card-desc"><strong>{{ L('类型', 'Type') }}:</strong> <span class="tag sm accent">{{ typeLabel(r.type) }}</span> · {{ r.database }} · {{ r.accession || '—' }}<span v-if="r.source === 'zjxc'" class="tag sm" style="margin-left: 5px;">ZJXC</span></p>
-              <div class="adv-result-tags" v-if="r.smp_ids.length">
-                <span class="form-hint">{{ L('关联 SMPid', 'Linked SMPid') }}:</span>
-                <span class="tag sm" v-for="sid in r.smp_ids" :key="sid">{{ sid }}</span>
-              </div>
-              <div class="adv-result-tags" v-if="r.zjxc_ids.length">
-                <span class="form-hint">{{ L('关联 ZJXC', 'Linked ZJXC') }}:</span>
-                <a class="tag sm" v-for="(zid, zi) in r.zjxc_ids" :key="zid" :href="zjxcHref(zid)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" @click.stop>{{ r.zjxc_labels[zi] || zid }}</a>
-                <span class="form-hint" v-if="r.zjxc_species">{{ r.zjxc_species }}</span>
-                <a v-if="r.biosample" class="tag sm" :href="biosampleHref(r.biosample)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" @click.stop>BioSample: {{ r.biosample }}</a>
-                <a v-if="r.bioproject" class="tag sm" :href="bioprojectHref(r.bioproject)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" @click.stop>BioProject: {{ r.bioproject }}</a>
-              </div>
-              <div class="adv-result-tags" v-if="r.allGenes.length">
-                <span class="form-hint">{{ L('Ortholog 标签', 'Ortholog tags') }}:</span>
-                <button type="button" class="tag sm accent mol-tag-chip" v-for="g in r.allGenes" :key="g.key" @click.stop="openGeneByTag(g)">{{ g.abbreviation }}<span v-if="!g.known">?</span></button>
-              </div>
-              <div v-if="r.features.length" class="mol-feature-list">
-                <div class="mol-feature-row" v-for="(f, fi) in r.features.slice(0, 4)" :key="fi">
-                  <span class="mol-feature-name">{{ f.name || L('feature', 'feature') }}</span>
-                  <span v-if="f.location" class="mol-feature-location">{{ f.location }}</span>
-                  <span class="tag sm" v-for="g in f.genes" :key="g.key">{{ g.abbreviation }}</span>
+            <div v-if="resources.length === 0">
+              <p class="state-line">{{ L('尚无分子资源记录。在 molecular_resources.json 中添加条目后会自动显示在这里。', 'No molecular resource records yet. Add entries to molecular_resources.json and they will appear here.') }}</p>
+              <details>
+                <summary class="form-hint" style="cursor: pointer;">{{ L('查看 JSON 结构示例', 'Show JSON schema example') }}</summary>
+                <pre class="mol-schema">{{ resourceSchemaExample }}</pre>
+              </details>
+            </div>
+            <p v-else-if="filteredResources.length === 0" class="state-line">{{ L('没有匹配的分子资源。', 'No matching molecular resources.') }}</p>
+            <div v-else class="dctm-card-grid">
+              <article
+                class="entry-card dctm-card mol-resource-card"
+                v-for="r in filteredResources"
+                :key="r.id"
+                :class="{ selected: selectedResource && selectedResource.id === r.id }"
+                @click="selectResource(r)"
+                @dblclick="openResource(r)"
+              >
+                <div class="dctm-card-head">
+                  <div class="curation-card-topline">
+                    <span class="id-badge">{{ r.id }}</span>
+                    <curation-star dataset="molecular" :id="r.id" :entry="r"></curation-star>
+                  </div>
+                  <h3 class="card-title">{{ r.title || r.accession || r.id }}</h3>
                 </div>
-                <span v-if="r.features.length > 4" class="form-hint">+{{ r.features.length - 4 }} {{ L('更多 feature', 'more features') }}</span>
+                <p class="card-desc"><strong>{{ L('类型', 'Type') }}:</strong> <span class="tag sm accent">{{ typeLabel(r.type) }}</span> · {{ r.database }} · {{ r.accession || '—' }}<span v-if="r.source === 'zjxc'" class="tag sm" style="margin-left: 5px;">ZJXC</span></p>
+                <div class="adv-result-tags" v-if="r.smp_ids.length">
+                  <span class="form-hint">{{ L('关联 SMPid', 'Linked SMPid') }}:</span>
+                  <span class="tag sm" v-for="sid in r.smp_ids" :key="sid">{{ sid }}</span>
+                </div>
+                <div class="adv-result-tags" v-if="r.zjxc_ids.length">
+                  <span class="form-hint">{{ L('关联 ZJXC', 'Linked ZJXC') }}:</span>
+                  <a class="tag sm" v-for="(zid, zi) in r.zjxc_ids" :key="zid" :href="zjxcHref(zid)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" @click.stop>{{ r.zjxc_labels[zi] || zid }}</a>
+                  <span class="form-hint" v-if="r.zjxc_species">{{ r.zjxc_species }}</span>
+                  <a v-if="r.biosample" class="tag sm" :href="biosampleHref(r.biosample)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" @click.stop>BioSample: {{ r.biosample }}</a>
+                  <a v-if="r.bioproject" class="tag sm" :href="bioprojectHref(r.bioproject)" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;" @click.stop>BioProject: {{ r.bioproject }}</a>
+                </div>
+                <div class="adv-result-tags" v-if="r.allGenes.length">
+                  <span class="form-hint">{{ L('Ortholog 标签', 'Ortholog tags') }}:</span>
+                  <button type="button" class="tag sm accent mol-tag-chip" v-for="g in r.allGenes" :key="g.key" @click.stop="openGeneByTag(g)">{{ g.abbreviation }}<span v-if="!g.known">?</span></button>
+                </div>
+                <div v-if="r.features.length" class="mol-feature-list">
+                  <div class="mol-feature-row" v-for="(f, fi) in r.features.slice(0, 4)" :key="fi">
+                    <span class="mol-feature-name">{{ f.name || L('feature', 'feature') }}</span>
+                    <span v-if="f.location" class="mol-feature-location">{{ f.location }}</span>
+                    <span class="tag sm" v-for="g in f.genes" :key="g.key">{{ g.abbreviation }}</span>
+                  </div>
+                  <span v-if="r.features.length > 4" class="form-hint">+{{ r.features.length - 4 }} {{ L('更多 feature', 'more features') }}</span>
+                </div>
+                <curation-card-actions dataset="molecular" :id="r.id"></curation-card-actions>
+              </article>
+            </div>
+          </section>
+
+          <aside class="panel acrylic detail-panel curation-details-vbox">
+            <div class="panel-head">
+              <h2>{{ L('详细信息', 'Details') }}</h2>
+              <span class="panel-latin">Molecular Resource</span>
+            </div>
+            <curation-create-trigger default-dataset="molecular"></curation-create-trigger>
+            <div v-if="selectedResource">
+              <h3>{{ selectedRawResource.title || selectedRawResource.accession || selectedRawResource.id }}</h3>
+              <div class="detail-item"><label>ID:</label><span>{{ selectedRawResource.id }}</span></div>
+              <div class="detail-item"><label>{{ L('来源', 'Source') }}:</label><span>{{ selectedRawResource.source === 'zjxc' ? 'ZJXC' : 'DCTM molecular_resources.json' }}</span></div>
+              <div class="detail-item"><label>{{ L('类型', 'Type') }}:</label><span><span class="tag sm accent">{{ typeLabel(selectedRawResource.type) }}</span></span></div>
+              <div class="detail-item">
+                <label>{{ L('数据库 / 登录号', 'Database / accession') }}:</label>
+                <span>{{ selectedRawResource.database }} · <a v-if="selectedResource.externalUrl" :href="selectedResource.externalUrl" target="_blank" rel="noopener">{{ selectedRawResource.accession }}</a><span v-else>{{ selectedRawResource.accession || '—' }}</span></span>
               </div>
-            </article>
-          </div>
-        </section>
+              <div v-if="selectedRawResource.markers" class="detail-item"><label>Markers:</label><span>{{ selectedRawResource.markers }}</span></div>
+              <div v-if="selectedRawResource.lit_id" class="detail-item"><label>LITid:</label><span>{{ selectedRawResource.lit_id }}</span></div>
+              <div v-if="selectedRawResource.tax_id" class="detail-item">
+                <label>TAXid:</label>
+                <span>
+                  <a v-if="taxonById[selectedRawResource.tax_id]" :href="'../?taxid=' + encodeURIComponent(selectedRawResource.tax_id) + '#taxonomy'">{{ taxonById[selectedRawResource.tax_id].name }}</a>
+                  <span v-else>{{ selectedRawResource.tax_id }}</span>
+                </span>
+              </div>
+              <div v-if="selectedRawResource.smp_ids && selectedRawResource.smp_ids.length" class="detail-item">
+                <label>{{ L('关联 SMPid', 'Linked SMPid') }}:</label>
+                <div class="link-list">
+                  <div class="link-row" v-for="sid in selectedRawResource.smp_ids" :key="sid">
+                    <a class="name-change-link" :href="smpHref(sid)">{{ sid }}</a>
+                    <span v-if="sampleById[sid]"> · {{ sampleById[sid].collector || '' }}<span v-if="sampleTaxonName(sid)"> · {{ sampleTaxonName(sid) }}</span></span>
+                  </div>
+                </div>
+              </div>
+              <div v-if="selectedResource.allGenes.length" class="detail-item">
+                <label>{{ L('Ortholog 标签', 'Ortholog tags') }}:</label>
+                <div class="adv-result-tags">
+                  <button type="button" class="tag sm accent mol-tag-chip" v-for="g in selectedResource.allGenes" :key="g.key" @click="openGeneByTag(g)">{{ g.abbreviation }}<span v-if="!g.known">?</span></button>
+                </div>
+              </div>
+              <div v-if="selectedRawResource.notes" class="detail-item">
+                <label>{{ L('备注', 'Notes') }}:</label>
+                <p>{{ selectedRawResource.notes }}</p>
+              </div>
+              <button class="btn btn-ghost" @click="openResource(selectedResource)">{{ L('打开完整详情浮窗', 'Open full detail window') }}</button>
+              <curation-panel dataset="molecular" :entry="selectedRawResource"></curation-panel>
+            </div>
+            <div v-else>
+              <p class="panel-desc">{{ L('点击左侧卡片查看简要信息；双击卡片打开完整详情浮窗。', 'Click a card for a quick summary; double-click to open the full detail window.') }}</p>
+            </div>
+          </aside>
+        </div>
 
         <section class="mol-section">
           <div class="adv-results-head">
@@ -263,26 +331,94 @@
       </div>
     </div>
 
+    <curation-create-modal></curation-create-modal>
+
+    <div v-if="curationSubmitOpen" class="modal-backdrop" @click.self="closeCurationSubmit">
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div class="modal-head-left">
+            <h2>{{ L('提交审核/维护结果 · 众包参与', 'Submit review / maintenance · Community participation') }}</h2>
+          </div>
+          <button type="button" class="modal-close" @click="closeCurationSubmit" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="curation-submit-intro">
+            <p>{{ L('审核、核验、字段修改和本机新建条目仅保存在当前浏览器（IndexedDB），不会直接改动正式数据。完成后请下载 overlay JSON 并发送到 zjxmolls@outlook.com；维护者会用 merge_overlay.py 审核合并。', 'Review marks, verifications, field edits, and locally created entries stay in this browser (IndexedDB) and never modify canonical data directly. Download the overlay JSON and email it to zjxmolls@outlook.com; maintainers merge it with merge_overlay.py.') }}</p>
+          </div>
+          <div class="detail-block">
+            <h3>{{ L('署名（可选）', 'Attribution (optional)') }}</h3>
+            <div class="curation-submit-grid">
+              <div class="field">
+                <label>{{ L('姓名 / 昵称', 'Name / nickname') }}</label>
+                <input class="input" type="text" v-model="curationReviewer.name" @input="persistCurationProfile" maxlength="80">
+              </div>
+              <div class="field">
+                <label>{{ L('联系方式（可选）', 'Contact (optional)') }}</label>
+                <input class="input" type="text" v-model="curationReviewer.contact" @input="persistCurationProfile" maxlength="120">
+              </div>
+            </div>
+          </div>
+          <div class="detail-block">
+            <h3>{{ L('审核/维护摘要', 'Summary') }}</h3>
+            <div class="curation-submit-stats">
+              <div class="curation-submit-stat"><span class="n">{{ curationOverlayEntryCount }}</span><span class="l">{{ L('涉及记录', 'Entries touched') }}</span></div>
+              <div class="curation-submit-stat"><span class="n">{{ curationCounts.created }}</span><span class="l">{{ L('本机新建', 'Locally created') }}</span></div>
+              <div class="curation-submit-stat"><span class="n">{{ curationCounts.verified }}</span><span class="l">{{ L('已核验 ★', 'Verified ★') }}</span></div>
+              <div class="curation-submit-stat"><span class="n">{{ curationCounts.editedRecords }} / {{ curationCounts.editedFields }}</span><span class="l">{{ L('修改记录 / 字段', 'Edited records / fields') }}</span></div>
+            </div>
+            <div class="curation-submit-cat-list">
+              <span class="tag sm" v-for="row in curationDatasetStats" :key="'cur-' + row.dataset">{{ datasetLabel(row.dataset) }}: 审核 {{ row.reviews }} · 核验 {{ row.verified }} · 修改 {{ row.edited }} · 新建 {{ row.created }} / {{ row.total }}</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <h3>{{ L('导出并发送', 'Export and send') }}</h3>
+            <div class="curation-submit-actions">
+              <button type="button" class="btn btn-primary" :disabled="curationOverlayEntryCount === 0" @click="exportCurationOverlay">{{ L('下载 overlay JSON', 'Download overlay JSON') }} ({{ curationOverlayEntryCount }})</button>
+              <button type="button" class="btn btn-ghost" :disabled="curationOverlayEntryCount === 0" @click="copyCurationJSON">{{ L('复制 JSON', 'Copy JSON') }}</button>
+              <button type="button" class="btn btn-ghost" @click="openCurationMail">{{ L('打开邮件客户端', 'Open email client') }}</button>
+              <button type="button" class="btn btn-ghost" @click="copyCurationEmail">{{ L('复制邮箱地址', 'Copy email address') }}</button>
+            </div>
+            <p class="curation-submit-email">
+              {{ L('收件邮箱', 'Recipient') }}: <a href="mailto:zjxmolls@outlook.com">zjxmolls@outlook.com</a>
+            </p>
+            <div class="curation-submit-actions" style="margin-top: 10px;">
+              <button type="button" class="btn btn-ghost btn-sm" @click="triggerCurationImport">{{ L('导入 overlay JSON', 'Import overlay JSON') }}</button>
+              <button type="button" class="btn btn-ghost btn-sm" :disabled="curationOverlayEntryCount === 0" @click="clearAllCuration">{{ L('清除本机全部草稿', 'Clear all local drafts') }}</button>
+            </div>
+            <input ref="curationImportInput" type="file" accept=".json,application/json" class="sr-only" @change="importCurationOverlay">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="curation-toast" v-if="curationToast">{{ curationToast }}</div>
+
     <site-footer></site-footer>
   </div>
 
   <script>
     Site.mount({
       pageTitle: { zh: '分子资源 · DCTM', en: 'Molecular resource · DCTM' },
+      mixins: [window.DctmCuration.mixin],
+      components: window.DctmCuration.components,
       data() {
         return {
           loading: true,
           error: '',
           orthologs: [],
           resources: [],
+          rawResources: [],
+          zjxcResources: [],
           samples: [],
           taxonomy: [],
+          literature: [],
           geneLookup: {},
           resourceSearch: '',
           searchType: 'all',
           searchGene: 'all',
           geneSearch: '',
           compartmentFilter: 'all',
+          selectedResourceId: '',
           modalItem: null,
           modalType: ''
         };
@@ -303,9 +439,18 @@
           for (const t of this.taxonomy) map[t.id] = t;
           return map;
         },
+        selectedResource() {
+          if (!this.selectedResourceId) return null;
+          return this.resources.find((r) => String(r.id) === String(this.selectedResourceId)) || null;
+        },
+        selectedRawResource() {
+          if (!this.selectedResourceId) return null;
+          return this.rawResources.find((r) => String(r.id) === String(this.selectedResourceId)) || this.selectedResource;
+        },
         filteredResources() {
           const term = (this.resourceSearch || '').trim().toLowerCase();
           return this.resources.filter((r) => {
+            if (typeof this.curationFilterMatch === 'function' && !this.curationFilterMatch('molecular', r.id, r)) return false;
             if (this.searchType !== 'all' && r.type !== this.searchType) return false;
             if (this.searchGene !== 'all' && !r.allGeneKeys.includes(this.searchGene)) return false;
             if (term && !r.allText.includes(term)) return false;
@@ -364,7 +509,10 @@
       },
       mounted() {
         this._onKey = (e) => {
-          if (e.key === 'Escape' && this.modalItem) this.closeModal();
+          if (e.key !== 'Escape') return;
+          if (this.curationCreateOpen) this.closeCurationCreate();
+          else if (this.modalItem) this.closeModal();
+          else if (this.curationSubmitOpen) this.closeCurationSubmit();
         };
         window.addEventListener('keydown', this._onKey);
         this.loadAll();
@@ -375,20 +523,26 @@
       methods: {
         async loadAll() {
           try {
-            const [geneRes, molRes, sampleRes, taxRes, zjxcRes] = await Promise.all([
+            const [geneRes, molRes, sampleRes, taxRes, zjxcRes, litRes] = await Promise.all([
               fetch('../../orthologs.json', { cache: 'no-store' }),
               fetch('../../molecular_resources.json', { cache: 'no-store' }),
               fetch('../../sample.json', { cache: 'no-store' }).catch(() => null),
               fetch('../../taxonomy.json', { cache: 'no-store' }).catch(() => null),
-              fetch('../../zjxc.json', { cache: 'no-store' }).catch(() => null)
+              fetch('../../zjxc.json', { cache: 'no-store' }).catch(() => null),
+              fetch('../../literature.json', { cache: 'no-store' }).catch(() => null)
             ]);
             if (!geneRes.ok) throw new Error('orthologs.json HTTP ' + geneRes.status);
             if (!molRes.ok) throw new Error('molecular_resources.json HTTP ' + molRes.status);
             const geneJson = await geneRes.json();
             const molJson = await molRes.json();
             const zjxcJson = zjxcRes && zjxcRes.ok ? await zjxcRes.json() : null;
-            this.samples = sampleRes && sampleRes.ok ? await sampleRes.json() : [];
-            this.taxonomy = taxRes && taxRes.ok ? await taxRes.json() : [];
+            const sampleData = sampleRes && sampleRes.ok ? await sampleRes.json() : [];
+            const taxData = taxRes && taxRes.ok ? await taxRes.json() : [];
+            const litData = litRes && litRes.ok ? await litRes.json() : [];
+            await this.whenCurationReady();
+            this.samples = this.applyCurationCreations('sample', Array.isArray(sampleData) ? sampleData : []);
+            this.taxonomy = this.applyCurationCreations('taxonomy', Array.isArray(taxData) ? taxData : []);
+            this.literature = this.applyCurationCreations('literature', Array.isArray(litData) ? litData : []);
             const rawGenes = Array.isArray(geneJson) ? geneJson : (geneJson.orthologs || geneJson.genes || []);
             this.orthologs = rawGenes.map((g, i) => {
               let comps = g.genetic_compartments;
@@ -404,8 +558,10 @@
               };
             });
             this.buildGeneLookup();
-            const rawResources = Array.isArray(molJson) ? molJson : (molJson.resources || molJson.entries || []);
-            const resources = rawResources.map((r, i) => this.normalizeResource(r, i));
+            const rawMolList = Array.isArray(molJson) ? molJson : (molJson.resources || molJson.entries || []);
+            this.rawResources = this.applyCurationCreations('molecular', rawMolList);
+            this.registerCurationDataset('molecular', this.rawResources);
+            const resources = this.rawResources.map((r, i) => this.normalizeResource(r, i));
             const zjxcResources = [];
             const zjxcSpecimens = zjxcJson && Array.isArray(zjxcJson.specimens) ? zjxcJson.specimens : [];
             for (const spec of zjxcSpecimens) {
@@ -427,7 +583,15 @@
                 zjxcResources.push(norm);
               });
             }
+            this.zjxcResources = zjxcResources;
             this.resources = resources.concat(zjxcResources);
+            this.registerCurationDataset('literature', this.literature);
+            this.registerCurationDataset('taxonomy', this.taxonomy);
+            this.registerCurationDataset('sample', this.samples);
+            await this.loadCurationLedger('../../curation/');
+            if (!this.selectedResourceId && this.resources.length) {
+              this.selectedResourceId = this.resources[0].id;
+            }
           } catch (e) {
             this.error = this.L('加载分子资源失败：' + e.message, 'Could not load molecular resources: ' + e.message);
           } finally {
@@ -549,9 +713,12 @@
           return {
             id: id,
             type: type,
+            kind: raw.kind || '',
             accession: accession,
             database: database,
             title: title,
+            markers: raw.markers || '',
+            lit_id: raw.lit_id || '',
             notes: notes,
             tax_id: taxId,
             smp_ids: smpIds,
@@ -599,7 +766,41 @@
           const taxon = this.taxonById[sample.tax_id];
           return taxon ? taxon.name : '';
         },
+        curationHostArrayPropOverride(dataset) {
+          if (dataset === 'molecular') return 'rawResources';
+          if (dataset === 'literature') return 'literature';
+          if (dataset === 'taxonomy') return 'taxonomy';
+          if (dataset === 'sample') return 'samples';
+          return '';
+        },
+        onCurationViewsRefreshed() {
+          if (!Array.isArray(this.rawResources)) return;
+          const normalized = this.rawResources.map((r, i) => this.normalizeResource(r, i));
+          this.resources = normalized.concat(this.zjxcResources || []);
+          if (this.selectedResourceId && !this.resources.some((r) => String(r.id) === String(this.selectedResourceId))) {
+            this.selectedResourceId = this.resources.length ? this.resources[0].id : '';
+          }
+        },
+        openCurationEntry(dataset, id) {
+          if (!id) return;
+          if (dataset === 'molecular') {
+            const found = this.resources.find((r) => String(r.id) === String(id));
+            if (found) {
+              this.selectedResourceId = found.id;
+              this.openResource(found);
+            }
+            return;
+          }
+          if (dataset === 'taxonomy') { window.location.href = '../?taxid=' + encodeURIComponent(id) + '#taxonomy'; return; }
+          if (dataset === 'literature') { window.location.href = '../?litid=' + encodeURIComponent(id) + '#literature'; return; }
+          if (dataset === 'sample') { window.location.href = '../?smid=' + encodeURIComponent(id) + '#samples'; return; }
+        },
+        selectResource(r) {
+          if (!r) return;
+          this.selectedResourceId = r.id;
+        },
         openResource(r) {
+          if (r && r.id) this.selectedResourceId = r.id;
           this.modalItem = r;
           this.modalType = 'resource';
           this.$nextTick(() => {
