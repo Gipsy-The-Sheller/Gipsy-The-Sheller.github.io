@@ -39,7 +39,7 @@ BUILD_DATASETS = [
     },
     {
         "name": "sample", "file": "sample.json", "id_field": "id",
-        "meta_fields": ["id", "tax_id", "country", "province", "voucher", "collector", "latitude", "longitude", "bioproject", "biosample"],
+        "meta_fields": ["id", "tax_id", "country", "province", "voucher", "type_status", "collector", "latitude", "longitude", "bioproject", "biosample"],
     },
     {
         "name": "taxonomist", "file": "taxonomists.json", "id_field": "id",

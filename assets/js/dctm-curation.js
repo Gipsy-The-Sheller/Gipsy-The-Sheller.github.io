@@ -113,10 +113,11 @@
       { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true }
     ],
     sample: [
-      { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'text' },
+      { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'taxon_ref', full: true },
       { key: 'country', labelZh: '国家', labelEn: 'Country', type: 'select', options: ['China', 'Other'], optionLabels: { Other: ['其他国家', 'Other countries / regions'] } },
       { key: 'province', labelZh: '省 / 直辖市 / 自治区', labelEn: 'Province / municipality / autonomous region', type: 'select', options: CHINA_PROVINCES, showIf: { key: 'country', value: 'China' } },
       { key: 'voucher', labelZh: '凭证标本（voucher）', labelEn: 'Voucher', type: 'voucher', full: true },
+      { key: 'type_status', labelZh: '模式状态', labelEn: 'Type status', type: 'radio', defaultValue: 'non_type', full: true, options: ['holotype', 'paratype', 'non_type', 'lectotype'], optionLabels: { holotype: ['正模', 'Holotype'], paratype: ['副模', 'Paratype'], non_type: ['非模式标本', 'Non-type'], lectotype: ['选模', 'Lectotype'] } },
       { key: 'collector', labelZh: '采集者', labelEn: 'Collector', type: 'text' },
       { key: 'latitude', labelZh: '纬度', labelEn: 'Latitude', type: 'number' },
       { key: 'longitude', labelZh: '经度', labelEn: 'Longitude', type: 'number' },
@@ -1119,6 +1120,7 @@
         (this.curationFields(dataset) || []).forEach((field) => {
           if (field.type === 'boolean') record[field.key] = false;
           else if (field.type === 'select') record[field.key] = field.options && field.options.length ? field.options[0] : '';
+          else if (field.type === 'radio') record[field.key] = field.defaultValue || (field.options && field.options[0]) || '';
           else if (field.type === 'list' || field.type === 'voucher') record[field.key] = [];
           else if (field.type === 'number') record[field.key] = '';
           else record[field.key] = '';
@@ -1217,7 +1219,10 @@
           }
         }
         if (rec.authors !== undefined) rec.authors = this.joinAuthorsField(this.parseAuthorsField(rec.authors));
-        if (dataset === 'sample') rec.voucher = this.parseVoucherEntries(rec.voucher);
+        if (dataset === 'sample') {
+          rec.voucher = this.parseVoucherEntries(rec.voucher);
+          if (!rec.type_status) rec.type_status = 'non_type';
+        }
         if (dataset === 'taxonomist' && !Array.isArray(rec.aliases)) {
           rec.aliases = this.splitListFieldValue({ listSeparator: ';' }, rec.aliases);
         }
@@ -1443,7 +1448,7 @@
           for (const field of schema) {
             const key = field.key;
             const val = cell(key);
-            if (field.type === 'select') {
+            if (field.type === 'select' || field.type === 'radio') {
               if (val !== '') {
                 if ((field.options || []).indexOf(val) === -1) {
                   warnings[key] = this.L('无效值，可选：' + field.options.join(' / '), 'Invalid value; allowed: ' + field.options.join(' / '));
@@ -1536,6 +1541,9 @@
         }
         if (field.type === 'voucher') {
           return this.parseVoucherEntries(val);
+        }
+        if (field.type === 'radio') {
+          return val === '' ? (field.defaultValue || '') : val;
         }
         return val;
       },
@@ -2465,19 +2473,16 @@
       <div class="voucher-field">
         <div v-if="entries.length" class="voucher-entries">
           <div class="voucher-entry-node" v-for="(entry, idx) in entries" :key="idx">
-            <div class="voucher-entry-node-head">
-              <span class="voucher-node-label">[ {{ $root.L('voucher entry', 'voucher entry') }} {{ idx + 1 }}</span>
-              <button type="button" class="voucher-node-remove" @click="removeEntry(idx)" :title="$root.L('移除', 'Remove')">×</button>
-            </div>
+            <button type="button" class="voucher-node-remove voucher-entry-remove" @click="removeEntry(idx)" :title="$root.L('移除', 'Remove')">×</button>
             <div class="voucher-institution-node">
-              <div class="voucher-node-sublabel">[ institution id ]</div>
               <div class="curation-taxon-picker voucher-inst-picker">
                 <input
                   class="input curation-input voucher-inst-input"
                   type="text"
                   autocomplete="off"
                   :value="activeIdx === idx ? instQuery : rowInstLabel(entry)"
-                  :placeholder="$root.L('输入或选择机构 ID（如 IZ CAS），或输入个人收藏名称', 'Type/select institution ID (e.g. IZ CAS) or a personal collection label')"
+                  :title="entry.institution && instInfo(entry.institution).known ? ('INSTid: ' + instInfo(entry.institution).id) : ''"
+                  :placeholder="$root.L('机构缩写或名称（如 IZ CAS），或个人收藏名称', 'Institution abbreviation/name (e.g. IZ CAS) or personal collection label')"
                   @focus="openRowPicker(idx)"
                   @input="onRowInstInput(idx, $event)"
                   @change="onRowInstCommit(idx, $event)"
@@ -2498,31 +2503,28 @@
               <div class="voucher-inst-resolved">
                 <template v-if="entry.institution">
                   <template v-if="instInfo(entry.institution).known">
-                    <span class="tag sm accent">institution id: {{ instInfo(entry.institution).id }}</span>
-                    <span class="voucher-inst-abbr">{{ instInfo(entry.institution).abbreviation }}</span>
+                    <span class="voucher-inst-abbr" :title="'INSTid: ' + instInfo(entry.institution).id">{{ instInfo(entry.institution).abbreviation }}</span>
                     <span class="voucher-inst-name">{{ instInfo(entry.institution).name || instInfo(entry.institution).name_en }}</span>
                     <span class="tag sm">{{ instInfo(entry.institution).kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution') }}</span>
                   </template>
                   <template v-else>
-                    <span class="tag sm">institution id: {{ entry.institution }}</span>
+                    <span class="voucher-inst-personal">{{ entry.institution }}</span>
                     <span class="tag sm">{{ $root.L('未登记机构 / 个人收藏', 'Unregistered / personal collection') }}</span>
                   </template>
                 </template>
                 <span v-else class="form-hint">{{ $root.L('未设置机构（按未登记 / 个人收藏处理）', 'No institution (treated as unregistered / personal collection)') }}</span>
               </div>
               <div class="voucher-number-node">
-                <div class="voucher-node-sublabel">[ number ]</div>
                 <input
                   class="input curation-input voucher-number-input"
                   type="text"
                   :value="entry.number"
-                  :placeholder="$root.L('标本号 / 馆藏号，例如 XXXXX', 'Specimen / catalog number, e.g. XXXXX')"
+                  :placeholder="$root.L('编号 / 标本号，例如 XXXXX', 'Number / catalog no., e.g. XXXXX')"
                   @change="onRowNumberChange(idx, $event)"
                   @keydown.enter.prevent="$event.target.blur()"
                 >
               </div>
             </div>
-            <div class="voucher-entry-node-close">]</div>
           </div>
         </div>
         <p v-else class="form-hint">{{ $root.L('暂无凭证标本条目；可添加正规机构馆藏或个人收藏。', 'No voucher entries yet; add a formal institution voucher or a personal collection.') }}</p>
@@ -2533,7 +2535,7 @@
               type="text"
               v-model="newInst"
               autocomplete="off"
-              :placeholder="$root.L('新增凭证券：搜索/输入机构 ID（如 IZ CAS）或个人收藏名称', 'New voucher: search/type institution ID (e.g. IZ CAS) or personal collection label')"
+              :placeholder="$root.L('搜索/输入机构缩写（如 IZ CAS）或个人收藏名称', 'Search/type institution abbreviation (e.g. IZ CAS) or personal collection label')"
               @focus="onNewInstFocus"
               @input="onNewInstInput"
               @keydown.enter.prevent="addNewFromInputs"
@@ -2561,7 +2563,7 @@
           >
           <button type="button" class="btn btn-ghost btn-sm voucher-add-btn" @click="addNewFromInputs">+ {{ $root.L('添加凭证条目', 'Add voucher entry') }}</button>
         </div>
-        <p class="form-hint">{{ $root.L('三层结构：voucher entry → institution id / 机构 → number。机构 ID 在「收藏机构」标签页登记/增删；未登记名称会作为个人收藏保留。TSV 可写 IZ CAS XXXXX；多个条目用 ; 分隔；个人收藏可写 标签: 编号。', 'Three-level structure: voucher entry → institution id / institution → number. Register/manage institution IDs in the Institutions tab; unregistered labels are kept as personal collections. TSV format: IZ CAS XXXXX; separate entries with ; and use label: number for personal collections.') }}</p>
+        <p class="form-hint">{{ $root.L('每个凭证条目包含机构（主要缩写或未登记的个人收藏）与编号；机构在「收藏机构」标签页登记/增删，未登记名称会作为个人收藏保留。TSV 可写 IZ CAS XXXXX；多个条目用 ; 分隔；个人收藏可写 标签: 编号。', 'Each voucher contains an institution (primary abbreviation or unregistered personal collection) and a number. Manage institutions in the Institutions tab; unregistered labels are kept as personal collections. TSV format: IZ CAS XXXXX; separate entries with ; and use label: number for personal collections.') }}</p>
       </div>
     `
   };
@@ -2586,23 +2588,20 @@
     template: `
       <div class="voucher-display-list">
         <div class="voucher-entry-node voucher-entry-display" v-for="(entry, idx) in entries" :key="idx">
-          <div class="voucher-entry-node-head">
-            <span class="voucher-node-label">[ {{ $root.L('voucher entry', 'voucher entry') }}</span>
-          </div>
           <div class="voucher-institution-node">
-            <div class="voucher-node-sublabel">
-              [ institution id: {{ entry.institution || '—' }}
-              <template v-if="instInfo(entry.institution).known">
-                <span class="voucher-inst-abbr">{{ instInfo(entry.institution).abbreviation }}</span>
-                <span class="voucher-inst-name">&nbsp;·&nbsp;{{ instInfo(entry.institution).name || instInfo(entry.institution).name_en }}</span>
-              </template>
-              <span v-else class="voucher-inst-personal">· {{ $root.L('未登记机构 / 个人收藏', 'Unregistered / personal collection') }}</span>
-            </div>
+            <template v-if="instInfo(entry.institution).known">
+              <span class="voucher-inst-abbr" :title="'INSTid: ' + instInfo(entry.institution).id">{{ instInfo(entry.institution).abbreviation }}</span>
+              <span class="voucher-inst-name">{{ instInfo(entry.institution).name || instInfo(entry.institution).name_en }}</span>
+            </template>
+            <template v-else>
+              <span v-if="entry.institution" class="voucher-inst-personal">{{ entry.institution }}</span>
+              <span v-if="entry.institution" class="tag sm">{{ $root.L('未登记机构 / 个人收藏', 'Unregistered / personal collection') }}</span>
+              <span v-else class="voucher-inst-personal">{{ $root.L('未登记机构 / 个人收藏', 'Unregistered / personal collection') }}</span>
+            </template>
             <div class="voucher-number-node">
-              <span class="voucher-node-sublabel">[ number: {{ entry.number || '—' }} ]</span>
+              <span class="voucher-number-value">{{ entry.number || '—' }}</span>
             </div>
           </div>
-          <div class="voucher-entry-node-close">]</div>
         </div>
       </div>
     `
@@ -3089,6 +3088,12 @@
                     </div>
                     <author-field v-else-if="field.type === 'authors'" :model-value="form[field.key]" @update:model-value="form[field.key] = $event"></author-field>
                     <voucher-field v-else-if="field.type === 'voucher'" :model-value="form[field.key]" @update:model-value="form[field.key] = $event"></voucher-field>
+                    <div v-else-if="field.type === 'radio'" class="curation-radio-group" role="radiogroup">
+                      <label v-for="opt in field.options" :key="opt" class="curation-radio-option" :class="{ active: form[field.key] === opt }">
+                        <input type="radio" :name="'create-' + field.key" :value="opt" v-model="form[field.key]">
+                        <span>{{ $root.fieldOptionLabel(field, opt) }}</span>
+                      </label>
+                    </div>
                     <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
                       <input
                         class="input curation-input"
@@ -3303,6 +3308,9 @@
       onVoucherChange(field, value) {
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, value);
       },
+      onRadioChange(field, value) {
+        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, value);
+      },
       listInputValue(field) {
         const v = this.fieldValue(field);
         return this.$root.joinListFieldValue(field, v);
@@ -3507,6 +3515,12 @@
               </div>
               <author-field v-else-if="field.type === 'authors'" :model-value="fieldValue(field)" @update:model-value="onAuthorChange(field, $event)"></author-field>
               <voucher-field v-else-if="field.type === 'voucher'" :model-value="fieldValue(field)" @update:model-value="onVoucherChange(field, $event)"></voucher-field>
+              <div v-else-if="field.type === 'radio'" class="curation-radio-group" role="radiogroup">
+                <label v-for="opt in field.options" :key="opt" class="curation-radio-option" :class="{ active: fieldValue(field) === opt }">
+                  <input type="radio" :name="'panel-' + dataset + '-' + entry.id + '-' + field.key" :value="opt" :checked="fieldValue(field) === opt" @change="onRadioChange(field, opt)">
+                  <span>{{ $root.fieldOptionLabel(field, opt) }}</span>
+                </label>
+              </div>
               <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @change="onListChange(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')">
               <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :value="fieldValue(field)" @change="onFieldChange(field, $event)" :placeholder="field.placeholder || ''">
             </div>

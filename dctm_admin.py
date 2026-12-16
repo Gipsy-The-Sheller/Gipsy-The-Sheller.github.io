@@ -255,10 +255,11 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         samples: {
           label: 'SMPid',
           titleField: 'id',
-          searchKeys: ['id', 'tax_id', 'country', 'province', 'collector', 'bioproject', 'biosample', 'description', 'latitude', 'longitude'],
+          searchKeys: ['id', 'tax_id', 'type_status', 'country', 'province', 'collector', 'bioproject', 'biosample', 'description', 'latitude', 'longitude'],
           columns: [
             { key: 'id', label: 'SMPid' },
             { key: 'tax_id', label: 'TAXid' },
+            { key: 'type_status', label: 'Type status' },
             { key: 'country', label: 'Country' },
             { key: 'province', label: 'Province' },
             { key: 'bioproject', label: 'BioProject' },
@@ -268,12 +269,13 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           ],
           fields: [
             { key: 'id', label: 'SMPid', hint: '留空自动生成 SMP-UUID' },
-            { key: 'tax_id', label: 'TAXid', type: 'tax-select' },
+            { key: 'tax_id', label: 'TAXid', type: 'taxon-ref', hint: '输入学名/中文名/TAXid 搜索并点选；只有点选有效 TAXid 才会保存' },
             { key: 'country', label: 'Country', type: 'select', options: [['China', 'China'], ['Other', '其他国家 / Other']] },
             { key: 'province', label: 'Province / 直辖市 / 自治区', type: 'select', options: CHINA_PROVINCES.map(function (p) { return [p, p]; }), showIf: { key: 'country', value: 'China' } },
             { key: 'bioproject', label: 'BioProject', placeholder: 'PRJNA...' },
             { key: 'biosample', label: 'BioSample', placeholder: 'SAMN...' },
-            { key: 'voucher', label: 'Voucher', type: 'voucher-json', hint: 'JSON 数组：[{"institution":"IZ CAS","number":"XXXXX"}]；主站维护界面提供三层嵌套编辑。' },
+            { key: 'voucher', label: 'Voucher', type: 'voucher-json', hint: 'JSON 数组：[{"institution":"INST-...","number":"XXXXX"}]；主站维护界面提供嵌套编辑。' },
+            { key: 'type_status', label: 'Type status', type: 'select', options: [['holotype', '正模 / Holotype'], ['paratype', '副模 / Paratype'], ['non_type', '非模式标本 / Non-type'], ['lectotype', '选模 / Lectotype']], hint: '不含合模（syntype）：合模在发表时已作为正模处理。' },
             { key: 'collector', label: 'Collector' },
             { key: 'latitude', label: 'Latitude', type: 'number' },
             { key: 'longitude', label: 'Longitude', type: 'number' },
@@ -877,6 +879,14 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           setMsg('读取表单失败：' + e.message, true);
           return;
         }
+        if (state.entity === 'samples') {
+          const taxVal = String(payload.tax_id || '').trim();
+          const validTax = taxVal && (state.data.taxonomy || []).some(function (t) { return String(t.id) === taxVal; });
+          if (!validTax) {
+            setMsg('分类 TAXid 必须从下拉列表点选有效的 TAXid', true);
+            return;
+          }
+        }
         if (state.entity === 'taxonomy') {
           const parentVal = String(payload.parent_tax_id || '').trim();
           if (parentVal) {
@@ -976,6 +986,8 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         if (state.entity === 'samples') {
           blank.country = 'China';
           blank.province = '';
+          blank.type_status = 'non_type';
+          blank.voucher = [];
           blank.latitude = 0;
           blank.longitude = 0;
           blank.bioproject = '';

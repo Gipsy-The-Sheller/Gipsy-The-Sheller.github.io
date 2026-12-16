@@ -38,6 +38,9 @@ live in `institutions.json` with a random standard `INST-` id, a primary
 abbreviations used in the literature; SMPid `voucher` entries store the
 canonical INSTid plus number as `{institution, number}` objects and render as
 nested voucher entry → institution id/abbreviation/institution → number.
+SMPid `type_status` radio choices are `holotype` (正模), `paratype` (副模),
+`non_type` (非模式标本), and `lectotype` (选模); `syntype` is intentionally
+excluded because syntypes are treated as holotypes at publication.
 Optional ZooBank URNs live in the `zoobank` field of literature and taxonomy
 records. The create-entry dialog also offers TSV templates and batch upload with
 an editable preview table; unknown template columns become `custom_fields`, and

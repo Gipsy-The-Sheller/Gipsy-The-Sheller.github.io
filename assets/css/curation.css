@@ -1403,3 +1403,65 @@ textarea.curation-input {
   font-size: 0.72rem;
   font-weight: 600;
 }
+
+.voucher-entry-node {
+  position: relative;
+}
+
+.voucher-entry-node .voucher-institution-node {
+  padding-right: 28px;
+}
+
+.voucher-entry-display .voucher-institution-node {
+  padding-right: 9px;
+}
+
+.voucher-entry-remove {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  margin-left: 0;
+}
+
+.voucher-number-value {
+  color: var(--ink-900);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Radio group (SMPid type status etc.) */
+.curation-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.curation-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--line, rgba(78, 105, 154, 0.22));
+  border-radius: 8px;
+  background: rgba(250, 252, 255, 0.72);
+  color: var(--text-soft);
+  cursor: pointer;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  transition: background-color var(--ease, 0.18s), border-color var(--ease, 0.18s), color var(--ease, 0.18s);
+}
+
+.curation-radio-option input[type="radio"] {
+  margin: 0;
+  accent-color: var(--ink-600, #4e699a);
+  cursor: pointer;
+}
+
+.curation-radio-option.active {
+  border-color: var(--ink-600, #4e699a);
+  background: rgba(78, 105, 154, 0.12);
+  color: var(--ink-800, #27365a);
+  font-weight: 600;
+}

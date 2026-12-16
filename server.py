@@ -711,6 +711,9 @@ def dctm_admin_save(entity):
         elif entity == 'samples':
             if not str(record.get('tax_id') or '').strip():
                 return jsonify({'error': 'tax_id is required'}), 400
+            type_status = str(record.get('type_status') or '').strip()
+            if type_status and type_status not in ('holotype', 'paratype', 'non_type', 'lectotype'):
+                return jsonify({'error': 'type_status must be holotype, paratype, non_type or lectotype'}), 400
         elif entity == 'taxonomists':
             if not str(record.get('name') or '').strip():
                 return jsonify({'error': 'name is required'}), 400

@@ -132,8 +132,9 @@
                   <span class="tag sm accent">{{ entry.linkedTaxon ? entry.linkedTaxon.name : '—' }}</span>
                 </div>
                 <div class="adv-result-meta">{{ L('分类ID', 'Taxon ID') }}: {{ entry.record.tax_id }} · {{ L('采集者', 'Collector') }}: {{ entry.record.collector || '—' }} · {{ L('纬度', 'Lat') }} {{ entry.record.latitude }}, {{ L('经度', 'Lon') }} {{ entry.record.longitude }}</div>
-                <div class="adv-result-tags" v-if="entry.voucherText || entry.provinces.length || entry.localityText || entry.record.bioproject || entry.record.biosample">
+                <div class="adv-result-tags" v-if="entry.voucherText || entry.typeStatusLabel || entry.provinces.length || entry.localityText || entry.record.bioproject || entry.record.biosample">
                   <span v-if="entry.voucherText" class="tag sm accent">{{ L('凭证', 'Voucher') }}: {{ entry.voucherText }}</span>
+                  <span v-if="entry.typeStatusLabel" class="tag sm">{{ L('模式状态', 'Type status') }}: {{ entry.typeStatusLabel }}</span>
                   <span v-if="entry.record.bioproject" class="tag sm">BioProject: {{ entry.record.bioproject }}</span>
                   <span v-if="entry.record.biosample" class="tag sm">BioSample: {{ entry.record.biosample }}</span>
                   <span class="tag sm" v-for="p in entry.provinces" :key="p">{{ p }}</span>
@@ -472,9 +473,13 @@
               if (!provinces.includes(p)) provinces.push(p);
             }
             const voucherSearch = this.voucherText(s);
+            const typeStatusLabels = { holotype: ['正模', 'Holotype'], paratype: ['副模', 'Paratype'], non_type: ['非模式标本', 'Non-type'], lectotype: ['选模', 'Lectotype'] };
+            const typeStatusKey = String(s.type_status || '').trim();
+            const typeStatusLabel = typeStatusLabels[typeStatusKey] ? this.L(typeStatusLabels[typeStatusKey][0], typeStatusLabels[typeStatusKey][1]) : '';
             const fields = {
               smid: s.id || '',
               taxid: s.tax_id || '',
+              type_status: typeStatusKey + ' ' + typeStatusLabel,
               country: s.country || '',
               province: provinces.join(' '),
               collector: s.collector || '',
@@ -493,10 +498,10 @@
               year: ''
             };
             const allText = [
-              s.id, s.tax_id, s.country, s.province, s.collector, voucherSearch, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
+              s.id, s.tax_id, typeStatusKey, typeStatusLabel, s.country, s.province, s.collector, voucherSearch, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
               t ? t.name : '', t ? t.chinese_name : '', t ? t.family : '', t ? t.genus : '', provinces.join(' ')
             ].filter(Boolean).join(' ').toLowerCase();
-            return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText, voucherText: voucherSearch };
+            return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText, voucherText: voucherSearch, typeStatusLabel: typeStatusLabel };
           });
         },
         detectProvinces(text) {
@@ -550,6 +555,7 @@
             status: 'status',
             collector: 'collector', '采集者': 'collector',
             voucher: 'voucher', vouchers: 'voucher', '凭证': 'voucher', '凭证标本': 'voucher',
+            type_status: 'type_status', typestatus: 'type_status', '模式状态': 'type_status', '模式': 'type_status',
             bioproject: 'bioproject', '生物项目': 'bioproject',
             biosample: 'biosample', '生物样本': 'biosample',
             latitude: 'latitude', lat: 'latitude', '纬度': 'latitude',
