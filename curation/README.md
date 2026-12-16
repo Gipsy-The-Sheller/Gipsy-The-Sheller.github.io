@@ -29,3 +29,6 @@ the modified entry.
 Maintain mode can also create brand-new locally drafted entries (`literature`,
 `taxonomy`, `sample`, `molecular`); these are exported under `creations[]` in the
 same overlay JSON and applied by `merge_overlay.py` before edits/verifications.
+The create-entry dialog also offers TSV templates and batch upload with an
+editable preview table; unknown template columns become `custom_fields`, and
+yellow cells flag finite/enum, numeric, required, and cross-reference issues.

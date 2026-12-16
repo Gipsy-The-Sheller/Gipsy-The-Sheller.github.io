@@ -38,6 +38,27 @@
     '云南省', '西藏自治区', '陕西省', '甘肃省', '青海省', '宁夏回族自治区', '新疆维吾尔自治区',
     '台湾省', '香港特别行政区', '澳门特别行政区'
   ];
+  const ID_PREFIXES = { literature: 'LIT-', taxonomy: 'TAX-', sample: 'SMP-', molecular: 'MOL-' };
+  const TSV_REQUIRED_FIELDS = {
+    literature: ['title'],
+    taxonomy: ['name', 'level', 'type'],
+    sample: ['tax_id', 'country'],
+    molecular: ['type', 'accession']
+  };
+  const TSV_REF_FIELDS = {
+    taxonomy: {
+      lit_id: { dataset: 'literature', prefix: 'LIT-', list: false },
+      parent_tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false }
+    },
+    sample: {
+      tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false }
+    },
+    molecular: {
+      tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false },
+      lit_id: { dataset: 'literature', prefix: 'LIT-', list: false },
+      smp_ids: { dataset: 'sample', prefix: 'SMP-', list: true }
+    }
+  };
 
   const FIELD_SCHEMAS = {
     literature: [
@@ -1048,6 +1069,293 @@
         }
       },
 
+      /* ---------- TSV batch template / preview / validation / import ---------- */
+
+      curationIdPrefix(dataset) { return ID_PREFIXES[dataset] || ''; },
+      buildCurationTsvTemplate(dataset) {
+        const schema = this.curationFields(dataset) || [];
+        const headers = ['id'].concat(schema.map((f) => f.key));
+        return headers.join('\t') + '\n';
+      },
+      downloadCurationTsvTemplate(dataset) {
+        const text = '﻿' + this.buildCurationTsvTemplate(dataset);
+        const blob = new Blob([text], { type: 'text/tab-separated-values;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dctm-' + dataset + '-template.tsv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        this.notifyCuration(this.L('已下载模板：' + a.download, 'Template downloaded: ' + a.download));
+      },
+      parseCurationTsvText(dataset, text) {
+        const clean = String(text || '').replace(/^﻿/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        const lines = clean.split('\n').filter((line) => line.trim() !== '' && !line.trim().startsWith('#'));
+        if (!lines.length) return { ok: false, error: this.L('TSV 文件为空', 'TSV file is empty') };
+        const splitLine = (line) => {
+          // Normal TSV; tolerate a comma-separated first line only when no tab is present.
+          if (line.indexOf('\t') === -1 && lines.length > 1 && line.indexOf(',') !== -1) return line.split(',');
+          return line.split('\t');
+        };
+        let headers = splitLine(lines[0]).map((h) => h.trim());
+        while (headers.length && headers[headers.length - 1] === '') headers.pop();
+        if (!headers.length) return { ok: false, error: this.L('TSV 缺少表头', 'TSV header row is missing') };
+        const seenHeaders = {};
+        headers = headers.map((h, idx) => {
+          if (!h) h = 'custom_column_' + (idx + 1);
+          if (seenHeaders[h]) h = h + '_' + (idx + 1);
+          seenHeaders[h] = true;
+          return h;
+        });
+        if (headers.indexOf('id') === -1) headers.unshift('id');
+        const rows = [];
+        for (let li = 1; li < lines.length; li += 1) {
+          const cells = splitLine(lines[li]);
+          const values = {};
+          headers.forEach((h, idx) => { values[h] = cells[idx] === undefined ? '' : String(cells[idx]).trim(); });
+          if (!headers.some((h) => String(values[h] || '').trim() !== '')) continue;
+          rows.push({
+            values: values,
+            autoId: String(values.id || '').trim() ? '' : this.generateCurationId(dataset)
+          });
+        }
+        return { ok: true, headers: headers, rows: rows };
+      },
+      parseTsvBoolean(value) {
+        const v = String(value || '').trim().toLowerCase();
+        if (['true', '1', 'yes', 'y', '是'].indexOf(v) !== -1) return true;
+        if (['false', '0', 'no', 'n', '否'].indexOf(v) !== -1) return false;
+        return null;
+      },
+      analyzeCurationTsv(dataset, headers, rows) {
+        const schema = this.curationFields(dataset) || [];
+        const schemaKeys = new Set(schema.map((f) => f.key));
+        const prefix = this.curationIdPrefix(dataset);
+        const rawHeaders = Array.isArray(headers) ? headers.slice() : [];
+        const columns = rawHeaders.slice();
+        if (columns.indexOf('id') === -1) columns.unshift('id');
+        const requiredKeys = TSV_REQUIRED_FIELDS[dataset] || [];
+        requiredKeys.forEach((k) => { if (k && columns.indexOf(k) === -1) columns.push(k); });
+        if (dataset === 'sample' && columns.indexOf('province') === -1) columns.push('province');
+        const customColumns = rawHeaders.filter((h) => h && h !== 'id' && !schemaKeys.has(h));
+        const existingMap = (this._curationEntries && this._curationEntries[dataset]) || new Map();
+        const targetMaps = {};
+        const refExists = (targetDataset, value) => {
+          if (!targetMaps[targetDataset]) {
+            targetMaps[targetDataset] = (this._curationEntries && this._curationEntries[targetDataset]) || new Map();
+          }
+          return targetMaps[targetDataset].has(String(value));
+        };
+
+        const prepared = (rows || []).map((row, index) => {
+          const values = row.values || {};
+          const rawId = String(values.id === undefined || values.id === null ? '' : values.id).trim();
+          let autoId = row.autoId || '';
+          if (!rawId && !autoId) autoId = this.generateCurationId(dataset);
+          const rowId = rawId || autoId;
+          const exists = !!rawId && existingMap.has(rawId);
+          return {
+            index: index, values: values, rawId: rawId, autoId: autoId, rowId: rowId,
+            idValue: rawId, mode: exists ? 'existing' : 'new'
+          };
+        });
+        const idCounts = {};
+        prepared.forEach((row) => { idCounts[row.rowId] = (idCounts[row.rowId] || 0) + 1; });
+        const batchNewIds = new Set(prepared.filter((r) => r.mode === 'new' && r.rowId).map((r) => r.rowId));
+
+        const analyzedRows = prepared.map((row) => {
+          const warnings = {};
+          const values = row.values;
+          const cell = (key) => String(values[key] === undefined || values[key] === null ? '' : values[key]).trim();
+          if (idCounts[row.rowId] > 1) {
+            warnings.id = this.L('批次内 ID 重复：' + row.rowId, 'Duplicate ID in batch: ' + row.rowId);
+          } else if (row.mode === 'new') {
+            if (row.rawId && prefix && row.rawId.indexOf(prefix) !== 0) {
+              warnings.id = this.L('临时 ID 必须以 ' + prefix + ' 开头', 'Temporary ID must start with ' + prefix);
+            }
+            if (row.autoId && existingMap.has(row.autoId)) {
+              warnings.id = this.L('自动分配的 ID 已存在', 'Auto-generated ID already exists');
+            }
+          }
+          if (row.mode === 'new') {
+            requiredKeys.forEach((key) => {
+              if (!cell(key)) warnings[key] = this.L('必填字段', 'Required field');
+            });
+          }
+          for (const field of schema) {
+            const key = field.key;
+            const val = cell(key);
+            if (field.type === 'select') {
+              if (val !== '') {
+                if ((field.options || []).indexOf(val) === -1) {
+                  warnings[key] = this.L('无效值，可选：' + field.options.join(' / '), 'Invalid value; allowed: ' + field.options.join(' / '));
+                }
+              } else if (dataset === 'sample' && key === 'province' && cell('country') === 'China' && row.mode === 'new') {
+                warnings[key] = this.L('国家为 China 时必须选择省份', 'Province is required when country is China');
+              }
+            } else if (field.type === 'number') {
+              if (val !== '') {
+                const num = Number(val);
+                if (Number.isNaN(num)) warnings[key] = this.L('必须是数字', 'Must be a number');
+                else if (dataset === 'sample' && key === 'latitude' && (num < -90 || num > 90)) warnings[key] = this.L('纬度范围应为 -90 到 90', 'Latitude must be between -90 and 90');
+                else if (dataset === 'sample' && key === 'longitude' && (num < -180 || num > 180)) warnings[key] = this.L('经度范围应为 -180 到 180', 'Longitude must be between -180 and 180');
+              }
+            } else if (field.type === 'boolean') {
+              if (val !== '' && this.parseTsvBoolean(val) === null) {
+                warnings[key] = this.L('布尔值应为 true/false / yes/no / 1/0', 'Boolean must be true/false, yes/no, or 1/0');
+              }
+            }
+            if (dataset === 'sample' && key === 'province' && cell('country') !== 'China' && val !== '') {
+              warnings[key] = this.L('仅当国家为 China 时可填写省份', 'Province is only allowed when country is China');
+            }
+            const ref = TSV_REF_FIELDS[dataset] && TSV_REF_FIELDS[dataset][key];
+            if (ref) {
+              const tokens = field.type === 'list'
+                ? val.split(/[,;]+/).map((x) => x.trim()).filter(Boolean)
+                : (val ? [val] : []);
+              for (const token of tokens) {
+                if (dataset === 'taxonomy' && key === 'parent_tax_id' && token === row.rowId) {
+                  warnings[key] = this.L('上一级分类不能是条目自身', 'Parent TAXid cannot be the record itself');
+                  break;
+                }
+                const resolved = refExists(ref.dataset, token) || (ref.dataset === dataset && batchNewIds.has(token));
+                if (!resolved) {
+                  const hasPrefix = token.indexOf(ref.prefix) === 0;
+                  if (!hasPrefix) {
+                    warnings[key] = this.L('无法解析为已登记 ID，且缺少前缀 ' + ref.prefix, 'Not a registered ID and missing prefix ' + ref.prefix);
+                    break;
+                  } else if (row.mode === 'existing') {
+                    warnings[key] = this.L('引用的临时 ID 尚不存在：' + token, 'Temporary ID does not exist yet: ' + token);
+                    break;
+                  }
+                }
+              }
+            }
+          }
+          const warningKeys = Object.keys(warnings);
+          return Object.assign({}, row, {
+            warnings: warnings,
+            warningsCount: warningKeys.length,
+            valid: warningKeys.length === 0
+          });
+        });
+        return {
+          dataset: dataset,
+          columns: columns,
+          customColumns: customColumns,
+          rows: analyzedRows,
+          validCount: analyzedRows.filter((r) => r.valid).length,
+          warningRowCount: analyzedRows.filter((r) => !r.valid).length
+        };
+      },
+      parseTsvCellForField(field, rawValue) {
+        const val = String(rawValue === undefined || rawValue === null ? '' : rawValue).trim();
+        if (field.type === 'number') {
+          if (val === '') return '';
+          const n = Number(val);
+          return Number.isNaN(n) ? val : n;
+        }
+        if (field.type === 'boolean') {
+          if (val === '') return false;
+          const b = this.parseTsvBoolean(val);
+          return b === null ? false : b;
+        }
+        if (field.type === 'list') {
+          return val ? val.split(/[,;]+/).map((x) => x.trim()).filter(Boolean) : [];
+        }
+        return val;
+      },
+      importCurationTsvBatch(dataset, analysis) {
+        if (!analysis || !analysis.rows) return { ok: false, error: this.L('没有可导入的数据', 'No rows to import') };
+        const schema = this.curationFields(dataset) || [];
+        const validRows = analysis.rows.filter((r) => r.valid);
+        if (!validRows.length) return { ok: false, error: this.L('没有通过校验的有效条目', 'No valid rows to import') };
+        const entriesMap = this._curationEntries && this._curationEntries[dataset];
+        if (!this.curationOverlay.creations) this.curationOverlay.creations = {};
+        const createdIds = [];
+        const updatedIds = [];
+        const newRows = validRows.filter((r) => r.mode === 'new');
+        const existingRows = validRows.filter((r) => r.mode === 'existing');
+        if (newRows.length) {
+          if (!this._curationCanonicalItems) this._curationCanonicalItems = {};
+          if (!Object.prototype.hasOwnProperty.call(this._curationCanonicalItems, dataset)) {
+            this._curationCanonicalItems[dataset] = [];
+          }
+          newRows.forEach((row) => {
+            const rec = { id: row.rowId };
+            schema.forEach((field) => {
+              rec[field.key] = this.parseTsvCellForField(field, row.values[field.key]);
+            });
+            if (dataset === 'sample' && rec.country !== 'China') rec.province = '';
+            if (dataset === 'taxonomy') {
+              if (!rec.genus && rec.name) {
+                if (rec.level === 'Genus') rec.genus = rec.name;
+                else if (['Species', 'Subspecies', 'Variety'].indexOf(rec.level) !== -1) rec.genus = String(rec.name).split(/\s+/)[0] || '';
+              }
+              if (!rec.family && rec.parent_tax_id) {
+                const parent = entriesMap && entriesMap.get(String(rec.parent_tax_id));
+                if (parent && parent.family) rec.family = parent.family;
+              }
+            }
+            const custom = {};
+            (analysis.customColumns || []).forEach((col) => {
+              const raw = row.values[col];
+              if (raw !== undefined && raw !== null && String(raw).trim() !== '') custom[col] = String(raw).trim();
+            });
+            if (Object.keys(custom).length) rec.custom_fields = custom;
+            const key = this.curationKey(dataset, rec.id);
+            this.curationOverlay.creations[key] = {
+              dataset: dataset, id: rec.id, record: clone(rec), created_at: nowIso()
+            };
+            createdIds.push(rec.id);
+          });
+          this.refreshCurationDatasetView(dataset);
+        }
+        existingRows.forEach((row) => {
+          schema.forEach((field) => {
+            const raw = row.values[field.key];
+            const valText = String(raw === undefined || raw === null ? '' : raw).trim();
+            if (field.type === 'boolean') {
+              if (valText === '') return;
+              const b = this.parseTsvBoolean(valText);
+              if (b === null) return;
+              if (normalizeValue(this._curationEffectiveValue(dataset, row.rowId, field.key)) !== normalizeValue(b)) {
+                this.setFieldEdit(dataset, row.rowId, field.key, b);
+              }
+              return;
+            }
+            if (valText === '') return;
+            let value = this.parseTsvCellForField(field, valText);
+            if (dataset === 'sample' && field.key === 'country' && value !== 'China') {
+              const provCur = String(row.values.province || '').trim();
+              if (provCur) this.setFieldEdit(dataset, row.rowId, 'province', '');
+            }
+            if (normalizeValue(this._curationEffectiveValue(dataset, row.rowId, field.key)) !== normalizeValue(value)) {
+              this.setFieldEdit(dataset, row.rowId, field.key, value);
+            }
+          });
+          (analysis.customColumns || []).forEach((col) => {
+            const raw = row.values[col];
+            if (raw === undefined || raw === null || String(raw).trim() === '') return;
+            this.setFieldEdit(dataset, row.rowId, 'custom_fields.' + col, String(raw).trim());
+          });
+          updatedIds.push(row.rowId);
+        });
+        if ((newRows.length || existingRows.length) && typeof this.onCurationViewsRefreshed === 'function') {
+          this.onCurationViewsRefreshed();
+        }
+        this.persistCurationOverlayNow();
+        return { ok: true, created: createdIds, updated: updatedIds };
+      },
+      _curationEffectiveValue(dataset, id, field) {
+        const entryMap = this._curationEntries && this._curationEntries[dataset];
+        const entry = entryMap && entryMap.get(String(id));
+        if (!entry) return undefined;
+        return entry[field];
+      },
+
       /* ---------- custom fields ---------- */
 
       customFieldDefs(dataset, id) {
@@ -1583,6 +1891,8 @@
         taxonPickerOpen: false,
         litQuery: '',
         litPickerOpen: false,
+        tsvPreview: null,
+        tsvImporting: false,
         datasetOptions: [
           { value: 'literature', zh: '文献 LITid', en: 'Literature LITid' },
           { value: 'taxonomy', zh: '分类 TAXid', en: 'Taxonomy TAXid' },
@@ -1629,11 +1939,28 @@
       },
       createdList() {
         return typeof this.$root.curationCreationList === 'function' ? this.$root.curationCreationList() : [];
+      },
+      tsvAnalysis() {
+        if (!this.tsvPreview) return { dataset: '', columns: [], customColumns: [], rows: [], validCount: 0, warningRowCount: 0 };
+        const p = this.tsvPreview;
+        return this.$root.analyzeCurationTsv(p.dataset, p.headers, p.rows);
+      },
+      tsvWarningList() {
+        const list = [];
+        const analysis = this.tsvAnalysis;
+        (analysis.rows || []).forEach((row) => {
+          Object.keys(row.warnings || {}).forEach((col) => {
+            list.push({ key: row.index + ':' + col, row: row.index + 1, col: col, message: row.warnings[col] });
+          });
+        });
+        return list.slice(0, 60);
       }
     },
     watch: {
       open(val) {
         if (val) {
+          this.tsvPreview = null;
+          this.tsvImporting = false;
           const hint = this.$root.curationCreateDataset || '';
           this.initForm(['literature', 'taxonomy', 'sample', 'molecular'].indexOf(hint) !== -1 ? hint : this.hintDataset());
         }
@@ -1677,10 +2004,100 @@
         }
       },
       switchDataset(dataset) {
+        this.tsvPreview = null;
         this.initForm(dataset);
         this.$root.curationCreateDataset = dataset;
       },
       close() { this.$root.closeCurationCreate(); },
+      downloadTemplate() {
+        this.$root.downloadCurationTsvTemplate(this.dataset);
+      },
+      triggerTsvUpload() {
+        if (this.$refs.tsvFileInput) this.$refs.tsvFileInput.click();
+      },
+      async onTsvFileChange(event) {
+        const input = event.target;
+        const file = input.files && input.files[0];
+        if (!file) return;
+        try {
+          await this.$root.ensureCurationDatasetReady(this.dataset);
+          const buffer = await file.arrayBuffer();
+          let text = '';
+          try {
+            text = new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+          } catch (e) {
+            text = new TextDecoder('gb18030').decode(buffer);
+          }
+          const parsed = this.$root.parseCurationTsvText(this.dataset, text);
+          if (!parsed.ok) {
+            this.error = parsed.error;
+            this.tsvPreview = null;
+            return;
+          }
+          this.error = '';
+          this.tsvPreview = {
+            dataset: this.dataset,
+            fileName: file.name,
+            headers: parsed.headers,
+            rows: parsed.rows
+          };
+        } catch (e) {
+          this.error = this.$root.L('读取 TSV 失败：', 'Could not read TSV: ') + (e && e.message ? e.message : e);
+          this.tsvPreview = null;
+        } finally {
+          input.value = '';
+        }
+      },
+      clearTsvPreview() {
+        this.tsvPreview = null;
+        this.error = '';
+      },
+      tsvCellValue(row, col) {
+        const v = row.values && row.values[col];
+        return v === undefined || v === null ? '' : v;
+      },
+      onTsvCellInput(row, col, event) {
+        if (!this.tsvPreview) return;
+        const original = this.tsvPreview.rows[row.index];
+        if (!original) return;
+        if (!original.values) original.values = {};
+        original.values[col] = event.target.value;
+      },
+      warningSummary(row) {
+        return Object.keys(row.warnings || {}).map((k) => k + ': ' + row.warnings[k]).join(';\n');
+      },
+      async importTsv() {
+        if (!this.tsvPreview || this.tsvImporting) return;
+        const analysis = this.tsvAnalysis;
+        if (!analysis.validCount) return;
+        this.tsvImporting = true;
+        this.error = '';
+        try {
+          await this.$root.ensureCurationDatasetReady(this.tsvPreview.dataset);
+          const result = this.$root.importCurationTsvBatch(this.tsvPreview.dataset, this.tsvAnalysis);
+          if (!result || !result.ok) {
+            this.error = (result && result.error) || this.$root.L('导入失败', 'Import failed');
+            return;
+          }
+          const remaining = this.tsvPreview.rows.filter((row, idx) => {
+            const analyzed = this.tsvAnalysis.rows.find((r) => r.index === idx);
+            return analyzed && !analyzed.valid;
+          });
+          const parts = [];
+          if (result.created && result.created.length) parts.push(this.$root.L('新增 ' + result.created.length, 'created ' + result.created.length));
+          if (result.updated && result.updated.length) parts.push(this.$root.L('更新 ' + result.updated.length, 'updated ' + result.updated.length));
+          this.$root.notifyCuration(this.$root.L('批量导入完成：', 'Batch import complete: ') + parts.join(' / '));
+          if (!remaining.length) {
+            this.close();
+          } else {
+            this.tsvPreview.rows = remaining;
+          }
+        } catch (e) {
+          this.error = this.$root.L('导入失败：', 'Import failed: ') + (e && e.message ? e.message : e);
+        } finally {
+          this.tsvImporting = false;
+        }
+      },
       listInputValue(field) {
         const v = this.form ? this.form[field.key] : '';
         return Array.isArray(v) ? v.join(', ') : (v === null || v === undefined ? '' : String(v));
@@ -1785,7 +2202,7 @@
     template: `
       <teleport to="body">
         <div v-if="open" class="modal-backdrop curation-create-backdrop" @click.self="close">
-          <div class="modal-panel curation-create-panel" role="dialog" aria-modal="true">
+          <div class="modal-panel curation-create-panel" :class="{ 'curation-create-wide': !!tsvPreview }" role="dialog" aria-modal="true">
             <div class="modal-head">
               <h2>{{ $root.L('创建全新条目', 'Create new entry') }}</h2>
               <button type="button" class="modal-close" @click="close" aria-label="Close">×</button>
@@ -1801,95 +2218,164 @@
                   @click="switchDataset(opt.value)"
                 >{{ $root.L(opt.zh, opt.en) }}</button>
               </div>
-              <div class="curation-create-grid">
-                <div class="curation-field full">
-                  <div class="curation-field-label"><label>{{ $root.L('条目 ID', 'Entry ID') }}</label></div>
-                  <div class="curation-create-id-row">
-                    <input class="input curation-input" type="text" v-model="recordId" spellcheck="false" autocomplete="off">
-                    <button type="button" class="btn btn-ghost btn-sm" @click="recordId = $root.generateCurationId(dataset)">{{ $root.L('重新生成', 'Regenerate') }}</button>
-                  </div>
-                </div>
-                <div class="curation-field" v-for="field in fields" :key="field.key" :class="{ full: field.full }">
-                  <div class="curation-field-label">
-                    <label>{{ $root.L(field.labelZh, field.labelEn) }}</label>
-                  </div>
-                  <textarea v-if="field.type === 'textarea'" class="input curation-input" v-model="form[field.key]"></textarea>
-                  <select v-else-if="field.type === 'select'" class="input curation-input" v-model="form[field.key]">
-                    <option v-if="field.options.indexOf(form[field.key]) === -1" :value="form[field.key]">{{ form[field.key] ? form[field.key] + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
-                    <option v-for="opt in field.options" :key="opt" :value="opt">{{ $root.fieldOptionLabel(field, opt) }}</option>
-                  </select>
-                  <label v-else-if="field.type === 'boolean'" class="curation-create-check">
-                    <input type="checkbox" v-model="form[field.key]"> {{ $root.L('是', 'Yes') }}
-                  </label>
-                  <div v-else-if="field.key === 'name' && dataset === 'taxonomy'" class="curation-name-field">
-                    <input class="input curation-input" type="text" v-model="form[field.key]" autocomplete="off">
-                    <div v-if="dupSuggestions.length" class="curation-dup-suggest">
-                      <div class="curation-dup-head">{{ $root.L('同一 LITid 下已有相似学名：', 'Similar names already registered under this LITid:') }}</div>
-                      <div class="curation-dup-row" v-for="s in dupSuggestions" :key="s.id">
-                        <span class="curation-dup-name">{{ s.name }}<span v-if="s.chinese_name"> · {{ s.chinese_name }}</span></span>
-                        <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @click="goEditSuggestion(s)">{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
-                      </div>
-                    </div>
-                  </div>
-                  <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
-                    <input
-                      class="input curation-input"
-                      type="text"
-                      v-model="litQuery"
-                      autocomplete="off"
-                      @focus="openLitPicker"
-                      @input="onLitQueryInput"
-                      @keydown.esc="closeLitPicker"
-                      @blur="onLitBlur"
-                      :placeholder="$root.L('输入题名 / 作者 / 年份 / LITid 搜索并点选...', 'Type title / authors / year / LITid to search and select...')"
-                    >
-                    <div v-if="litPickerOpen" class="curation-taxon-menu" role="listbox">
-                      <button type="button" class="curation-taxon-option" v-for="l in litMatches" :key="l.id" @mousedown.prevent="selectFormLit(field, l)">
-                        <span class="curation-lit-title">{{ l.title || l.id }}</span>
-                        <span class="curation-taxon-meta">{{ [l.authors, l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
-                      </button>
-                      <div v-if="litMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 LITid', 'No matching LITid') }}</div>
-                    </div>
-                    <div class="curation-taxon-current">
-                      <template v-if="formLitFor(field)"><strong class="curation-lit-current-title">{{ formLitFor(field).title }}</strong> <span class="lit-id-code">{{ formLitFor(field).id }}</span></template>
-                      <span v-else-if="form[field.key]" class="lit-id-code">{{ form[field.key] }}</span>
-                      <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
-                    </div>
-                  </div>
-                  <div v-else-if="field.type === 'taxon_ref'" class="curation-taxon-picker">
-                    <input
-                      class="input curation-input"
-                      type="text"
-                      v-model="taxonQuery"
-                      autocomplete="off"
-                      @focus="openTaxonPicker"
-                      @input="onTaxonQueryInput"
-                      @keydown.esc="closeTaxonPicker"
-                      @blur="onTaxonBlur"
-                      :placeholder="$root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')"
-                    >
-                    <div v-if="taxonPickerOpen" class="curation-taxon-menu" role="listbox">
-                      <button type="button" class="curation-taxon-option" v-for="t in taxonMatches" :key="t.id" @mousedown.prevent="selectFormTaxon(field, t)">
-                        <span class="curation-taxon-name">{{ t.name }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
-                        <span class="curation-taxon-meta">{{ t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
-                      </button>
-                      <div v-if="taxonMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 TAXid', 'No matching TAXid') }}</div>
-                    </div>
-                    <div class="curation-taxon-current">
-                      <template v-if="formTaxonFor(field)"><strong>{{ formTaxonFor(field).name }}</strong> <span class="lit-id-code">{{ formTaxonFor(field).id }}</span></template>
-                      <span v-else-if="form[field.key]" class="lit-id-code">{{ form[field.key] }}</span>
-                      <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
-                    </div>
-                  </div>
-                  <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="$root.L('多个值用逗号分隔', 'Comma separated values')">
-                  <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" v-model="form[field.key]">
-                </div>
+              <div class="curation-tsv-bar">
+                <button type="button" class="btn btn-ghost btn-sm" @click="downloadTemplate">{{ $root.L('下载模板', 'Download template') }} ({{ $root.datasetLabel(dataset) }})</button>
+                <button type="button" class="btn btn-ghost btn-sm" @click="triggerTsvUpload">{{ $root.L('上传模板', 'Upload template') }}</button>
+                <input ref="tsvFileInput" type="file" accept=".tsv,.txt,.tab,text/tab-separated-values" class="sr-only" @change="onTsvFileChange">
+                <span class="form-hint">{{ $root.L('TSV 表头使用字段名；额外列将作为自定义字段', 'TSV headers use field keys; extra columns become custom fields') }}</span>
               </div>
               <p v-if="error" class="curation-add-error">{{ error }}</p>
-              <div class="curation-add-actions">
-                <button type="button" class="btn btn-primary" @click="submit">{{ $root.L('创建条目', 'Create entry') }}</button>
-                <button type="button" class="btn btn-ghost" @click="close">{{ $root.L('取消', 'Cancel') }}</button>
+
+              <div v-if="tsvPreview" class="curation-tsv-preview">
+                <div class="curation-tsv-head">
+                  <div class="curation-tsv-file">
+                    <strong>{{ tsvPreview.fileName }}</strong>
+                    <span class="tag sm">{{ $root.datasetLabel(tsvPreview.dataset) }}</span>
+                    <span class="tag sm">{{ tsvAnalysis.rows.length }} {{ $root.L('行', 'rows') }}</span>
+                    <span class="tag sm">{{ $root.L('有效', 'Valid') }} {{ tsvAnalysis.validCount }}</span>
+                    <span v-if="tsvAnalysis.warningRowCount" class="tag sm accent">{{ $root.L('待修正', 'Needs fixes') }} {{ tsvAnalysis.warningRowCount }}</span>
+                  </div>
+                  <div class="curation-tsv-head-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" @click="triggerTsvUpload">{{ $root.L('重新上传', 'Upload another') }}</button>
+                    <button type="button" class="btn btn-ghost btn-sm" @click="clearTsvPreview">{{ $root.L('返回手动填写', 'Back to form') }}</button>
+                  </div>
+                </div>
+                <div class="curation-tsv-table-wrap">
+                  <table class="curation-tsv-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th v-for="col in tsvAnalysis.columns" :key="col">{{ col }}<span v-if="col === 'id'" class="curation-tsv-col-hint">{{ $root.L('留空自动分配', 'blank = auto') }}</span></th>
+                        <th>{{ $root.L('状态', 'Status') }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="row in tsvAnalysis.rows" :key="row.index" :class="{ 'curation-tsv-row-invalid': !row.valid, 'curation-tsv-row-existing': row.mode === 'existing' }">
+                        <td>{{ row.index + 1 }}</td>
+                        <td v-for="col in tsvAnalysis.columns" :key="col" :class="{ 'curation-tsv-cell-invalid': !!row.warnings[col] }" :title="row.warnings[col] || ''">
+                          <input
+                            class="curation-tsv-cell-input"
+                            type="text"
+                            :value="tsvCellValue(row, col)"
+                            :placeholder="col === 'id' ? (row.autoId || '') : ''"
+                            @input="onTsvCellInput(row, col, $event)"
+                          >
+                        </td>
+                        <td class="curation-tsv-status">
+                          <span v-if="row.warningsCount" class="tag sm curation-tsv-warn-tag" :title="warningSummary(row)">⚠ {{ row.warningsCount }}</span>
+                          <span v-else class="tag sm">{{ row.mode === 'existing' ? $root.L('更新', 'Update') : $root.L('新增', 'New') }}</span>
+                          <div v-if="row.mode === 'existing'" class="curation-tsv-row-note">{{ $root.L('已有 ID', 'existing ID') }}</div>
+                          <div v-else-if="!row.rawId" class="curation-tsv-row-note">{{ $root.L('自动 ID', 'auto ID') }}</div>
+                          <div v-else class="curation-tsv-row-note">{{ $root.L('临时 ID', 'temp ID') }}</div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div v-if="tsvWarningList.length" class="curation-tsv-warning-list">
+                  <div class="curation-tsv-warning-title">{{ $root.L('校验警告（对应单元格已标黄，可直接在表格中修改）', 'Validation warnings (yellow cells; edit directly in the table)') }}</div>
+                  <div class="curation-tsv-warning-row" v-for="w in tsvWarningList" :key="w.key">
+                    <span class="curation-tsv-warning-pos">#{{ w.row }} · {{ w.col }}</span>
+                    <span>{{ w.message }}</span>
+                  </div>
+                </div>
+                <p class="form-hint">{{ $root.L('ID 可留空自动分配、使用带前缀的临时 ID（如 TAX-0001）或已有登记 ID；临时 ID 可直接用于关联字段，待另一批次创建后即建立关联。', 'ID may be blank (auto-assigned), a prefixed temporary ID (e.g. TAX-0001), or an existing registered ID. Temporary IDs can be used in reference fields and resolve once the target is created.') }}</p>
+                <div class="curation-add-actions">
+                  <button type="button" class="btn btn-primary" :disabled="tsvAnalysis.validCount === 0 || tsvImporting" @click="importTsv">{{ $root.L('导入有效条目', 'Import valid rows') }} ({{ tsvAnalysis.validCount }})</button>
+                  <button type="button" class="btn btn-ghost" @click="clearTsvPreview">{{ $root.L('取消', 'Cancel') }}</button>
+                </div>
               </div>
+
+              <template v-else>
+                <div class="curation-create-grid">
+                  <div class="curation-field full">
+                    <div class="curation-field-label"><label>{{ $root.L('条目 ID', 'Entry ID') }}</label></div>
+                    <div class="curation-create-id-row">
+                      <input class="input curation-input" type="text" v-model="recordId" spellcheck="false" autocomplete="off">
+                      <button type="button" class="btn btn-ghost btn-sm" @click="recordId = $root.generateCurationId(dataset)">{{ $root.L('重新生成', 'Regenerate') }}</button>
+                    </div>
+                  </div>
+                  <div class="curation-field" v-for="field in fields" :key="field.key" :class="{ full: field.full }">
+                    <div class="curation-field-label">
+                      <label>{{ $root.L(field.labelZh, field.labelEn) }}</label>
+                    </div>
+                    <textarea v-if="field.type === 'textarea'" class="input curation-input" v-model="form[field.key]"></textarea>
+                    <select v-else-if="field.type === 'select'" class="input curation-input" v-model="form[field.key]">
+                      <option v-if="field.options.indexOf(form[field.key]) === -1" :value="form[field.key]">{{ form[field.key] ? form[field.key] + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
+                      <option v-for="opt in field.options" :key="opt" :value="opt">{{ $root.fieldOptionLabel(field, opt) }}</option>
+                    </select>
+                    <label v-else-if="field.type === 'boolean'" class="curation-create-check">
+                      <input type="checkbox" v-model="form[field.key]"> {{ $root.L('是', 'Yes') }}
+                    </label>
+                    <div v-else-if="field.key === 'name' && dataset === 'taxonomy'" class="curation-name-field">
+                      <input class="input curation-input" type="text" v-model="form[field.key]" autocomplete="off">
+                      <div v-if="dupSuggestions.length" class="curation-dup-suggest">
+                        <div class="curation-dup-head">{{ $root.L('同一 LITid 下已有相似学名：', 'Similar names already registered under this LITid:') }}</div>
+                        <div class="curation-dup-row" v-for="s in dupSuggestions" :key="s.id">
+                          <span class="curation-dup-name">{{ s.name }}<span v-if="s.chinese_name"> · {{ s.chinese_name }}</span></span>
+                          <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @click="goEditSuggestion(s)">{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
+                      <input
+                        class="input curation-input"
+                        type="text"
+                        v-model="litQuery"
+                        autocomplete="off"
+                        @focus="openLitPicker"
+                        @input="onLitQueryInput"
+                        @keydown.esc="closeLitPicker"
+                        @blur="onLitBlur"
+                        :placeholder="$root.L('输入题名 / 作者 / 年份 / LITid 搜索并点选...', 'Type title / authors / year / LITid to search and select...')"
+                      >
+                      <div v-if="litPickerOpen" class="curation-taxon-menu" role="listbox">
+                        <button type="button" class="curation-taxon-option" v-for="l in litMatches" :key="l.id" @mousedown.prevent="selectFormLit(field, l)">
+                          <span class="curation-lit-title">{{ l.title || l.id }}</span>
+                          <span class="curation-taxon-meta">{{ [l.authors, l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
+                        </button>
+                        <div v-if="litMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 LITid', 'No matching LITid') }}</div>
+                      </div>
+                      <div class="curation-taxon-current">
+                        <template v-if="formLitFor(field)"><strong class="curation-lit-current-title">{{ formLitFor(field).title }}</strong> <span class="lit-id-code">{{ formLitFor(field).id }}</span></template>
+                        <span v-else-if="form[field.key]" class="lit-id-code">{{ form[field.key] }}</span>
+                        <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
+                      </div>
+                    </div>
+                    <div v-else-if="field.type === 'taxon_ref'" class="curation-taxon-picker">
+                      <input
+                        class="input curation-input"
+                        type="text"
+                        v-model="taxonQuery"
+                        autocomplete="off"
+                        @focus="openTaxonPicker"
+                        @input="onTaxonQueryInput"
+                        @keydown.esc="closeTaxonPicker"
+                        @blur="onTaxonBlur"
+                        :placeholder="$root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')"
+                      >
+                      <div v-if="taxonPickerOpen" class="curation-taxon-menu" role="listbox">
+                        <button type="button" class="curation-taxon-option" v-for="t in taxonMatches" :key="t.id" @mousedown.prevent="selectFormTaxon(field, t)">
+                          <span class="curation-taxon-name">{{ t.name }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
+                          <span class="curation-taxon-meta">{{ t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
+                        </button>
+                        <div v-if="taxonMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 TAXid', 'No matching TAXid') }}</div>
+                      </div>
+                      <div class="curation-taxon-current">
+                        <template v-if="formTaxonFor(field)"><strong>{{ formTaxonFor(field).name }}</strong> <span class="lit-id-code">{{ formTaxonFor(field).id }}</span></template>
+                        <span v-else-if="form[field.key]" class="lit-id-code">{{ form[field.key] }}</span>
+                        <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
+                      </div>
+                    </div>
+                    <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="$root.L('多个值用逗号分隔', 'Comma separated values')">
+                    <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" v-model="form[field.key]">
+                  </div>
+                </div>
+                <div class="curation-add-actions">
+                  <button type="button" class="btn btn-primary" @click="submit">{{ $root.L('创建条目', 'Create entry') }}</button>
+                  <button type="button" class="btn btn-ghost" @click="close">{{ $root.L('取消', 'Cancel') }}</button>
+                </div>
+              </template>
               <details v-if="createdList.length" class="curation-create-existing">
                 <summary>{{ $root.L('本机已创建条目', 'Locally created entries') }} ({{ createdList.length }})</summary>
                 <div class="curation-existing-row" v-for="item in createdList" :key="item.key">
