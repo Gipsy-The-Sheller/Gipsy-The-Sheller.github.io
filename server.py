@@ -24,6 +24,7 @@ LITERATURE_FILE = os.path.join(BASE_DIR, 'literature.json')
 TAXONOMY_FILE = os.path.join(BASE_DIR, 'taxonomy.json')
 SAMPLE_FILE = os.path.join(BASE_DIR, 'sample.json')
 TAXONOMISTS_FILE = os.path.join(BASE_DIR, 'taxonomists.json')
+INSTITUTIONS_FILE = os.path.join(BASE_DIR, 'institutions.json')
 ORTHOLOG_FILE = os.path.join(BASE_DIR, 'orthologs.json')
 MOLECULAR_FILE = os.path.join(BASE_DIR, 'molecular_resources.json')
 
@@ -600,6 +601,7 @@ DCTM_ADMIN_ENTITIES = {
     'taxonomy': TAXONOMY_FILE,
     'samples': SAMPLE_FILE,
     'taxonomists': TAXONOMISTS_FILE,
+    'institutions': INSTITUTIONS_FILE,
     'molecular': MOLECULAR_FILE,
     'orthologs': ORTHOLOG_FILE,
 }
@@ -679,6 +681,8 @@ def dctm_admin_save(entity):
                 record_id = 'SMP-%s' % uuid.uuid4()
             elif entity == 'taxonomists':
                 record_id = 'AUTH-%s' % uuid.uuid4()
+            elif entity == 'institutions':
+                record_id = 'INST-%s' % uuid.uuid4()
             elif entity == 'molecular':
                 record_id = next_dctm_id(records, 'MOL-')
             elif entity == 'orthologs':
@@ -710,6 +714,13 @@ def dctm_admin_save(entity):
         elif entity == 'taxonomists':
             if not str(record.get('name') or '').strip():
                 return jsonify({'error': 'name is required'}), 400
+            if 'aliases' in record and not isinstance(record['aliases'], list):
+                return jsonify({'error': 'aliases must be a list'}), 400
+        elif entity == 'institutions':
+            if not str(record.get('name') or '').strip():
+                return jsonify({'error': 'name is required'}), 400
+            if str(record.get('kind') or 'institution') not in ('institution', 'personal'):
+                return jsonify({'error': 'kind must be institution or personal'}), 400
             if 'aliases' in record and not isinstance(record['aliases'], list):
                 return jsonify({'error': 'aliases must be a list'}), 400
         elif entity == 'molecular':

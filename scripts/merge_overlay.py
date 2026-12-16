@@ -32,6 +32,7 @@ DATASETS = {
     "taxonomy": {"file": "taxonomy.json"},
     "sample": {"file": "sample.json"},
     "taxonomist": {"file": "taxonomists.json"},
+    "institution": {"file": "institutions.json"},
     "molecular": {"file": "molecular_resources.json"},
     "ortholog": {"file": "orthologs.json"},
     "zjxc": {"file": "zjxc.json", "list_key": "specimens"},
@@ -299,6 +300,8 @@ def record_field_edit_error(store: DatasetStore, dataset: str, record_id: str, f
             return err
     if dataset == "taxonomist" and field == "name" and not str(value or "").strip():
         return "taxonomist name is required"
+    if dataset == "institution" and field == "name" and not str(value or "").strip():
+        return "institution name is required"
     return None
 
 
@@ -465,7 +468,7 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
     return edited_keys, explicitly_verified
 
 
-CREATABLE_DATASETS = ("literature", "taxonomy", "sample", "molecular", "taxonomist")
+CREATABLE_DATASETS = ("literature", "taxonomy", "sample", "molecular", "taxonomist", "institution")
 MOLECULAR_TYPES = {"dna_barcode", "genome_assembly", "sra", "bioproject", "biosample"}
 
 
@@ -487,6 +490,9 @@ def creation_structural_error(dataset: str, record: dict) -> str | None:
         if str(record.get("type") or "") not in MOLECULAR_TYPES:
             return "type must be dna_barcode, genome_assembly, sra, bioproject or biosample"
     elif dataset == "taxonomist":
+        if not str(record.get("name") or "").strip():
+            return "name is required"
+    elif dataset == "institution":
         if not str(record.get("name") or "").strip():
             return "name is required"
     return None

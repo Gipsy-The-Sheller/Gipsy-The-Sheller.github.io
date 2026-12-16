@@ -2042,6 +2042,8 @@ textarea.input {
 /* ---------- DCTM legacy database controls ---------- */
 
 .dctm-tabs {
+  position: relative;
+  z-index: 40;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -2833,4 +2835,77 @@ textarea.input {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+/* Collapsible secondary DCTM tabs (AUTHid / INST) */
+.dctm-tabs-more {
+  position: relative;
+  display: inline-flex;
+}
+
+.dctm-tabs .dctm-tabs-caret {
+  font-size: 0.72em;
+  opacity: 0.82;
+  margin-left: 2px;
+}
+
+.dctm-tabs-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 70;
+  min-width: 236px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid var(--line-strong, rgba(78, 105, 154, 0.28));
+  border-radius: 12px;
+  background: rgba(250, 252, 255, 0.98);
+  box-shadow: var(--shadow-2, 0 12px 30px rgba(39, 54, 90, 0.16));
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(145%);
+  backdrop-filter: blur(var(--blur)) saturate(145%);
+}
+
+.dctm-tabs .dctm-tabs-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.dctm-tabs .dctm-tabs-menu button.active {
+  background: linear-gradient(135deg, var(--ink-700), var(--ink-600));
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(78, 105, 154, 0.24);
+}
+
+.dctm-tabs-menu-count {
+  flex: none;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(78, 105, 154, 0.12);
+  color: var(--ink-700);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.dctm-tabs .dctm-tabs-menu button.active .dctm-tabs-menu-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .dctm-tabs-menu {
+    left: auto;
+    right: 0;
+  }
 }

@@ -209,7 +209,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
       <div class="page-title-row">
         <div>
           <h1>DCTM 管理后台</h1>
-          <p class="page-lede">仅本机 127.0.0.1 可访问。管理 SMPid（含 BioProject / BioSample）、Taxonomists（AUTHid）、Molecular resources、Orthologs、Literature 与 Taxonomy 的 JSON 数据。</p>
+          <p class="page-lede">仅本机 127.0.0.1 可访问。管理 SMPid（含 voucher / BioProject / BioSample）、Taxonomists（AUTHid）、Institutions（INST）、Molecular resources、Orthologs、Literature 与 Taxonomy 的 JSON 数据。</p>
         </div>
         <span class="placeholder-chip">Localhost only</span>
       </div>
@@ -273,6 +273,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'province', label: 'Province / 直辖市 / 自治区', type: 'select', options: CHINA_PROVINCES.map(function (p) { return [p, p]; }), showIf: { key: 'country', value: 'China' } },
             { key: 'bioproject', label: 'BioProject', placeholder: 'PRJNA...' },
             { key: 'biosample', label: 'BioSample', placeholder: 'SAMN...' },
+            { key: 'voucher', label: 'Voucher', type: 'voucher-json', hint: 'JSON 数组：[{"institution":"IZ CAS","number":"XXXXX"}]；主站维护界面提供三层嵌套编辑。' },
             { key: 'collector', label: 'Collector' },
             { key: 'latitude', label: 'Latitude', type: 'number' },
             { key: 'longitude', label: 'Longitude', type: 'number' },
@@ -292,11 +293,32 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           ],
           fields: [
             { key: 'id', label: 'AUTHid', hint: '留空自动生成 AUTH-UUID' },
-            { key: 'name', label: 'Standard name *', required: true, hint: '用于引文与 RIS 导出，例如 Hwang, C.-C.' },
+            { key: 'name', label: 'Standard name (given name + surname) *', required: true, hint: '名 + 姓形式，例如 Chung-Chi Hwang；导出 RIS 时会转换为 Hwang, Chung-Chi' },
             { key: 'full_name', label: 'Full name / 中文名' },
-            { key: 'aliases', label: 'Aliases / variants', type: 'semicolon-list', hint: '分号分隔；姓名中的逗号保留，例如 Chen, D. N.; 陈德牛' },
+            { key: 'aliases', label: 'Aliases / variants', type: 'semicolon-list', hint: '分号分隔；例如 Hwang, C.-C.; 黄佳琪; Hwang Chia-Chi' },
             { key: 'orcid', label: 'ORCID' },
             { key: 'zoobank', label: 'ZooBank author URN', placeholder: 'urn:lsid:zoobank.org:author:...' },
+            { key: 'notes', label: 'Notes', type: 'textarea' }
+          ]
+        },
+        institutions: {
+          label: 'Institutions',
+          titleField: 'name',
+          searchKeys: ['id', 'name', 'name_en', 'aliases', 'kind', 'country', 'notes'],
+          columns: [
+            { key: 'id', label: 'Institution ID' },
+            { key: 'name', label: 'Name' },
+            { key: 'name_en', label: 'English name', clip: true },
+            { key: 'kind', label: 'Kind' },
+            { key: 'country', label: 'Country' }
+          ],
+          fields: [
+            { key: 'id', label: 'Institution ID', hint: '机构代码，例如 IZ CAS（留空自动生成 INST-UUID）；SMPid voucher 用此 ID 引用' },
+            { key: 'name', label: 'Name *', required: true, hint: '例如 中国科学院动物所' },
+            { key: 'name_en', label: 'English name' },
+            { key: 'aliases', label: 'Aliases / other codes', type: 'semicolon-list', hint: '分号分隔；例如 IZCAS; IOZ; 中国科学院动物研究所' },
+            { key: 'kind', label: 'Kind', type: 'select', options: [['institution', 'Institution'], ['personal', 'Personal collection']] },
+            { key: 'country', label: 'Country / region' },
             { key: 'notes', label: 'Notes', type: 'textarea' }
           ]
         },
@@ -399,7 +421,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
 
       const state = {
         entity: 'samples',
-        data: { samples: [], taxonomists: [], molecular: [], orthologs: [], literature: [], taxonomy: [] },
+        data: { samples: [], taxonomists: [], institutions: [], molecular: [], orthologs: [], literature: [], taxonomy: [] },
         editing: null,
         isNew: false,
         search: ''
@@ -529,6 +551,10 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         const hint = field.hint ? '<div class="form-hint">' + esc(field.hint) + '</div>' : '';
         if (field.type === 'textarea') {
           return '<div class="field"><label>' + esc(field.label) + '</label><textarea class="input" data-field="' + field.key + '" rows="3"' + required + readonly + '>' + esc(value || '') + '</textarea>' + hint + '</div>';
+        }
+        if (field.type === 'voucher-json') {
+          const jsonText = JSON.stringify(Array.isArray(value) ? value : [], null, 2);
+          return '<div class="field"><label>' + esc(field.label) + '</label><textarea class="input" data-field="' + field.key + '" rows="4" spellcheck="false">' + esc(jsonText) + '</textarea>' + hint + '</div>';
         }
         if (field.type === 'select') {
           const currentVal = value === null || value === undefined ? '' : String(value);
@@ -817,6 +843,16 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             const el = document.querySelector('[data-field="' + field.key + '"]');
             const raw = el ? el.value.trim() : '';
             out[field.key] = raw ? raw.split(/;\s*|\n+/).map(function (x) { return x.trim(); }).filter(Boolean) : [];
+          } else if (field.type === 'voucher-json') {
+            const el = document.querySelector('[data-field="' + field.key + '"]');
+            const raw = el ? el.value.trim() : '';
+            if (!raw) {
+              out[field.key] = [];
+            } else {
+              const parsed = JSON.parse(raw);
+              if (!Array.isArray(parsed)) throw new Error('voucher must be a JSON array');
+              out[field.key] = parsed;
+            }
           } else if (field.type === 'number') {
             const el = document.querySelector('[data-field="' + field.key + '"]');
             const raw = el ? el.value.trim() : '';
@@ -930,7 +966,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         const cfg = ENTITIES[state.entity];
         const blank = {};
         cfg.fields.forEach(function (f) {
-          if (f.type === 'compartment-checkboxes' || f.type === 'gene-checkboxes' || f.type === 'features' || f.type === 'comma-list' || f.type === 'semicolon-list') blank[f.key] = [];
+          if (f.type === 'compartment-checkboxes' || f.type === 'gene-checkboxes' || f.type === 'features' || f.type === 'comma-list' || f.type === 'semicolon-list' || f.type === 'voucher-json') blank[f.key] = [];
           else if (f.type === 'checkbox') blank[f.key] = false;
           else if (f.type === 'select') blank[f.key] = f.options && f.options.length ? f.options[0][0] : '';
           else blank[f.key] = '';

@@ -132,7 +132,8 @@
                   <span class="tag sm accent">{{ entry.linkedTaxon ? entry.linkedTaxon.name : '—' }}</span>
                 </div>
                 <div class="adv-result-meta">{{ L('分类ID', 'Taxon ID') }}: {{ entry.record.tax_id }} · {{ L('采集者', 'Collector') }}: {{ entry.record.collector || '—' }} · {{ L('纬度', 'Lat') }} {{ entry.record.latitude }}, {{ L('经度', 'Lon') }} {{ entry.record.longitude }}</div>
-                <div class="adv-result-tags" v-if="entry.provinces.length || entry.localityText || entry.record.bioproject || entry.record.biosample">
+                <div class="adv-result-tags" v-if="entry.voucherText || entry.provinces.length || entry.localityText || entry.record.bioproject || entry.record.biosample">
+                  <span v-if="entry.voucherText" class="tag sm accent">{{ L('凭证', 'Voucher') }}: {{ entry.voucherText }}</span>
                   <span v-if="entry.record.bioproject" class="tag sm">BioProject: {{ entry.record.bioproject }}</span>
                   <span v-if="entry.record.biosample" class="tag sm">BioSample: {{ entry.record.biosample }}</span>
                   <span class="tag sm" v-for="p in entry.provinces" :key="p">{{ p }}</span>
@@ -174,6 +175,7 @@
           literature: [],
           samples: [],
           taxonomists: [],
+          institutions: [],
           provinceAliases: {},
           taxaIndex: [],
           literatureIndex: [],
@@ -274,12 +276,13 @@
       methods: {
         async loadAll() {
           try {
-            const [taxRes, litRes, sampleRes, provRes, authRes] = await Promise.all([
+            const [taxRes, litRes, sampleRes, provRes, authRes, instRes] = await Promise.all([
               fetch('../../taxonomy.json', { cache: 'no-store' }),
               fetch('../../literature.json', { cache: 'no-store' }),
               fetch('../../sample.json', { cache: 'no-store' }),
               fetch('../../assets/data/province-aliases.json', { cache: 'no-store' }),
-              fetch('../../taxonomists.json', { cache: 'no-store' }).catch(() => null)
+              fetch('../../taxonomists.json', { cache: 'no-store' }).catch(() => null),
+              fetch('../../institutions.json', { cache: 'no-store' }).catch(() => null)
             ]);
             if (!taxRes.ok) throw new Error('taxonomy.json HTTP ' + taxRes.status);
             if (!litRes.ok) throw new Error('literature.json HTTP ' + litRes.status);
@@ -288,6 +291,7 @@
             this.literature = await litRes.json();
             this.samples = await sampleRes.json();
             this.taxonomists = authRes && authRes.ok ? await authRes.json() : [];
+            this.institutions = instRes && instRes.ok ? await instRes.json() : [];
             this.provinceAliases = provRes && provRes.ok ? await provRes.json() : {};
             this.buildIndexes();
             const params = new URLSearchParams(location.search);
@@ -309,6 +313,34 @@
             const norm = /^auth-/i.test(token) ? 'AUTH-' + token.slice(5).trim() : token;
             if (/^AUTH-/i.test(norm) && map[norm]) return String(map[norm].name || norm);
             return norm;
+          }).join('; ');
+        },
+        voucherText(sample) {
+          const raw = sample && sample.voucher;
+          const entries = [];
+          if (Array.isArray(raw)) {
+            raw.forEach((entry) => {
+              if (entry && typeof entry === 'object') {
+                entries.push({ institution: String(entry.institution || ''), number: String(entry.number || '') });
+              } else if (entry) {
+                entries.push({ institution: '', number: String(entry) });
+              }
+            });
+          } else if (typeof raw === 'string' && raw.trim()) {
+            entries.push({ institution: '', number: raw.trim() });
+          }
+          const instMap = {};
+          (this.institutions || []).forEach((inst) => {
+            if (!inst) return;
+            [inst.id, inst.name, inst.name_en].concat(Array.isArray(inst.aliases) ? inst.aliases : []).forEach((key) => {
+              if (key) instMap[String(key).toLowerCase()] = inst;
+            });
+          });
+          return entries.map((entry) => {
+            const key = String(entry.institution || '').toLowerCase();
+            const inst = key ? instMap[key] : null;
+            const label = inst ? (inst.name || inst.name_en || entry.institution) : (entry.institution || 'personal');
+            return (inst ? '[' + entry.institution + ' → ' + label + '](' + entry.number + ')' : (entry.institution ? '[' + entry.institution + '](' + entry.number + ')' : '(' + entry.number + ')'));
           }).join('; ');
         },
         buildIndexes() {
@@ -438,12 +470,14 @@
             for (const p of (taxonProvinces[s.tax_id] || []).concat(this.detectProvinces(ownLocality + ' ' + (s.description || '')))) {
               if (!provinces.includes(p)) provinces.push(p);
             }
+            const voucherSearch = this.voucherText(s);
             const fields = {
               smid: s.id || '',
               taxid: s.tax_id || '',
               country: s.country || '',
               province: provinces.join(' '),
               collector: s.collector || '',
+              voucher: voucherSearch,
               bioproject: s.bioproject || '',
               biosample: s.biosample || '',
               latitude: s.latitude !== undefined && s.latitude !== null ? String(s.latitude) : '',
@@ -458,10 +492,10 @@
               year: ''
             };
             const allText = [
-              s.id, s.tax_id, s.country, s.province, s.collector, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
+              s.id, s.tax_id, s.country, s.province, s.collector, voucherSearch, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
               t ? t.name : '', t ? t.chinese_name : '', t ? t.family : '', t ? t.genus : '', provinces.join(' ')
             ].filter(Boolean).join(' ').toLowerCase();
-            return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText };
+            return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText, voucherText: voucherSearch };
           });
         },
         detectProvinces(text) {
@@ -514,6 +548,7 @@
             aphia: 'aphia', aphiaid: 'aphia', aphia_id: 'aphia',
             status: 'status',
             collector: 'collector', '采集者': 'collector',
+            voucher: 'voucher', vouchers: 'voucher', '凭证': 'voucher', '凭证标本': 'voucher',
             bioproject: 'bioproject', '生物项目': 'bioproject',
             biosample: 'biosample', '生物样本': 'biosample',
             latitude: 'latitude', lat: 'latitude', '纬度': 'latitude',

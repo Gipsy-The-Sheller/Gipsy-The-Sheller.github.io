@@ -20,6 +20,7 @@
     taxonomy: ['分类单元', 'Taxa'],
     sample: ['样本', 'Specimens'],
     taxonomist: ['分类学家', 'Taxonomists'],
+    institution: ['收藏机构', 'Institutions'],
     molecular: ['分子资源', 'Molecular resources'],
     ortholog: ['Ortholog', 'Ortholog'],
     zjxc: ['ZJXC 标本', 'ZJXC specimens']
@@ -39,13 +40,14 @@
     '云南省', '西藏自治区', '陕西省', '甘肃省', '青海省', '宁夏回族自治区', '新疆维吾尔自治区',
     '台湾省', '香港特别行政区', '澳门特别行政区'
   ];
-  const ID_PREFIXES = { literature: 'LIT-', taxonomy: 'TAX-', sample: 'SMP-', molecular: 'MOL-', taxonomist: 'AUTH-' };
+  const ID_PREFIXES = { literature: 'LIT-', taxonomy: 'TAX-', sample: 'SMP-', molecular: 'MOL-', taxonomist: 'AUTH-', institution: 'INST-' };
   const TSV_REQUIRED_FIELDS = {
     literature: ['title'],
     taxonomy: ['name', 'level', 'type'],
     sample: ['tax_id', 'country'],
     molecular: ['type', 'accession'],
-    taxonomist: ['name']
+    taxonomist: ['name'],
+    institution: ['name']
   };
   const TSV_REF_FIELDS = {
     taxonomy: {
@@ -61,7 +63,7 @@
       smp_ids: { dataset: 'sample', prefix: 'SMP-', list: true }
     }
   };
-  const CREATE_DATASETS = ['literature', 'taxonomy', 'sample', 'molecular', 'taxonomist'];
+  const CREATE_DATASETS = ['literature', 'taxonomy', 'sample', 'molecular', 'taxonomist', 'institution'];
 
   const FIELD_SCHEMAS = {
     literature: [
@@ -94,17 +96,26 @@
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true }
     ],
     taxonomist: [
-      { key: 'name', labelZh: '标准姓名（用于引文与 RIS）', labelEn: 'Standard name (citation / RIS)', type: 'text', full: true, placeholder: 'e.g. Hwang, C.-C.' },
+      { key: 'name', labelZh: '标准姓名（名称 + 姓氏）', labelEn: 'Standard name (given name + surname)', type: 'text', full: true, placeholder: 'e.g. Chung-Chi Hwang' },
       { key: 'full_name', labelZh: '全名 / 中文名', labelEn: 'Full name / Chinese name', type: 'text', full: true },
-      { key: 'aliases', labelZh: '别名 / 其他写法（分号分隔）', labelEn: 'Aliases / variants (semicolon separated)', type: 'list', listSeparator: ';', full: true, placeholder: 'Chen, D. N.; 陈德牛; Chen Deniu' },
+      { key: 'aliases', labelZh: '别名 / 其他写法（分号分隔）', labelEn: 'Aliases / variants (semicolon separated)', type: 'list', listSeparator: ';', full: true, placeholder: 'Hwang, C.-C.; 黄佳琪; Hwang Chia-Chi' },
       { key: 'orcid', labelZh: 'ORCID', labelEn: 'ORCID', type: 'text' },
       { key: 'zoobank', labelZh: 'ZooBank Author URN', labelEn: 'ZooBank author URN', type: 'text' },
+      { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true }
+    ],
+    institution: [
+      { key: 'name', labelZh: '机构名称（中文）', labelEn: 'Institution name (zh)', type: 'text', full: true, placeholder: 'e.g. 中国科学院动物所' },
+      { key: 'name_en', labelZh: '英文名称', labelEn: 'English name', type: 'text', full: true },
+      { key: 'aliases', labelZh: '别名 / 其他代码（分号分隔）', labelEn: 'Aliases / other codes (semicolon separated)', type: 'list', listSeparator: ';', full: true, placeholder: 'IZCAS; IOZ; 中国科学院动物研究所' },
+      { key: 'kind', labelZh: '类型', labelEn: 'Kind', type: 'select', options: ['institution', 'personal'], optionLabels: { institution: ['正规机构', 'Institution'], personal: ['个人收藏', 'Personal collection'] } },
+      { key: 'country', labelZh: '国家 / 地区', labelEn: 'Country / region', type: 'text' },
       { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true }
     ],
     sample: [
       { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'text' },
       { key: 'country', labelZh: '国家', labelEn: 'Country', type: 'select', options: ['China', 'Other'], optionLabels: { Other: ['其他国家', 'Other countries / regions'] } },
       { key: 'province', labelZh: '省 / 直辖市 / 自治区', labelEn: 'Province / municipality / autonomous region', type: 'select', options: CHINA_PROVINCES, showIf: { key: 'country', value: 'China' } },
+      { key: 'voucher', labelZh: '凭证标本（voucher）', labelEn: 'Voucher', type: 'voucher', full: true },
       { key: 'collector', labelZh: '采集者', labelEn: 'Collector', type: 'text' },
       { key: 'latitude', labelZh: '纬度', labelEn: 'Latitude', type: 'number' },
       { key: 'longitude', labelZh: '经度', labelEn: 'Longitude', type: 'number' },
@@ -207,7 +218,7 @@
         curationToast: '',
         curationOverlay: { reviews: {}, verifications: {}, edits: {}, creations: {} },
         curationReviewer: { name: '', contact: '' },
-        curationFilters: { literature: 'all', taxonomy: 'all', sample: 'all', taxonomist: 'all', molecular: 'all', ortholog: 'all', zjxc: 'all' },
+        curationFilters: { literature: 'all', taxonomy: 'all', sample: 'all', taxonomist: 'all', institution: 'all', molecular: 'all', ortholog: 'all', zjxc: 'all' },
         curationBaseVerifications: {},
         curationBaseContributors: {},
         curationBaseHashes: {},
@@ -302,7 +313,7 @@
           const sp = splitKey(key); if (!sp.dataset) return;
           ensure(sp.dataset).created += 1;
         });
-        const order = ['literature', 'taxonomy', 'sample', 'taxonomist', 'molecular', 'ortholog', 'zjxc'];
+        const order = ['literature', 'taxonomy', 'sample', 'taxonomist', 'institution', 'molecular', 'ortholog', 'zjxc'];
         return Object.keys(map).sort((a, b) => {
           const ia = order.indexOf(a); const ib = order.indexOf(b);
           return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
@@ -419,6 +430,168 @@
         const bare = s.match(/(?:zoobank\.org\/(?:urn:lsid:zoobank\.org:(?:pub|act|author):)?|urn:lsid:zoobank\.org:(?:pub|act|author):)?([0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})/i);
         if (bare) return 'https://zoobank.org/' + bare[1];
         return '';
+      },
+      normalizeInstitutionKey(value) {
+        return String(value === null || value === undefined ? '' : value)
+          .normalize('NFD').replace(/[̀-ͯ]/g, '')
+          .toLowerCase().replace(/\s+/g, ' ').trim();
+      },
+      curationInstitutionList() {
+        if (Array.isArray(this.institutions)) return this.institutions;
+        const entryMap = this._curationEntries && this._curationEntries.institution;
+        if (entryMap && typeof entryMap.forEach === 'function') {
+          const list = [];
+          entryMap.forEach((value) => list.push(value));
+          return list;
+        }
+        return [];
+      },
+      buildInstitutionLookup(institutions) {
+        const list = Array.isArray(institutions) ? institutions : this.curationInstitutionList();
+        const map = {};
+        (list || []).forEach((inst) => {
+          if (!inst) return;
+          const aliases = Array.isArray(inst.aliases) ? inst.aliases : (inst.aliases ? String(inst.aliases).split(/[;\n]+/) : []);
+          [inst.id, inst.name, inst.name_en].concat(aliases).forEach((key) => {
+            const n = this.normalizeInstitutionKey(key);
+            if (n && !map[n]) map[n] = inst;
+          });
+        });
+        return map;
+      },
+      resolveInstitution(value, institutions) {
+        const raw = String(value === null || value === undefined ? '' : value).trim();
+        if (!raw) return null;
+        const lookup = this.buildInstitutionLookup(institutions);
+        const n = this.normalizeInstitutionKey(raw);
+        return lookup[n] || lookup[n.replace(/\s+/g, '')] || null;
+      },
+      normalizeVoucherEntry(entry, institutions) {
+        const obj = entry && typeof entry === 'object' ? entry : {};
+        let institution = obj.institution !== undefined ? obj.institution
+          : (obj.institution_id !== undefined ? obj.institution_id : (obj.repository !== undefined ? obj.repository : ''));
+        let number = obj.number !== undefined ? obj.number
+          : (obj.voucher_number !== undefined ? obj.voucher_number : (obj.code !== undefined ? obj.code : ''));
+        institution = String(institution === null || institution === undefined ? '' : institution).trim();
+        number = String(number === null || number === undefined ? '' : number).trim();
+        const inst = this.resolveInstitution(institution, institutions);
+        if (inst && inst.id !== undefined && inst.id !== null && String(inst.id).trim()) institution = String(inst.id).trim();
+        return { institution: institution, number: number };
+      },
+      parseVoucherString(text, institutions) {
+        const raw = String(text === null || text === undefined ? '' : text).trim();
+        if (!raw) return [];
+        const list = Array.isArray(institutions) ? institutions : this.curationInstitutionList();
+        const candidates = [];
+        (list || []).forEach((inst) => {
+          if (!inst) return;
+          const aliases = Array.isArray(inst.aliases) ? inst.aliases : (inst.aliases ? String(inst.aliases).split(/[;\n]+/) : []);
+          [inst.id, inst.name, inst.name_en].concat(aliases).forEach((code) => {
+            const c = String(code === null || code === undefined ? '' : code).trim();
+            if (c) candidates.push({ code: c, inst: inst });
+          });
+        });
+        candidates.sort((a, b) => b.code.length - a.code.length);
+        const pieces = raw.split(/;\s*|\n+/).map((s) => s.trim()).filter(Boolean);
+        const out = [];
+        pieces.forEach((piece) => {
+          const lower = piece.toLowerCase();
+          let matched = null;
+          for (const cand of candidates) {
+            const code = cand.code;
+            const cl = code.toLowerCase();
+            if (lower === cl) {
+              matched = { inst: cand.inst, number: '' };
+              break;
+            }
+            if (lower.indexOf(cl) === 0) {
+              const nextChar = piece.charAt(code.length);
+              if (/\s/.test(nextChar)) {
+                matched = { inst: cand.inst, number: piece.slice(code.length).trim() };
+                break;
+              }
+            }
+          }
+          if (matched) {
+            const id = matched.inst && matched.inst.id !== undefined && matched.inst.id !== null ? String(matched.inst.id).trim() : '';
+            out.push(this.normalizeVoucherEntry({ institution: id, number: matched.number }, list));
+            return;
+          }
+          const colonIdx = piece.indexOf(':');
+          if (colonIdx > 0) {
+            const label = piece.slice(0, colonIdx).trim();
+            const number = piece.slice(colonIdx + 1).trim();
+            out.push(this.normalizeVoucherEntry({ institution: label, number: number }, list));
+            return;
+          }
+          out.push({ institution: '', number: piece });
+        });
+        return out;
+      },
+      parseVoucherEntries(value, institutions) {
+        const list = Array.isArray(institutions) ? institutions : null;
+        if (value === null || value === undefined) return [];
+        if (typeof value === 'string') {
+          const text = value.trim();
+          if (!text) return [];
+          if (text.startsWith('[')) {
+            try {
+              const parsed = JSON.parse(text);
+              if (Array.isArray(parsed)) return this.parseVoucherEntries(parsed, list);
+            } catch (e) { /* treat as raw string */ }
+          }
+          return this.parseVoucherString(text, list);
+        }
+        if (Array.isArray(value)) {
+          const out = [];
+          value.forEach((item) => {
+            if (item === null || item === undefined) return;
+            if (typeof item === 'string') {
+              out.push.apply(out, this.parseVoucherString(item, list));
+            } else if (typeof item === 'object') {
+              const entry = this.normalizeVoucherEntry(item, list);
+              if (entry.institution || entry.number) out.push(entry);
+            }
+          });
+          return out;
+        }
+        if (typeof value === 'object') {
+          const entry = this.normalizeVoucherEntry(value, list);
+          return entry.institution || entry.number ? [entry] : [];
+        }
+        return [];
+      },
+      formatVoucherText(value, institutions) {
+        const list = Array.isArray(institutions) ? institutions : null;
+        return this.parseVoucherEntries(value, list).map((entry) => {
+          if (!entry.institution) return entry.number || '';
+          if (entry.institution.indexOf(':') !== -1) {
+            return entry.institution + (entry.number ? '; ' + entry.number : '');
+          }
+          const inst = this.resolveInstitution(entry.institution, list);
+          if (inst && String(inst.id) === String(entry.institution)) {
+            return [entry.institution, entry.number].filter(Boolean).join(' ');
+          }
+          return entry.institution + (entry.number ? ': ' + entry.number : '');
+        }).filter(Boolean).join('; ');
+      },
+      voucherInstitutionInfo(entryOrInstitution, institutions) {
+        const value = entryOrInstitution && typeof entryOrInstitution === 'object'
+          ? (entryOrInstitution.institution !== undefined ? entryOrInstitution.institution : entryOrInstitution.institution_id)
+          : entryOrInstitution;
+        const id = String(value === null || value === undefined ? '' : value).trim();
+        const inst = this.resolveInstitution(id, institutions);
+        if (inst) {
+          return {
+            known: true,
+            id: String(inst.id !== undefined && inst.id !== null ? inst.id : id),
+            name: String(inst.name || ''),
+            name_en: String(inst.name_en || ''),
+            kind: String(inst.kind || 'institution'),
+            country: String(inst.country || '')
+          };
+        }
+        return { known: false, id: id, name: '', name_en: '', kind: 'personal', country: '' };
       },
       curationDisplayValue(entry, field) {
         if (!entry) return '';
@@ -561,7 +734,7 @@
           const prop = this.curationHostArrayPropOverride(dataset);
           if (prop) return prop;
         }
-        return { literature: 'literature', taxonomy: 'taxonomy', sample: 'samples', molecular: 'molecularResources', taxonomist: 'taxonomists' }[dataset] || '';
+        return { literature: 'literature', taxonomy: 'taxonomy', sample: 'samples', molecular: 'molecularResources', taxonomist: 'taxonomists', institution: 'institutions' }[dataset] || '';
       },
       buildCurationDatasetItems(dataset, canonicalItems) {
         const items = Array.isArray(canonicalItems) ? canonicalItems.slice() : [];
@@ -815,6 +988,10 @@
         if (field === 'authors') {
           newValue = this.joinAuthorsField(this.parseAuthorsField(newValue));
         }
+        if (field === 'voucher') {
+          newValue = this.parseVoucherEntries(newValue);
+        }
+        if (dataset === 'institution' && field === 'name' && !String(newValue === null || newValue === undefined ? '' : newValue).trim()) return;
         if (dataset === 'taxonomy') {
           if (field === 'parent_tax_id') {
             // Only an existing TAXid selected from the picker may be saved as parent.
@@ -939,7 +1116,7 @@
         (this.curationFields(dataset) || []).forEach((field) => {
           if (field.type === 'boolean') record[field.key] = false;
           else if (field.type === 'select') record[field.key] = field.options && field.options.length ? field.options[0] : '';
-          else if (field.type === 'list') record[field.key] = [];
+          else if (field.type === 'list' || field.type === 'voucher') record[field.key] = [];
           else if (field.type === 'number') record[field.key] = '';
           else record[field.key] = '';
         });
@@ -1014,6 +1191,8 @@
           }
         } else if (dataset === 'taxonomist') {
           if (!String(rec.name || '').trim()) return this.L('分类学家标准姓名不能为空', 'Taxonomist standard name is required');
+        } else if (dataset === 'institution') {
+          if (!String(rec.name || '').trim()) return this.L('机构名称不能为空', 'Institution name is required');
         }
         return '';
       },
@@ -1033,7 +1212,11 @@
           }
         }
         if (rec.authors !== undefined) rec.authors = this.joinAuthorsField(this.parseAuthorsField(rec.authors));
+        if (dataset === 'sample') rec.voucher = this.parseVoucherEntries(rec.voucher);
         if (dataset === 'taxonomist' && !Array.isArray(rec.aliases)) {
+          rec.aliases = this.splitListFieldValue({ listSeparator: ';' }, rec.aliases);
+        }
+        if (dataset === 'institution' && !Array.isArray(rec.aliases)) {
           rec.aliases = this.splitListFieldValue({ listSeparator: ';' }, rec.aliases);
         }
         if (!this.curationOverlay.creations) this.curationOverlay.creations = {};
@@ -1241,7 +1424,9 @@
             warnings.id = this.L('批次内 ID 重复：' + row.rowId, 'Duplicate ID in batch: ' + row.rowId);
           } else if (row.mode === 'new') {
             if (row.rawId && prefix && row.rawId.indexOf(prefix) !== 0) {
-              warnings.id = this.L('临时 ID 必须以 ' + prefix + ' 开头', 'Temporary ID must start with ' + prefix);
+              if (dataset !== 'institution') {
+                warnings.id = this.L('临时 ID 必须以 ' + prefix + ' 开头', 'Temporary ID must start with ' + prefix);
+              }
             }
             if (row.autoId && existingMap.has(row.autoId)) {
               warnings.id = this.L('自动分配的 ID 已存在', 'Auto-generated ID already exists');
@@ -1345,6 +1530,9 @@
         }
         if (field.type === 'authors') {
           return this.joinAuthorsField(this.parseAuthorsField(val));
+        }
+        if (field.type === 'voucher') {
+          return this.parseVoucherEntries(val);
         }
         return val;
       },
@@ -2102,6 +2290,311 @@
     `
   };
 
+  const VoucherField = {
+    name: 'CurationVoucherField',
+    props: { modelValue: { type: [Array, String, Object], default: () => [] } },
+    data() {
+      return {
+        activeIdx: -1,
+        instQuery: '',
+        newInst: '',
+        newNumber: '',
+        newPickerOpen: false
+      };
+    },
+    computed: {
+      institutions() {
+        const list = this.$root.institutions;
+        return Array.isArray(list) ? list : [];
+      },
+      entries() {
+        return typeof this.$root.parseVoucherEntries === 'function'
+          ? this.$root.parseVoucherEntries(this.modelValue)
+          : [];
+      },
+      newInstMatches() {
+        const q = this.norm(this.newInst);
+        let list = this.institutions.slice();
+        if (q) {
+          list = list.filter((inst) => {
+            if (!inst) return false;
+            const hay = [inst.id, inst.name, inst.name_en]
+              .concat(Array.isArray(inst.aliases) ? inst.aliases : [])
+              .filter(Boolean).join(' ');
+            return this.norm(hay).indexOf(q) !== -1;
+          });
+        }
+        return list.slice().sort((a, b) => String(a.id || '').localeCompare(String(b.id || ''))).slice(0, 30);
+      },
+      rowInstMatches() {
+        if (this.activeIdx < 0) return [];
+        const q = this.norm(this.instQuery);
+        let list = this.institutions.slice();
+        if (q) {
+          list = list.filter((inst) => {
+            if (!inst) return false;
+            const hay = [inst.id, inst.name, inst.name_en]
+              .concat(Array.isArray(inst.aliases) ? inst.aliases : [])
+              .filter(Boolean).join(' ');
+            return this.norm(hay).indexOf(q) !== -1;
+          });
+        }
+        return list.slice().sort((a, b) => String(a.id || '').localeCompare(String(b.id || ''))).slice(0, 30);
+      }
+    },
+    methods: {
+      norm(value) {
+        return String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+      },
+      instInfo(value) {
+        const id = typeof value === 'string' ? value : ((value && (value.institution !== undefined ? value.institution : value.institution_id)) || '');
+        return typeof this.$root.voucherInstitutionInfo === 'function'
+          ? this.$root.voucherInstitutionInfo(id)
+          : { known: false, id: String(id || ''), name: '', name_en: '', kind: 'personal' };
+      },
+      resolveInst(value) {
+        if (typeof this.$root.resolveInstitution !== 'function') return null;
+        return this.$root.resolveInstitution(value);
+      },
+      emitEntries(list) {
+        const next = (list || []).map((entry) => ({
+          institution: String(entry && entry.institution !== undefined && entry.institution !== null ? entry.institution : '').trim(),
+          number: String(entry && entry.number !== undefined && entry.number !== null ? entry.number : '').trim()
+        })).filter((entry) => entry.institution || entry.number);
+        this.$emit('update:modelValue', next);
+      },
+      copyEntries() {
+        return this.entries.map((entry) => ({ institution: entry.institution, number: entry.number }));
+      },
+      openRowPicker(idx) {
+        const entry = this.entries[idx];
+        this.activeIdx = idx;
+        this.instQuery = entry ? entry.institution : '';
+      },
+      onRowInstInput(idx, event) {
+        this.activeIdx = idx;
+        this.instQuery = String(event.target.value === undefined || event.target.value === null ? '' : event.target.value);
+      },
+      commitRowInstitution(idx, rawValue) {
+        const list = this.copyEntries();
+        if (!list[idx]) return;
+        let val = String(rawValue === undefined || rawValue === null ? '' : rawValue).trim();
+        const rec = this.resolveInst(val);
+        if (rec && rec.id !== undefined && rec.id !== null) val = String(rec.id).trim();
+        list[idx].institution = val;
+        this.activeIdx = -1;
+        this.instQuery = '';
+        this.emitEntries(list);
+      },
+      onRowInstCommit(idx, event) {
+        this.commitRowInstitution(idx, event.target.value);
+      },
+      pickRowInstitution(idx, inst) {
+        if (!inst || inst.id === undefined || inst.id === null) return;
+        this.commitRowInstitution(idx, String(inst.id));
+      },
+      pickRowPersonal(idx) {
+        this.commitRowInstitution(idx, this.instQuery);
+      },
+      onRowInstBlur(idx) {
+        const self = this;
+        setTimeout(function () {
+          if (self.activeIdx !== idx) return;
+          self.commitRowInstitution(idx, self.instQuery);
+        }, 150);
+      },
+      onRowNumberChange(idx, event) {
+        const list = this.copyEntries();
+        if (!list[idx]) return;
+        list[idx].number = String(event.target.value === undefined || event.target.value === null ? '' : event.target.value).trim();
+        this.emitEntries(list);
+      },
+      removeEntry(idx) {
+        const list = this.copyEntries();
+        list.splice(idx, 1);
+        if (this.activeIdx === idx) {
+          this.activeIdx = -1;
+          this.instQuery = '';
+        }
+        this.emitEntries(list);
+      },
+      addNewEntry(institutionValue, numberValue) {
+        let institution = String(institutionValue === undefined || institutionValue === null ? '' : institutionValue).trim();
+        const number = String(numberValue === undefined || numberValue === null ? '' : numberValue).trim();
+        if (!institution && !number) return;
+        const rec = this.resolveInst(institution);
+        if (rec && rec.id !== undefined && rec.id !== null) institution = String(rec.id).trim();
+        const list = this.copyEntries();
+        list.push({ institution: institution, number: number });
+        this.emitEntries(list);
+        this.newInst = '';
+        this.newNumber = '';
+        this.newPickerOpen = false;
+      },
+      pickNewInstitution(inst) {
+        if (!inst || inst.id === undefined || inst.id === null) return;
+        this.addNewEntry(String(inst.id), this.newNumber);
+      },
+      pickNewPersonal() {
+        this.addNewEntry(this.newInst, this.newNumber);
+      },
+      addNewFromInputs() {
+        const raw = String(this.newInst || '').trim();
+        const num = String(this.newNumber || '').trim();
+        if (!raw && !num) return;
+        const rec = this.resolveInst(raw);
+        this.addNewEntry(rec && rec.id !== undefined && rec.id !== null ? String(rec.id) : raw, num);
+      },
+      onNewInstFocus() { this.newPickerOpen = true; },
+      onNewInstInput() { this.newPickerOpen = true; },
+      onNewBlur() {
+        const self = this;
+        setTimeout(function () { self.newPickerOpen = false; }, 150);
+      }
+    },
+    template: `
+      <div class="voucher-field">
+        <div v-if="entries.length" class="voucher-entries">
+          <div class="voucher-entry-node" v-for="(entry, idx) in entries" :key="idx">
+            <div class="voucher-entry-node-head">
+              <span class="voucher-node-label">[ {{ $root.L('voucher entry', 'voucher entry') }} {{ idx + 1 }}</span>
+              <button type="button" class="voucher-node-remove" @click="removeEntry(idx)" :title="$root.L('移除', 'Remove')">×</button>
+            </div>
+            <div class="voucher-institution-node">
+              <div class="voucher-node-sublabel">[ institution id ]</div>
+              <div class="curation-taxon-picker voucher-inst-picker">
+                <input
+                  class="input curation-input voucher-inst-input"
+                  type="text"
+                  autocomplete="off"
+                  :value="activeIdx === idx ? instQuery : entry.institution"
+                  :placeholder="$root.L('输入或选择机构 ID（如 IZ CAS），或输入个人收藏名称', 'Type/select institution ID (e.g. IZ CAS) or a personal collection label')"
+                  @focus="openRowPicker(idx)"
+                  @input="onRowInstInput(idx, $event)"
+                  @change="onRowInstCommit(idx, $event)"
+                  @keydown.enter.prevent="$event.target.blur()"
+                  @blur="onRowInstBlur(idx)"
+                >
+                <div v-if="activeIdx === idx" class="curation-taxon-menu" role="listbox">
+                  <button type="button" class="curation-taxon-option" v-for="inst in rowInstMatches" :key="inst.id" @mousedown.prevent="pickRowInstitution(idx, inst)">
+                    <span class="curation-taxon-name">{{ inst.id }}</span><span v-if="inst.name" class="curation-taxon-zh"> · {{ inst.name }}</span>
+                    <span class="curation-taxon-meta">{{ [inst.name_en, inst.kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution'), (inst.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
+                  </button>
+                  <button type="button" class="curation-taxon-option" v-if="instQuery.trim()" @mousedown.prevent="pickRowPersonal(idx)">
+                    <span class="curation-taxon-name">+ {{ $root.L('作为未登记机构 / 个人收藏', 'Use as unregistered institution / personal collection') }}: {{ instQuery.trim() }}</span>
+                  </button>
+                  <div v-if="rowInstMatches.length === 0 && !instQuery.trim()" class="curation-taxon-empty">{{ $root.L('尚未登记机构；可在「收藏机构」标签页增删机构。', 'No institutions registered yet; manage them in the Institutions tab.') }}</div>
+                </div>
+              </div>
+              <div class="voucher-inst-resolved">
+                <template v-if="entry.institution">
+                  <template v-if="instInfo(entry.institution).known">
+                    <span class="tag sm accent">institution id: {{ instInfo(entry.institution).id }}</span>
+                    <span class="voucher-inst-name">{{ instInfo(entry.institution).name || instInfo(entry.institution).name_en }}</span>
+                    <span class="tag sm">{{ instInfo(entry.institution).kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution') }}</span>
+                  </template>
+                  <template v-else>
+                    <span class="tag sm">institution id: {{ entry.institution }}</span>
+                    <span class="tag sm">{{ $root.L('未登记机构 / 个人收藏', 'Unregistered / personal collection') }}</span>
+                  </template>
+                </template>
+                <span v-else class="form-hint">{{ $root.L('未设置机构（按未登记 / 个人收藏处理）', 'No institution (treated as unregistered / personal collection)') }}</span>
+              </div>
+              <div class="voucher-number-node">
+                <div class="voucher-node-sublabel">[ number ]</div>
+                <input
+                  class="input curation-input voucher-number-input"
+                  type="text"
+                  :value="entry.number"
+                  :placeholder="$root.L('标本号 / 馆藏号，例如 XXXXX', 'Specimen / catalog number, e.g. XXXXX')"
+                  @change="onRowNumberChange(idx, $event)"
+                  @keydown.enter.prevent="$event.target.blur()"
+                >
+              </div>
+            </div>
+            <div class="voucher-entry-node-close">]</div>
+          </div>
+        </div>
+        <p v-else class="form-hint">{{ $root.L('暂无凭证标本条目；可添加正规机构馆藏或个人收藏。', 'No voucher entries yet; add a formal institution voucher or a personal collection.') }}</p>
+        <div class="voucher-add-form">
+          <div class="curation-taxon-picker voucher-new-inst-picker">
+            <input
+              class="input curation-input"
+              type="text"
+              v-model="newInst"
+              autocomplete="off"
+              :placeholder="$root.L('新增凭证券：搜索/输入机构 ID（如 IZ CAS）或个人收藏名称', 'New voucher: search/type institution ID (e.g. IZ CAS) or personal collection label')"
+              @focus="onNewInstFocus"
+              @input="onNewInstInput"
+              @keydown.enter.prevent="addNewFromInputs"
+              @keydown.esc="newPickerOpen = false"
+              @blur="onNewBlur"
+            >
+            <div v-if="newPickerOpen" class="curation-taxon-menu" role="listbox">
+              <button type="button" class="curation-taxon-option" v-for="inst in newInstMatches" :key="inst.id" @mousedown.prevent="pickNewInstitution(inst)">
+                <span class="curation-taxon-name">{{ inst.id }}</span><span v-if="inst.name" class="curation-taxon-zh"> · {{ inst.name }}</span>
+                <span class="curation-taxon-meta">{{ [inst.name_en, inst.kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution'), (inst.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
+              </button>
+              <button type="button" class="curation-taxon-option" v-if="newInst.trim()" @mousedown.prevent="pickNewPersonal">
+                <span class="curation-taxon-name">+ {{ $root.L('作为未登记机构 / 个人收藏添加', 'Add as unregistered institution / personal collection') }}: {{ newInst.trim() }}</span>
+              </button>
+              <div v-if="newInstMatches.length === 0 && !newInst.trim()" class="curation-taxon-empty">{{ $root.L('尚未登记机构；可在「收藏机构」标签页增删机构。', 'No institutions registered yet; manage them in the Institutions tab.') }}</div>
+            </div>
+          </div>
+          <input
+            class="input curation-input voucher-new-number"
+            type="text"
+            v-model="newNumber"
+            :placeholder="$root.L('编号 / 标本号', 'Number / catalog no.')"
+            @keydown.enter.prevent="addNewFromInputs"
+            @focus="newPickerOpen = false"
+          >
+          <button type="button" class="btn btn-ghost btn-sm voucher-add-btn" @click="addNewFromInputs">+ {{ $root.L('添加凭证条目', 'Add voucher entry') }}</button>
+        </div>
+        <p class="form-hint">{{ $root.L('三层结构：voucher entry → institution id / 机构 → number。机构 ID 在「收藏机构」标签页登记/增删；未登记名称会作为个人收藏保留。TSV 可写 IZ CAS XXXXX；多个条目用 ; 分隔；个人收藏可写 标签: 编号。', 'Three-level structure: voucher entry → institution id / institution → number. Register/manage institution IDs in the Institutions tab; unregistered labels are kept as personal collections. TSV format: IZ CAS XXXXX; separate entries with ; and use label: number for personal collections.') }}</p>
+      </div>
+    `
+  };
+
+  const VoucherDisplay = {
+    name: 'CurationVoucherDisplay',
+    props: { value: { type: [Array, String, Object], default: () => [] } },
+    computed: {
+      entries() {
+        return typeof this.$root.parseVoucherEntries === 'function'
+          ? this.$root.parseVoucherEntries(this.value)
+          : [];
+      }
+    },
+    methods: {
+      instInfo(value) {
+        return typeof this.$root.voucherInstitutionInfo === 'function'
+          ? this.$root.voucherInstitutionInfo(value)
+          : { known: false, id: String(value || ''), name: '', name_en: '', kind: 'personal' };
+      }
+    },
+    template: `
+      <div class="voucher-display-list">
+        <div class="voucher-entry-node voucher-entry-display" v-for="(entry, idx) in entries" :key="idx">
+          <div class="voucher-entry-node-head">
+            <span class="voucher-node-label">[ {{ $root.L('voucher entry', 'voucher entry') }}</span>
+          </div>
+          <div class="voucher-institution-node">
+            <div class="voucher-node-sublabel">
+              [ institution id: {{ entry.institution || '—' }}
+              <span v-if="instInfo(entry.institution).known" class="voucher-inst-name">· {{ instInfo(entry.institution).name || instInfo(entry.institution).name_en }}</span>
+              <span v-else class="voucher-inst-personal">· {{ $root.L('未登记机构 / 个人收藏', 'Unregistered / personal collection') }}</span>
+            </div>
+            <div class="voucher-number-node">
+              <span class="voucher-node-sublabel">[ number: {{ entry.number || '—' }} ]</span>
+            </div>
+          </div>
+          <div class="voucher-entry-node-close">]</div>
+        </div>
+      </div>
+    `
+  };
+
   const CreateTrigger = {
     name: 'CurationCreateTrigger',
     props: { defaultDataset: { type: String, default: '' } },
@@ -2116,6 +2609,7 @@
         if (tab === 'taxonomy') hint = 'taxonomy';
         else if (tab === 'samples') hint = 'sample';
         else if (tab === 'taxonomists') hint = 'taxonomist';
+        else if (tab === 'institutions') hint = 'institution';
         else if (tab === 'molecular') hint = 'molecular';
         else if (tab === 'literature' || tab === 'links') hint = 'literature';
         else if (this.defaultDataset) hint = this.defaultDataset;
@@ -2127,7 +2621,7 @@
         <span class="curation-create-icon">+</span>
         <span class="curation-create-text">
           <strong>{{ $root.L('创建全新条目', 'Create new entry') }}</strong>
-          <span>{{ $root.L('LITid · TAXid · SMPid · Molecular Resource · AUTHid', 'LITid · TAXid · SMPid · Molecular Resource · AUTHid') }}</span>
+          <span>{{ $root.L('LITid · TAXid · SMPid · Molecular Resource · AUTHid · INST', 'LITid · TAXid · SMPid · Molecular Resource · AUTHid · INST') }}</span>
         </span>
         <span v-if="createdCount" class="tag sm accent">{{ createdCount }}</span>
       </button>
@@ -2136,7 +2630,7 @@
 
   const CreateModal = {
     name: 'CurationCreateModal',
-    components: { 'author-field': AuthorField },
+    components: { 'author-field': AuthorField, 'voucher-field': VoucherField },
     data() {
       return {
         dataset: 'literature',
@@ -2154,7 +2648,8 @@
           { value: 'taxonomy', zh: '分类 TAXid', en: 'Taxonomy TAXid' },
           { value: 'sample', zh: '样本 SMPid', en: 'Specimen SMPid' },
           { value: 'molecular', zh: '分子资源 Molecular Resource', en: 'Molecular Resource' },
-          { value: 'taxonomist', zh: '分类学家 AUTHid', en: 'Taxonomist AUTHid' }
+          { value: 'taxonomist', zh: '分类学家 AUTHid', en: 'Taxonomist AUTHid' },
+          { value: 'institution', zh: '收藏机构 INST', en: 'Institution INST' }
         ]
       };
     },
@@ -2234,6 +2729,7 @@
         if (tab === 'taxonomy') return 'taxonomy';
         if (tab === 'samples') return 'sample';
         if (tab === 'taxonomists') return 'taxonomist';
+        if (tab === 'institutions') return 'institution';
         if (tab === 'molecular') return 'molecular';
         if (tab === 'literature' || tab === 'links') return 'literature';
         return 'literature';
@@ -2425,6 +2921,8 @@
             val = this.$root.splitListFieldValue(field, val);
           } else if (field.type === 'authors') {
             val = this.$root.joinAuthorsField(this.$root.parseAuthorsField(val));
+          } else if (field.type === 'voucher') {
+            val = this.$root.parseVoucherEntries(val);
           } else if (field.type === 'boolean') {
             val = val === true || val === 'true';
           } else if (typeof val === 'string') {
@@ -2577,6 +3075,7 @@
                       </div>
                     </div>
                     <author-field v-else-if="field.type === 'authors'" :model-value="form[field.key]" @update:model-value="form[field.key] = $event"></author-field>
+                    <voucher-field v-else-if="field.type === 'voucher'" :model-value="form[field.key]" @update:model-value="form[field.key] = $event"></voucher-field>
                     <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
                       <input
                         class="input curation-input"
@@ -2656,7 +3155,7 @@
 
   const Panel = {
     name: 'CurationPanel',
-    components: { 'author-field': AuthorField },
+    components: { 'author-field': AuthorField, 'voucher-field': VoucherField },
     props: {
       dataset: { type: String, required: true },
       entry: { type: Object, required: true }
@@ -2786,6 +3285,9 @@
       },
       onNameInput(event) { this.nameQuery = event.target.value; },
       onAuthorChange(field, value) {
+        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, value);
+      },
+      onVoucherChange(field, value) {
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, value);
       },
       listInputValue(field) {
@@ -2991,6 +3493,7 @@
                 <p class="form-hint">{{ $root.L('键入仅用于筛选；只有点选带 TAXid 的选项才会保存修改。', 'Typing only filters; changes are saved only when a TAXid option is clicked.') }}</p>
               </div>
               <author-field v-else-if="field.type === 'authors'" :model-value="fieldValue(field)" @update:model-value="onAuthorChange(field, $event)"></author-field>
+              <voucher-field v-else-if="field.type === 'voucher'" :model-value="fieldValue(field)" @update:model-value="onVoucherChange(field, $event)"></voucher-field>
               <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @change="onListChange(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')">
               <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :value="fieldValue(field)" @change="onFieldChange(field, $event)" :placeholder="field.placeholder || ''">
             </div>
@@ -3061,6 +3564,8 @@
       'curation-card-actions': CardActions,
       'curation-panel': Panel,
       'author-field': AuthorField,
+      'voucher-field': VoucherField,
+      'voucher-display': VoucherDisplay,
       'curation-create-trigger': CreateTrigger,
       'curation-create-modal': CreateModal
     }

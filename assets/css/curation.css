@@ -1239,3 +1239,157 @@ textarea.curation-input {
 .author-add {
   margin-top: 1px;
 }
+
+/* SMPid voucher field: three-level nested voucher entry → institution → number */
+.voucher-field,
+.voucher-display-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.voucher-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.voucher-entry-node {
+  padding: 8px 10px 6px;
+  border: 1px solid rgba(78, 105, 154, 0.32);
+  border-radius: 10px;
+  background: rgba(78, 105, 154, 0.05);
+}
+
+.voucher-entry-display {
+  padding: 6px 9px;
+  background: rgba(78, 105, 154, 0.04);
+}
+
+.voucher-entry-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.voucher-node-label,
+.voucher-node-sublabel {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-700);
+}
+
+.voucher-node-label {
+  font-weight: 600;
+}
+
+.voucher-node-remove {
+  flex: none;
+  margin-left: auto;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-600);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.voucher-node-remove:hover {
+  background: rgba(186, 62, 69, 0.12);
+  color: var(--seal-600);
+}
+
+.voucher-institution-node {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-left: 10px;
+  padding: 8px 9px 6px;
+  border: 1px solid rgba(78, 105, 154, 0.22);
+  border-left: 3px solid rgba(78, 105, 154, 0.4);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.voucher-number-node {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-left: 10px;
+  padding: 5px 8px 0;
+  border-left: 2px solid rgba(78, 105, 154, 0.26);
+}
+
+.voucher-entry-display .voucher-institution-node {
+  margin-left: 8px;
+  padding: 5px 8px;
+}
+
+.voucher-entry-display .voucher-number-node {
+  margin-left: 8px;
+  padding: 3px 0 0;
+  border-left: 0;
+}
+
+.voucher-inst-picker {
+  max-width: 540px;
+}
+
+.voucher-number-input {
+  max-width: 380px;
+}
+
+.voucher-inst-resolved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+}
+
+.voucher-inst-name {
+  color: var(--ink-900);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.voucher-inst-personal {
+  color: #8a6d3b;
+  font-size: 0.76rem;
+}
+
+.voucher-entry-node-close {
+  margin-top: 2px;
+  color: var(--ink-600);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-align: right;
+}
+
+.voucher-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(120px, 0.7fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.voucher-add-form .voucher-new-inst-picker {
+  min-width: 0;
+}
+
+.voucher-add-btn {
+  white-space: nowrap;
+}
+
+.voucher-display-list {
+  gap: 5px;
+}
+
+@media (max-width: 720px) {
+  .voucher-add-form {
+    grid-template-columns: 1fr;
+  }
+}
