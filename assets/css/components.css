@@ -1423,6 +1423,11 @@ a.entry-card:hover {
   background: rgba(255, 255, 255, 0.22);
 }
 
+.footer-license-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Cards, badges and lists: more solid ink blocks */
 .card-grid > .entry-card {
   border-top: 3px solid var(--ink-600);
@@ -2907,5 +2912,221 @@ textarea.input {
   .dctm-tabs-menu {
     left: auto;
     right: 0;
+  }
+}
+
+/* ---------- DCTM title block license badge & popover ---------- */
+
+.dctm-page-head .page-title-row {
+  position: relative;
+}
+
+.dctm-title-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.dctm-license-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.dctm-license-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease);
+}
+
+.dctm-license-btn:hover,
+.dctm-license-btn.active {
+  border-color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(15, 24, 42, 0.18);
+}
+
+.dctm-license-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.dctm-cc-svg {
+  flex: none;
+  width: 66px;
+  height: 19px;
+  overflow: visible;
+}
+
+.dctm-license-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 90;
+  width: min(392px, calc(100vw - 36px));
+  padding: 15px 16px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: rgba(250, 252, 255, 0.98);
+  color: var(--text);
+  font-size: 0.79rem;
+  line-height: 1.62;
+  box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(145%);
+  backdrop-filter: blur(var(--blur)) saturate(145%);
+}
+
+.dctm-license-pop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.dctm-license-pop-head strong {
+  display: block;
+  color: var(--ink-900);
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+}
+
+.dctm-license-pop-head span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.dctm-license-close {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(78, 105, 154, 0.08);
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dctm-license-close:hover {
+  background: rgba(186, 62, 69, 0.12);
+  color: var(--seal-700);
+}
+
+.dctm-license-summary {
+  margin: 0 0 9px;
+  color: var(--text-soft);
+}
+
+.dctm-license-terms {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.dctm-license-terms li {
+  color: var(--text-soft);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.dctm-license-terms strong {
+  color: var(--ink-800);
+  font-weight: 600;
+}
+
+.dctm-license-scope {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--seal-500);
+  border-radius: 0 8px 8px 0;
+  background: rgba(186, 62, 69, 0.06);
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.dctm-license-credit {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 0 10px;
+}
+
+.dctm-license-credit span {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.dctm-license-credit code {
+  display: block;
+  padding: 6px 8px;
+  border: 1px solid rgba(78, 105, 154, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ink-800);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.dctm-license-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+}
+
+.dctm-license-links a {
+  color: var(--ink-700);
+  font-weight: 600;
+}
+
+.dctm-license-links a:hover {
+  color: var(--seal-600);
+}
+
+@media (max-width: 760px) {
+  .dctm-title-tools {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .dctm-license-wrap {
+    position: static;
+  }
+
+  .dctm-license-pop {
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    width: auto;
   }
 }
