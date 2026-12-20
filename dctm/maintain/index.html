@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>沉浸式维护模式 · DCTM</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%234e699a%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27Segoe UI,Arial%27 font-size=%2732%27 font-weight=%27700%27 fill=%27white%27%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261231">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=20261231">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261231">
+  <link rel="stylesheet" href="maintain.css?v=20261231">
+</head>
+<body class="maint-body">
+  <div id="app" class="maint-app" v-cloak>
+    <header class="maint-topbar">
+      <div class="maint-brand">
+        <a class="maint-back" href="../">← DCTM</a>
+        <div class="maint-title">
+          <strong>{{ L('沉浸式维护模式', 'Immersive Maintenance') }}</strong>
+          <span>{{ L('PDF / Pensoft XML 对照维护工作台', 'PDF / Pensoft XML review workbench') }}</span>
+        </div>
+        <span class="maint-exp-badge">{{ L('实验性 Experimental', 'Experimental') }}</span>
+      </div>
+      <div class="maint-top-actions">
+        <span class="maint-save-state" :class="{ 'is-saving': saveState === 'saving', 'is-error': saveState === 'error' }">{{ saveStateLabel }}</span>
+        <button type="button" class="btn btn-sm btn-ghost" :disabled="!workspace" @click="exportOverlay">{{ L('导出 overlay JSON', 'Export overlay JSON') }}</button>
+        <div class="lang-switch" role="group" :aria-label="L('语言', 'Language')">
+          <button type="button" :class="{ active: lang === 'zh' }" aria-label="中文" @click="setLang('zh')">中</button>
+          <button type="button" :class="{ active: lang === 'en' }" aria-label="English" @click="setLang('en')">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div v-if="loading" class="maint-loading">
+      <div class="maint-spinner"></div>
+      <span>{{ L('正在加载文献、分类、样本与分子资源数据…', 'Loading literature, taxonomy, samples and molecular resources…') }}</span>
+    </div>
+
+    <div v-else-if="loadError" class="maint-load-error">
+      <strong>{{ L('无法进入维护模式', 'Unable to open maintenance mode') }}</strong>
+      <span>{{ loadError }}</span>
+      <a class="btn btn-sm btn-ghost" href="../">{{ L('返回 DCTM', 'Back to DCTM') }}</a>
+    </div>
+
+    <main v-else-if="workspace" class="maint-layout">
+      <!-- ================= Left: PDF / XML reader ================= -->
+      <section class="maint-panel maint-left">
+        <div class="maint-source-bar">
+          <div class="maint-source-tabs" role="tablist" :aria-label="L('预览来源', 'Preview source')">
+            <button type="button" role="tab" :aria-selected="sourceMode === 'pdf' ? 'true' : 'false'" :class="{ active: sourceMode === 'pdf' }" @click="switchSource('pdf')">PDF</button>
+            <button type="button" role="tab" :aria-selected="sourceMode === 'xml' ? 'true' : 'false'" :class="{ active: sourceMode === 'xml' }" @click="switchSource('xml')">Pensoft XML</button>
+          </div>
+
+          <div v-if="sourceMode === 'pdf'" class="maint-source-controls">
+            <label class="maint-file-btn">
+              {{ L('上传本地 PDF', 'Upload PDF') }}
+              <input type="file" accept=".pdf,application/pdf" @change="onPdfFile">
+            </label>
+            <input class="maint-url-input" type="url" v-model.trim="pdfUrl" :placeholder="L('PDF URL，如 Pensoft /download/pdf/…', 'PDF URL, e.g. Pensoft /download/pdf/…')" @keydown.enter.prevent="loadPdfUrl">
+            <button type="button" class="btn btn-sm btn-primary" :disabled="pdfLoading" @click="loadPdfUrl">{{ pdfLoading ? L('加载中…', 'Loading…') : L('加载 URL', 'Load URL') }}</button>
+          </div>
+
+          <div v-else class="maint-source-controls">
+            <label class="maint-file-btn">
+              {{ L('上传本地 XML', 'Upload XML') }}
+              <input type="file" accept=".xml,application/xml,text/xml" @change="onXmlFile">
+            </label>
+            <input class="maint-url-input" type="url" v-model.trim="xmlUrl" :placeholder="L('Pensoft 文章 URL 或 /download/xml/ URL…', 'Pensoft article URL or /download/xml/ URL…')" @keydown.enter.prevent="loadPensoftXml">
+            <button type="button" class="btn btn-sm btn-primary" :disabled="xmlLoading" @click="loadPensoftXml">{{ xmlLoading ? L('加载中…', 'Loading…') : L('从 Pensoft 加载', 'Load from Pensoft') }}</button>
+          </div>
+        </div>
+
+        <div v-if="sourceStatusText" class="maint-left-status" :class="{ 'is-error': sourceStatusError, 'is-loading': sourceStatusLoading }">{{ sourceStatusText }}</div>
+
+        <div class="maint-viewer" ref="viewer" @mouseup="captureSelection" @keyup="captureSelection" @touchend="onTouchEnd" @scroll.passive="onViewerScroll">
+          <div v-show="sourceMode === 'pdf'" class="maint-pdf-doc" ref="pdfRoot"></div>
+          <pre v-show="sourceMode === 'xml' && xmlLoaded" class="maint-xml-doc" ref="xmlRoot" v-html="xmlHighlighted"></pre>
+
+          <div v-if="sourceMode === 'pdf' && !pdfLoaded && !pdfLoading" class="maint-viewer-empty">
+            <div class="maint-empty-icon">PDF</div>
+            <strong>{{ L('加载论文 PDF 开始对照维护', 'Load a paper PDF to start') }}</strong>
+            <p>{{ L('上传本地 PDF，或输入 PDF URL（支持 Pensoft 文章页 URL 自动转换为 /download/pdf/）。PDF 文本层支持划词，划词后可把原文直接填入右侧字段。', 'Upload a local PDF or paste a PDF URL (Pensoft article URLs are converted to /download/pdf/). The PDF text layer is selectable so you can send quoted text to fields on the right.') }}</p>
+            <div class="maint-empty-steps">
+              <span>{{ L('1 上传 / 加载', '1 Upload / load') }}</span>
+              <span>{{ L('2 左侧划词', '2 Select text') }}</span>
+              <span>{{ L('3 浮窗 r / + 或字段 + / r', '3 Popup r / + or field + / r') }}</span>
+            </div>
+          </div>
+
+          <div v-if="sourceMode === 'xml' && !xmlLoaded && !xmlLoading" class="maint-viewer-empty">
+            <div class="maint-empty-icon">XML</div>
+            <strong>{{ L('加载 Pensoft XML 开始对照维护', 'Load Pensoft XML to start') }}</strong>
+            <p>{{ L('上传本地 JATS / Pensoft XML，或输入 Pensoft 文章 URL（如 https://zookeys.pensoft.net/article/54187/）自动获取 /download/xml/。若浏览器因 CORS 拦截，将自动尝试公共 CORS 代理；也可在浏览器中打开 XML 链接后另存并本地上传。', 'Upload a local JATS / Pensoft XML file or paste a Pensoft article URL (e.g. https://zookeys.pensoft.net/article/54187/) to fetch /download/xml/. If the browser blocks CORS, public CORS proxies are tried; alternatively open the XML URL in a tab, save it, and upload the local file.') }}</p>
+            <div class="maint-empty-steps">
+              <span>{{ L('1 上传 / 从 Pensoft 加载', '1 Upload / load from Pensoft') }}</span>
+              <span>{{ L('2 自动解析元数据', '2 Metadata parsed') }}</span>
+              <span>{{ L('3 划词填充右侧字段', '3 Select text to fill fields') }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="selectedText" class="maint-selection-tray">
+          <span class="tray-text" :title="selectedText">“{{ selectedPreview }}”</span>
+          <span class="tray-hint">{{ activeTarget ? L('浮窗 r / + 或 Alt+R 替换 / Alt+= 追加当前目标；字段框也可点 + / r', 'Popup r / + or Alt+R replace / Alt+= append to target; field boxes also show + / r') : L('右侧字段框已显示 + / r：+ 追加，r 替换；点击字段后可用 Alt+R / Alt+=', 'Field boxes now show + / r: + appends, r replaces; after targeting a field use Alt+R / Alt+=') }}</span>
+          <button type="button" class="tray-clear" :title="L('清除选区 (Esc)', 'Clear selection (Esc)')" @click="clearSelection">×</button>
+        </div>
+
+      </section>
+
+      <!-- ================= Right: maintenance workbench ================= -->
+      <aside class="maint-panel maint-right">
+        <div class="maint-lit-bar">
+          <div class="maint-lit-bar-top">
+            <span class="maint-lit-bar-label">{{ L('当前文献', 'Current literature') }}</span>
+            <div class="maint-lit-bar-actions">
+              <button type="button" class="maint-link-btn" @click="createNewLit">{{ L('＋ 新建文献草稿', '+ New literature draft') }}</button>
+            </div>
+          </div>
+          <select class="maint-lit-select" :value="currentLitId" :aria-label="L('选择文献', 'Select literature')" @change="onLitSelectChange">
+            <optgroup v-if="draftLitOptions.length" :label="L('草稿', 'Drafts')">
+              <option v-for="d in draftLitOptions" :key="d.id" :value="d.id">{{ d.label }}</option>
+            </optgroup>
+            <optgroup :label="L('现有文献', 'Existing literature')">
+              <option v-for="l in literatureOptions" :key="l.id" :value="l.id">{{ l.label }}</option>
+            </optgroup>
+          </select>
+          <div class="maint-lit-sub">
+            <span class="lit-id-code">{{ workspace.literature.id }}</span>
+            <span class="lit-title-preview">{{ workspace.literature.title || L('（尚无题名）', '(untitled)') }}</span>
+          </div>
+        </div>
+
+        <div class="maint-right-scroll">
+
+          <!-- 1. Literature metadata -->
+          <section class="m-section" :class="{ 'is-collapsed': !openSections.literature }">
+            <button type="button" class="m-section-head" :aria-expanded="openSections.literature ? 'true' : 'false'" @click="toggleSection('literature')">
+              <span class="m-section-chevron">▾</span>
+              <span class="m-section-title"><strong>{{ L('文献 metadata', 'Literature metadata') }}</strong><span class="sec-en">LITid</span></span>
+              <span class="m-section-meta"><span class="m-section-count">1</span></span>
+            </button>
+            <div class="m-section-body" v-show="openSections.literature">
+              <div v-if="xmlMeta || xmlMatchedLit" class="m-lit-xml-actions">
+                <template v-if="xmlMeta">
+                  <span>{{ L('XML 元数据已解析', 'XML metadata parsed') }}<template v-if="xmlMeta.doi"> · DOI {{ xmlMeta.doi }}</template></span>
+                  <button type="button" class="m-link-btn" @click="fillLitFromXml(false)">{{ L('填充空字段', 'Fill empty') }}</button>
+                  <button type="button" class="m-link-btn" @click="fillLitFromXml(true)">{{ L('用 XML 覆盖', 'Overwrite from XML') }}</button>
+                </template>
+                <template v-if="xmlMatchedLit">
+                  <span>· {{ L('匹配到现有文献', 'matches existing') }} <code>{{ xmlMatchedLit.id }}</code></span>
+                  <button type="button" class="m-link-btn" @click="switchToMatchedLit">{{ L('切换', 'Switch') }}</button>
+                </template>
+              </div>
+              <div class="m-entry" :class="{ 'is-active': isActiveRecord('literature', workspace.literature), 'is-new': workspace.literature._isNew }" :data-entry-key="entryKey('literature', workspace.literature)">
+                <div class="m-entry-head" @click="selectEntry('literature', workspace.literature)">
+                  <div class="m-entry-heading">
+                    <div class="m-entry-title">{{ workspace.literature.title || L('（未命名文献）', '(Untitled literature)') }}</div>
+                    <div class="m-entry-sub">
+                      <code>{{ workspace.literature.id }}</code>
+                      <span v-if="workspace.literature._isNew"> · {{ L('新建草稿', 'new draft') }}</span>
+                      <span v-else-if="entryModified('literature', workspace.literature)"> · {{ L('已修改', 'edited') }}</span>
+                    </div>
+                  </div>
+                  <div class="m-entry-badges">
+                    <span v-if="workspace.literature._isNew" class="m-badge new">{{ L('新建', 'new') }}</span>
+                    <span v-else-if="entryModified('literature', workspace.literature)" class="m-badge edited">{{ L('已改', 'edited') }}</span>
+                  </div>
+                </div>
+                <div class="m-entry-body">
+                  <div class="m-fields">
+                    <field-box v-for="f in fieldsFor('literature')" :key="f.key" :field="f" :entry="workspace.literature" dataset="literature"></field-box>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Taxonomy -->
+          <section class="m-section" :class="{ 'is-collapsed': !openSections.taxonomy }">
+            <button type="button" class="m-section-head" :aria-expanded="openSections.taxonomy ? 'true' : 'false'" @click="toggleSection('taxonomy')">
+              <span class="m-section-chevron">▾</span>
+              <span class="m-section-title"><strong>{{ L('分类学', 'Taxonomy') }}</strong><span class="sec-en">TAXid</span></span>
+              <span class="m-section-meta"><span class="m-section-count">{{ workspace.taxonomy.length }}</span></span>
+            </button>
+            <div class="m-section-body" v-show="openSections.taxonomy">
+              <div class="m-section-toolbar">
+                <input class="m-filter-input" type="search" v-model="sectionFilters.taxonomy" :placeholder="L('筛选 TAXid / 学名 / 中文名 / 类型…', 'Filter TAXid / name / type…')">
+                <button type="button" class="m-add-btn" @click="addEntry('taxonomy')">＋ {{ L('新建 TAXid', 'New TAXid') }}</button>
+              </div>
+              <p class="m-section-note">{{ L('仅列出 lit_id 或 lit_ids 关联本文献的 TAXid。点击条目或字段框选中目标；common record 的学名由继承 TAXid 派生，不可直接编辑。', 'Lists TAXids linked to this paper through lit_id or lit_ids. Click an entry or field to target it; a common record name is derived from its inherited TAXid and is not directly editable.') }}</p>
+              <div v-if="!filteredTaxa.length" class="m-section-empty">{{ workspace.taxonomy.length ? L('没有匹配的 TAXid 条目', 'No matching TAXid records') : L('本文献下暂无 TAXid 条目', 'No TAXid records under this paper') }}</div>
+              <div v-for="entry in visibleTaxa" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('taxonomy', entry), 'is-collapsed': !!collapsedEntries[entryKey('taxonomy', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('taxonomy', entry)">
+                <div class="m-entry-head" @click="selectEntry('taxonomy', entry)">
+                  <button type="button" class="m-entry-toggle" :aria-expanded="collapsedEntries[entryKey('taxonomy', entry)] ? 'false' : 'true'" :title="L('折叠 / 展开', 'Collapse / expand')" @click.stop="toggleEntry(entryKey('taxonomy', entry))">▾</button>
+                  <div class="m-entry-heading">
+                    <div class="m-entry-title">{{ taxonomyDisplayName(entry) || L('（未命名 TAXid）', '(Unnamed TAXid)') }}</div>
+                    <div class="m-entry-sub">
+                      <code>{{ entry.id }}</code>
+                      <span v-if="entry.type"> · {{ entry.type }}</span>
+                      <span v-if="entry.chinese_name"> · {{ entry.chinese_name }}</span>
+                    </div>
+                  </div>
+                  <div class="m-entry-badges">
+                    <span v-if="entry._isNew" class="m-badge new">{{ L('新建', 'new') }}</span>
+                    <span v-else-if="entryModified('taxonomy', entry)" class="m-badge edited">{{ L('已改', 'edited') }}</span>
+                  </div>
+                  <button type="button" class="m-entry-remove"
+                          :title="entry._isNew ? L('删除新建草稿', 'Delete new draft') : L('删除条目（随 overlay 导出）', 'Delete record (exported in overlay)')"
+                          :aria-label="L('删除条目', 'Delete record') + ' ' + entry.id"
+                          @click.stop="removeEntry('taxonomy', entry)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M4 7h16M9.5 7V4.8c0-.7.5-1.3 1.2-1.3h2.6c.7 0 1.2.6 1.2 1.3V7M6.5 7l.8 11.6c.1 1.2 1.1 2.1 2.3 2.1h5c1.2 0 2.2-.9 2.3-2.1L17.5 7M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="m-entry-body" v-show="!collapsedEntries[entryKey('taxonomy', entry)]">
+                  <div class="m-fields">
+                    <field-box v-for="f in fieldsFor('taxonomy')" :key="f.key" :field="f" :entry="entry" dataset="taxonomy"></field-box>
+                  </div>
+                </div>
+              </div>
+              <button v-if="filteredTaxa.length > visibleTaxa.length" type="button" class="m-load-more" @click="loadMore('taxonomy')">{{ L('显示更多（', 'Show more (') }}{{ visibleTaxa.length }} / {{ filteredTaxa.length }}）</button>
+            </div>
+          </section>
+
+          <!-- 3. Samples -->
+          <section class="m-section" :class="{ 'is-collapsed': !openSections.sample }">
+            <button type="button" class="m-section-head" :aria-expanded="openSections.sample ? 'true' : 'false'" @click="toggleSection('sample')">
+              <span class="m-section-chevron">▾</span>
+              <span class="m-section-title"><strong>{{ L('样本', 'Samples') }}</strong><span class="sec-en">SMPid</span></span>
+              <span class="m-section-meta"><span class="m-section-count">{{ workspace.sample.length }}</span></span>
+            </button>
+            <div class="m-section-body" v-show="openSections.sample">
+              <div class="m-section-toolbar">
+                <input class="m-filter-input" type="search" v-model="sectionFilters.sample" :placeholder="L('筛选 SMPid / TAXid / 采集者 / 地点…', 'Filter SMPid / TAXid / collector / locality…')">
+                <button type="button" class="m-add-btn" @click="addEntry('sample')">＋ {{ L('新建 SMPid', 'New SMPid') }}</button>
+              </div>
+              <p class="m-section-note">{{ L('列出 tax_id 指向本文献下属 TAXid 的样本。新建样本默认关联本文献 taxa；可在分类字段输入 TAXid。', 'Lists samples whose tax_id points to a TAXid under this paper. New samples are attached to this paper’s taxa scope; enter a TAXid in the taxonomy field.') }}</p>
+              <div v-if="!filteredSamples.length" class="m-section-empty">{{ workspace.sample.length ? L('没有匹配的样本条目', 'No matching samples') : L('本文献下暂无 SMPid 样本', 'No SMPid samples under this paper') }}</div>
+              <div v-for="entry in visibleSamples" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('sample', entry), 'is-collapsed': !!collapsedEntries[entryKey('sample', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('sample', entry)">
+                <div class="m-entry-head" @click="selectEntry('sample', entry)">
+                  <button type="button" class="m-entry-toggle" :aria-expanded="collapsedEntries[entryKey('sample', entry)] ? 'false' : 'true'" :title="L('折叠 / 展开', 'Collapse / expand')" @click.stop="toggleEntry(entryKey('sample', entry))">▾</button>
+                  <div class="m-entry-heading">
+                    <div class="m-entry-title">{{ sampleEntryTitle(entry) }}</div>
+                    <div class="m-entry-sub">
+                      <code>{{ entry.id }}</code>
+                      <span v-if="entry.tax_id"> · {{ entry.tax_id }}</span>
+                    </div>
+                  </div>
+                  <div class="m-entry-badges">
+                    <span v-if="entry.type_status && entry.type_status !== 'non_type'" class="m-badge type">{{ entry.type_status }}</span>
+                    <span v-if="entry._isNew" class="m-badge new">{{ L('新建', 'new') }}</span>
+                    <span v-else-if="entryModified('sample', entry)" class="m-badge edited">{{ L('已改', 'edited') }}</span>
+                  </div>
+                  <button type="button" class="m-entry-remove"
+                          :title="entry._isNew ? L('删除新建草稿', 'Delete new draft') : L('删除条目（随 overlay 导出）', 'Delete record (exported in overlay)')"
+                          :aria-label="L('删除条目', 'Delete record') + ' ' + entry.id"
+                          @click.stop="removeEntry('sample', entry)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M4 7h16M9.5 7V4.8c0-.7.5-1.3 1.2-1.3h2.6c.7 0 1.2.6 1.2 1.3V7M6.5 7l.8 11.6c.1 1.2 1.1 2.1 2.3 2.1h5c1.2 0 2.2-.9 2.3-2.1L17.5 7M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="m-entry-body" v-show="!collapsedEntries[entryKey('sample', entry)]">
+                  <div class="m-fields">
+                    <field-box v-for="f in fieldsFor('sample')" :key="f.key" :field="f" :entry="entry" dataset="sample"></field-box>
+                  </div>
+                </div>
+              </div>
+              <button v-if="filteredSamples.length > visibleSamples.length" type="button" class="m-load-more" @click="loadMore('sample')">{{ L('显示更多（', 'Show more (') }}{{ visibleSamples.length }} / {{ filteredSamples.length }}）</button>
+            </div>
+          </section>
+
+          <!-- 4. Molecular resources -->
+          <section class="m-section" :class="{ 'is-collapsed': !openSections.molecular }">
+            <button type="button" class="m-section-head" :aria-expanded="openSections.molecular ? 'true' : 'false'" @click="toggleSection('molecular')">
+              <span class="m-section-chevron">▾</span>
+              <span class="m-section-title"><strong>{{ L('分子资源', 'Molecular resources') }}</strong><span class="sec-en">Molecular</span></span>
+              <span class="m-section-meta"><span class="m-section-count">{{ workspace.molecular.length }}</span></span>
+            </button>
+            <div class="m-section-body" v-show="openSections.molecular">
+              <div class="m-section-toolbar">
+                <input class="m-filter-input" type="search" v-model="sectionFilters.molecular" :placeholder="L('筛选 MOLid / accession / 物种 / markers…', 'Filter MOLid / accession / species / markers…')">
+                <button type="button" class="m-add-btn" @click="addEntry('molecular')">＋ {{ L('新建 MOLid', 'New MOLid') }}</button>
+              </div>
+              <p class="m-section-note">{{ L('列出 lit_id 关联本文献的分子资源，以及 tax_id / smp_ids 关联到本文献 TAXid 或 SMPid 的记录。', 'Lists molecular resources linked by lit_id, or by tax_id / smp_ids to this paper’s TAXids or SMPids.') }}</p>
+              <div v-if="!filteredMolecular.length" class="m-section-empty">{{ workspace.molecular.length ? L('没有匹配的分子资源条目', 'No matching molecular resources') : L('本文献下暂无分子资源', 'No molecular resources under this paper') }}</div>
+              <div v-for="entry in visibleMolecular" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('molecular', entry), 'is-collapsed': !!collapsedEntries[entryKey('molecular', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('molecular', entry)">
+                <div class="m-entry-head" @click="selectEntry('molecular', entry)">
+                  <button type="button" class="m-entry-toggle" :aria-expanded="collapsedEntries[entryKey('molecular', entry)] ? 'false' : 'true'" :title="L('折叠 / 展开', 'Collapse / expand')" @click.stop="toggleEntry(entryKey('molecular', entry))">▾</button>
+                  <div class="m-entry-heading">
+                    <div class="m-entry-title">{{ molecularEntryTitle(entry) }}</div>
+                    <div class="m-entry-sub">
+                      <code>{{ entry.id }}</code>
+                      <span v-if="entry.database"> · {{ entry.database }}</span>
+                      <span v-if="entry.title"> · {{ shortValue(entry.title, 40) }}</span>
+                    </div>
+                  </div>
+                  <div class="m-entry-badges">
+                    <span v-if="entry._isNew" class="m-badge new">{{ L('新建', 'new') }}</span>
+                    <span v-else-if="entryModified('molecular', entry)" class="m-badge edited">{{ L('已改', 'edited') }}</span>
+                  </div>
+                  <button type="button" class="m-entry-remove"
+                          :title="entry._isNew ? L('删除新建草稿', 'Delete new draft') : L('删除条目（随 overlay 导出）', 'Delete record (exported in overlay)')"
+                          :aria-label="L('删除条目', 'Delete record') + ' ' + entry.id"
+                          @click.stop="removeEntry('molecular', entry)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M4 7h16M9.5 7V4.8c0-.7.5-1.3 1.2-1.3h2.6c.7 0 1.2.6 1.2 1.3V7M6.5 7l.8 11.6c.1 1.2 1.1 2.1 2.3 2.1h5c1.2 0 2.2-.9 2.3-2.1L17.5 7M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="m-entry-body" v-show="!collapsedEntries[entryKey('molecular', entry)]">
+                  <div class="m-fields">
+                    <field-box v-for="f in fieldsFor('molecular')" :key="f.key" :field="f" :entry="entry" dataset="molecular"></field-box>
+                  </div>
+                </div>
+              </div>
+              <button v-if="filteredMolecular.length > visibleMolecular.length" type="button" class="m-load-more" @click="loadMore('molecular')">{{ L('显示更多（', 'Show more (') }}{{ visibleMolecular.length }} / {{ filteredMolecular.length }}）</button>
+            </div>
+          </section>
+
+        </div>
+      </aside>
+    </main>
+
+    <div v-if="selectedText && activeTargetResolved && selectionMenu" class="maint-float-menu" :class="{ 'is-below': selectionMenu.below }" :style="floatMenuStyle" @mousedown.prevent>
+      <div class="maint-float-target">{{ L('目标', 'Target') }} · <strong>{{ activeTargetShortLabel }}</strong></div>
+      <div class="maint-float-btns">
+        <button type="button" class="maint-float-btn rep" aria-keyshortcuts="Alt+R" :title="L('替换目标字段为选中文本 (r / Alt+R)', 'Replace target field with selection (r / Alt+R)')" @click="applyActiveTarget('replace')">r</button>
+        <button type="button" class="maint-float-btn plus" aria-keyshortcuts="Alt+=" :title="L('将选中文本追加到目标字段 (+ / Alt+=)', 'Append selection to target field (+ / Alt+=)')" @click="applyActiveTarget('append')">+</button>
+      </div>
+    </div>
+
+    <datalist id="maint-taxa-datalist">
+      <option v-for="t in datalistTaxa" :key="'dt-' + t.id" :value="t.id" :label="taxonomyDisplayName(t)"></option>
+    </datalist>
+    <datalist id="maint-taxa-inheritable-datalist">
+      <option v-for="t in datalistInheritableTaxa" :key="'dit-' + t.id" :value="t.id" :label="taxonomyDisplayName(t)"></option>
+    </datalist>
+    <datalist id="maint-lit-datalist">
+      <option v-for="l in datalistLiterature" :key="'dl-' + l.id" :value="l.id" :label="litOptionLabel(l)"></option>
+    </datalist>
+
+    <div v-if="toast" class="maint-toast" :class="{ 'has-undo': toastUndo }">
+      <span>{{ toast }}</span>
+      <button v-if="toastUndo" type="button" class="maint-toast-undo" @click="runUndo">{{ L('撤销', 'Undo') }}</button>
+    </div>
+  </div>
+
+  <script src="../../assets/js/vendor/vue.global.prod.js?v=20261231"></script>
+  <script src="../../assets/js/vendor/pdf.min.js?v=20261231"></script>
+  <script src="maintain.js?v=20261231"></script>
+</body>
+</html>

@@ -73,3 +73,25 @@ yellow cells flag finite/enum, numeric, required, and cross-reference issues.
 Downloaded TSV templates start with a `sep=<tab>` directive so Excel (which
 otherwise uses the Windows regional list separator and puts the whole row in one
 cell) splits the columns correctly; the upload parser ignores that directive line.
+
+## Experimental immersive maintenance page
+
+`dctm/maintain/` (linked from the DCTM title block as “沉浸式维护（实验）”) is
+an experimental split-pane workbench. The left pane previews a local/URL PDF
+(vendored PDF.js 3.11.174, selectable text layer) or a local/Pensoft JATS XML
+(Pensoft article URLs and `doi.org/10.3897/...` URLs are normalised to
+`/download/xml/`; direct fetch falls back to public CORS proxies when needed);
+XML metadata can fill empty literature fields. The right pane exposes collapsible
+Literature / Taxonomy / Sample / Molecular sections for the selected LITid.
+Selecting text on the left offers two ways to fill fields: click a right-hand
+field or entry first to get a floating `r` (replace) / `+` (append) menu, or
+select text first and use the `+` / `r` actions on every text field box. With an
+active target field, keyboard shortcuts `Alt+R` (replace) and `Alt+=` (append;
+`Alt+Shift+=` or numpad `+` also accepted) act on the current selection. Edits
+and new drafts stay in localStorage under `dctm-immersive-maintenance-v1`; the
+“导出 overlay JSON” button emits the same `dctm-overlay` schema handled by
+`scripts/merge_overlay.py`. Taxonomy, sample and molecular entry cards have a
+top-right trash button that deletes the entry locally (new drafts are simply
+removed; base-record deletions are exported under `deletions[]` and applied by
+`merge_overlay.py` for the `taxonomy`, `sample`, and `molecular` datasets); the
+toast offers an immediate Undo.

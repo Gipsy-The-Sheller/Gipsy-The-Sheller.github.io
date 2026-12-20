@@ -1,0 +1,2111 @@
+/* Immersive DCTM maintenance mode — experimental prototype.
+ *
+ * Left: PDF (PDF.js text layer) / Pensoft JATS XML preview.
+ * Right: collapsible workbench for the current LITid and its linked
+ *        TAXid / SMPid / molecular records.
+ */
+(function () {
+  'use strict';
+
+  const { createApp } = Vue;
+
+  const LS_KEY = 'dctm-immersive-maintenance-v1';
+  const LANG_KEY = 'dctm-immersive-lang';
+  const PAGE_STEP = 20;
+  const META_KEYS = ['contributors', 'provenance', 'verification', 'verifications'];
+
+  const CORS_PROXIES = [
+    function (u) { return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); },
+    function (u) { return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); },
+    function (u) { return 'https://corsproxy.io/?url=' + encodeURIComponent(u); }
+  ];
+
+  const TAXONOMY_LEVEL_OPTIONS = [
+    'Species', 'Subspecies', 'Variety', 'Genus', 'Tribe',
+    'Subfamily', 'Family', 'Superfamily', 'Order', 'Subclass'
+  ];
+  const TAXONOMY_TYPE_OPTIONS = [
+    'new taxon', 'new combination', 'new status', 'new nomen', 'common record'
+  ];
+  const TAXONOMY_INHERIT_REQUIRED_TYPES = [
+    'new combination', 'new status', 'new nomen', 'common record'
+  ];
+  const TAXONOMY_INHERITABLE_TYPES = [
+    'new taxon', 'new combination', 'new status', 'new nomen'
+  ];
+  const CHINA_PROVINCES = [
+    '北京市', '天津市', '河北省', '山西省', '内蒙古自治区', '辽宁省', '吉林省', '黑龙江省',
+    '上海市', '江苏省', '浙江省', '安徽省', '福建省', '江西省', '山东省', '河南省',
+    '湖北省', '湖南省', '广东省', '广西壮族自治区', '海南省', '重庆市', '四川省', '贵州省',
+    '云南省', '西藏自治区', '陕西省', '甘肃省', '青海省', '宁夏回族自治区', '新疆维吾尔自治区',
+    '台湾省', '香港特别行政区', '澳门特别行政区'
+  ];
+
+  const DATASET_LABELS = {
+    literature: ['文献', 'Literature'],
+    taxonomy: ['分类', 'Taxonomy'],
+    sample: ['样本', 'Sample'],
+    molecular: ['分子资源', 'Molecular']
+  };
+
+  const SAMPLE_TYPE_STATUS_LABELS = {
+    holotype: ['正模', 'Holotype'],
+    paratype: ['副模', 'Paratype'],
+    non_type: ['非模式标本', 'Non-type'],
+    lectotype: ['选模', 'Lectotype']
+  };
+
+  const FIELD_DEFS = {
+    literature: [
+      { key: 'title', labelZh: '题名', labelEn: 'Title', type: 'textarea', full: true },
+      { key: 'authors', labelZh: '作者（; 分隔）', labelEn: 'Authors (semicolon-delimited)', type: 'text', full: true },
+      { key: 'journal', labelZh: '期刊', labelEn: 'Journal', type: 'text' },
+      { key: 'year', labelZh: '年份', labelEn: 'Year', type: 'text' },
+      { key: 'volume', labelZh: '卷', labelEn: 'Volume', type: 'text' },
+      { key: 'issue', labelZh: '期', labelEn: 'Issue', type: 'text' },
+      { key: 'pages', labelZh: '页码范围', labelEn: 'Pages', type: 'text', placeholder: '如 62–69' },
+      { key: 'article_number', labelZh: '文章编号', labelEn: 'Article number', type: 'text', placeholder: '如 e12345 / 106999' },
+      { key: 'doi', labelZh: 'DOI', labelEn: 'DOI', type: 'text' },
+      { key: 'url', labelZh: 'URL', labelEn: 'URL', type: 'url' },
+      { key: 'zoobank', labelZh: 'ZooBank URN', labelEn: 'ZooBank URN', type: 'text', full: true },
+      { key: 'is_oa', labelZh: '开放获取', labelEn: 'Open Access', type: 'select', options: [
+        { value: '', labelZh: '—', labelEn: '—' },
+        { value: 'true', labelZh: '是 true', labelEn: 'Yes true' },
+        { value: 'false', labelZh: '否 false', labelEn: 'No false' }
+      ] },
+      { key: 'abstract', labelZh: '摘要', labelEn: 'Abstract', type: 'textarea', full: true, rows: 3 },
+      { key: 'reference', labelZh: 'MolluscaBase 引用文本', labelEn: 'MolluscaBase reference', type: 'textarea', full: true, rows: 2 }
+    ],
+    taxonomy: [
+      { key: 'name', labelZh: '学名', labelEn: 'Name', type: 'text' },
+      { key: 'chinese_name', labelZh: '中文名', labelEn: 'Chinese name', type: 'text' },
+      { key: 'level', labelZh: '级别', labelEn: 'Level', type: 'select', options: TAXONOMY_LEVEL_OPTIONS },
+      { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: TAXONOMY_TYPE_OPTIONS },
+      { key: 'rank', labelZh: '阶元', labelEn: 'Rank', type: 'text' },
+      { key: 'authority', labelZh: '命名人/年份', labelEn: 'Authority', type: 'text' },
+      { key: 'status', labelZh: '状态', labelEn: 'Status', type: 'text' },
+      { key: 'aphia_id', labelZh: 'AphiaID', labelEn: 'AphiaID', type: 'text' },
+      { key: 'valid_tax_id', labelZh: '有效 TAXid', labelEn: 'Valid TAXid', type: 'text' },
+      { key: 'zoobank', labelZh: 'ZooBank URN', labelEn: 'ZooBank URN', type: 'text', full: true },
+      { key: 'lit_id', labelZh: '母级文献（LITid）', labelEn: 'Mother literature (LITid)', type: 'lit_ref', full: true },
+      { key: 'inherited_tax_id', labelZh: '继承 TAXid', labelEn: 'Inherited TAXid', type: 'taxon_ref', full: true,
+        hintZh: 'new combination / new status / new nomen / common record 必填；只能继承 new taxon / new combination / new status / new nomen。',
+        hintEn: 'Required for new combination / new status / new nomen / common record; inheritable types are new taxon / new combination / new status / new nomen.' },
+      { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref', full: true },
+      { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true, rows: 3 },
+      { key: 'molluscabase_url', labelZh: 'MolluscaBase URL', labelEn: 'MolluscaBase URL', type: 'url', full: true }
+    ],
+    sample: [
+      { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'taxon_ref', full: true,
+        hintZh: '可输入 TAXid，或从候选列表中选择；common record 会显示 CR 引文标签。',
+        hintEn: 'Enter a TAXid or pick from the list; common records are labelled with their CR citation.' },
+      { key: 'collector', labelZh: '采集者', labelEn: 'Collector', type: 'text' },
+      { key: 'type_status', labelZh: '模式状态', labelEn: 'Type status', type: 'select', options: [
+        { value: '', labelZh: '—', labelEn: '—' },
+        { value: 'holotype', labelZh: '正模 Holotype', labelEn: 'Holotype' },
+        { value: 'paratype', labelZh: '副模 Paratype', labelEn: 'Paratype' },
+        { value: 'non_type', labelZh: '非模式标本 Non-type', labelEn: 'Non-type' },
+        { value: 'lectotype', labelZh: '选模 Lectotype', labelEn: 'Lectotype' }
+      ] },
+      { key: 'country', labelZh: '国家', labelEn: 'Country', type: 'select', options: [
+        { value: 'China', labelZh: '中国 China', labelEn: 'China' },
+        { value: 'Other', labelZh: '其他国家 Other', labelEn: 'Other' }
+      ] },
+      { key: 'province', labelZh: '省 / 自治区 / 直辖市', labelEn: 'Province / region', type: 'select', options: CHINA_PROVINCES },
+      { key: 'latitude', labelZh: '纬度', labelEn: 'Latitude', type: 'text' },
+      { key: 'longitude', labelZh: '经度', labelEn: 'Longitude', type: 'text' },
+      { key: 'bioproject', labelZh: 'BioProject', labelEn: 'BioProject', type: 'text' },
+      { key: 'biosample', labelZh: 'BioSample', labelEn: 'BioSample', type: 'text' },
+      { key: 'verbatim_locality', labelZh: '原始采集地点描述', labelEn: 'Original locality description', type: 'textarea', full: true, rows: 2,
+        hintZh: '尽量使用源语言。', hintEn: 'Use the source language when possible.' },
+      { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true, rows: 2 }
+    ],
+    molecular: [
+      { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: [
+        'dna_barcode', 'genome_assembly', 'sra', 'bioproject', 'biosample'
+      ] },
+      { key: 'accession', labelZh: 'Accession', labelEn: 'Accession', type: 'text' },
+      { key: 'database', labelZh: '数据库', labelEn: 'Database', type: 'text' },
+      { key: 'title', labelZh: '题名 / 物种', labelEn: 'Title / species', type: 'text', full: true },
+      { key: 'markers', labelZh: 'Markers', labelEn: 'Markers', type: 'text', full: true },
+      { key: 'smp_ids', labelZh: '关联 SMPid（逗号分隔）', labelEn: 'Linked SMPid (comma separated)', type: 'list', full: true },
+      { key: 'tax_id', labelZh: '关联分类（TAXid）', labelEn: 'Linked taxon (TAXid)', type: 'taxon_ref', full: true },
+      { key: 'lit_id', labelZh: '来源文献（LITid）', labelEn: 'Source literature (LITid)', type: 'lit_ref', full: true },
+      { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true, rows: 2 }
+    ]
+  };
+
+  const ENTRY_COLLECTION = {
+    literature: 'literature',
+    taxonomy: 'taxonomy',
+    sample: 'sample',
+    molecular: 'molecular'
+  };
+
+  const DEFAULT_TARGET_FIELD = {
+    literature: 'title',
+    taxonomy: 'name',
+    sample: 'description',
+    molecular: 'title'
+  };
+
+  const TEXTAREA_APPEND_FIELDS = ['abstract', 'description', 'notes', 'verbatim_locality', 'reference'];
+
+  function clone(value) {
+    return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
+  }
+
+  function uid() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    } catch (e) { /* ignore */ }
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      const r = (Math.random() * 16) | 0;
+      const v = c === 'x' ? r : ((r & 0x3) | 0x8);
+      return v.toString(16);
+    });
+  }
+
+  function setDatalistOptions() {
+    /* placeholder kept for readability; real logic lives in the component methods */
+  }
+
+  /* ---------- Reusable field box component ---------- */
+
+  const FieldBox = {
+    name: 'FieldBox',
+    props: {
+      field: { type: Object, required: true },
+      entry: { type: Object, required: true },
+      dataset: { type: String, required: true }
+    },
+    data() {
+      return { localText: null };
+    },
+    computed: {
+      disabled() { return this.$root.isFieldDisabled(this.dataset, this.entry, this.field); },
+      displayValue() { return this.$root.fieldDisplayValue(this.dataset, this.entry, this.field); },
+      usesLocalText() {
+        return this.field.type === 'list' || this.field.key === 'latitude' || this.field.key === 'longitude';
+      },
+      shownValue() {
+        if (this.usesLocalText && this.localText !== null) return this.localText;
+        return this.displayValue;
+      },
+      hasContent() { return this.$root.fieldHasContent(this.dataset, this.entry, this.field); },
+      options() { return this.$root.fieldOptions(this.dataset, this.field); },
+      listId() { return this.$root.fieldListId(this.dataset, this.field, this.entry); },
+      isActive() { return this.$root.isActiveTarget(this.dataset, this.entry, this.field); },
+      applied() { return this.$root.isJustApplied(this.dataset, this.entry, this.field); },
+      showActions() {
+        return !this.disabled && this.field.type !== 'select' && !!this.$root.selectedText;
+      },
+      hint() { return this.$root.fieldHint(this.dataset, this.entry, this.field); },
+      warning() { return this.$root.fieldWarning(this.dataset, this.entry, this.field); },
+      controlType() {
+        if (this.field.type === 'textarea') return 'textarea';
+        if (this.field.type === 'select') return 'select';
+        return 'input';
+      },
+      inputType() { return this.field.type === 'url' ? 'url' : 'text'; }
+    },
+    methods: {
+      activate() {
+        if (this.disabled) return;
+        this.$root.setActiveTarget(this.dataset, this.entry, this.field);
+      },
+      onFocus() {
+        if (this.disabled) return;
+        this.activate();
+        if (this.usesLocalText) this.localText = this.displayValue;
+      },
+      onBlur() {
+        if (this.usesLocalText) this.localText = null;
+      },
+      onInput(ev) {
+        if (this.disabled) return;
+        if (this.usesLocalText) this.localText = ev.target.value;
+        this.$root.setFieldValue(this.dataset, this.entry, this.field, ev.target.value);
+      },
+      onChange(ev) {
+        if (this.disabled) return;
+        this.$root.setFieldValue(this.dataset, this.entry, this.field, ev.target.value);
+      },
+      onBoxClick() {
+        if (this.disabled) return;
+        this.activate();
+      }
+    },
+    template: `
+      <div class="m-field"
+           :data-field="field.key"
+           :data-dataset="dataset"
+           :class="{ 'is-full': field.full, 'is-active-target': isActive, 'is-disabled': disabled, 'has-box-actions': showActions, 'just-applied': applied }"
+           @click="onBoxClick">
+        <div class="m-field-head">
+          <label class="m-field-label">{{ $root.L(field.labelZh, field.labelEn) }}</label>
+          <span class="m-field-key">{{ field.key }}</span>
+        </div>
+        <div class="m-field-control">
+          <textarea v-if="controlType === 'textarea'"
+                    :value="shownValue"
+                    :disabled="disabled"
+                    :rows="field.rows || 2"
+                    :placeholder="field.placeholder || ''"
+                    @focus="onFocus"
+                    @blur="onBlur"
+                    @input="onInput"></textarea>
+          <select v-else-if="controlType === 'select'"
+                  :value="displayValue"
+                  :disabled="disabled"
+                  @focus="onFocus"
+                  @change="onChange">
+            <option v-for="opt in options" :key="String(opt.value)" :value="opt.value">{{ opt.label }}</option>
+          </select>
+          <input v-else
+                 :type="inputType"
+                 :value="shownValue"
+                 :disabled="disabled"
+                 :list="listId || null"
+                 :placeholder="field.placeholder || ''"
+                 autocomplete="off"
+                 spellcheck="false"
+                 @focus="onFocus"
+                 @blur="onBlur"
+                 @input="onInput">
+          <div v-if="showActions" class="m-box-actions" @mousedown.prevent>
+            <button type="button" class="m-mini-btn plus"
+                    @mousedown.prevent
+                    @click.stop="$root.applyToEntryField(dataset, entry, field, 'append')"
+                    :title="$root.L('追加选中文本 (+)', 'Append selected text (+)')">+</button>
+            <button v-if="hasContent" type="button" class="m-mini-btn rep"
+                    @mousedown.prevent
+                    @click.stop="$root.applyToEntryField(dataset, entry, field, 'replace')"
+                    :title="$root.L('替换为选中文本 (r)', 'Replace with selected text (r)')">r</button>
+          </div>
+        </div>
+        <p v-if="hint" class="m-field-hint">{{ hint }}</p>
+        <p v-if="warning" class="m-field-warning">{{ warning }}</p>
+      </div>
+    `
+  };
+
+  /* ---------- App ---------- */
+
+  const app = createApp({
+    components: { 'field-box': FieldBox },
+    data() {
+      return {
+        lang: 'zh',
+        loading: true,
+        loadError: '',
+        dataVersion: 0,
+
+        // source / viewer state
+        sourceMode: 'pdf',
+        pdfUrl: '',
+        pdfLoading: false,
+        pdfLoaded: false,
+        pdfError: '',
+        pdfStatus: '',
+        pdfLabel: '',
+        pdfPageCount: 0,
+        pdfRendered: 0,
+
+        xmlUrl: '',
+        xmlLoading: false,
+        xmlLoaded: false,
+        xmlError: '',
+        xmlStatus: '',
+        xmlLabel: '',
+        xmlText: '',
+        xmlMeta: null,
+
+        // selection state
+        selectedText: '',
+        selectionMenu: null,
+        activeTarget: null,
+        activeRecordKey: '',
+        appliedKey: '',
+
+        // workspace
+        currentLitId: '',
+        draftLitIds: [],
+        workspace: null,
+        saveState: 'saved',
+
+        // UI state
+        openSections: {
+          literature: true,
+          taxonomy: true,
+          sample: true,
+          molecular: true
+        },
+        collapsedEntries: {},
+        sectionFilters: { taxonomy: '', sample: '', molecular: '' },
+        sectionLimits: { taxonomy: PAGE_STEP, sample: PAGE_STEP, molecular: PAGE_STEP },
+        toast: '',
+        toastUndo: false
+      };
+    },
+    computed: {
+      saveStateLabel() {
+        if (this.saveState === 'saving') return this.L('保存中…', 'Saving…');
+        if (this.saveState === 'error') return this.L('本地保存失败', 'Local save failed');
+        return this.L('已保存到本地', 'Saved locally');
+      },
+      sourceStatusText() {
+        if (this.sourceMode === 'pdf') {
+          if (this.pdfError) return this.pdfError;
+          if (this.pdfLoading) return this.pdfStatus || this.L('正在加载 PDF…', 'Loading PDF…');
+          if (this.pdfLoaded) return this.pdfStatus;
+          return '';
+        }
+        if (this.xmlError) return this.xmlError;
+        if (this.xmlLoading) return this.xmlStatus || this.L('正在加载 XML…', 'Loading XML…');
+        if (this.xmlLoaded) return this.xmlStatus;
+        return '';
+      },
+      sourceStatusError() {
+        return this.sourceMode === 'pdf' ? !!this.pdfError : !!this.xmlError;
+      },
+      sourceStatusLoading() {
+        return this.sourceMode === 'pdf' ? this.pdfLoading : this.xmlLoading;
+      },
+      selectedPreview() {
+        const t = this.selectedText || '';
+        return t.length > 64 ? t.slice(0, 64) + '…' : t;
+      },
+      floatMenuStyle() {
+        const m = this.selectionMenu;
+        if (!m) return { display: 'none' };
+        return { left: m.left + 'px', top: m.top + 'px' };
+      },
+      activeTargetResolved() {
+        const t = this.activeTarget;
+        const ws = this.workspace;
+        if (!t || !ws) return null;
+        const entries = this.entriesFor(t.dataset);
+        const entry = entries.find(function (e) { return e && e.id === t.recordId; });
+        const field = this.fieldsFor(t.dataset).find(function (f) { return f.key === t.field; });
+        if (!entry || !field) return null;
+        return { dataset: t.dataset, entry: entry, field: field };
+      },
+      activeTargetShortLabel() {
+        const t = this.activeTargetResolved;
+        if (!t) return '';
+        let name = t.entry.id;
+        if (t.dataset === 'literature') name = t.entry.title || t.entry.id;
+        else if (t.dataset === 'taxonomy') name = this.taxonomyDisplayName(t.entry) || t.entry.id;
+        else if (t.dataset === 'sample') name = this.sampleEntryTitle(t.entry);
+        else if (t.dataset === 'molecular') name = this.molecularEntryTitle(t.entry);
+        if (name.length > 28) name = name.slice(0, 28) + '…';
+        return this.datasetLabel(t.dataset) + ' · ' + name + ' · ' + t.field.key;
+      },
+      literatureOptions() {
+        if (!this.dataVersion) return [];
+        const rows = (this._base ? this._base.literature : []).map((lit) => ({
+          id: lit.id,
+          label: this.litOptionLabel(lit),
+          year: Number(lit.year_int || String(lit.year || '').slice(0, 4)) || 0
+        }));
+        rows.sort((a, b) => (b.year - a.year) || String(a.label).localeCompare(String(b.label)));
+        return rows;
+      },
+      draftLitOptions() {
+        if (!this.dataVersion) return [];
+        const ids = (this.draftLitIds || []).slice();
+        if (this.workspace && this.workspace.isNewLit && this.workspace.litId && ids.indexOf(this.workspace.litId) === -1) {
+          ids.push(this.workspace.litId);
+        }
+        return ids.map((id) => {
+          let lit = null;
+          if (this.currentLitId === id && this.workspace) lit = this.workspace.literature;
+          else {
+            const saved = this._store && this._store.workspaces && this._store.workspaces[id];
+            if (saved && saved.literature) lit = saved.literature;
+          }
+          return { id: id, label: this.L('草稿', 'Draft') + ' · ' + (lit && lit.title ? lit.title : id) };
+        });
+      },
+      filteredTaxa() {
+        if (!this.workspace) return [];
+        const q = this.normalizeQuery(this.sectionFilters.taxonomy);
+        return this.workspace.taxonomy.filter((entry) => this.entryMatchesFilter('taxonomy', entry, q));
+      },
+      filteredSamples() {
+        if (!this.workspace) return [];
+        const q = this.normalizeQuery(this.sectionFilters.sample);
+        return this.workspace.sample.filter((entry) => this.entryMatchesFilter('sample', entry, q));
+      },
+      filteredMolecular() {
+        if (!this.workspace) return [];
+        const q = this.normalizeQuery(this.sectionFilters.molecular);
+        return this.workspace.molecular.filter((entry) => this.entryMatchesFilter('molecular', entry, q));
+      },
+      visibleTaxa() { return this.filteredTaxa.slice(0, this.sectionLimits.taxonomy); },
+      visibleSamples() { return this.filteredSamples.slice(0, this.sectionLimits.sample); },
+      visibleMolecular() { return this.filteredMolecular.slice(0, this.sectionLimits.molecular); },
+      xmlHighlighted() { return this.highlightXml(this.xmlText); },
+      xmlMatchedLit() {
+        if (!this.xmlMeta) return null;
+        const doi = String(this.xmlMeta.doi || '').trim().toLowerCase();
+        const title = String(this.xmlMeta.title || '').trim().toLowerCase();
+        if (!doi && !title) return null;
+        const list = this._base ? this._base.literature : [];
+        for (let i = 0; i < list.length; i += 1) {
+          const lit = list[i];
+          if (!lit || lit.id === this.currentLitId) continue;
+          const ldoi = String(lit.doi || '').trim().toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '');
+          if (doi && ldoi && doi === ldoi) return lit;
+          if (title && String(lit.title || '').trim().toLowerCase() === title) return lit;
+        }
+        return null;
+      },
+      datalistTaxa() {
+        if (!this.dataVersion) return [];
+        const map = new Map();
+        if (this.workspace && this.workspace.taxonomy) {
+          this.workspace.taxonomy.forEach((t) => { if (t && t.id) map.set(t.id, t); });
+        }
+        const base = this._baseTaxMap || {};
+        const deletedTaxa = (this.workspace && this.workspace.deleted && Array.isArray(this.workspace.deleted.taxonomy))
+          ? this.workspace.deleted.taxonomy : [];
+        Object.keys(base).forEach((id) => {
+          if (!map.has(id) && deletedTaxa.indexOf(id) === -1) map.set(id, base[id]);
+        });
+        const list = Array.from(map.values());
+        list.sort((a, b) => String(this.taxonomyDisplayName(a)).localeCompare(String(this.taxonomyDisplayName(b))));
+        return list;
+      },
+      datalistInheritableTaxa() {
+        return this.datalistTaxa.filter((t) => this.isInheritableTaxon(t));
+      },
+      datalistLiterature() {
+        if (!this.dataVersion) return [];
+        const map = new Map();
+        (this._base ? this._base.literature : []).forEach((l) => { if (l && l.id) map.set(l.id, l); });
+        if (this.workspace && this.workspace.literature && this.workspace.literature.id) {
+          map.set(this.workspace.literature.id, this.workspace.literature);
+        }
+        return Array.from(map.values());
+      }
+    },
+    methods: {
+      /* ---------- i18n / notifications ---------- */
+
+      L(zh, en) {
+        return this.lang === 'en' ? (en || zh || '') : (zh || en || '');
+      },
+      setLang(lang) {
+        if (lang !== 'zh' && lang !== 'en') return;
+        this.lang = lang;
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+      },
+      notify(message, undoAction) {
+        if (!message) return;
+        this.toast = message;
+        this.toastUndo = typeof undoAction === 'function';
+        this._undoAction = typeof undoAction === 'function' ? undoAction : null;
+        if (this._toastTimer) clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => {
+          this.toast = '';
+          this.toastUndo = false;
+          this._undoAction = null;
+        }, 3200);
+      },
+      runUndo() {
+        const fn = this._undoAction;
+        this._undoAction = null;
+        this.toastUndo = false;
+        this.toast = '';
+        if (this._toastTimer) {
+          clearTimeout(this._toastTimer);
+          this._toastTimer = null;
+        }
+        if (typeof fn === 'function') fn();
+      },
+      datasetLabel(dataset) {
+        const pair = DATASET_LABELS[dataset];
+        return pair ? this.L(pair[0], pair[1]) : String(dataset || '');
+      },
+      normalizeQuery(q) {
+        return String(q === null || q === undefined ? '' : q).trim().toLowerCase();
+      },
+
+      /* ---------- base loading & workspaces ---------- */
+
+      async fetchJson(url) {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(url + ' HTTP ' + res.status);
+        return res.json();
+      },
+      async loadBaseData() {
+        this.loading = true;
+        this.loadError = '';
+        try {
+          const results = await Promise.all([
+            this.fetchJson('../../literature.json'),
+            this.fetchJson('../../taxonomy.json'),
+            this.fetchJson('../../sample.json'),
+            this.fetchJson('../../molecular_resources.json')
+          ]);
+          this._base = {
+            literature: Array.isArray(results[0]) ? results[0] : [],
+            taxonomy: Array.isArray(results[1]) ? results[1] : [],
+            sample: Array.isArray(results[2]) ? results[2] : [],
+            molecular: Array.isArray(results[3]) ? results[3] : []
+          };
+          this._baseMaps = {
+            literature: {},
+            taxonomy: {},
+            sample: {},
+            molecular: {}
+          };
+          this._baseMaps.literature = this._base.literature.reduce((acc, r) => { if (r && r.id) acc[r.id] = r; return acc; }, {});
+          this._baseMaps.taxonomy = this._base.taxonomy.reduce((acc, r) => { if (r && r.id) acc[r.id] = r; return acc; }, {});
+          this._baseMaps.sample = this._base.sample.reduce((acc, r) => { if (r && r.id) acc[r.id] = r; return acc; }, {});
+          this._baseMaps.molecular = this._base.molecular.reduce((acc, r) => { if (r && r.id) acc[r.id] = r; return acc; }, {});
+          this._baseLitMap = this._baseMaps.literature;
+          this._baseTaxMap = this._baseMaps.taxonomy;
+          this._store = this.loadStore();
+          this.draftLitIds = Object.keys(this._store.workspaces || {}).filter((id) => !this._baseLitMap[id]);
+          this.dataVersion += 1;
+
+          const params = new URLSearchParams(window.location.search);
+          const queryId = params.get('litid') || params.get('lit') || '';
+          let target = queryId;
+          if (!target) target = this._store.lastLitId || '';
+          if (!target || (!this._baseLitMap[target] && !(this._store.workspaces && this._store.workspaces[target]))) {
+            target = this.defaultLiteratureId();
+          }
+          if (!target) throw new Error(this.L('没有可用的文献记录', 'No literature records available'));
+          this.currentLitId = target;
+          this.loadWorkspaceState(target);
+          this.ensurePdfJs();
+          this.loading = false;
+        } catch (e) {
+          this.loadError = this.L('加载基础数据失败：', 'Failed to load base data: ') + (e && e.message ? e.message : String(e));
+          this.loading = false;
+        }
+      },
+      defaultLiteratureId() {
+        const samples = this._base ? this._base.sample : [];
+        for (let i = 0; i < samples.length; i += 1) {
+          const tax = this._baseTaxMap && samples[i] && this._baseTaxMap[samples[i].tax_id];
+          if (tax && tax.lit_id && this._baseLitMap[tax.lit_id]) return tax.lit_id;
+        }
+        return this._base && this._base.literature[0] ? this._base.literature[0].id : '';
+      },
+      loadStore() {
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.workspaces && typeof parsed.workspaces === 'object') {
+              return parsed;
+            }
+          }
+        } catch (e) { /* ignore */ }
+        return { schema: 1, lastLitId: '', workspaces: {} };
+      },
+      blankLiterature(id) {
+        return {
+          id: id,
+          title: '',
+          authors: '',
+          journal: '',
+          year: '',
+          volume: '',
+          issue: '',
+          pages: '',
+          article_number: '',
+          doi: '',
+          url: '',
+          zoobank: '',
+          is_oa: '',
+          abstract: '',
+          reference: '',
+          source: 'maintenance',
+          _isNew: true
+        };
+      },
+      buildBaseWorkspace(litId) {
+        const litBase = this._baseLitMap[litId];
+        const lit = litBase ? clone(litBase) : this.blankLiterature(litId);
+        const taxa = this._base.taxonomy.filter((t) => {
+          if (!t) return false;
+          if (t.lit_id === litId) return true;
+          return Array.isArray(t.lit_ids) && t.lit_ids.indexOf(litId) !== -1;
+        }).map(clone);
+        const taxIds = new Set(taxa.map((t) => t.id));
+        const samples = this._base.sample.filter((s) => {
+          if (!s) return false;
+          if (s.lit_id === litId) return true;
+          return s.tax_id && taxIds.has(s.tax_id);
+        }).map(clone);
+        const sampleIds = new Set(samples.map((s) => s.id));
+        const molecular = this._base.molecular.filter((m) => {
+          if (!m) return false;
+          if (m.lit_id === litId) return true;
+          if (m.tax_id && taxIds.has(m.tax_id)) return true;
+          return Array.isArray(m.smp_ids) && m.smp_ids.some((id) => sampleIds.has(id));
+        }).map(clone);
+        return {
+          litId: litId,
+          isNewLit: !litBase,
+          literature: lit,
+          taxonomy: taxa,
+          sample: samples,
+          molecular: molecular,
+          deleted: { taxonomy: [], sample: [], molecular: [] }
+        };
+      },
+      normalizeWorkspace(ws) {
+        if (!ws || typeof ws !== 'object') return ws;
+        ['taxonomy', 'sample', 'molecular'].forEach((key) => {
+          if (!Array.isArray(ws[key])) ws[key] = [];
+        });
+        if (!ws.deleted || typeof ws.deleted !== 'object') ws.deleted = {};
+        ['taxonomy', 'sample', 'molecular'].forEach((key) => {
+          if (!Array.isArray(ws.deleted[key])) ws.deleted[key] = [];
+        });
+        return ws;
+      },
+      loadWorkspaceState(litId) {
+        const saved = this._store && this._store.workspaces && this._store.workspaces[litId];
+        if (saved && saved.literature) this.workspace = this.normalizeWorkspace(clone(saved));
+        else this.workspace = this.normalizeWorkspace(this.buildBaseWorkspace(litId));
+        this.resetInteractionState();
+      },
+      resetInteractionState() {
+        this.selectedText = '';
+        this.selectionMenu = null;
+        this.activeTarget = null;
+        this.activeRecordKey = '';
+        this.appliedKey = '';
+        this.collapsedEntries = {};
+        this.sectionFilters = { taxonomy: '', sample: '', molecular: '' };
+        this.sectionLimits = { taxonomy: PAGE_STEP, sample: PAGE_STEP, molecular: PAGE_STEP };
+        this._lastRange = null;
+        this._undoAction = null;
+        this.toastUndo = false;
+        this.toast = '';
+      },
+      persistStore() {
+        if (!this.workspace || !this.currentLitId) return;
+        if (!this._store) this._store = { schema: 1, lastLitId: '', workspaces: {} };
+        if (!this._store.workspaces) this._store.workspaces = {};
+        try {
+          this._store.workspaces[this.currentLitId] = clone(this.workspace);
+          this._store.lastLitId = this.currentLitId;
+          this._store.schema = 1;
+          localStorage.setItem(LS_KEY, JSON.stringify(this._store));
+          this.saveState = 'saved';
+        } catch (e) {
+          this.saveState = 'error';
+          this.notify(this.L('本地存储空间不足，无法自动保存；请导出 overlay JSON 以免丢失修改。',
+            'Local storage is full and autosave failed; export the overlay JSON so your edits are not lost.'));
+        }
+      },
+      scheduleSave() {
+        this.saveState = 'saving';
+        if (this._saveTimer) clearTimeout(this._saveTimer);
+        this._saveTimer = setTimeout(() => {
+          this._saveTimer = null;
+          this.persistStore();
+        }, 500);
+      },
+      flushSave() {
+        if (this._saveTimer) {
+          clearTimeout(this._saveTimer);
+          this._saveTimer = null;
+        }
+        if (this.workspace && this.currentLitId) this.persistStore();
+      },
+      switchLiterature(id) {
+        if (!id || id === this.currentLitId) return;
+        this.flushSave();
+        this.currentLitId = id;
+        if (this.draftLitIds.indexOf(id) === -1 && !this._baseLitMap[id]) this.draftLitIds.push(id);
+        this.loadWorkspaceState(id);
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('litid', id);
+          window.history.replaceState(null, '', url);
+        } catch (e) { /* ignore */ }
+      },
+      onLitSelectChange(ev) {
+        const value = ev && ev.target ? ev.target.value : '';
+        if (!value || value === this.currentLitId) return;
+        this.switchLiterature(value);
+      },
+      createNewLit() {
+        this.flushSave();
+        const id = 'LIT-' + uid();
+        const lit = this.blankLiterature(id);
+        this.draftLitIds.push(id);
+        this.currentLitId = id;
+        this.workspace = {
+          litId: id,
+          isNewLit: true,
+          literature: lit,
+          taxonomy: [],
+          sample: [],
+          molecular: [],
+          deleted: { taxonomy: [], sample: [], molecular: [] }
+        };
+        this.resetInteractionState();
+        this.scheduleSave();
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('litid', id);
+          window.history.replaceState(null, '', url);
+        } catch (e) { /* ignore */ }
+        this.notify(this.L('已新建文献草稿 ', 'Created literature draft ') + id);
+      },
+
+      /* ---------- lookup & display helpers ---------- */
+
+      fieldsFor(dataset) {
+        return FIELD_DEFS[dataset] || [];
+      },
+      entriesFor(dataset) {
+        if (!this.workspace) return [];
+        if (dataset === 'literature') return this.workspace.literature ? [this.workspace.literature] : [];
+        const key = ENTRY_COLLECTION[dataset];
+        return key && Array.isArray(this.workspace[key]) ? this.workspace[key] : [];
+      },
+      entryKey(dataset, entry) {
+        return String(dataset) + ':' + String(entry && entry.id);
+      },
+      findTaxon(id) {
+        const key = String(id === null || id === undefined ? '' : id).trim();
+        if (!key) return null;
+        if (this.workspace && Array.isArray(this.workspace.taxonomy)) {
+          for (let i = 0; i < this.workspace.taxonomy.length; i += 1) {
+            if (this.workspace.taxonomy[i] && this.workspace.taxonomy[i].id === key) return this.workspace.taxonomy[i];
+          }
+        }
+        const deletedTaxa = (this.workspace && this.workspace.deleted && Array.isArray(this.workspace.deleted.taxonomy))
+          ? this.workspace.deleted.taxonomy : [];
+        if (deletedTaxa.indexOf(key) !== -1) return null;
+        if (this._baseTaxMap && this._baseTaxMap[key]) return this._baseTaxMap[key];
+        return null;
+      },
+      findLiterature(id) {
+        const key = String(id === null || id === undefined ? '' : id).trim();
+        if (!key) return null;
+        if (this.workspace && this.workspace.literature && this.workspace.literature.id === key) return this.workspace.literature;
+        if (this._baseLitMap && this._baseLitMap[key]) return this._baseLitMap[key];
+        const saved = this._store && this._store.workspaces && this._store.workspaces[key];
+        if (saved && saved.literature) return saved.literature;
+        return null;
+      },
+      isInheritableTaxon(taxon) {
+        return !!(taxon && TAXONOMY_INHERITABLE_TYPES.indexOf(String(taxon.type || '')) !== -1);
+      },
+      citationAuthorTokens(authors) {
+        const rawOriginal = String(authors === null || authors === undefined ? '' : authors).trim();
+        if (!rawOriginal) return [];
+        const authSurname = (token) => {
+          const norm = String(token || '').trim();
+          if (norm.indexOf(',') !== -1) return norm.split(',')[0].trim();
+          const parts = norm.split(/\s+/).filter(Boolean);
+          return parts.length > 1 ? parts[parts.length - 1] : norm;
+        };
+        const raw = rawOriginal.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!raw) return [];
+        const authorRe = /([A-ZÀ-ÖØ-Þ][\p{L}'’.-]+(?:\s+(?:[A-ZÀ-ÖØ-Þ][\p{L}'’.-]+|de|van|von|der|den|la|le|da|do)){0,2})\s*,\s*((?:[A-Z][a-z]?\.(?:\s*-\s*[A-Z][a-z]?\.?)?\s*)+|[A-Z][a-z]+(?:[-\s][A-Z][a-z]+)*)/gu;
+        const names = [];
+        for (const m of raw.matchAll(authorRe)) {
+          const surname = String(m[1] || '').trim();
+          if (surname && names.indexOf(surname) === -1) names.push(surname);
+        }
+        if (names.length) return names;
+        const chunks = raw.split(/[;\n]+|\s*(?:&|\band\b)\s*/i).map((s) => s.trim()).filter(Boolean);
+        chunks.forEach((chunk) => {
+          if (/^AUTH-/i.test(chunk)) {
+            names.push(authSurname(chunk));
+            return;
+          }
+          const beforeComma = chunk.indexOf(',') !== -1 ? chunk.split(',')[0].trim() : '';
+          if (beforeComma) {
+            names.push(beforeComma);
+            return;
+          }
+          const words = chunk.split(/\s+/).filter(Boolean);
+          if (words.length) names.push(words[0].replace(/[,.;]+$/g, ''));
+        });
+        return names.filter(Boolean);
+      },
+      literatureShortCitation(lit) {
+        if (!lit) return '';
+        const names = this.citationAuthorTokens(lit.authors);
+        let authors = '';
+        if (names.length === 1) authors = names[0];
+        else if (names.length === 2) authors = names[0] + ' & ' + names[1];
+        else if (names.length > 2) authors = names[0] + ' et al.';
+        const yraw = String(lit.year || lit.year_int || '').trim();
+        const ym = yraw.match(/\b(1[5-9]\d{2}|20\d{2})\b/);
+        const year = ym ? ym[1] : yraw;
+        return [authors, year].filter(Boolean).join(', ');
+      },
+      commonRecordCitation(taxon) {
+        if (!taxon) return '';
+        const lit = taxon.lit_id ? this.findLiterature(taxon.lit_id) : null;
+        const cite = lit ? this.literatureShortCitation(lit) : '';
+        const fallback = String(taxon.lit_id || taxon.id || '?');
+        return 'CR: ' + (cite || fallback);
+      },
+      taxonomyDisplayName(taxon) {
+        if (!taxon) return '';
+        const own = String(taxon.name === null || taxon.name === undefined ? '' : taxon.name).trim();
+        if (taxon.type === 'common record') {
+          const target = taxon.inherited_tax_id ? this.findTaxon(taxon.inherited_tax_id) : null;
+          let base = own;
+          if (target && target.id !== taxon.id) {
+            const targetName = String(target.name === null || target.name === undefined ? '' : target.name).trim();
+            if (targetName && target.type !== 'common record') base = targetName;
+            else if (target.inherited_tax_id) {
+              const t2 = this.findTaxon(target.inherited_tax_id);
+              if (t2 && t2.name) base = String(t2.name);
+            } else if (targetName) base = targetName;
+          }
+          const cite = this.commonRecordCitation(taxon);
+          return [base, cite ? '[' + cite + ']' : ''].filter(Boolean).join(' ').trim();
+        }
+        if (own) return own;
+        const target = taxon.inherited_tax_id ? this.findTaxon(taxon.inherited_tax_id) : null;
+        if (target && target.id !== taxon.id) {
+          const targetName = String(target.name === null || target.name === undefined ? '' : target.name).trim();
+          if (targetName && target.type !== 'common record') return targetName;
+          if (target.inherited_tax_id) {
+            const t2 = this.findTaxon(target.inherited_tax_id);
+            if (t2 && t2.name) return String(t2.name);
+          }
+        }
+        return own;
+      },
+      litOptionLabel(lit) {
+        if (!lit) return '';
+        const y = lit.year || lit.year_int || '—';
+        const cite = this.literatureShortCitation(lit) || lit.authors || '';
+        const title = String(lit.title || '').replace(/\s+/g, ' ').trim();
+        const shortTitle = title.length > 72 ? title.slice(0, 72) + '…' : title;
+        return [y, cite, shortTitle].filter(Boolean).join(' · ');
+      },
+      sampleEntryTitle(entry) {
+        if (!entry) return '';
+        const taxon = entry.tax_id ? this.findTaxon(entry.tax_id) : null;
+        const taxonName = taxon ? this.taxonomyDisplayName(taxon) : '';
+        return taxonName || String(entry.description || '').trim() || String(entry.collector || '').trim() || this.L('（未指定分类的样本）', '(Unclassified sample)');
+      },
+      molecularEntryTitle(entry) {
+        if (!entry) return '';
+        const type = String(entry.type || '').trim();
+        const acc = String(entry.accession || '').trim();
+        if (type && acc) return type + ' · ' + acc;
+        if (acc) return acc;
+        if (type) return type;
+        return String(entry.title || '').trim() || this.L('（未命名分子资源）', '(Unnamed molecular resource)');
+      },
+      shortValue(value, max) {
+        const s = String(value === null || value === undefined ? '' : value).replace(/\s+/g, ' ').trim();
+        const limit = max || 48;
+        return s.length > limit ? s.slice(0, limit) + '…' : s;
+      },
+
+      /* ---------- field component helpers ---------- */
+
+      isFieldDisabled(dataset, entry, field) {
+        return !!(dataset === 'taxonomy' && field && field.key === 'name' && entry && entry.type === 'common record');
+      },
+      fieldDisplayValue(dataset, entry, field) {
+        if (!entry || !field) return '';
+        if (this.isFieldDisabled(dataset, entry, field) && field.key === 'name') return this.taxonomyDisplayName(entry);
+        const v = entry[field.key];
+        if (field.type === 'list') {
+          if (Array.isArray(v)) return v.join(', ');
+          return v === null || v === undefined ? '' : String(v);
+        }
+        if (v === null || v === undefined) return '';
+        if (typeof v === 'boolean') return String(v);
+        if (typeof v === 'object') return JSON.stringify(v);
+        return String(v);
+      },
+      fieldHasContent(dataset, entry, field) {
+        const v = this.fieldDisplayValue(dataset, entry, field);
+        return String(v || '').trim() !== '';
+      },
+      fieldOptions(dataset, field) {
+        if (!field || !field.options) return [];
+        const opts = field.options.map((opt) => {
+          if (typeof opt === 'object' && opt !== null) {
+            return { value: String(opt.value), label: this.L(opt.labelZh, opt.labelEn) };
+          }
+          return { value: String(opt), label: String(opt) };
+        });
+        if (field.type === 'select' && opts.every((opt) => opt.value !== '')) {
+          opts.unshift({ value: '', label: '—' });
+        }
+        return opts;
+      },
+      fieldListId(dataset, field) {
+        if (!field) return null;
+        if (field.key === 'inherited_tax_id') return 'maint-taxa-inheritable-datalist';
+        if (field.type === 'taxon_ref' || field.key === 'valid_tax_id') return 'maint-taxa-datalist';
+        if (field.type === 'lit_ref' || field.key === 'lit_id') return 'maint-lit-datalist';
+        return null;
+      },
+      fieldHint(dataset, entry, field) {
+        if (this.isFieldDisabled(dataset, entry, field)) {
+          return this.L('common record 不保存名称；显示值由继承 TAXid 派生。',
+            'common record does not store a name; the shown value is derived from the inherited TAXid.');
+        }
+        return field && (field.hintZh || field.hintEn) ? this.L(field.hintZh || '', field.hintEn || '') : '';
+      },
+      fieldWarning(dataset, entry, field) {
+        if (!entry || !field) return '';
+        const val = String(entry[field.key] === null || entry[field.key] === undefined ? '' : entry[field.key]).trim();
+        if (dataset === 'taxonomy' && field.key === 'inherited_tax_id') {
+          const required = TAXONOMY_INHERIT_REQUIRED_TYPES.indexOf(String(entry.type || '')) !== -1;
+          if (!val) return required ? this.L('此类型必须填写继承 TAXid', 'This type requires an inherited TAXid') : '';
+          if (val === entry.id) return this.L('不能继承自身', 'Cannot inherit itself');
+          const target = this.findTaxon(val);
+          if (!target) return this.L('未找到该 TAXid', 'TAXid not found');
+          if (!this.isInheritableTaxon(target)) {
+            return this.L('继承目标必须是 new taxon / new combination / new status / new nomen',
+              'Inherited target must be new taxon / new combination / new status or new nomen');
+          }
+        }
+        if (dataset === 'taxonomy' && field.key === 'parent_tax_id' && val) {
+          if (val === entry.id) return this.L('上一级分类不能是自身', 'Parent cannot be itself');
+          if (!this.findTaxon(val)) return this.L('未找到该 TAXid', 'TAXid not found');
+        }
+        if ((dataset === 'sample' || dataset === 'molecular') && field.key === 'tax_id' && val) {
+          if (!this.findTaxon(val)) return this.L('未找到该 TAXid', 'TAXid not found');
+        }
+        if ((dataset === 'taxonomy' || dataset === 'molecular') && field.key === 'lit_id' && val) {
+          if (!this.findLiterature(val)) return this.L('未找到该 LITid', 'LITid not found');
+        }
+        return '';
+      },
+
+      /* ---------- field editing / selection capture / applying ---------- */
+
+      setFieldValue(dataset, entry, field, rawValue) {
+        if (!entry || !field) return;
+        if (this.isFieldDisabled(dataset, entry, field)) return;
+        let value = rawValue;
+        if (field.key === 'is_oa') {
+          value = rawValue === '' ? '' : rawValue === 'true';
+        } else if (field.type === 'list') {
+          value = this.parseListValue(rawValue);
+        } else if (dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude')) {
+          const s = String(rawValue === null || rawValue === undefined ? '' : rawValue).trim();
+          if (!s) value = '';
+          else if (Number.isFinite(Number(s))) value = Number(s);
+          else value = s;
+        }
+        if (dataset === 'taxonomy' && field.key === 'name' && entry.type === 'common record') return;
+        entry[field.key] = value;
+        if (dataset === 'taxonomy' && field.key === 'type' && String(value) === 'common record') {
+          entry.name = '';
+          this.collapsedEntries[this.entryKey('taxonomy', entry)] = false;
+        }
+        this.setActiveTarget(dataset, entry, field);
+        this.scheduleSave();
+      },
+      parseListValue(raw) {
+        if (Array.isArray(raw)) return raw.slice();
+        return String(raw === null || raw === undefined ? '' : raw).split(/[\s,;，；]+/).map((s) => s.trim()).filter(Boolean);
+      },
+      appendSeparator(dataset, field) {
+        if (field.key === 'authors') return '; ';
+        if (field.type === 'list') return ', ';
+        if (TEXTAREA_APPEND_FIELDS.indexOf(field.key) !== -1) return '\n';
+        return ' ';
+      },
+      captureSelection() {
+        const viewer = this.$refs.viewer;
+        if (!viewer) return;
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (!sel || sel.rangeCount === 0) {
+          if (this.selectedText) this.clearSelection();
+          return;
+        }
+        const range = sel.getRangeAt(0);
+        if (!viewer.contains(range.commonAncestorContainer)) return;
+        const text = String(sel.toString() || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+        if (!text) {
+          if (this.selectedText) this.clearSelection();
+          return;
+        }
+        this.selectedText = text;
+        try { this._lastRange = range.cloneRange(); } catch (e) { this._lastRange = null; }
+        this.positionMenuForRange(range);
+      },
+      onTouchEnd() {
+        setTimeout(() => { this.captureSelection(); }, 30);
+      },
+      positionMenuForRange(range) {
+        let rect = null;
+        try {
+          const rects = range.getClientRects ? range.getClientRects() : [];
+          if (rects && rects.length) {
+            // Prefer the last non-empty line rect so the popup sits near the selection end.
+            for (let i = rects.length - 1; i >= 0; i -= 1) {
+              if (rects[i] && (rects[i].width > 0 || rects[i].height > 0)) { rect = rects[i]; break; }
+            }
+          }
+          if (!rect) rect = range.getBoundingClientRect();
+        } catch (e) { rect = null; }
+        if (!rect || (!rect.width && !rect.height)) {
+          this.selectionMenu = null;
+          return;
+        }
+        const below = rect.top < 104;
+        const margin = 160;
+        const left = Math.max(margin, Math.min(window.innerWidth - margin, rect.left + rect.width / 2));
+        const top = below ? rect.bottom + 10 : rect.top - 10;
+        this.selectionMenu = { left: left, top: top, below: below };
+      },
+      onViewerScroll() {
+        if (!this.selectedText || !this._lastRange) return;
+        this.positionMenuForRange(this._lastRange);
+      },
+      clearSelection() {
+        if (window.getSelection) {
+          try { window.getSelection().removeAllRanges(); } catch (e) { /* ignore */ }
+        }
+        this.selectedText = '';
+        this.selectionMenu = null;
+        this._lastRange = null;
+      },
+      applyActiveTarget(mode) {
+        const t = this.activeTargetResolved;
+        if (!t) {
+          this.notify(this.L('请先点击右侧字段框设为当前目标', 'Click a field box on the right to set the target first'));
+          return;
+        }
+        this.applyToEntryField(t.dataset, t.entry, t.field, mode);
+      },
+      applyToEntryField(dataset, entry, field, mode) {
+        const text = this.selectedText;
+        if (!text) {
+          this.notify(this.L('请先在左侧 PDF / XML 中划选文本', 'Select text in the PDF / XML on the left first'));
+          return;
+        }
+        if (!entry || !field) return;
+        if (this.isFieldDisabled(dataset, entry, field)) {
+          this.notify(this.L('common record 的名称不可直接编辑，请编辑继承 TAXid。',
+            'The common record name is derived and cannot be edited directly; edit the inherited TAXid.'));
+          return;
+        }
+        if (field.type === 'select') {
+          this.notify(this.L('下拉选项字段不支持划词填入', 'Select fields do not accept pasted text'));
+          return;
+        }
+        const incoming = String(text).replace(/\s+/g, ' ').trim();
+        if (field.type === 'list') {
+          const oldList = Array.isArray(entry[field.key]) ? entry[field.key].slice() : this.parseListValue(entry[field.key]);
+          const incomingList = this.parseListValue(incoming);
+          entry[field.key] = mode === 'replace' ? incomingList : oldList.concat(incomingList);
+        } else {
+          const oldStr = String(this.fieldDisplayValue(dataset, entry, field) || '');
+          if (mode === 'replace') {
+            entry[field.key] = incoming;
+          } else {
+            entry[field.key] = oldStr.trim()
+              ? oldStr.replace(/\s+$/, '') + this.appendSeparator(dataset, field) + incoming
+              : incoming;
+          }
+        }
+        if (this.activeTarget) this.setActiveTarget(dataset, entry, field);
+        this.markApplied(dataset, entry, field);
+        this.scheduleSave();
+        const verb = mode === 'replace' ? this.L('已替换', 'Replaced') : this.L('已追加', 'Appended');
+        this.notify(verb + ' → ' + this.datasetLabel(dataset) + ' / ' + field.key);
+      },
+      markApplied(dataset, entry, field) {
+        const key = this.entryKey(dataset, entry) + ':' + field.key;
+        this.appliedKey = key;
+        if (this._appliedTimer) clearTimeout(this._appliedTimer);
+        this._appliedTimer = setTimeout(() => {
+          if (this.appliedKey === key) this.appliedKey = '';
+        }, 750);
+      },
+      isJustApplied(dataset, entry, field) {
+        return this.appliedKey === (this.entryKey(dataset, entry) + ':' + field.key);
+      },
+
+      /* ---------- active target / entries UI ---------- */
+
+      setActiveTarget(dataset, entry, field) {
+        if (!entry || !field) return;
+        if (this.isFieldDisabled(dataset, entry, field)) return;
+        if (field.type === 'select') {
+          if (this.activeTarget && this.activeTarget.dataset === dataset && this.activeTarget.recordId === entry.id) {
+            this.activeTarget = null;
+          }
+          return;
+        }
+        this.activeRecordKey = this.entryKey(dataset, entry);
+        this.activeTarget = { dataset: dataset, recordId: entry.id, field: field.key };
+      },
+      isActiveRecord(dataset, entry) {
+        return !!entry && this.activeRecordKey === this.entryKey(dataset, entry);
+      },
+      isActiveTarget(dataset, entry, field) {
+        const t = this.activeTarget;
+        return !!(t && entry && field && t.dataset === dataset && t.recordId === entry.id && t.field === field.key);
+      },
+      defaultFieldFor(dataset, entry) {
+        const fields = this.fieldsFor(dataset);
+        let preferred = DEFAULT_TARGET_FIELD[dataset] || (fields[0] && fields[0].key);
+        if (dataset === 'taxonomy' && entry && entry.type === 'common record' && preferred === 'name') {
+          preferred = 'description';
+        }
+        let found = fields.find((f) => f.key === preferred && f.type !== 'select' && !this.isFieldDisabled(dataset, entry, f));
+        if (!found) found = fields.find((f) => f.type !== 'select' && !this.isFieldDisabled(dataset, entry, f));
+        if (!found) found = fields.find((f) => !this.isFieldDisabled(dataset, entry, f));
+        return found || fields[0] || null;
+      },
+      selectEntry(dataset, entry) {
+        if (!entry) return;
+        this.activeRecordKey = this.entryKey(dataset, entry);
+        const existing = this.activeTargetResolved;
+        if (existing && existing.dataset === dataset && existing.entry.id === entry.id) return;
+        const field = this.defaultFieldFor(dataset, entry);
+        if (field) this.setActiveTarget(dataset, entry, field);
+      },
+      toggleEntry(key) {
+        this.collapsedEntries[key] = !this.collapsedEntries[key];
+      },
+      toggleSection(key) {
+        this.openSections[key] = !this.openSections[key];
+      },
+      entryModified(dataset, entry) {
+        if (!entry || entry._isNew) return false;
+        if (!this._baseMaps || !this._baseMaps[dataset]) return false;
+        const base = this._baseMaps[dataset][entry.id];
+        if (!base) return false;
+        const keys = new Set(Object.keys(base).concat(Object.keys(entry)));
+        for (const key of keys) {
+          if (key.charAt(0) === '_' || META_KEYS.indexOf(key) !== -1) continue;
+          if (dataset === 'taxonomy' && key === 'name' && entry.type === 'common record') continue;
+          const a = base[key] === undefined ? null : base[key];
+          const b = entry[key] === undefined ? null : entry[key];
+          if (JSON.stringify(a) !== JSON.stringify(b)) return true;
+        }
+        return false;
+      },
+      entryMatchesFilter(dataset, entry, q) {
+        if (!q) return true;
+        const parts = [entry.id, entry.name, entry.chinese_name, entry.type, entry.level, entry.description, entry.authority];
+        if (dataset === 'taxonomy') parts.push(this.taxonomyDisplayName(entry));
+        if (dataset === 'sample') {
+          parts.push(entry.tax_id, this.sampleEntryTitle(entry), entry.collector, entry.country, entry.province, entry.verbatim_locality, entry.description);
+        }
+        if (dataset === 'molecular') {
+          parts.push(entry.accession, entry.database, entry.title, entry.markers, entry.tax_id, entry.notes,
+            Array.isArray(entry.smp_ids) ? entry.smp_ids.join(' ') : entry.smp_ids);
+        }
+        if (dataset === 'literature') parts.push(entry.title, entry.authors, entry.journal, entry.doi);
+        const hay = parts.filter((x) => x !== null && x !== undefined && String(x).trim() !== '').join(' ').toLowerCase();
+        return q.split(/\s+/).filter(Boolean).every((term) => hay.indexOf(term) !== -1);
+      },
+      loadMore(dataset) {
+        if (dataset === 'taxonomy') this.sectionLimits.taxonomy += PAGE_STEP;
+        else if (dataset === 'sample') this.sectionLimits.sample += PAGE_STEP;
+        else if (dataset === 'molecular') this.sectionLimits.molecular += PAGE_STEP;
+      },
+      addEntry(dataset) {
+        if (!this.workspace) return;
+        let entry;
+        if (dataset === 'taxonomy') {
+          entry = {
+            id: 'TAX-' + uid(),
+            name: '',
+            chinese_name: '',
+            level: 'Species',
+            type: 'new taxon',
+            rank: '',
+            authority: '',
+            status: '',
+            aphia_id: '',
+            valid_tax_id: '',
+            zoobank: '',
+            lit_id: this.currentLitId,
+            inherited_tax_id: '',
+            parent_tax_id: '',
+            description: '',
+            molluscabase_url: '',
+            _isNew: true
+          };
+          this.workspace.taxonomy.push(entry);
+          this.sectionFilters.taxonomy = '';
+          this.sectionLimits.taxonomy = Math.max(this.sectionLimits.taxonomy, this.filteredTaxa.length);
+        } else if (dataset === 'sample') {
+          entry = {
+            id: 'SMP-' + uid(),
+            tax_id: '',
+            collector: '',
+            type_status: 'non_type',
+            country: 'China',
+            province: '',
+            latitude: '',
+            longitude: '',
+            bioproject: '',
+            biosample: '',
+            verbatim_locality: '',
+            description: '',
+            _isNew: true
+          };
+          this.workspace.sample.push(entry);
+          this.sectionFilters.sample = '';
+          this.sectionLimits.sample = Math.max(this.sectionLimits.sample, this.filteredSamples.length);
+        } else if (dataset === 'molecular') {
+          entry = {
+            id: 'MOL-' + uid(),
+            type: 'dna_barcode',
+            accession: '',
+            database: '',
+            title: '',
+            markers: '',
+            smp_ids: [],
+            tax_id: '',
+            lit_id: this.currentLitId,
+            notes: '',
+            source: 'maintenance',
+            _isNew: true
+          };
+          this.workspace.molecular.push(entry);
+          this.sectionFilters.molecular = '';
+          this.sectionLimits.molecular = Math.max(this.sectionLimits.molecular, this.filteredMolecular.length);
+        } else {
+          return;
+        }
+        this.openSections[dataset] = true;
+        this.selectEntry(dataset, entry);
+        this.scheduleSave();
+        this.$nextTick(() => {
+          const selector = '[data-entry-key="' + this.entryKey(dataset, entry) + '"]';
+          const el = document.querySelector(selector);
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+      },
+      removeEntry(dataset, entry) {
+        if (!entry || !entry.id) return;
+        if (dataset !== 'taxonomy' && dataset !== 'sample' && dataset !== 'molecular') return;
+        const key = ENTRY_COLLECTION[dataset];
+        if (!this.workspace) return;
+        const list = this.workspace[key];
+        if (!Array.isArray(list)) return;
+        const index = list.findIndex((x) => x && x.id === entry.id);
+        if (index === -1) return;
+        const isBase = !!(this._baseMaps && this._baseMaps[dataset] && this._baseMaps[dataset][entry.id]);
+        this.workspace[key] = list.filter((x) => !(x && x.id === entry.id));
+        if (isBase) {
+          if (!this.workspace.deleted || typeof this.workspace.deleted !== 'object') this.workspace.deleted = {};
+          if (!Array.isArray(this.workspace.deleted[dataset])) this.workspace.deleted[dataset] = [];
+          if (this.workspace.deleted[dataset].indexOf(entry.id) === -1) {
+            this.workspace.deleted[dataset].push(entry.id);
+          }
+        }
+        if (this.activeTarget && this.activeTarget.dataset === dataset && this.activeTarget.recordId === entry.id) {
+          this.activeTarget = null;
+        }
+        if (this.activeRecordKey === this.entryKey(dataset, entry)) this.activeRecordKey = '';
+        this.scheduleSave();
+        const label = dataset === 'taxonomy'
+          ? (this.taxonomyDisplayName(entry) || entry.id)
+          : dataset === 'sample'
+            ? this.sampleEntryTitle(entry)
+            : this.molecularEntryTitle(entry);
+        const msg = this.L('已删除条目：', 'Deleted record: ') + this.shortValue(label || entry.id, 36) +
+          (isBase ? this.L('（导出 overlay 时提交删除）', ' (deletion exported in overlay)') : '');
+        this.notify(msg, () => { this.undoRemoveEntry(dataset, entry, index, isBase); });
+      },
+      undoRemoveEntry(dataset, entry, index, isBase) {
+        if (!this.workspace || !entry) return;
+        const key = ENTRY_COLLECTION[dataset];
+        if (!key || !Array.isArray(this.workspace[key])) return;
+        if (isBase && this.workspace.deleted && Array.isArray(this.workspace.deleted[dataset])) {
+          this.workspace.deleted[dataset] = this.workspace.deleted[dataset].filter((id) => id !== entry.id);
+        }
+        const list = this.workspace[key];
+        if (!list.some((x) => x && x.id === entry.id)) {
+          const at = Math.max(0, Math.min(index, list.length));
+          list.splice(at, 0, entry);
+        }
+        this.scheduleSave();
+        this.notify(this.L('已恢复条目 ', 'Restored record ') + entry.id);
+      },
+
+      /* ---------- PDF viewer ---------- */
+
+      ensurePdfJs() {
+        if (!window.pdfjsLib) return false;
+        try {
+          const workerUrl = new URL('../../assets/js/vendor/pdf.worker.min.js', window.location.href).href;
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+          return true;
+        } catch (e) {
+          return false;
+        }
+      },
+      switchSource(mode) {
+        if (mode !== 'pdf' && mode !== 'xml') return;
+        if (mode !== this.sourceMode && this.selectedText) this.clearSelection();
+        this.sourceMode = mode;
+      },
+      resetPdfView() {
+        this._pdfToken = (this._pdfToken || 0) + 1;
+        if (this._pdfDoc) {
+          try { this._pdfDoc.destroy(); } catch (e) { /* ignore */ }
+          this._pdfDoc = null;
+        }
+        if (this.$refs.pdfRoot) this.$refs.pdfRoot.innerHTML = '';
+        this.pdfPageCount = 0;
+        this.pdfRendered = 0;
+        this.pdfLoaded = false;
+      },
+      onPdfFile(ev) {
+        const input = ev && ev.target;
+        const file = input && input.files && input.files[0];
+        if (input) input.value = '';
+        if (!file) return;
+        this.sourceMode = 'pdf';
+        this.resetPdfView();
+        this.pdfError = '';
+        this.pdfLoading = true;
+        this.pdfStatus = this.L('正在读取本地 PDF…', 'Reading local PDF…');
+        this.pdfLabel = file.name;
+        file.arrayBuffer().then((buffer) => {
+          return this.loadPdfFromArrayBuffer(buffer, file.name);
+        }).catch((err) => {
+          this.pdfLoading = false;
+          this.pdfError = this.L('PDF 读取失败：', 'Failed to read PDF: ') + (err && err.message ? err.message : String(err));
+        });
+      },
+      async loadPdfFromArrayBuffer(buffer, label) {
+        if (!this.ensurePdfJs()) throw new Error('PDF.js 未加载');
+        this.sourceMode = 'pdf';
+        this.pdfError = '';
+        this.pdfLoading = true;
+        this.pdfStatus = this.L('正在解析 PDF…', 'Parsing PDF…');
+        const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buffer) }).promise;
+        await this.renderPdfDocument(doc, label || '');
+      },
+      pensoftDoiTarget(u, kind) {
+        const host = u.hostname.toLowerCase();
+        if (host !== 'doi.org' && host !== 'dx.doi.org' && host !== 'www.doi.org') return false;
+        const m = u.pathname.match(/^\/10\.3897\/([a-z0-9]+)\.[^/]+\.([a-z]?)(\d+)\/?$/i);
+        if (!m) return false;
+        u.hostname = m[1].toLowerCase() + '.pensoft.net';
+        u.pathname = '/article/' + m[3] + '/download/' + kind + '/';
+        u.search = '';
+        u.hash = '';
+        return true;
+      },
+      normalizePdfUrl(input) {
+        let raw = String(input || '').trim();
+        if (!raw) throw new Error(this.L('请输入 PDF URL', 'Enter a PDF URL'));
+        if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+        let u;
+        try { u = new URL(raw); } catch (e) { throw new Error(this.L('URL 格式无效', 'Invalid URL')); }
+        if (this.pensoftDoiTarget(u, 'pdf')) return u.href;
+        const host = u.hostname.toLowerCase();
+        if (host.endsWith('pensoft.net') && /\/article\/\d+/i.test(u.pathname) && !/\/download\/(pdf|xml)/i.test(u.pathname)) {
+          u.pathname = u.pathname.replace(/\/?$/, '/') + 'download/pdf/';
+          u.search = '';
+          u.hash = '';
+        }
+        return u.href;
+      },
+      async loadPdfUrl() {
+        const raw = String(this.pdfUrl || '').trim();
+        if (!raw) {
+          this.notify(this.L('请输入 PDF URL', 'Enter a PDF URL first'));
+          return;
+        }
+        if (this.pdfLoading) return;
+        let target;
+        try {
+          target = this.normalizePdfUrl(raw);
+        } catch (e) {
+          this.pdfError = e && e.message ? e.message : String(e);
+          return;
+        }
+        if (!this.ensurePdfJs()) {
+          this.pdfError = this.L('PDF.js 未能加载', 'PDF.js failed to load');
+          return;
+        }
+        this.sourceMode = 'pdf';
+        this.resetPdfView();
+        this.pdfError = '';
+        this.pdfLoading = true;
+        this.pdfLabel = this.pdfLabelFromUrl(target);
+        this.pdfStatus = this.L('正在从 URL 加载 PDF…', 'Loading PDF from URL…');
+        try {
+          let doc = null;
+          try {
+            const task = window.pdfjsLib.getDocument({ url: target, withCredentials: false });
+            doc = await task.promise;
+          } catch (directErr) {
+            this.pdfStatus = this.L('直接加载失败，尝试通过 CORS 代理加载 PDF…', 'Direct load failed; trying CORS proxies…');
+            let buf = null;
+            const errors = [directErr && directErr.message ? directErr.message : String(directErr)];
+            for (const makeProxy of CORS_PROXIES) {
+              try {
+                const res = await this.fetchWithTimeout(makeProxy(target), {}, 30000);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const ab = await res.arrayBuffer();
+                if (!ab || ab.byteLength < 100) throw new Error('empty response');
+                buf = ab;
+                break;
+              } catch (e) {
+                errors.push(e && e.message ? e.message : String(e));
+              }
+            }
+            if (!buf) throw new Error(errors[errors.length - 1] || 'network error');
+            doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+          }
+          await this.renderPdfDocument(doc, this.pdfLabel);
+        } catch (e) {
+          this.pdfLoading = false;
+          this.pdfError = this.L('PDF URL 加载失败：', 'PDF URL load failed: ') + (e && e.message ? e.message : String(e)) +
+            this.L('（跨域地址可能被浏览器拦截，可尝试本地上传）', ' (Cross-origin URLs may be blocked by CORS; try uploading the file instead.)');
+        }
+      },
+      pdfLabelFromUrl(url) {
+        try {
+          const u = new URL(url);
+          const parts = u.pathname.split('/').filter(Boolean);
+          return decodeURIComponent(parts[parts.length - 1] || u.hostname);
+        } catch (e) { return url; }
+      },
+      async renderPdfDocument(doc, label) {
+        this._pdfToken = (this._pdfToken || 0) + 1;
+        const token = this._pdfToken;
+        if (this._pdfDoc && this._pdfDoc !== doc) {
+          try { this._pdfDoc.destroy(); } catch (e) { /* ignore */ }
+        }
+        this._pdfDoc = doc;
+        this.sourceMode = 'pdf';
+        this.pdfLoading = true;
+        this.pdfError = '';
+        this.pdfLoaded = true;
+        this.pdfLabel = label || '';
+        this.pdfPageCount = doc.numPages;
+        this.pdfRendered = 0;
+        this.pdfStatus = this.L('正在渲染 PDF（第 0 / ', 'Rendering PDF (0 / ') + doc.numPages + this.L(' 页）…', ' pages)…');
+        this.clearSelection();
+        await this.$nextTick();
+        const root = this.$refs.pdfRoot;
+        const viewer = this.$refs.viewer;
+        if (!root) throw new Error('PDF viewer container missing');
+        root.innerHTML = '';
+        if (viewer && viewer.scrollTop) viewer.scrollTop = 0;
+        const availableWidth = Math.max((viewer && viewer.clientWidth ? viewer.clientWidth : 820) - 40, 240);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        try {
+          for (let n = 1; n <= doc.numPages; n += 1) {
+            if (token !== this._pdfToken) return;
+            this.pdfStatus = this.L('正在渲染 PDF（第 ', 'Rendering PDF (') + n + ' / ' + doc.numPages + this.L(' 页）…', ' pages)…');
+            const page = await doc.getPage(n);
+            if (token !== this._pdfToken) return;
+            const vp1 = page.getViewport({ scale: 1 });
+            const scale = Math.min(Math.max(availableWidth / vp1.width, 0.45), 1.6);
+            const viewportCss = page.getViewport({ scale: scale });
+            const viewportDpr = page.getViewport({ scale: scale * dpr });
+
+            const wrap = document.createElement('div');
+            wrap.className = 'pdf-page-wrap';
+            wrap.dataset.page = String(n);
+            const pageEl = document.createElement('div');
+            pageEl.className = 'pdf-page';
+            pageEl.style.width = viewportCss.width + 'px';
+            pageEl.style.height = viewportCss.height + 'px';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.floor(viewportDpr.width));
+            canvas.height = Math.max(1, Math.floor(viewportDpr.height));
+            canvas.style.width = viewportCss.width + 'px';
+            canvas.style.height = viewportCss.height + 'px';
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            const textLayer = document.createElement('div');
+            textLayer.className = 'textLayer';
+            textLayer.style.setProperty('--scale-factor', String(viewportCss.scale));
+
+            const pageNum = document.createElement('div');
+            pageNum.className = 'pdf-page-num';
+            pageNum.textContent = n + ' / ' + doc.numPages;
+
+            pageEl.appendChild(canvas);
+            pageEl.appendChild(textLayer);
+            wrap.appendChild(pageEl);
+            wrap.appendChild(pageNum);
+            root.appendChild(wrap);
+
+            const renderTask = page.render({ canvasContext: ctx, viewport: viewportDpr });
+            const textContent = await page.getTextContent();
+            if (token !== this._pdfToken) {
+              try { renderTask.cancel(); } catch (e) { /* ignore */ }
+              return;
+            }
+            const textTask = window.pdfjsLib.renderTextLayer({
+              textContentSource: textContent,
+              container: textLayer,
+              viewport: viewportCss,
+              textDivs: []
+            });
+            await Promise.all([renderTask.promise, textTask.promise]);
+            if (token !== this._pdfToken) return;
+            this.pdfRendered = n;
+          }
+          if (token !== this._pdfToken) return;
+          this.pdfLoading = false;
+          this.pdfStatus = this.L('PDF 已加载 · ', 'PDF loaded · ') + doc.numPages + this.L(' 页', ' page(s)') + (label ? ' · ' + label : '');
+          this.applyPdfMetadata(doc, label);
+        } catch (e) {
+          if (token !== this._pdfToken) return;
+          this.pdfLoading = false;
+          this.pdfError = this.L('PDF 渲染失败：', 'PDF render failed: ') + (e && e.message ? e.message : String(e));
+        }
+      },
+      async applyPdfMetadata(doc, label) {
+        try {
+          if (!doc || typeof doc.getMetadata !== 'function') return;
+          const meta = await doc.getMetadata();
+          const info = (meta && meta.info) || {};
+          let title = String(info.Title || '').trim();
+          if (!title && meta && meta.metadata && typeof meta.metadata.get === 'function') {
+            title = String(meta.metadata.get('dc:title') || '').trim();
+          }
+          if (!title || /^untitled$/i.test(title)) return;
+          if (!this.workspace || !this.workspace.literature) return;
+          if (!String(this.workspace.literature.title || '').trim()) {
+            this.workspace.literature.title = title;
+            this.scheduleSave();
+            this.notify(this.L('已从 PDF 元数据填充题名', 'Filled title from PDF metadata'));
+          }
+        } catch (e) { /* metadata is optional */ }
+      },
+      fetchWithTimeout(url, options, ms) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms || 20000);
+        const opts = Object.assign({}, options || {}, { signal: ctrl.signal, cache: 'no-store' });
+        return fetch(url, opts).finally(() => clearTimeout(timer));
+      },
+
+      /* ---------- XML viewer ---------- */
+
+      looksLikeHtml(text) {
+        const s = String(text || '').trim().slice(0, 400).toLowerCase();
+        return s.indexOf('<!doctype html') === 0 || s.indexOf('<html') === 0 || s.indexOf('<html ') !== -1;
+      },
+      normalizePensoftXmlUrl(input) {
+        let raw = String(input || '').trim();
+        if (!raw) throw new Error(this.L('请输入 Pensoft 文章 URL 或 XML URL', 'Enter a Pensoft article URL or XML URL'));
+        if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+        let u;
+        try { u = new URL(raw); } catch (e) { throw new Error(this.L('URL 格式无效', 'Invalid URL')); }
+        if (/\/download\/xml\/?$/i.test(u.pathname)) {
+          if (!u.pathname.endsWith('/')) u.pathname += '/';
+          return u.href;
+        }
+        if (this.pensoftDoiTarget(u, 'xml')) return u.href;
+        const host = u.hostname.toLowerCase();
+        if (host.endsWith('pensoft.net') && /\/article\/\d+/i.test(u.pathname)) {
+          if (/\/download\/pdf\/?$/i.test(u.pathname)) {
+            u.pathname = u.pathname.replace(/\/download\/pdf\/?$/i, '/download/xml/');
+            return u.href;
+          }
+          if (/\/article\/\d+\/?$/i.test(u.pathname)) {
+            u.pathname = u.pathname.replace(/\/?$/, '/') + 'download/xml/';
+            u.search = '';
+            u.hash = '';
+            return u.href;
+          }
+        }
+        return u.href;
+      },
+      extractXmlLinkFromHtml(html, baseUrl) {
+        try {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const selectors = [
+            'meta[name="citation_xml_url"]',
+            'meta[name="citation_xml"]',
+            'link[type="application/xml"]',
+            'link[type="text/xml"]'
+          ];
+          for (const selector of selectors) {
+            const el = doc.querySelector(selector);
+            const href = el ? (el.getAttribute('content') || el.getAttribute('href') || '') : '';
+            if (href) return new URL(href, baseUrl).href;
+          }
+        } catch (e) { /* ignore */ }
+        return '';
+      },
+      onXmlFile(ev) {
+        const input = ev && ev.target;
+        const file = input && input.files && input.files[0];
+        if (input) input.value = '';
+        if (!file) return;
+        this.sourceMode = 'xml';
+        this.xmlError = '';
+        this.xmlLoading = true;
+        this.xmlStatus = this.L('正在读取本地 XML…', 'Reading local XML…');
+        file.text().then((text) => {
+          this.xmlLoading = false;
+          this.applyXmlText(text, file.name);
+        }).catch((err) => {
+          this.xmlLoading = false;
+          this.xmlError = this.L('XML 读取失败：', 'Failed to read XML: ') + (err && err.message ? err.message : String(err));
+        });
+      },
+      async loadPensoftXml() {
+        const raw = String(this.xmlUrl || '').trim();
+        if (!raw) {
+          this.notify(this.L('请输入 Pensoft 文章 URL 或 XML URL', 'Enter a Pensoft article URL or XML URL first'));
+          return;
+        }
+        if (this.xmlLoading) return;
+        let target;
+        try {
+          target = this.normalizePensoftXmlUrl(raw);
+        } catch (e) {
+          this.xmlError = e && e.message ? e.message : String(e);
+          return;
+        }
+        this.sourceMode = 'xml';
+        this.xmlError = '';
+        this.xmlLoading = true;
+        this.xmlStatus = this.L('正在从 Pensoft 加载 XML…', 'Loading XML from Pensoft…');
+        try {
+          let text = null;
+          let directError = null;
+          try {
+            const res = await this.fetchWithTimeout(target, { headers: { Accept: 'application/xml,text/xml,*/*' } }, 20000);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            let t = await res.text();
+            if (this.looksLikeHtml(t)) {
+              const alt = this.extractXmlLinkFromHtml(t, target);
+              if (alt && alt !== target) {
+                target = alt;
+                const res2 = await this.fetchWithTimeout(target, { headers: { Accept: 'application/xml,text/xml,*/*' } }, 20000);
+                if (!res2.ok) throw new Error('HTTP ' + res2.status);
+                t = await res2.text();
+              }
+              if (this.looksLikeHtml(t)) throw new Error(this.L('返回的是 HTML 页面而非 XML', 'Server returned HTML instead of XML'));
+            }
+            if (!t || !/<[A-Za-z]/.test(t)) throw new Error('empty response');
+            text = t;
+          } catch (err) {
+            directError = err;
+          }
+
+          if (!text) {
+            this.xmlStatus = this.L('直接请求失败，尝试通过 CORS 代理加载 XML…', 'Direct request failed; trying CORS proxies…');
+            const errors = [directError && directError.message ? directError.message : String(directError)];
+            for (const makeProxy of CORS_PROXIES) {
+              try {
+                const res = await this.fetchWithTimeout(makeProxy(target), {}, 24000);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const t = await res.text();
+                if (!t || this.looksLikeHtml(t) || !/<[A-Za-z]/.test(t)) throw new Error('response is not XML');
+                text = t;
+                break;
+              } catch (e) {
+                errors.push(e && e.message ? e.message : String(e));
+              }
+            }
+            if (!text) throw new Error(errors[errors.length - 1] || 'network error');
+          }
+
+          this.xmlUrl = target;
+          this.xmlLoading = false;
+          this.applyXmlText(text, target);
+        } catch (e) {
+          this.xmlLoading = false;
+          this.xmlError = this.L('从 Pensoft 加载 XML 失败：', 'Pensoft XML load failed: ') +
+            (e && e.message ? e.message : String(e)) +
+            this.L('（浏览器可能被 Pensoft 的 CORS 策略拦截；可在浏览器打开 XML 链接后下载并本地上传）',
+              ' (Pensoft may block cross-origin browser requests; open the XML URL in a tab, save it, and upload the local file.)');
+        }
+      },
+      parseXmlMeta(xmlText) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xmlText, 'application/xml');
+        const pe = doc.getElementsByTagName('parsererror')[0];
+        if (pe) throw new Error(this.L('XML 解析失败：', 'XML parse failed: ') + String(pe.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 160));
+        const rootName = doc.documentElement ? String(doc.documentElement.localName || doc.documentElement.nodeName || '').toLowerCase() : '';
+        if (rootName === 'html') throw new Error(this.L('返回内容为 HTML 而不是 Pensoft / JATS XML', 'Response is HTML, not Pensoft / JATS XML'));
+        const byName = {};
+        const allEls = doc.getElementsByTagName('*');
+        for (let i = 0; i < allEls.length; i += 1) {
+          const el = allEls[i];
+          const name = el.localName || el.nodeName;
+          if (!name) continue;
+          if (!byName[name]) byName[name] = [];
+          byName[name].push(el);
+        }
+        const get = (name) => byName[name] || [];
+        const clean = (s) => String(s === null || s === undefined ? '' : s).replace(/\s+/g, ' ').trim();
+        const txt = (el) => clean(el ? el.textContent : '');
+        const childByName = (el, name) => {
+          if (!el) return null;
+          const kids = el.children || [];
+          for (let i = 0; i < kids.length; i += 1) {
+            if ((kids[i].localName || kids[i].nodeName) === name) return kids[i];
+          }
+          return null;
+        };
+        const descendantsByName = (el, name) => {
+          if (!el) return [];
+          const out = [];
+          const nodes = el.getElementsByTagName('*');
+          for (let i = 0; i < nodes.length; i += 1) {
+            if ((nodes[i].localName || nodes[i].nodeName) === name) out.push(nodes[i]);
+          }
+          return out;
+        };
+
+        const title = txt(get('article-title')[0] || get('title')[0]);
+        let journal = txt(get('journal-title')[0]);
+        if (!journal) {
+          const jtg = get('journal-title-group')[0];
+          if (jtg) journal = txt(descendantsByName(jtg, 'journal-title')[0]);
+        }
+        let doi = '';
+        get('article-id').forEach((el) => {
+          const typ = String(el.getAttribute('pub-id-type') || '').toLowerCase();
+          if (!doi && typ === 'doi') doi = txt(el);
+        });
+        doi = doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').trim();
+
+        const contribs = get('contrib');
+        const authorNames = [];
+        contribs.forEach((c) => {
+          const ctype = String(c.getAttribute('contrib-type') || 'author').toLowerCase();
+          if (ctype && ctype !== 'author') return;
+          const nameEl = descendantsByName(c, 'name')[0] || null;
+          let entry = '';
+          if (nameEl) {
+            const surname = txt(descendantsByName(nameEl, 'surname')[0] || childByName(nameEl, 'surname'));
+            const given = txt(descendantsByName(nameEl, 'given-names')[0] || childByName(nameEl, 'given-names'));
+            if (surname && given) entry = surname + ', ' + given;
+            else if (surname) entry = surname;
+            else entry = txt(nameEl);
+          }
+          if (!entry) {
+            const collab = descendantsByName(c, 'collab')[0];
+            if (collab) entry = txt(collab);
+          }
+          if (entry && authorNames.indexOf(entry) === -1) authorNames.push(entry);
+        });
+        const authors = authorNames.join('; ');
+
+        let year = '';
+        const pubDates = get('pub-date');
+        let chosenDate = null;
+        for (let i = 0; i < pubDates.length; i += 1) {
+          const pd = pubDates[i];
+          const typ = String(pd.getAttribute('date-type') || pd.getAttribute('pub-type') || '').toLowerCase();
+          const y = txt(childByName(pd, 'year') || descendantsByName(pd, 'year')[0]);
+          if (y && (typ.indexOf('pub') !== -1 || typ.indexOf('epub') !== -1 || typ.indexOf('collection') !== -1)) {
+            chosenDate = pd;
+            year = y;
+            break;
+          }
+        }
+        if (!chosenDate) {
+          for (let i = 0; i < pubDates.length; i += 1) {
+            const y = txt(childByName(pubDates[i], 'year') || descendantsByName(pubDates[i], 'year')[0]);
+            if (y) { chosenDate = pubDates[i]; year = y; break; }
+          }
+        }
+        if (!year && chosenDate) year = txt(chosenDate);
+        const ym = year.match(/\b(1[5-9]\d{2}|20\d{2})\b/);
+        if (ym) year = ym[1];
+        else if (year.length > 4) year = year.slice(0, 4);
+
+        const volume = txt(get('volume')[0]);
+        const issue = txt(get('issue')[0]);
+        const fpage = txt(get('fpage')[0]);
+        const lpage = txt(get('lpage')[0]);
+        const elocation = txt(get('elocation-id')[0]);
+        const pageRange = txt(get('page-range')[0]);
+        let pages = '';
+        if (fpage && lpage && fpage !== lpage) pages = fpage + '–' + lpage;
+        else if (fpage) pages = fpage;
+        else if (pageRange) pages = pageRange;
+        const articleNumber = elocation || (pageRange && !fpage ? pageRange : '');
+
+        let abstractText = '';
+        const absEl = get('abstract')[0];
+        if (absEl) {
+          const ps = descendantsByName(absEl, 'p');
+          if (ps.length) abstractText = ps.map(txt).filter(Boolean).join(' ');
+          else abstractText = txt(absEl);
+        }
+
+        let zoobank = '';
+        get('article-id').forEach((el) => {
+          const typ = String(el.getAttribute('pub-id-type') || '').toLowerCase();
+          const v = txt(el);
+          if (!zoobank && (typ.indexOf('zoobank') !== -1 || /urn:lsid:zoobank\.org:pub:/i.test(v))) zoobank = v;
+        });
+        if (!zoobank) {
+          const m = String(xmlText).match(/urn:lsid:zoobank\.org:pub:[0-9A-Fa-f-]+/i);
+          if (m) zoobank = m[0];
+        }
+
+        let url = '';
+        const selfUri = get('self-uri')[0];
+        if (selfUri) {
+          url = selfUri.getAttribute('xlink:href') || selfUri.getAttribute('href') || selfUri.getAttribute('XML:link') || '';
+        }
+
+        return {
+          title: title,
+          authors: authors,
+          journal: journal,
+          year: year,
+          volume: volume,
+          issue: issue,
+          pages: pages,
+          article_number: articleNumber,
+          doi: doi,
+          url: url,
+          zoobank: zoobank,
+          abstract: abstractText
+        };
+      },
+      applyXmlText(xmlText, label) {
+        const text = String(xmlText === null || xmlText === undefined ? '' : xmlText);
+        const meta = this.parseXmlMeta(text);
+        this.xmlText = text;
+        this.xmlLabel = label || '';
+        this.xmlMeta = meta;
+        this.xmlLoaded = true;
+        this.xmlError = '';
+        this.sourceMode = 'xml';
+        this.selectedText = '';
+        this.selectionMenu = null;
+        this._lastRange = null;
+        this.xmlStatus = this.L('XML 已加载 · ', 'XML loaded · ') + (label || '') +
+          (meta.title ? ' · ' + this.shortValue(meta.title, 70) : '');
+        const filled = this.fillLitFromXml(false, true);
+        if (filled > 0) {
+          this.notify(this.L('已解析 XML，并填充文献元数据的空字段（' + filled + ' 项）；可在文献区选择覆盖。',
+            'Parsed XML and filled ' + filled + ' empty literature field(s); use Overwrite in the Literature section if needed.'));
+        }
+      },
+      fillLitFromXml(overwrite, silent) {
+        if (!this.workspace || !this.workspace.literature || !this.xmlMeta) {
+          if (!silent) this.notify(this.L('请先加载 Pensoft XML', 'Load a Pensoft XML file first'));
+          return 0;
+        }
+        const lit = this.workspace.literature;
+        const meta = this.xmlMeta;
+        const keys = ['title', 'authors', 'journal', 'year', 'volume', 'issue', 'pages', 'article_number', 'doi', 'url', 'zoobank', 'abstract'];
+        let changed = 0;
+        keys.forEach((key) => {
+          const incoming = String(meta[key] === null || meta[key] === undefined ? '' : meta[key]).trim();
+          if (!incoming) return;
+          const current = String(lit[key] === null || lit[key] === undefined ? '' : lit[key]).trim();
+          if (!overwrite && current) return;
+          if (String(lit[key] === null || lit[key] === undefined ? '' : lit[key]) !== incoming) {
+            lit[key] = incoming;
+            changed += 1;
+          }
+        });
+        if (changed > 0) {
+          this.scheduleSave();
+          if (!silent) {
+            this.notify(this.L('已用 XML 更新 ' + changed + ' 个文献字段', 'Updated ' + changed + ' literature field(s) from XML'));
+          }
+        } else if (!silent) {
+          this.notify(this.L('XML 元数据没有可更新的字段', 'No literature fields were changed from XML'));
+        }
+        return changed;
+      },
+      switchToMatchedLit() {
+        const lit = this.xmlMatchedLit;
+        if (!lit) return;
+        this.switchLiterature(lit.id);
+        this.fillLitFromXml(false, true);
+        this.notify(this.L('已切换到匹配文献 ' + lit.id, 'Switched to matching literature ' + lit.id));
+      },
+      highlightXml(xml) {
+        const text = String(xml || '').replace(/\r\n?/g, '\n').trim();
+        if (!text) return '';
+        const formatted = text.replace(/>\s*</g, '>\n<');
+        const escaped = formatted.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return escaped.replace(/(&lt;\/?)([A-Za-z_][\w:.-]*)((?:(?!&gt;).)*)(\/?&gt;)/g, function (m, open, name, attrs, close) {
+          return '<span class="xml-punct">' + open + '</span><span class="xml-tagname">' + name + '</span>' + attrs + '<span class="xml-punct">' + close + '</span>';
+        });
+      },
+
+      /* ---------- overlay export ---------- */
+
+      cleanRecord(dataset, entry) {
+        const rec = clone(entry);
+        Object.keys(rec).forEach((key) => {
+          if (key.charAt(0) === '_') delete rec[key];
+        });
+        if (dataset === 'taxonomy' && String(rec.type || '') === 'common record') delete rec.name;
+        return rec;
+      },
+      buildOverlayPayload() {
+        const now = new Date().toISOString();
+        const edits = [];
+        const creations = [];
+        const datasets = ['literature', 'taxonomy', 'sample', 'molecular'];
+        datasets.forEach((dataset) => {
+          const entries = this.entriesFor(dataset);
+          const baseMap = (this._baseMaps && this._baseMaps[dataset]) || {};
+          entries.forEach((entry) => {
+            if (!entry || !entry.id) return;
+            const base = baseMap[entry.id];
+            if (!base) {
+              creations.push({
+                dataset: dataset,
+                id: entry.id,
+                record: this.cleanRecord(dataset, entry),
+                at: now
+              });
+              return;
+            }
+            const keys = new Set(Object.keys(base).concat(Object.keys(entry)));
+            keys.forEach((key) => {
+              if (key.charAt(0) === '_' || META_KEYS.indexOf(key) !== -1) return;
+              if (dataset === 'taxonomy' && key === 'name' && entry.type === 'common record') return;
+              const oldVal = base[key] === undefined ? null : base[key];
+              const newVal = entry[key] === undefined ? null : entry[key];
+              if (JSON.stringify(oldVal) === JSON.stringify(newVal)) return;
+              edits.push({
+                op: 'set',
+                dataset: dataset,
+                id: entry.id,
+                field: key,
+                old_value: base[key] === undefined ? null : base[key],
+                new_value: entry[key] === undefined ? '' : entry[key],
+                at: now
+              });
+            });
+          });
+        });
+        const counts = {
+          literature: 1,
+          taxonomy: this.workspace ? this.workspace.taxonomy.length : 0,
+          sample: this.workspace ? this.workspace.sample.length : 0,
+          molecular: this.workspace ? this.workspace.molecular.length : 0
+        };
+        const deletions = [];
+        if (this.workspace && this.workspace.deleted) {
+          ['taxonomy', 'sample', 'molecular'].forEach((dataset) => {
+            const ids = Array.isArray(this.workspace.deleted[dataset]) ? this.workspace.deleted[dataset] : [];
+            const baseMap = (this._baseMaps && this._baseMaps[dataset]) || {};
+            ids.forEach((id) => {
+              if (!id || !baseMap[id]) return;
+              deletions.push({ dataset: dataset, id: id, at: now });
+            });
+          });
+        }
+        return {
+          kind: 'dctm-overlay',
+          schema_version: 1,
+          created_at: now,
+          tool: 'dctm-immersive-maintenance',
+          context: { lit_id: this.currentLitId },
+          base: { dataset: 'dctm-main', counts: counts },
+          reviewer: { name: '', contact: '' },
+          reviews: [],
+          verifications: [],
+          edits: edits,
+          creations: creations,
+          deletions: deletions
+        };
+      },
+      exportOverlay() {
+        if (!this.workspace) return;
+        this.flushSave();
+        const payload = this.buildOverlayPayload();
+        if (!payload.edits.length && !payload.creations.length && !payload.deletions.length) {
+          this.notify(this.L('没有修改、新建或删除条目可导出', 'No edits, new records or deletions to export'));
+          return;
+        }
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dctm-overlay-maintenance-' + stamp + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        this.notify(this.L('已导出 overlay JSON（' + payload.edits.length + ' 项修改 / ' + payload.creations.length + ' 项新建 / ' + payload.deletions.length + ' 项删除）',
+          'Exported overlay JSON (' + payload.edits.length + ' edits / ' + payload.creations.length + ' creations / ' + payload.deletions.length + ' deletions)'));
+      },
+
+      /* ---------- keyboard ---------- */
+
+      onKeydown(ev) {
+        if (ev.key === 'Escape') {
+          if (this.selectedText) {
+            this.clearSelection();
+            ev.preventDefault();
+          }
+          return;
+        }
+        // Alt (Option on macOS) + R = replace, Alt + = (or Alt + Shift + = / numpad +) = append.
+        if (!ev.altKey || ev.ctrlKey || ev.metaKey) return;
+        const key = String(ev.key || '');
+        const code = String(ev.code || '');
+        const isReplace = code === 'KeyR' || key.toLowerCase() === 'r';
+        const isAppend = code === 'Equal' || code === 'NumpadAdd' || key === '=' || key === '+';
+        if (!isReplace && !isAppend) return;
+        ev.preventDefault();
+        if (ev.repeat || !this.workspace) return;
+        if (!this.selectedText) {
+          this.notify(this.L('请先在左侧 PDF / XML 中划选文本', 'Select text in the PDF / XML on the left first'));
+          return;
+        }
+        if (!this.activeTargetResolved) {
+          this.notify(this.L('请先点击右侧字段框设为当前目标', 'Click a field box on the right to set the target first'));
+          return;
+        }
+        this.applyActiveTarget(isReplace ? 'replace' : 'append');
+      }
+    },
+    mounted() {
+      try {
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang === 'zh' || savedLang === 'en') this.lang = savedLang;
+      } catch (e) { /* ignore */ }
+      window.addEventListener('keydown', this.onKeydown);
+      window.addEventListener('resize', this.onViewerScroll);
+      window.addEventListener('beforeunload', () => {
+        if (this._saveTimer) {
+          clearTimeout(this._saveTimer);
+          this._saveTimer = null;
+        }
+        if (this.workspace && this.currentLitId) this.persistStore();
+      });
+      this.loadBaseData();
+    },
+    beforeUnmount() {
+      window.removeEventListener('keydown', this.onKeydown);
+      window.removeEventListener('resize', this.onViewerScroll);
+    }
+  });
+
+  app.mount('#app');
+})();

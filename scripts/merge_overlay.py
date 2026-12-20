@@ -12,6 +12,7 @@ The overlay format matches the export from the DCTM main site 审核 / 维护 mo
   edits[]:         {op: set|add_field|remove_field, dataset, id, field,
                     old_value, new_value, value, field_type, field_label, at}
   creations[]:     {dataset, id, record, at}
+  deletions[]:     {dataset, id, at}   (taxonomy / sample / molecular only)
 
 Conflicts (unknown ids, protected fields, old_value mismatch) are reported and
 skipped rather than overwritten.
@@ -490,7 +491,65 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
 
 
 CREATABLE_DATASETS = ("literature", "taxonomy", "sample", "molecular", "taxonomist", "institution")
+DELETABLE_DATASETS = ("taxonomy", "sample", "molecular")
 MOLECULAR_TYPES = {"dna_barcode", "genome_assembly", "sra", "bioproject", "biosample"}
+
+
+def apply_deletions(store: DatasetStore, overlay: dict, report: dict):
+    deletions = overlay.get("deletions")
+    if not isinstance(deletions, list):
+        return set()
+    deleted_keys = set()
+    applied = 0
+    for item in deletions:
+        if not isinstance(item, dict):
+            continue
+        dataset = str(item.get("dataset") or "").strip()
+        record_id = str(item.get("id") or "").strip()
+        if dataset not in DELETABLE_DATASETS:
+            report["conflicts"].append({
+                "type": "deletion", "reason": "unsupported dataset for deletion",
+                "dataset": dataset, "id": record_id
+            })
+            continue
+        if not record_id:
+            report["conflicts"].append({
+                "type": "deletion", "reason": "missing id", "dataset": dataset, "id": ""
+            })
+            continue
+        key = f"{dataset}:{record_id}"
+        if key in deleted_keys:
+            report["conflicts"].append({
+                "type": "deletion", "reason": "duplicate deletion in overlay",
+                "dataset": dataset, "id": record_id
+            })
+            continue
+        record = store.find_record(dataset, record_id)
+        if record is None:
+            report["conflicts"].append({
+                "type": "deletion", "reason": "record not found",
+                "dataset": dataset, "id": record_id
+            })
+            continue
+        data = store.data.get(dataset, [])
+        removed = False
+        for idx, existing in enumerate(data):
+            if existing is record or (isinstance(existing, dict) and str(existing.get("id") or "") == record_id):
+                data.pop(idx)
+                removed = True
+                break
+        if not removed:
+            report["conflicts"].append({
+                "type": "deletion", "reason": "record missing from dataset list",
+                "dataset": dataset, "id": record_id
+            })
+            continue
+        store.records.get(dataset, {}).pop(record_id, None)
+        store.dirty.add(dataset)
+        deleted_keys.add(key)
+        applied += 1
+    report["counts"]["deletions_applied"] = applied
+    return deleted_keys
 
 
 def creation_structural_error(dataset: str, record: dict) -> str | None:
@@ -673,7 +732,7 @@ def main():
         "generated_at": now_iso(),
         "reviewer": overlay.get("reviewer") if isinstance(overlay.get("reviewer"), dict) else {},
         "counts": {
-            "reviews": 0, "creations_applied": 0, "edits_applied": 0, "verifications_applied": 0,
+            "reviews": 0, "creations_applied": 0, "edits_applied": 0, "deletions_applied": 0, "verifications_applied": 0,
             "stale_marked": 0, "conflicts": 0, "dataset_files_changed": [],
         },
         "conflicts": [],
@@ -725,6 +784,16 @@ def main():
 
     # 3) Edits -> canonical records
     edited_keys, _ = apply_edits(store, overlay, cid, report)
+
+    # 3b) Deletions -> remove records (taxonomy / sample / molecular)
+    deleted_keys = apply_deletions(store, overlay, report)
+    cur_cleanup = report.get("_curation")
+    if cur_cleanup is not None and deleted_keys:
+        items = cur_cleanup.verifications.get("items", {})
+        for key in sorted(deleted_keys):
+            if key in items:
+                items.pop(key, None)
+                cur_cleanup.curation_dirty = True
     report.pop("_curation", None)
 
     # 4) Verifications -> verification ledger (after edits so hashes reflect merged content)
