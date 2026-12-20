@@ -6,7 +6,7 @@
   <title>中国陆贝数据库 · DCTM</title>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261230">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261232">
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261231">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
   <script src="../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
@@ -35,6 +35,7 @@
           </div>
           <div class="dctm-title-tools">
             <span class="placeholder-chip">LITid · TAXid · SMPid</span>
+            <a class="btn btn-ghost" href="maintain/">{{ L('沉浸式维护（实验）', 'Immersive maintenance (experimental)') }}</a>
             <a class="btn btn-ghost" href="preview/">{{ L('2019–2024 审核预览', '2019–2024 Review Preview') }}</a>
             <a v-if="adminAvailable" class="btn btn-primary" href="/dctm/admin">{{ L('管理后台', 'Admin') }}</a>
             <div class="dctm-license-wrap">
@@ -170,6 +171,22 @@
               <p class="form-hint">{{ L('点击环形图扇区或科名可跳转到 Advanced search，自动填充 [family] 查询并列出物种。', 'Click a donut slice or family name to open Advanced search with a pre-filled [family] query.') }}</p>
             </section>
           </div>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>{{ L('贡献者总览', 'Contributor overview') }}</h2>
+              <span class="sub">D3 · Top 10 · edit / add</span>
+            </div>
+            <div class="panel acrylic">
+              <div v-if="contributorTop.length" class="contributor-chart-legend">
+                <span><span class="contributor-swatch edit"></span>{{ L('编辑 edit', 'Edit') }}</span>
+                <span><span class="contributor-swatch add"></span>{{ L('新增 add', 'Add') }}</span>
+                <span class="contributor-legend-note">{{ L('按贡献次数排序前 10 位', 'Top 10 by contribution count') }}</span>
+              </div>
+              <div id="d3-contributors" class="d3-chart contributor-chart"></div>
+              <p class="form-hint">{{ L('按记录 provenance 统计：edit 为字段编辑次数，add 为新建条目次数，不含审核与核验记录；同一条目的多次操作分别累计。', 'Counts come from record provenance: edit = field edit events, add = created records. Reviews and verifications are excluded; repeated actions on one record are counted separately.') }}</p>
+            </div>
+          </section>
 
           <section class="section">
             <div class="section-head">
@@ -1910,6 +1927,19 @@
         selectedLiterature() {
           if (!this.selectedLitId) return null;
           return this.litById[this.selectedLitId] || null;
+        },
+        contributorTop() {
+          const rows = this.overviewData && Array.isArray(this.overviewData.contributors)
+            ? this.overviewData.contributors
+            : [];
+          const totalOf = (row) => Number(row && row.total) || ((Number(row && row.edit) || 0) + (Number(row && row.add) || 0));
+          return rows.slice().sort((a, b) => {
+            const byTotal = totalOf(b) - totalOf(a);
+            if (byTotal) return byTotal;
+            const byEdit = (Number(b && b.edit) || 0) - (Number(a && a.edit) || 0);
+            if (byEdit) return byEdit;
+            return String((a && a.name) || '').localeCompare(String((b && b.name) || ''));
+          }).slice(0, 10);
         }
       },
       watch: {
@@ -2922,6 +2952,7 @@
           if (typeof d3 === 'undefined' || !this.overviewData) return;
           this.drawCountsChart();
           this.drawFamiliesChart();
+          this.drawContributorChart();
           this.drawDecadeChart();
           this.drawProvinceMap();
         },
@@ -2985,6 +3016,165 @@
           legend.append('text').attr('x', 16).attr('dy', '0.85em').attr('font-size', 12).attr('fill', '#4d5d76')
             .text((d) => this.L((d.label_zh || d.family) + ' ' + d.count, d.family + ' ' + d.count));
           legend.append('title').text((d) => this.L('点击检索该科物种', 'Click to search species in ') + ' ' + d.family);
+        },
+        drawContributorChart() {
+          const el = document.getElementById('d3-contributors');
+          if (!el) return;
+          el.innerHTML = '';
+          const data = (this.contributorTop || []).map((d) => {
+            const edit = Math.max(0, Number(d.edit) || 0);
+            const add = Math.max(0, Number(d.add) || 0);
+            return {
+              id: String(d.id || ''),
+              name: String(d.name || d.id || '—'),
+              orcid: String(d.orcid || ''),
+              edit: edit,
+              add: add,
+              total: Math.max(edit + add, Number(d.total) || 0)
+            };
+          });
+          const width = Math.max(320, el.clientWidth || 900);
+          const height = data.length ? Math.max(88, 22 + data.length * 36 + 18) : 96;
+          const svg = d3.select(el).append('svg')
+            .attr('viewBox', '0 0 ' + width + ' ' + height)
+            .attr('height', height)
+            .attr('role', 'img')
+            .attr('aria-label', this.L('贡献者前十名 edit / add 堆积柱状图', 'Top 10 contributors stacked bar chart of edit / add counts'));
+          const tooltip = d3.select('body').selectAll('div.d3-tooltip').data([0]).join('div')
+            .attr('class', 'd3-tooltip').style('display', 'none');
+          const esc = (value) => String(value === null || value === undefined ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+          if (!data.length) {
+            svg.append('text').attr('x', width / 2).attr('y', height / 2).attr('dy', '0.35em')
+              .attr('text-anchor', 'middle').attr('fill', '#78869c').attr('font-size', 12)
+              .text(this.L('暂无贡献记录', 'No contributor activity yet'));
+            return;
+          }
+          const margin = {
+            top: 8,
+            right: 54,
+            bottom: 26,
+            left: Math.min(180, Math.max(104, Math.round(width * 0.26)))
+          };
+          const colors = { edit: '#4e699a', add: '#ba3e45' };
+          const maxTotal = d3.max(data, (d) => d.total) || 1;
+          const x = d3.scaleLinear().domain([0, maxTotal]).nice().range([margin.left, width - margin.right]);
+          const y = d3.scaleBand()
+            .domain(data.map((d, i) => String(i)))
+            .range([margin.top, height - margin.bottom])
+            .paddingInner(0.34)
+            .paddingOuter(0.16);
+
+          svg.append('g').selectAll('line.grid').data(x.ticks(4)).join('line')
+            .attr('class', 'grid')
+            .attr('x1', (d) => x(d))
+            .attr('x2', (d) => x(d))
+            .attr('y1', margin.top)
+            .attr('y2', height - margin.bottom)
+            .attr('stroke', 'rgba(78,105,154,.10)');
+          svg.append('g').attr('transform', 'translate(0,' + (height - margin.bottom) + ')')
+            .call(d3.axisBottom(x).ticks(4).tickSizeOuter(0).tickFormat((d) => String(d)))
+            .call((g) => g.selectAll('text').attr('fill', '#78869c').attr('font-size', 10))
+            .call((g) => g.selectAll('line').attr('stroke', 'rgba(78,105,154,.25)'));
+
+          const rows = svg.append('g').selectAll('g.contributor-row').data(data).join('g')
+            .attr('class', 'contributor-row')
+            .attr('transform', (d, i) => 'translate(0,' + y(String(i)) + ')');
+          const labelMax = Math.max(8, Math.floor((margin.left - 18) / 7));
+          rows.append('text').attr('class', 'contributor-name')
+            .attr('x', margin.left - 10)
+            .attr('y', y.bandwidth() / 2 - 2)
+            .attr('dy', '0.35em')
+            .attr('text-anchor', 'end')
+            .attr('fill', '#27365a')
+            .attr('font-size', 12)
+            .attr('font-weight', 600)
+            .text((d) => d.name.length > labelMax ? d.name.slice(0, labelMax - 1) + '…' : d.name);
+          rows.append('text').attr('class', 'contributor-id')
+            .attr('x', margin.left - 10)
+            .attr('y', y.bandwidth() / 2 + 10)
+            .attr('dy', '0.35em')
+            .attr('text-anchor', 'end')
+            .attr('fill', '#78869c')
+            .attr('font-size', 9.5)
+            .attr('font-family', 'var(--font-mono)')
+            .text((d) => (width >= 560 && d.orcid) ? (d.id + ' · ' + d.orcid) : d.id);
+
+          const editWidth = (d) => Math.max(0, x(d.edit) - x(0));
+          const addWidth = (d) => Math.max(0, x(d.edit + d.add) - x(d.edit));
+          const showTip = (event, d) => {
+            tooltip.style('display', 'block')
+              .style('left', (event.clientX + 14) + 'px')
+              .style('top', (event.clientY + 14) + 'px')
+              .html(
+                '<strong>' + esc(d.name) + '</strong><br>' +
+                esc(d.id) + (d.orcid ? ' · ' + esc(d.orcid) : '') + '<br>' +
+                this.L('编辑 edit', 'Edit') + ': ' + d.edit + ' · ' +
+                this.L('新增 add', 'Add') + ': ' + d.add + '<br>' +
+                this.L('合计', 'Total') + ': ' + d.total
+              );
+          };
+          const hideTip = () => tooltip.style('display', 'none');
+          const barHeight = y.bandwidth();
+          rows.append('rect')
+            .attr('class', 'contributor-seg contributor-seg-edit')
+            .attr('x', margin.left)
+            .attr('y', 0)
+            .attr('height', barHeight)
+            .attr('width', editWidth)
+            .attr('fill', colors.edit)
+            .attr('rx', (d) => d.edit > 0 && d.add === 0 ? 3 : 0)
+            .attr('ry', (d) => d.edit > 0 && d.add === 0 ? 3 : 0)
+            .style('cursor', 'default')
+            .on('mousemove', showTip)
+            .on('mouseleave', hideTip);
+          rows.append('rect')
+            .attr('class', 'contributor-seg contributor-seg-add')
+            .attr('x', (d) => x(d.edit))
+            .attr('y', 0)
+            .attr('height', barHeight)
+            .attr('width', addWidth)
+            .attr('fill', colors.add)
+            .attr('rx', (d) => d.add > 0 && d.edit === 0 ? 3 : 0)
+            .attr('ry', (d) => d.add > 0 && d.edit === 0 ? 3 : 0)
+            .style('cursor', 'default')
+            .on('mousemove', showTip)
+            .on('mouseleave', hideTip);
+
+          rows.append('text').attr('class', 'contributor-seg-label')
+            .attr('x', (d) => margin.left + editWidth(d) / 2)
+            .attr('y', barHeight / 2)
+            .attr('dy', '0.35em')
+            .attr('text-anchor', 'middle')
+            .attr('fill', '#fff')
+            .attr('font-size', 10.5)
+            .attr('font-weight', 700)
+            .text((d) => {
+              if (!d.edit) return '';
+              if (editWidth(d) >= 40) return this.L('编辑', 'edit') + ' ' + d.edit;
+              return editWidth(d) >= 16 ? String(d.edit) : '';
+            });
+          rows.append('text').attr('class', 'contributor-seg-label')
+            .attr('x', (d) => x(d.edit) + addWidth(d) / 2)
+            .attr('y', barHeight / 2)
+            .attr('dy', '0.35em')
+            .attr('text-anchor', 'middle')
+            .attr('fill', '#fff')
+            .attr('font-size', 10.5)
+            .attr('font-weight', 700)
+            .text((d) => {
+              if (!d.add) return '';
+              if (addWidth(d) >= 40) return this.L('新增', 'add') + ' ' + d.add;
+              return addWidth(d) >= 16 ? String(d.add) : '';
+            });
+          rows.append('text').attr('class', 'contributor-total')
+            .attr('x', (d) => x(d.edit + d.add) + 7)
+            .attr('y', barHeight / 2)
+            .attr('dy', '0.35em')
+            .attr('fill', '#27365a')
+            .attr('font-size', 11.5)
+            .attr('font-weight', 600)
+            .text((d) => d.total);
         },
         drawDecadeChart() {
           const el = document.getElementById('d3-decades');

@@ -1,6 +1,6 @@
 {
   "counts": {
-    "literature": 305,
+    "literature": 314,
     "taxa": 675,
     "samples": 2,
     "zjxc_specimens": 145,
@@ -60,7 +60,7 @@
     },
     {
       "decade": "1880",
-      "count": 34
+      "count": 42
     },
     {
       "decade": "1890",
@@ -68,7 +68,7 @@
     },
     {
       "decade": "1900",
-      "count": 8
+      "count": 9
     },
     {
       "decade": "1910",
@@ -124,9 +124,9 @@
       "1850": 6,
       "1860": 6,
       "1870": 13,
-      "1880": 34,
+      "1880": 42,
       "1890": 14,
-      "1900": 8,
+      "1900": 9,
       "1910": 2,
       "1920": 8,
       "1930": 4,
@@ -267,6 +267,21 @@
         "1880": 3
       }
     }
+  },
+  "contributors": [
+    {
+      "id": "C-0002",
+      "name": "Yutong Ding",
+      "orcid": "0009-0000-5604-2988",
+      "edit": 7,
+      "add": 10,
+      "total": 17
+    }
+  ],
+  "contributor_overview": {
+    "basis": "record provenance action counts (edit / create)",
+    "limit": 10,
+    "total_contributors": 1
   },
   "provinces": [
     {

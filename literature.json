@@ -828,7 +828,7 @@
   {
     "id": "LIT-495accc5-7077-55fa-a25c-5621903ece4e",
     "title": "Coquilles de Chine centrale nouvelles ou peu connues",
-    "authors": "Ancey, C.F.",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
     "journal": "Le Naturaliste",
     "year": "1882",
     "volume": "4",
@@ -850,6 +850,19 @@
       "文献/未整理/Ancey文献/Coquilles de Chine centrale nouvelles     Ancey, C. F. (1882).pdf",
       "文献/未整理/Ancey文献/Coquilles nouvelles ou peu connues. Le Naturaliste. (1) 2 Vol. 4 (4) 29.         Ancey, C. F. (1882)..pdf",
       "文献/未整理/Ancey文献/Sur les mollusques des parties centrales de l'Asie (Chine et Thibet). Il Naturalista Siciliano. 2 141-143, 163-168, 209-211, 266-270. Palermo.           Ancey, C. F. (1883)..pdf"
+    ],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-20T05:15:09.835Z",
+        "fields": [
+          "authors"
+        ]
+      }
     ]
   },
   {
@@ -881,7 +894,7 @@
   {
     "id": "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
     "title": "Coquilles nouvelles ou peu connues",
-    "authors": "Ancey, C. F.",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
     "journal": "Le Naturaliste",
     "year": "1882",
     "doi": "",
@@ -899,6 +912,19 @@
     "local_files": [
       "文献/未整理/Ancey文献/Coquilles nouvelles ou peu connues. Le Naturaliste. (1) 2 Vol. 4 (4) 29.         Ancey, C. F. (1882)..pdf",
       "文献/未整理/Ancey文献/Coquilles de Chine centrale nouvelles     Ancey, C. F. (1882).pdf"
+    ],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-20T05:14:51.173Z",
+        "fields": [
+          "authors"
+        ]
+      }
     ]
   },
   {
@@ -1053,7 +1079,7 @@
   {
     "id": "LIT-99bd8650-96b2-56d8-8f5b-63ac1028e436",
     "title": "Contribution à la faune malacologique Indo-Thibétaine",
-    "authors": "Ancey, C.F.",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
     "journal": "Annales de Malacologie",
     "year": "1884",
     "volume": "1",
@@ -1069,7 +1095,20 @@
     "link": "https://www.biodiversitylibrary.org/page/16253420",
     "fulltext": "",
     "zoobank": "",
-    "year_int": 1884
+    "year_int": 1884,
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-20T05:15:28.781Z",
+        "fields": [
+          "authors"
+        ]
+      }
+    ]
   },
   {
     "id": "LIT-a92bee58-3afe-5790-ad08-e63ebb98dccb",
@@ -1369,7 +1408,7 @@
   {
     "id": "LIT-bd71933f-a979-5315-a556-df8db4666588",
     "title": "Description of new genera or subgenera of Helicidæ",
-    "authors": "Ancey, C. F.",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
     "journal": "The Conchologists' Exchange",
     "year": "1887",
     "doi": "",
@@ -1383,7 +1422,20 @@
     "link": "https://www.biodiversitylibrary.org/page/28528881",
     "fulltext": "",
     "zoobank": "",
-    "year_int": 1887
+    "year_int": 1887,
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-20T05:15:56.000Z",
+        "fields": [
+          "authors"
+        ]
+      }
+    ]
   },
   {
     "id": "LIT-f67474ec-39be-5ced-bfbd-491c2995c93f",
@@ -20008,5 +20060,281 @@
       },
       "duplicate_files": []
     }
+  },
+  {
+    "title": "Sur les mollusques des parties centrales de l'Asie (Chine et Thibet)",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "Il Naturalista Siciliano",
+    "year": 1883,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/11567451",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C. F. (1883). Sur les mollusques des parties centrales de l'Asie (Chine et Thibet). Il Naturalista Siciliano. 2: 141-144, 163-168, 209-211, 266-270. Palermo.",
+    "id": "LIT-5212e914-3f39-4d74-b1cd-c78a3944bd5b",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:34:13.695Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:54:37.709Z"
+      }
+    ]
+  },
+  {
+    "title": "Nouvelles contributions malacologiques. I. Sur divers mollusques de l'Empire Chinois. II. Sur différentes espèces africaines.",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "Bulletins de la Société Malacologique de France, Paris",
+    "year": 1885,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/16122777",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C. F. (1885). Nouvelles contributions malacologiques. I. Sur divers mollusques de l'Empire Chinois. II. Sur différentes espèces africaines. Bulletins de la Société Malacologique de France, Paris. 2: 113-156.",
+    "id": "LIT-5c3e5a9c-a3eb-4697-9186-206f0d399cc2",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:48:36.859Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:54:50.555Z"
+      }
+    ]
+  },
+  {
+    "title": "Contribution à la faune malacologique Indo-Thibétaine",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "Annales de Malacologie",
+    "year": 1884,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/16253420",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C.F. (1884). Contribution à la faune malacologique Indo-Thibétaine. Annales de Malacologie. 1: 381-397.",
+    "id": "LIT-61978e33-32e3-44e9-9156-ef75d5652480",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:38:39.141Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:03.283Z"
+      }
+    ]
+  },
+  {
+    "title": "Nouvelles contributions malacologiques. I. Sur divers mollusques de l'Empire Chinois.",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "Bulletins de la Société Malacologique de France",
+    "year": 1888,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/16109777",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C. F. (1888). Nouvelles contributions malacologiques. I. Sur divers mollusques de l'Empire Chinois. Bulletins de la Société Malacologique de France. 5: 341-376. Paris.",
+    "id": "LIT-6cac3451-27ad-44c3-8767-22a3f338b5a0",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:51:30.994Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:13.528Z"
+      }
+    ]
+  },
+  {
+    "title": "Mollusques nouveaux ou peu connus",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "Le Naturaliste",
+    "year": 1882,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/33927271",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C.F. (1882). Mollusques nouveaux ou peu connus. Le Naturaliste. (1) 2, Vol. 4 (15): 119.",
+    "id": "LIT-763e4f68-9954-47f9-be41-53a3911e074b",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:26:53.529Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:26.195Z"
+      }
+    ]
+  },
+  {
+    "title": "Descriptions de deux espèces nouvelles d'Helix du Thibet.",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "Le Naturaliste",
+    "year": 1884,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/33927637",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C.F. (1884). Descriptions de deux especes nouvelles d'Helix du Thibet. Le Naturaliste. Ser. 1, Vol. 2, 6e annee: (61): 485.",
+    "id": "LIT-bcdc1d15-339a-4f3a-ba15-503031dcb3e3",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:43:50.390Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:34.266Z"
+      }
+    ]
+  },
+  {
+    "title": "Description de mollusques terrestres nouveaux",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "Le Naturaliste",
+    "year": 1881,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/33928786",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C. F. (1881). Description de mollusques terrestres nouveaux. Le Naturaliste. 3(47): 373-374.",
+    "id": "LIT-c58b9c18-43be-4d66-af0f-850b9fc430f5",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:08:01.280Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-20T05:17:29.241Z",
+        "fields": [
+          "reference"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-20T05:17:47.741Z",
+        "fields": [
+          "journal"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-20T05:17:53.942Z",
+        "fields": [
+          "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:43.324Z"
+      }
+    ]
+  },
+  {
+    "title": "Coquilles de Chine Centrale nouvelles ou peu connues",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "Le Naturaliste",
+    "year": 1882,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/33927196",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C.F. (1882). Coquilles de Chine centrale nouvelles ou peu connues. Le Naturaliste. 4(6): 44–45.",
+    "id": "LIT-db83fd5e-08ed-40c0-a2ca-8037bad633c1",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:21:37.986Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:58.373Z"
+      }
+    ]
+  },
+  {
+    "title": "Sur divers mollusques terrestres de la Chine et du Japon",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "Journal de Conchyliologie",
+    "year": 1906,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/16298358",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C.F. (1906). Sur divers mollusques terrestres de la Chine et du Japon. Journal de Conchyliologie. 54(1): 12-23.",
+    "id": "LIT-e9d6d6b6-870f-4da9-990c-2f7921a03ac9",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:53:30.903Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:54:24.760Z"
+      }
+    ]
   }
 ]

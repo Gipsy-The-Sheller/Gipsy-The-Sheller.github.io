@@ -2208,6 +2208,52 @@ textarea.input {
   min-height: 420px;
 }
 
+.contributor-chart {
+  min-height: 120px;
+}
+
+.contributor-chart svg text {
+  pointer-events: none;
+}
+
+.contributor-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+}
+
+.contributor-chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contributor-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.contributor-swatch.edit {
+  background: #4e699a;
+}
+
+.contributor-swatch.add {
+  background: #ba3e45;
+}
+
+.contributor-legend-note {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
 .d3-tooltip {
   position: fixed;
   z-index: 300;

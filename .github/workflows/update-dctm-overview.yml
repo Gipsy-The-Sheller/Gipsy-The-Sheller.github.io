@@ -7,7 +7,12 @@ on:
       - literature.json
       - taxonomy.json
       - sample.json
+      - molecular_resources.json
+      - taxonomists.json
+      - institutions.json
+      - orthologs.json
       - zjxc.json
+      - curation/contributors.json
       - assets/data/china-provinces.json
       - scripts/dctm/build_overview.py
       - .github/workflows/update-dctm-overview.yml

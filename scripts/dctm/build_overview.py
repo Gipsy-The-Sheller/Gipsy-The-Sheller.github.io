@@ -50,6 +50,86 @@ def load_json(path):
     return json.load(open(path, encoding='utf-8'))
 
 
+CONTRIBUTOR_DATASETS = [
+    ('literature.json', None),
+    ('taxonomy.json', None),
+    ('sample.json', None),
+    ('molecular_resources.json', None),
+    ('taxonomists.json', None),
+    ('institutions.json', None),
+    ('orthologs.json', None),
+    ('zjxc.json', 'specimens'),
+]
+
+
+def build_contributor_overview(repo, limit=10):
+    """Aggregate provenance edit/create events by contributor for the top N."""
+    registry = {}
+    registry_path = os.path.join(repo, 'curation', 'contributors.json')
+    if os.path.exists(registry_path):
+        try:
+            doc = load_json(registry_path)
+            if isinstance(doc, dict) and isinstance(doc.get('contributors'), dict):
+                registry = doc['contributors']
+        except Exception:
+            registry = {}
+
+    counts = {}
+    for filename, list_key in CONTRIBUTOR_DATASETS:
+        path = os.path.join(repo, filename)
+        if not os.path.exists(path):
+            continue
+        try:
+            data = load_json(path)
+        except Exception:
+            continue
+        if list_key and isinstance(data, dict):
+            records = data.get(list_key, [])
+        elif isinstance(data, list):
+            records = data
+        else:
+            records = []
+        for record in records:
+            if not isinstance(record, dict):
+                continue
+            provenance = record.get('provenance')
+            if not isinstance(provenance, list):
+                continue
+            for event in provenance:
+                if not isinstance(event, dict):
+                    continue
+                cid = str(event.get('contributor_id') or '').strip()
+                if not cid or cid == 'anonymous':
+                    continue
+                action = str(event.get('action') or '').strip().lower()
+                bucket = counts.setdefault(cid, {'edit': 0, 'add': 0})
+                if action == 'edit':
+                    bucket['edit'] += 1
+                elif action in ('create', 'add'):
+                    bucket['add'] += 1
+
+    rows = []
+    for cid, bucket in counts.items():
+        edit = int(bucket.get('edit', 0))
+        add = int(bucket.get('add', 0))
+        if edit == 0 and add == 0:
+            continue
+        profile = registry.get(cid) if isinstance(registry.get(cid), dict) else {}
+        row = {
+            'id': cid,
+            'name': str(profile.get('name') or cid),
+            'orcid': str(profile.get('orcid') or ''),
+            'edit': edit,
+            'add': add,
+            'total': edit + add,
+        }
+        if profile.get('affiliation'):
+            row['affiliation'] = str(profile.get('affiliation'))
+        rows.append(row)
+    rows.sort(key=lambda row: (-row['total'], -row['edit'], row['name'].lower(), row['id']))
+    return rows[:limit], len(rows)
+
+
 def parse_year(v):
     m = re.search(r'\b(1[5-9]\d{2}|20[0-2]\d)\b', str(v or ''))
     return int(m.group(1)) if m else None
@@ -184,6 +264,8 @@ def main():
         provinces.append({'name': pname, 'count': prov_counts.get(pname, 0)})
     provinces.sort(key=lambda x: (-x['count'], x['name']))
 
+    contributor_top, contributor_total = build_contributor_overview(REPO, 10)
+
     overview = {
         'counts': {
             'literature': len(lit),
@@ -196,6 +278,12 @@ def main():
         'families': families,
         'literature_by_decade': by_decade,
         'decade_series': decade_series,
+        'contributors': contributor_top,
+        'contributor_overview': {
+            'basis': 'record provenance action counts (edit / create)',
+            'limit': 10,
+            'total_contributors': contributor_total,
+        },
         'provinces': provinces,
         'localities_source': 'registered SMPid locality / China province fields (sample.json)',
     }
@@ -206,6 +294,7 @@ def main():
     print('families', families)
     print('top provinces', provinces[:12])
     print('decades', by_decade[:5], '...', by_decade[-3:])
+    print('contributors', contributor_top)
 
 
 if __name__ == '__main__':

@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "name": "César Marie Félix Ancey",
+    "full_name": "",
+    "aliases": [
+      "Ancey, C. F."
+    ],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T05:10:55.429Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:56:15.123Z"
+      }
+    ]
+  }
+]

@@ -1,4 +1,75 @@
 {
   "schema_version": 1,
-  "items": {}
+  "items": {
+    "literature:LIT-5212e914-3f39-4d74-b1cd-c78a3944bd5b": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:54:37.709Z",
+      "basis": "",
+      "record_hash": "sha256:78445027db1fc8d6839bce6ac0a05da7ba5c9dbea0db4a829aa32c03c44394ca"
+    },
+    "literature:LIT-5c3e5a9c-a3eb-4697-9186-206f0d399cc2": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:54:50.555Z",
+      "basis": "",
+      "record_hash": "sha256:748bb9409d77d487118d6f022fb74d54f39c67eb3b88f996f46b43360c1bbefd"
+    },
+    "literature:LIT-61978e33-32e3-44e9-9156-ef75d5652480": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:55:03.283Z",
+      "basis": "",
+      "record_hash": "sha256:fb3535eda2b1899b0dc6cff5238f03bf8cd680991a713ca6fd291cd27fef74f0"
+    },
+    "literature:LIT-6cac3451-27ad-44c3-8767-22a3f338b5a0": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:55:13.528Z",
+      "basis": "",
+      "record_hash": "sha256:7ed38a4e84ef549eb19466a75830a6f3887dbca0961fc561eee2c4fafac54872"
+    },
+    "literature:LIT-763e4f68-9954-47f9-be41-53a3911e074b": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:55:26.195Z",
+      "basis": "",
+      "record_hash": "sha256:b48bc982db40fe33ea6e1c7c9d6d310ed0555934369bbc3f8cbbebe728fab27e"
+    },
+    "literature:LIT-bcdc1d15-339a-4f3a-ba15-503031dcb3e3": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:55:34.266Z",
+      "basis": "",
+      "record_hash": "sha256:0d7be29fe674a4d8097ef9626cd3aecca521d0bbe396c00a161b16f6fa994f85"
+    },
+    "literature:LIT-c58b9c18-43be-4d66-af0f-850b9fc430f5": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:55:43.324Z",
+      "basis": "",
+      "record_hash": "sha256:95f2d75b1f08608d7d86dc83af8d1c1d68f064f378f87fb6bf103407a62e04e0"
+    },
+    "literature:LIT-db83fd5e-08ed-40c0-a2ca-8037bad633c1": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:55:58.373Z",
+      "basis": "",
+      "record_hash": "sha256:ede42870be31a0bd150f50ba70b6ca26bb5cc540319cc28f8c0880430dc0972e"
+    },
+    "literature:LIT-e9d6d6b6-870f-4da9-990c-2f7921a03ac9": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:54:24.760Z",
+      "basis": "",
+      "record_hash": "sha256:b1c8300bf02aea64cb53d6f328dc0afc802e2ac9876e671e62fc6350beb2ced6"
+    },
+    "taxonomist:AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T05:56:15.123Z",
+      "basis": "",
+      "record_hash": "sha256:2480ba1c44a3524f6478efa09cdc9bfb29b1e14a5c89d0462c7156f4b0f45831"
+    }
+  }
 }
