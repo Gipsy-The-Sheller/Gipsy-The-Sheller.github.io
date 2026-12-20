@@ -159,6 +159,8 @@
         'higher taxon': ['高级阶元', 'higher taxon'],
         'new status': ['新地位', 'new status'],
         'new name': ['新名称', 'new name'],
+        'new synonym': ['新异名', 'new synonym'],
+        'type species designation': ['模式种指定', 'type species designation'],
         'common record': ['普通记录', 'common record']
       };
 
@@ -244,7 +246,9 @@
       function buildTree(records) {
         var allById = new Map();
         records.forEach(function (r) { if (r && r.id) allById.set(r.id, r); });
-        var accepted = records.filter(function (r) { return r && r.status === 'accepted' && r.id; });
+        var accepted = records.filter(function (r) {
+          return r && r.status === 'accepted' && r.id && r.type !== 'new synonym' && r.type !== 'type species designation';
+        });
         var nodes = accepted.map(function (r) {
           var displayName = r.name || '';
           if ((!displayName || r.type === 'common record') && r.inherited_tax_id) {

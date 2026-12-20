@@ -54,6 +54,13 @@ SMPid `type_status` radio choices are `holotype` (正模), `paratype` (副模),
 excluded because syntypes are treated as holotypes at publication.
 SMPid `verbatim_locality` stores the original locality description (source
 language preferred) for unverified or non-standardized place names.
+SMPid `images` stores an array of external http(s) image URLs (one per line
+in the editing forms). They are lazy-loaded (`loading="lazy"` +
+`decoding="async"`) and displayed on the SMPid card/detail window as well as
+on its direct parent TAXid and effective `valid_tax_id` TAXid pages. The same
+TAXid detail panels draw a local GeoJSON + D3 map of the linked SMPid
+coordinate points and province-level counts (zero/zero placeholder coordinates
+are ignored).
 Literature records also carry optional `volume`, `issue`, `pages`, and
 `article_number` strings (all kept as text to support values such as
 `Supplement 2`, `1–2`, `123-145`, `e12345`, or `106999`). RIS export emits
@@ -77,8 +84,38 @@ by its literature citation, e.g. `Acusta ravida [CR: Zhang, 2013]`,
 using the first author(s) and year of its `lit_id`. Specimen `tax_id` values may
 point to common record TAXids, and the pickers search by taxon name as well as
 the CR author/year/citation terms.
-Optional ZooBank URNs live in the `zoobank` field of literature and taxonomy
-records. The create-entry dialog also offers TSV templates and batch upload with
+Taxonomy TAXid type `new synonym` records a literature-anchored synonymy act
+rather than a new name. It stores no `name`, `chinese_name`, `level`,
+`authority`, `rank`, aphia/status or other name-derived fields (the form marks
+the name/Chinese name/level/authority fields disabled and the merge script
+strips derived fields). `inherited_tax_id` is the optional old-name TAXid
+(may be blank when tracing a new paper backwards; `verbatim_old_name` can hold
+a placeholder text/search string, and the entry cannot be verified / starred
+as validated until the old-name TAXid is linked). `valid_tax_id` is the
+required designated new-taxon TAXid and `lit_id` is required. It renders as
+`old name = new name (syn)`. Level validation requires equal levels except
+`Species` ↔ `Subspecies` compatibility; the old-name TAXid's existing
+non-self `valid_tax_id` must agree with the designated target; `new synonym`
+records cannot be inherited by other treatments and cannot be referenced by
+sample/molecular `tax_id` fields.
+
+Taxonomic treatment chains link through `inherited_tax_id` for `new
+combination`, `new status`, `new nomen`, and `new synonym`. After merging
+taxonomy changes, `scripts/merge_overlay.py` derives accepted/unaccepted
+status through the chain: the latest treatment by its literature year wins
+(superseded names become `unaccepted`, the terminal valid name becomes
+`accepted`). When several treatments tie for the latest year, all tied TAXid
+records are marked `taxon inquirendum` (待考种) instead of silently choosing
+one, and upstream names are marked `unaccepted`; inheritance cycles are also
+reported. The result is written to `chain_resolution` in the merge report and
+the existing `status` / `valid_tax_id` fields are updated accordingly.
+
+Optional ZooBank LSIDs live in the `zoobank` field of literature and taxonomy
+records. Latitude / longitude fields in the main curation forms and the
+immersive maintenance page use the shared DMS popover
+(`assets/js/dms-coordinate.js`): it floats above the decimal input and accepts
+degrees / minutes / seconds with 0–6 decimal places on seconds, converting live
+to decimal degrees in the field below. The create-entry dialog also offers TSV templates and batch upload with
 an editable preview table; unknown template columns become `custom_fields`, and
 yellow cells flag finite/enum, numeric, required, and cross-reference issues.
 Downloaded TSV templates start with a `sep=<tab>` directive so Excel (which

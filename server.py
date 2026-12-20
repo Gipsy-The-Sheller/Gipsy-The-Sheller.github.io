@@ -694,24 +694,68 @@ def dctm_admin_save(entity):
                 return jsonify({'error': 'title is required'}), 400
         elif entity == 'taxonomy':
             tax_type = str(record.get('type') or '').strip()
-            if tax_type != 'common record' and not str(record.get('name') or '').strip():
+            allowed_types = ('new taxon', 'new combination', 'new status', 'new nomen', 'new synonym', 'common record')
+            if tax_type not in allowed_types:
+                return jsonify({'error': 'type must be new taxon, new combination, new status, new nomen, new synonym or common record'}), 400
+            is_synonym = tax_type == 'new synonym'
+            if not is_synonym and tax_type != 'common record' and not str(record.get('name') or '').strip():
                 return jsonify({'error': 'name is required'}), 400
+            if not is_synonym and tax_type not in ('common record',) and str(record.get('level') or '').strip() not in (
+                'Species', 'Subspecies', 'Variety', 'Genus', 'Tribe',
+                'Subfamily', 'Family', 'Superfamily', 'Order', 'Subclass'
+            ):
+                return jsonify({'error': 'level must be one of the allowed taxonomy levels'}), 400
+            taxonomy_map = {str(x.get('id')): x for x in records if isinstance(x, dict) and x.get('id')}
+            self_id = str(record.get('id') or '')
             parent_id = str(record.get('parent_tax_id') or '').strip()
             inherited_id = str(record.get('inherited_tax_id') or '').strip()
+            valid_tax_id = str(record.get('valid_tax_id') or '').strip()
+            forbidden_types = ('common record', 'new synonym', 'type species designation')
+            def synonym_levels_compatible(a, b):
+                la = str(a or '').strip().lower()
+                lb = str(b or '').strip().lower()
+                if not la or not lb or la == lb:
+                    return True
+                return (la == 'species' and lb == 'subspecies') or (la == 'subspecies' and lb == 'species')
             if tax_type in ('new combination', 'new status', 'new nomen', 'common record') and not inherited_id:
                 return jsonify({'error': 'type %s requires an inherited_tax_id' % tax_type}), 400
-            if inherited_id:
-                taxonomy_map = {str(x.get('id')): x for x in records if isinstance(x, dict) and x.get('id')}
-                if inherited_id == str(record.get('id') or '') or inherited_id not in taxonomy_map:
+            if is_synonym:
+                for k in ('name', 'chinese_name', 'level', 'authority', 'rank', 'aphia_id', 'valid_aphia_id',
+                          'status', 'parent_tax_id', 'zoobank', 'molluscabase_url'):
+                    record.pop(k, None)
+                if not valid_tax_id:
+                    return jsonify({'error': 'new synonym requires a designated new taxon TAXid (valid_tax_id)'}), 400
+                new_target = taxonomy_map.get(valid_tax_id) or {}
+                if not new_target or valid_tax_id == self_id:
+                    return jsonify({'error': 'valid_tax_id must be an existing TAXid and cannot be itself'}), 400
+                if str(new_target.get('type') or '').strip() in forbidden_types:
+                    return jsonify({'error': 'valid_tax_id cannot reference common record, new synonym or action record'}), 400
+                if not str(record.get('lit_id') or '').strip():
+                    return jsonify({'error': 'new synonym requires a literature LITid'}), 400
+                if inherited_id:
+                    old_target = taxonomy_map.get(inherited_id) or {}
+                    if not old_target or inherited_id == self_id or inherited_id == valid_tax_id:
+                        return jsonify({'error': 'inherited_tax_id must be an existing old-name TAXid different from self and valid_tax_id'}), 400
+                    if str(old_target.get('type') or '').strip() in forbidden_types:
+                        return jsonify({'error': 'old-name TAXid cannot reference common record, new synonym or action record'}), 400
+                    if not synonym_levels_compatible(old_target.get('level'), new_target.get('level')):
+                        return jsonify({'error': 'old and new names must have the same level (Species and Subspecies may synonymize each other)'}), 400
+                    old_valid = str(old_target.get('valid_tax_id') or '').strip()
+                    if old_valid and old_valid != inherited_id and old_valid != valid_tax_id:
+                        return jsonify({'error': 'old-name TAXid valid_tax_id conflicts with valid_tax_id'}), 400
+            elif inherited_id:
+                if inherited_id == self_id or inherited_id not in taxonomy_map:
                     return jsonify({'error': 'inherited_tax_id must be an existing TAXid selected from suggestions'}), 400
                 target = taxonomy_map.get(inherited_id) or {}
                 if str(target.get('type') or '').strip() not in ('new taxon', 'new combination', 'new status', 'new nomen'):
                     return jsonify({'error': 'inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)'}), 400
+            if not is_synonym and valid_tax_id:
+                if valid_tax_id == self_id or valid_tax_id not in taxonomy_map:
+                    return jsonify({'error': 'valid_tax_id must be an existing TAXid and cannot be itself'}), 400
             if tax_type == 'common record':
                 record.pop('name', None)
-            if parent_id:
-                existing_ids = {str(x.get('id')) for x in records if isinstance(x, dict) and x.get('id')}
-                if parent_id == str(record.get('id') or '') or parent_id not in existing_ids:
+            if not is_synonym and parent_id:
+                if parent_id == self_id or parent_id not in taxonomy_map:
                     return jsonify({'error': 'parent_tax_id must be an existing TAXid selected from suggestions'}), 400
             lit_id = str(record.get('lit_id') or '').strip()
             if lit_id:
@@ -724,6 +768,11 @@ def dctm_admin_save(entity):
         elif entity == 'samples':
             if not str(record.get('tax_id') or '').strip():
                 return jsonify({'error': 'tax_id is required'}), 400
+            sample_tax_id = str(record.get('tax_id') or '').strip()
+            sample_tax_map = {str(x.get('id')): x for x in load_dctm_admin_entity('taxonomy') if isinstance(x, dict) and x.get('id')}
+            sample_tax = sample_tax_map.get(sample_tax_id) or {}
+            if str(sample_tax.get('type') or '').strip() in ('new synonym', 'type species designation'):
+                return jsonify({'error': 'tax_id cannot reference a new synonym or action record'}), 400
             type_status = str(record.get('type_status') or '').strip()
             if type_status and type_status not in ('holotype', 'paratype', 'non_type', 'lectotype'):
                 return jsonify({'error': 'type_status must be holotype, paratype, non_type or lectotype'}), 400
@@ -748,6 +797,12 @@ def dctm_admin_save(entity):
                 return jsonify({'error': 'type must be dna_barcode, genome_assembly, sra, bioproject or biosample'}), 400
             if not str(record.get('accession') or '').strip():
                 return jsonify({'error': 'accession is required'}), 400
+            mol_tax_id = str(record.get('tax_id') or '').strip()
+            if mol_tax_id:
+                mol_tax_map = {str(x.get('id')): x for x in load_dctm_admin_entity('taxonomy') if isinstance(x, dict) and x.get('id')}
+                mol_tax = mol_tax_map.get(mol_tax_id) or {}
+                if str(mol_tax.get('type') or '').strip() in ('new synonym', 'type species designation'):
+                    return jsonify({'error': 'tax_id cannot reference a new synonym or action record'}), 400
             if 'features' in record and not isinstance(record['features'], list):
                 return jsonify({'error': 'features must be a list'}), 400
             if 'tags' in record and not isinstance(record['tags'], list):

@@ -199,7 +199,7 @@ def main():
 
     # Every TAXid type (new taxon / new combination / higher taxon / ...) is
     # exposed as its own series instead of collapsing "other new treatments".
-    type_priority = ['new taxon', 'new combination', 'new status', 'new nomen', 'higher taxon', 'common record']
+    type_priority = ['new taxon', 'new combination', 'new status', 'new nomen', 'new synonym', 'higher taxon', 'common record']
     ordered_types = [t for t in type_priority if t in taxa_type_dec]
     ordered_types += sorted(t for t in taxa_type_dec if t not in type_priority and t != '')
     if '' in taxa_type_dec:

@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%234e699a%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27Segoe UI,Arial%27 font-size=%2732%27 font-weight=%27700%27 fill=%27white%27%3ED%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261231">
   <link rel="stylesheet" href="../../assets/css/base.css?v=20261231">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261231">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261234">
   <link rel="stylesheet" href="maintain.css?v=20261232">
 </head>
 <body class="maint-body">
@@ -170,7 +170,7 @@
                 </div>
                 <div class="m-entry-body">
                   <div class="m-fields">
-                    <field-box v-for="f in fieldsFor('literature')" :key="f.key" :field="f" :entry="workspace.literature" dataset="literature"></field-box>
+                    <field-box v-for="f in fieldsFor('literature', workspace.literature)" :key="f.key" :field="f" :entry="workspace.literature" dataset="literature"></field-box>
                   </div>
                 </div>
               </div>
@@ -218,7 +218,7 @@
                 </div>
                 <div class="m-entry-body" v-show="!collapsedEntries[entryKey('taxonomy', entry)]">
                   <div class="m-fields">
-                    <field-box v-for="f in fieldsFor('taxonomy')" :key="f.key" :field="f" :entry="entry" dataset="taxonomy"></field-box>
+                    <field-box v-for="f in fieldsFor('taxonomy', entry)" :key="f.key" :field="f" :entry="entry" dataset="taxonomy"></field-box>
                   </div>
                 </div>
               </div>
@@ -267,7 +267,7 @@
                 </div>
                 <div class="m-entry-body" v-show="!collapsedEntries[entryKey('sample', entry)]">
                   <div class="m-fields">
-                    <field-box v-for="f in fieldsFor('sample')" :key="f.key" :field="f" :entry="entry" dataset="sample"></field-box>
+                    <field-box v-for="f in fieldsFor('sample', entry)" :key="f.key" :field="f" :entry="entry" dataset="sample"></field-box>
                   </div>
                 </div>
               </div>
@@ -354,6 +354,7 @@
 
   <script src="../../assets/js/vendor/vue.global.prod.js?v=20261231"></script>
   <script src="../../assets/js/vendor/pdf.min.js?v=20261231"></script>
-  <script src="maintain.js?v=20261232"></script>
+  <script src="../../assets/js/dms-coordinate.js?v=20261233"></script>
+  <script src="maintain.js?v=20261234"></script>
 </body>
 </html>

@@ -6,16 +6,18 @@
   <title>中国陆贝数据库 · DCTM</title>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261232">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261234">
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261231">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
   <script src="../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
   <script src="../assets/js/i18n.js?v=20261217"></script>
   <script src="../assets/js/site.js?v=20261230"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261232"></script>
+  <script src="../assets/js/dms-coordinate.js?v=20261233"></script>
+  <script src="../assets/js/taxon-media.js?v=20261234"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261234"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
-  <script src="../assets/js/dctm-tree.js?v=20261231"></script>
+  <script src="../assets/js/dctm-tree.js?v=20261232"></script>
 </head>
 <body>
   <div id="app" v-cloak>
@@ -318,7 +320,7 @@
                 <span><a :href="selected_item.url" target="_blank" rel="noopener">{{ selected_item.url }}</a></span>
               </div>
               <div v-if="selected_item.zoobank" class="detail-item">
-                <label>ZooBank URN:</label>
+                <label>ZooBank LSID:</label>
                 <span><a v-if="zoobankHref(selected_item.zoobank)" :href="zoobankHref(selected_item.zoobank)" target="_blank" rel="noopener">{{ selected_item.zoobank }}</a><span v-else>{{ selected_item.zoobank }}</span></span>
               </div>
               <div v-if="selected_item.abstract" class="detail-item">
@@ -370,11 +372,12 @@
                   </div>
                   <h3 class="card-title">{{ taxonomyDisplayName(taxon) }}<span v-if="taxon.chinese_name" class="zjxc-zh"> · {{ taxon.chinese_name }}</span></h3>
                 </div>
-                <p class="card-desc"><strong>{{ L('级别', 'Level') }}:</strong> {{ taxon.level }}</p>
+                <p class="card-desc"><strong>{{ L('级别', 'Level') }}:</strong> {{ taxonomyDisplayLevel(taxon) || '—' }}</p>
                 <p class="card-desc"><strong>{{ L('类型', 'Type') }}:</strong> {{ taxon.type || '—' }}</p>
                 <p class="card-desc"><strong>{{ L('文献ID', 'Literature ID') }}:</strong> {{ taxon.lit_id || '—' }}</p>
                 <p v-if="taxon.parent_tax_id" class="card-desc"><strong>{{ L('上一级分类 TAXid', 'Parent TAXid') }}:</strong> {{ taxon.parent_tax_id }}</p>
-                <p v-if="taxon.inherited_tax_id" class="card-desc"><strong>{{ L('继承 TAXid', 'Inherited TAXid') }}:</strong> {{ taxon.inherited_tax_id }}</p>
+                <p v-if="taxon.inherited_tax_id" class="card-desc"><strong>{{ taxon.type === 'new synonym' ? L('旧名 TAXid', 'Old-name TAXid') : L('继承 TAXid', 'Inherited TAXid') }}:</strong> {{ taxon.inherited_tax_id }}</p>
+                <p v-if="taxon.verbatim_old_name" class="card-desc"><strong>{{ L('旧名原文', 'Verbatim old name') }}:</strong> {{ taxon.verbatim_old_name }}</p>
                 <curation-card-actions dataset="taxonomy" :id="taxon.id"></curation-card-actions>
               </article>
             </div>
@@ -390,10 +393,10 @@
               <h3>{{ taxonomyDisplayName(selected_item) }}</h3>
               <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
               <div v-if="selected_item.chinese_name" class="detail-item"><label>{{ L('中文名', 'Chinese name') }}:</label><span>{{ selected_item.chinese_name }}</span></div>
-              <div class="detail-item"><label>{{ L('级别', 'Level') }}:</label><span>{{ selected_item.level }}</span></div>
+              <div class="detail-item"><label>{{ L('级别', 'Level') }}:</label><span>{{ taxonomyDisplayLevel(selected_item) || '—' }}</span></div>
               <div class="detail-item"><label>{{ L('类型', 'Type') }}:</label><span>{{ selected_item.type || '—' }}</span></div>
               <div v-if="selected_item.valid_tax_id && selected_item.valid_tax_id !== selected_item.id" class="detail-item">
-                <label>{{ L('有效名称 TAXid', 'Valid TAXid') }}:</label>
+                <label>{{ selected_item.type === 'new synonym' ? L('指定新分类 TAXid', 'Designated new taxon TAXid') : L('有效名称 TAXid', 'Valid TAXid') }}:</label>
                 <span>
                   <button v-if="taxaById[selected_item.valid_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[selected_item.valid_tax_id])">{{ taxonomyDisplayName(taxaById[selected_item.valid_tax_id]) }}</button>
                   <span v-else class="lit-id-code">{{ selected_item.valid_tax_id }}</span>
@@ -401,21 +404,36 @@
               </div>
               <div class="detail-item"><label>{{ L('文献ID', 'Literature ID') }}:</label><span>{{ selected_item.lit_id || '—' }}</span></div>
               <div v-if="selected_item.inherited_tax_id" class="detail-item">
-                <label>{{ L('继承 TAXid', 'Inherited TAXid') }}:</label>
+                <label>{{ selected_item.type === 'new synonym' ? L('旧名 TAXid', 'Old-name TAXid') : L('继承 TAXid', 'Inherited TAXid') }}:</label>
                 <span>
                   <button v-if="taxaById[selected_item.inherited_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[selected_item.inherited_tax_id])">{{ taxonomyDisplayName(taxaById[selected_item.inherited_tax_id]) }}</button>
                   <span v-else class="lit-id-code">{{ selected_item.inherited_tax_id }}</span>
                 </span>
               </div>
+              <div v-if="selected_item.verbatim_old_name" class="detail-item"><label>{{ L('旧名原文', 'Verbatim old name') }}:</label><span>{{ selected_item.verbatim_old_name }}</span></div>
               <div v-if="selected_item.parent_tax_id" class="detail-item"><label>{{ L('上一级分类 TAXid', 'Parent TAXid') }}:</label><span>{{ selected_item.parent_tax_id }}</span></div>
               <div v-if="selected_item.family" class="detail-item"><label>{{ L('科', 'Family') }}:</label><span>{{ selected_item.family }}</span></div>
               <div v-if="selected_item.zoobank" class="detail-item">
-                <label>ZooBank URN:</label>
+                <label>ZooBank LSID:</label>
                 <span><a v-if="zoobankHref(selected_item.zoobank)" :href="zoobankHref(selected_item.zoobank)" target="_blank" rel="noopener">{{ selected_item.zoobank }}</a><span v-else>{{ selected_item.zoobank }}</span></span>
               </div>
               <div v-if="selected_item.description" class="detail-item">
                 <label>{{ L('描述', 'Description') }}:</label>
                 <p>{{ selected_item.description }}</p>
+              </div>
+              <div v-if="samplesByTaxId[selected_item.id] && samplesByTaxId[selected_item.id].length" class="detail-block taxon-specimen-media">
+                <h3>{{ L('样本图片与地理分布', 'Specimen images & locality map') }}</h3>
+                <sample-gallery v-if="taxonImageItems(selected_item.id).length"
+                                :items="taxonImageItems(selected_item.id)"
+                                :show-sample-id="true"
+                                :lang="lang"
+                                @open-sample="openSampleById"></sample-gallery>
+                <taxon-sample-map v-if="taxonHasGeo(selected_item.id)"
+                                  :samples="samplesByTaxId[selected_item.id]"
+                                  :geo="chinaGeo"
+                                  :lang="lang"
+                                  @select-sample="openSampleById"></taxon-sample-map>
+                <p v-if="!taxonImageItems(selected_item.id).length && !taxonHasGeo(selected_item.id)" class="form-hint">{{ L('这些样本暂无图片链接、有效坐标或省级地理信息。', 'These specimens have no image URLs, valid coordinates, or province-level geography yet.') }}</p>
               </div>
               <button class="btn btn-ghost" @click="openModal(selected_item, 'taxonomy')">{{ L('打开完整详情浮窗', 'Open full detail window') }}</button>
               <curation-panel dataset="taxonomy" :entry="selected_item"></curation-panel>
@@ -487,6 +505,7 @@
                 <p class="card-desc"><strong>{{ L('经度', 'Longitude') }}:</strong> {{ sample.longitude }}</p>
                 <p class="card-desc"><strong>BioProject:</strong> <a v-if="sample.bioproject" :href="bioprojectHref(sample.bioproject)" target="_blank" rel="noopener">{{ sample.bioproject }}</a><span v-else>—</span></p>
                 <p class="card-desc"><strong>BioSample:</strong> <a v-if="sample.biosample" :href="biosampleHref(sample.biosample)" target="_blank" rel="noopener">{{ sample.biosample }}</a><span v-else>—</span></p>
+                <sample-gallery v-if="sampleImageUrls(sample).length" :items="sampleImageItems(sample)" :compact="true" :lang="lang"></sample-gallery>
                 <curation-card-actions dataset="sample" :id="sample.id"></curation-card-actions>
               </article>
             </div>
@@ -518,6 +537,10 @@
               <div v-if="selected_item.description" class="detail-item">
                 <label>{{ L('描述', 'Description') }}:</label>
                 <p>{{ selected_item.description }}</p>
+              </div>
+              <div v-if="sampleImageUrls(selected_item).length" class="detail-item sample-detail-images">
+                <label>{{ L('图片', 'Images') }}:</label>
+                <sample-gallery :items="sampleImageItems(selected_item)" :lang="lang"></sample-gallery>
               </div>
               <button class="btn btn-ghost" @click="openModal(selected_item, 'sample')">{{ L('打开完整详情浮窗', 'Open full detail window') }}</button>
               <curation-panel dataset="sample" :entry="selected_item"></curation-panel>
@@ -645,7 +668,7 @@
                 <span><a :href="orcidHref(selected_item.orcid)" target="_blank" rel="noopener">{{ selected_item.orcid }}</a></span>
               </div>
               <div v-if="selected_item.zoobank" class="detail-item">
-                <label>ZooBank Author URN:</label>
+                <label>ZooBank Author LSID:</label>
                 <span><a v-if="zoobankHref(selected_item.zoobank)" :href="zoobankHref(selected_item.zoobank)" target="_blank" rel="noopener">{{ selected_item.zoobank }}</a><span v-else>{{ selected_item.zoobank }}</span></span>
               </div>
               <div v-if="selected_item.notes" class="detail-item">
@@ -1046,7 +1069,7 @@
               <span><a :href="modalItem.url" target="_blank" rel="noopener">{{ modalItem.url }}</a></span>
             </div>
             <div v-if="modalItem.zoobank" class="detail-item">
-              <label>ZooBank URN:</label>
+              <label>ZooBank LSID:</label>
               <span><a v-if="zoobankHref(modalItem.zoobank)" :href="zoobankHref(modalItem.zoobank)" target="_blank" rel="noopener">{{ modalItem.zoobank }}</a><span v-else>{{ modalItem.zoobank }}</span></span>
             </div>
             <div class="detail-block">
@@ -1132,10 +1155,10 @@
           <div v-if="modalType === 'taxonomy'">
             <h3 class="modal-title">{{ taxonomyDisplayName(modalItem) }}<span v-if="modalItem.chinese_name"> · {{ modalItem.chinese_name }}</span></h3>
             <div class="detail-item"><label>TAXid:</label><span>{{ modalItem.id }}</span></div>
-            <div class="detail-item"><label>{{ L('级别', 'Level') }}:</label><span>{{ modalItem.level }}</span></div>
+            <div class="detail-item"><label>{{ L('级别', 'Level') }}:</label><span>{{ taxonomyDisplayLevel(modalItem) || '—' }}</span></div>
             <div class="detail-item"><label>{{ L('类型', 'Type') }}:</label><span>{{ modalItem.type || '—' }}</span></div>
             <div v-if="modalItem.valid_tax_id && modalItem.valid_tax_id !== modalItem.id" class="detail-item">
-              <label>{{ L('有效名称 TAXid', 'Valid TAXid') }}:</label>
+              <label>{{ modalItem.type === 'new synonym' ? L('指定新分类 TAXid', 'Designated new taxon TAXid') : L('有效名称 TAXid', 'Valid TAXid') }}:</label>
               <span>
                 <button v-if="taxaById[modalItem.valid_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.valid_tax_id])">{{ taxonomyDisplayName(taxaById[modalItem.valid_tax_id]) }}</button>
                 <span v-else class="lit-id-code">{{ modalItem.valid_tax_id }}</span>
@@ -1150,12 +1173,13 @@
               </span>
             </div>
             <div v-if="modalItem.inherited_tax_id" class="detail-item">
-              <label>{{ L('继承 TAXid', 'Inherited TAXid') }}:</label>
+              <label>{{ modalItem.type === 'new synonym' ? L('旧名 TAXid', 'Old-name TAXid') : L('继承 TAXid', 'Inherited TAXid') }}:</label>
               <span>
                 <button v-if="taxaById[modalItem.inherited_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.inherited_tax_id])">{{ taxonomyDisplayName(taxaById[modalItem.inherited_tax_id]) }}</button>
                 <template v-else>{{ modalItem.inherited_tax_id }}</template>
               </span>
             </div>
+            <div v-if="modalItem.verbatim_old_name" class="detail-item"><label>{{ L('旧名原文', 'Verbatim old name') }}:</label><span>{{ modalItem.verbatim_old_name }}</span></div>
             <div v-if="modalItem.parent_tax_id" class="detail-item">
               <label>{{ L('上一级分类 TAXid', 'Parent TAXid') }}:</label>
               <span>
@@ -1166,7 +1190,7 @@
             <div v-if="modalItem.family" class="detail-item"><label>{{ L('科', 'Family') }}:</label><span>{{ modalItem.family }}</span></div>
             <div v-if="modalItem.authority" class="detail-item"><label>{{ L('命名人/年份', 'Authority') }}:</label><span>{{ modalItem.authority }}</span></div>
             <div v-if="modalItem.zoobank" class="detail-item">
-              <label>ZooBank URN:</label>
+              <label>ZooBank LSID:</label>
               <span><a v-if="zoobankHref(modalItem.zoobank)" :href="zoobankHref(modalItem.zoobank)" target="_blank" rel="noopener">{{ modalItem.zoobank }}</a><span v-else>{{ modalItem.zoobank }}</span></span>
             </div>
             <div v-if="modalItem.aphia_id" class="detail-item">
@@ -1209,13 +1233,27 @@
                 </div>
               </div>
             </div>
-            <div v-if="samplesByTaxId[modalItem.id]" class="detail-item">
-              <label>关联 SMPid:</label>
+            <div v-if="samplesByTaxId[modalItem.id]" class="detail-item taxon-specimen-media">
+              <label>{{ L('关联 SMPid（直接上级或有效 TAXid）', 'Linked SMPid (direct parent or valid TAXid)') }}:</label>
               <div class="link-list">
                 <div class="link-row" v-for="sample in samplesByTaxId[modalItem.id]" :key="sample.id">
                   <button type="button" class="name-change-link" @click="openModal(sample, 'sample')">{{ sample.id }}</button>
                   <span> · {{ sample.collector }}</span>
                 </div>
+              </div>
+              <div v-if="taxonImageItems(modalItem.id).length" class="taxon-modal-media-block">
+                <h4>{{ L('样本图片', 'Specimen images') }}</h4>
+                <sample-gallery :items="taxonImageItems(modalItem.id)"
+                                :show-sample-id="true"
+                                :lang="lang"
+                                @open-sample="openSampleById"></sample-gallery>
+              </div>
+              <div v-if="taxonHasGeo(modalItem.id)" class="taxon-modal-media-block">
+                <h4>{{ L('样本地理分布', 'Specimen locality map') }}</h4>
+                <taxon-sample-map :samples="samplesByTaxId[modalItem.id]"
+                                  :geo="chinaGeo"
+                                  :lang="lang"
+                                  @select-sample="openSampleById"></taxon-sample-map>
               </div>
             </div>
             <div v-if="modalItem.synonyms && modalItem.synonyms.length" class="detail-item">
@@ -1285,6 +1323,10 @@
               <label>{{ L('描述', 'Description') }}:</label>
               <p>{{ modalItem.description }}</p>
             </div>
+            <div v-if="sampleImageUrls(modalItem).length" class="detail-item sample-detail-images">
+              <label>{{ L('图片', 'Images') }}:</label>
+              <sample-gallery :items="sampleImageItems(modalItem)" :lang="lang"></sample-gallery>
+            </div>
           </div>
 
           <!-- Institution modal -->
@@ -1309,7 +1351,7 @@
             <div v-if="modalItem.aliases && modalItem.aliases.length" class="detail-item"><label>{{ L('别名', 'Aliases') }}:</label><span>{{ modalItem.aliases.join('; ') }}</span></div>
             <div v-if="modalItem.orcid" class="detail-item"><label>ORCID:</label><span><a :href="orcidHref(modalItem.orcid)" target="_blank" rel="noopener">{{ modalItem.orcid }}</a></span></div>
             <div v-if="modalItem.zoobank" class="detail-item">
-              <label>ZooBank Author URN:</label>
+              <label>ZooBank Author LSID:</label>
               <span><a v-if="zoobankHref(modalItem.zoobank)" :href="zoobankHref(modalItem.zoobank)" target="_blank" rel="noopener">{{ modalItem.zoobank }}</a><span v-else>{{ modalItem.zoobank }}</span></span>
             </div>
             <div v-if="modalItem.notes" class="detail-item">
@@ -1584,7 +1626,9 @@
       pageTitle: { zh: '中国陆贝数据库 · DCTM', en: 'DCTM Database · Literature Connection Center' },
       mixins: [window.DctmCuration.mixin],
       components: Object.assign({}, window.DctmCuration.components, {
-        'dctm-tree-tab': window.DctmTree.component
+        'dctm-tree-tab': window.DctmTree.component,
+        'sample-gallery': window.TaxonMedia.SampleGallery,
+        'taxon-sample-map': window.TaxonMedia.TaxonSampleMap
       }),
       data() {
         return {
@@ -1656,6 +1700,7 @@
             'new status': ['new status', 'new status'],
             'new nomen': ['new nomen', 'new nomen'],
             'higher taxon': ['higher taxon', 'higher taxon'],
+            'new synonym': ['新异名', 'new synonym'],
             'common record': ['普通记录', 'common record'],
             '': ['未指定类型', 'Unspecified type']
           };
@@ -1665,6 +1710,7 @@
             'new status': '#4f772d',
             'new nomen': '#7d5ba6',
             'higher taxon': '#1f7a8c',
+            'new synonym': '#8a5a44',
             'common record': '#6b7c93',
             '': '#6c7a89'
           };
@@ -1813,10 +1859,23 @@
         },
         samplesByTaxId() {
           const map = {};
+          const seen = {};
           for (const sample of this.samples) {
             if (!sample.tax_id) continue;
-            if (!map[sample.tax_id]) map[sample.tax_id] = [];
-            map[sample.tax_id].push(sample);
+            const directId = String(sample.tax_id).trim();
+            const validId = this.effectiveValidTaxonId(directId);
+            const ids = [directId];
+            if (validId && validId !== directId) ids.push(validId);
+            for (const taxId of ids) {
+              if (!taxId) continue;
+              if (!map[taxId]) {
+                map[taxId] = [];
+                seen[taxId] = {};
+              }
+              if (seen[taxId][sample.id]) continue;
+              seen[taxId][sample.id] = true;
+              map[taxId].push(sample);
+            }
           }
           return map;
         },
@@ -2629,6 +2688,74 @@
           const taxon = this.curationTaxonById ? this.curationTaxonById(id) : this.taxaById[id];
           return taxon ? this.taxonomyDisplayName(taxon) : id;
         },
+        effectiveValidTaxonId(taxId) {
+          let current = String(taxId === null || taxId === undefined ? '' : taxId).trim();
+          if (!current) return '';
+          const visited = {};
+          for (let i = 0; i < 64; i++) {
+            if (!current || visited[current]) break;
+            visited[current] = true;
+            const taxon = this.taxaById[current];
+            if (!taxon) break;
+            const nextRaw = taxon.valid_tax_id;
+            const next = String(nextRaw === null || nextRaw === undefined ? '' : nextRaw).trim();
+            if (!next || next === current) break;
+            current = next;
+          }
+          return current;
+        },
+        sampleImageUrls(sample) {
+          const raw = sample && typeof sample === 'object' ? sample.images : sample;
+          return window.TaxonMedia ? window.TaxonMedia.normalizeImageUrls(raw) : [];
+        },
+        sampleImageItems(sample) {
+          if (!sample) return [];
+          const urls = this.sampleImageUrls(sample);
+          return urls.map((url, idx) => ({
+            key: String(sample.id || 'sample') + '-' + idx,
+            url: url,
+            sampleId: sample.id || '',
+            meta: ''
+          }));
+        },
+        taxonImageItems(taxId) {
+          const id = String(taxId === null || taxId === undefined ? '' : taxId).trim();
+          if (!id) return [];
+          const samples = this.samplesByTaxId[id] || [];
+          const items = [];
+          for (const sample of samples) {
+            const urls = this.sampleImageUrls(sample);
+            for (let i = 0; i < urls.length; i++) {
+              items.push({
+                key: String(sample.id || 'sample') + '-' + i,
+                url: urls[i],
+                sampleId: sample.id || '',
+                meta: sample.collector || ''
+              });
+            }
+          }
+          return items;
+        },
+        sampleHasGeo(sample) {
+          if (!sample) return false;
+          const hasProvince = !!sample.province && (!sample.country || sample.country === 'China');
+          if (hasProvince) return true;
+          const latRaw = sample.latitude;
+          const lonRaw = sample.longitude;
+          if (latRaw === null || latRaw === undefined || latRaw === '' || lonRaw === null || lonRaw === undefined || lonRaw === '') return false;
+          const lat = Number(latRaw);
+          const lon = Number(lonRaw);
+          if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return false;
+          return !(lat === 0 && lon === 0);
+        },
+        taxonHasGeo(taxId) {
+          const samples = this.samplesByTaxId[String(taxId === null || taxId === undefined ? '' : taxId).trim()] || [];
+          return samples.some((sample) => this.sampleHasGeo(sample));
+        },
+        openSampleById(sampleId) {
+          const sample = this.sampleById[String(sampleId === null || sampleId === undefined ? '' : sampleId)];
+          if (sample) this.openModal(sample, 'sample');
+        },
         rawResourceFor(resource) {
           if (!resource || !resource.id) return resource || null;
           const raw = (this.molecularResources || []).find((r) => String(r.id) === String(resource.id));
@@ -2894,7 +3021,7 @@
           add('AB', lit.abstract);
           const notes = [];
           if (lit.id) notes.push('DCTM LITid: ' + lit.id);
-          if (lit.zoobank) notes.push('ZooBank URN: ' + lit.zoobank);
+          if (lit.zoobank) notes.push('ZooBank LSID: ' + lit.zoobank);
           if (lit.molluscabase_source_id) notes.push('MolluscaBase source: ' + lit.molluscabase_source_id);
           const linked = this.taxaByLitId[lit.id] || [];
           if (linked.length) notes.push('Linked taxa: ' + linked.map((t) => this.taxonomyDisplayName(t)).join('; '));

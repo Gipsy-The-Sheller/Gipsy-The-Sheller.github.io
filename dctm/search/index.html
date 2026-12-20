@@ -539,19 +539,42 @@
           return [authors, ym ? ym[1] : yraw].filter(Boolean).join(', ');
         },
         taxonomyDisplayName(taxon, map, litMap) {
-          if (!taxon) return '';
           const byId = map || (() => { const m = {}; (this.taxonomy || []).forEach((t) => { if (t && t.id) m[t.id] = t; }); return m; })();
+          return this._taxonomyDisplayNameInternal(taxon, byId, litMap, {});
+        },
+        _taxonomyDisplayNameInternal(taxon, byId, litMap, seen) {
+          if (!taxon) return '';
+          const tid = String(taxon.id === null || taxon.id === undefined ? '' : taxon.id).trim();
+          if (tid && seen[tid]) return String(taxon.name || taxon.verbatim_old_name || tid).trim();
+          const nextSeen = Object.assign({}, seen);
+          if (tid) nextSeen[tid] = true;
           const own = String(taxon.name === null || taxon.name === undefined ? '' : taxon.name).trim();
+          if (taxon.type === 'new synonym') {
+            const oldId = String(taxon.inherited_tax_id || '').trim();
+            const oldTaxon = oldId ? byId[oldId] : null;
+            let oldName = oldTaxon && oldTaxon.id !== taxon.id ? this._taxonomyDisplayNameInternal(oldTaxon, byId, litMap, nextSeen) : '';
+            if (!oldName) oldName = String(taxon.verbatim_old_name || '').trim();
+            if (!oldName && oldId) oldName = oldId;
+            if (!oldName) oldName = this.L('[旧名 TAXid 待关联]', '[old TAXid pending]');
+            const newId = String(taxon.valid_tax_id || '').trim();
+            const newTaxon = newId ? byId[newId] : null;
+            let newName = newTaxon && newTaxon.id !== taxon.id ? this._taxonomyDisplayNameInternal(newTaxon, byId, litMap, nextSeen) : '';
+            if (!newName) newName = newId || this.L('[有效名待关联]', '[valid name pending]');
+            return oldName + ' = ' + newName + ' (syn)';
+          }
           if (taxon.type === 'common record') {
             const target = taxon.inherited_tax_id ? byId[taxon.inherited_tax_id] : null;
-            const base = (target && target.id !== taxon.id) ? this.taxonomyDisplayName(target, byId, litMap) : own;
+            const base = (target && target.id !== taxon.id) ? this._taxonomyDisplayNameInternal(target, byId, litMap, nextSeen) : own;
             const lit = taxon.lit_id ? ((litMap && litMap[taxon.lit_id]) || (this.literature || []).find((l) => l.id === taxon.lit_id)) : null;
             const cite = lit ? this.literatureShortCitation(lit) : '';
             return [base, '[CR: ' + (cite || taxon.lit_id || taxon.id || '?') + ']'].filter(Boolean).join(' ').trim();
           }
           if (own) return own;
           const target = taxon.inherited_tax_id ? byId[taxon.inherited_tax_id] : null;
-          if (target && target.name && target.id !== taxon.id) return target.name;
+          if (target && target.id !== taxon.id) {
+            const targetName = this._taxonomyDisplayNameInternal(target, byId, litMap, nextSeen);
+            if (targetName) return targetName;
+          }
           return own;
         },
         taxonomySearchText(taxon, map, litMap) {
@@ -563,7 +586,8 @@
           const year = ym ? ym[1] : '';
           const parts = [
             this.taxonomyDisplayName(taxon, map, litMap), taxon.name, taxon.chinese_name, taxon.family, taxon.genus,
-            taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.description,
+            taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.valid_tax_id,
+            taxon.verbatim_old_name, taxon.description,
             cite, cite ? cite.replace(/,/g, ' ') : '', cite ? ('CR ' + cite) : '',
             lit ? lit.id : '', lit ? lit.title : '', lit ? lit.journal : '', lit ? lit.authors : '', lit ? lit.year : '', lit ? lit.year_int : ''
           ];

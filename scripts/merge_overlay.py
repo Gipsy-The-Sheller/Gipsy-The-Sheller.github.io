@@ -249,27 +249,140 @@ TAXONOMY_LEVEL_OPTIONS = {
     "Species", "Subspecies", "Variety", "Genus", "Tribe",
     "Subfamily", "Family", "Superfamily", "Order", "Subclass",
 }
-TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen", "common record"}
+TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen", "new synonym", "common record"}
 TAXONOMY_INHERIT_REQUIRED_TYPES = {"new combination", "new status", "new nomen", "common record"}
 TAXONOMY_INHERITABLE_TYPES = {"new taxon", "new combination", "new status", "new nomen"}
+TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS = {
+    "name", "chinese_name", "level", "authority", "rank", "aphia_id",
+    "valid_aphia_id", "status", "parent_tax_id", "zoobank", "molluscabase_url",
+}
+TAXONOMY_NAME_FORBIDDEN_TYPES = {"common record", "new synonym", "type species designation"}
 RESTRICTED_TAXONOMY_FIELDS = {"parent_tax_id", "inherited_tax_id", "lit_id", "level", "type"}
+
+
+def synonym_levels_compatible(a, b) -> bool:
+    la = str(a or "").strip().lower()
+    lb = str(b or "").strip().lower()
+    if not la or not lb:
+        return True
+    if la == lb:
+        return True
+    return (la == "species" and lb == "subspecies") or (la == "subspecies" and lb == "species")
+
+
+def sanitize_taxonomy_record(record: dict) -> dict:
+    if not isinstance(record, dict):
+        return record
+    ttype = str(record.get("type") or "").strip()
+    if ttype == "common record":
+        record.pop("name", None)
+    elif ttype == "new synonym":
+        for key in TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS:
+            record.pop(key, None)
+    return record
+
+
+def taxonomy_inherited_chain_contains(taxonomy_map: dict, start_id: str, needle_id: str) -> bool:
+    current = str(start_id or "").strip()
+    needle = str(needle_id or "").strip()
+    if not current or not needle:
+        return False
+    seen = set()
+    while current and current not in seen:
+        if current == needle:
+            return True
+        seen.add(current)
+        rec = taxonomy_map.get(current)
+        if not isinstance(rec, dict):
+            break
+        current = str(rec.get("inherited_tax_id") or "").strip()
+    return False
+
+
+def taxonomy_synonym_error(taxonomy_map: dict, record: dict, record_id: str):
+    rec = record or {}
+    old_id = str(rec.get("inherited_tax_id") or "").strip()
+    new_id = str(rec.get("valid_tax_id") or "").strip()
+    if not new_id:
+        return "new synonym requires a designated new taxon TAXid (valid_tax_id)"
+    if new_id == str(record_id):
+        return "designated new taxon cannot be the record itself"
+    new_target = taxonomy_map.get(new_id)
+    if not isinstance(new_target, dict):
+        return "designated new taxon TAXid must be an existing TAXid"
+    if str(new_target.get("type") or "").strip() in TAXONOMY_NAME_FORBIDDEN_TYPES:
+        return "designated new taxon cannot be common record, new synonym or an action record"
+    if old_id:
+        if old_id == str(record_id):
+            return "old-name TAXid cannot be the record itself"
+        if old_id == new_id:
+            return "old name and new name cannot be the same TAXid"
+        old_target = taxonomy_map.get(old_id)
+        if not isinstance(old_target, dict):
+            return "old-name TAXid must be an existing TAXid"
+        if str(old_target.get("type") or "").strip() in TAXONOMY_NAME_FORBIDDEN_TYPES:
+            return "old name cannot be common record, new synonym or an action record"
+        if not synonym_levels_compatible(old_target.get("level"), new_target.get("level")):
+            return "old and new names must have the same level (Species and Subspecies may synonymize each other)"
+        old_valid = str(old_target.get("valid_tax_id") or "").strip()
+        if old_valid and old_valid != old_id and old_valid != new_id:
+            return "old-name TAXid valid_tax_id conflicts with the designated new taxon"
+        if taxonomy_inherited_chain_contains(taxonomy_map, new_id, old_id) or taxonomy_inherited_chain_contains(taxonomy_map, old_id, new_id):
+            return "old and new names form an inheritance cycle or belong to the same treatment chain"
+    if taxonomy_inherited_chain_contains(taxonomy_map, new_id, str(record_id)):
+        return "designated new taxon inheritance chain cannot lead back to this record"
+    return None
 
 
 def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
     taxonomy_map = store.records.get("taxonomy", {})
     record = taxonomy_map.get(str(record_id)) or {}
+    current_type = str(record.get("type") or "").strip()
+    effective_type = str(value or "").strip() if field == "type" else current_type
+    if effective_type == "new synonym" and field in TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS:
+        return "name, Chinese name, level, authority and related fields of new synonym are derived and cannot be edited"
+    candidate = copy.deepcopy(record)
+    candidate[field] = value
     if field == "name":
-        if str(record.get("type") or "").strip() == "common record":
+        if current_type == "common record":
             return "common record name is derived from inherited_tax_id and cannot be edited or saved"
         if not str(value or "").strip():
             return "name is required"
     elif field == "inherited_tax_id":
         inherited_val = str(value or "").strip()
-        if not inherited_val or inherited_val == str(record_id) or inherited_val not in taxonomy_map:
-            return "inherited_tax_id must be an existing TAXid selected from options"
-        target = taxonomy_map.get(inherited_val) or {}
-        if str(target.get("type") or "").strip() not in TAXONOMY_INHERITABLE_TYPES:
-            return "inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)"
+        if effective_type == "new synonym":
+            if inherited_val:
+                target = taxonomy_map.get(inherited_val) or {}
+                if inherited_val == str(record_id) or not isinstance(target, dict) or not target:
+                    return "old-name TAXid must be an existing TAXid selected from options"
+                if str(target.get("type") or "").strip() in TAXONOMY_NAME_FORBIDDEN_TYPES:
+                    return "old-name TAXid cannot reference common record, new synonym or an action record"
+                err = taxonomy_synonym_error(taxonomy_map, candidate, record_id)
+                if err:
+                    return err
+        else:
+            if not inherited_val or inherited_val == str(record_id) or inherited_val not in taxonomy_map:
+                return "inherited_tax_id must be an existing TAXid selected from options"
+            target = taxonomy_map.get(inherited_val) or {}
+            if str(target.get("type") or "").strip() not in TAXONOMY_INHERITABLE_TYPES:
+                return "inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)"
+    elif field == "valid_tax_id":
+        valid_val = str(value or "").strip()
+        if effective_type == "new synonym":
+            if not str(candidate.get("lit_id") or "").strip():
+                return "new synonym requires the literature LITid establishing the synonymy"
+            lit_id = str(candidate.get("lit_id") or "").strip()
+            if lit_id not in store.records.get("literature", {}):
+                return "lit_id must be an existing LITid selected from options"
+            err = taxonomy_synonym_error(taxonomy_map, candidate, record_id)
+            if err:
+                return err
+        elif valid_val:
+            if valid_val == str(record_id) or valid_val not in taxonomy_map:
+                return "valid_tax_id must be an existing TAXid selected from options"
+            target = taxonomy_map.get(valid_val) or {}
+            if str(target.get("type") or "").strip() in TAXONOMY_NAME_FORBIDDEN_TYPES:
+                return "valid_tax_id cannot reference common record, new synonym or an action record"
     elif field == "parent_tax_id":
         parent_val = str(value or "").strip()
         if not parent_val or parent_val == str(record_id) or parent_val not in taxonomy_map:
@@ -281,12 +394,40 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
     elif field == "level":
         if str(value) not in TAXONOMY_LEVEL_OPTIONS:
             return "level must be one of the allowed taxonomy levels"
+        for sid, syn in taxonomy_map.items():
+            if not isinstance(syn, dict) or str(syn.get("type") or "").strip() != "new synonym":
+                continue
+            old_id = str(syn.get("inherited_tax_id") or "").strip()
+            new_id = str(syn.get("valid_tax_id") or "").strip()
+            if old_id != str(record_id) and new_id != str(record_id):
+                continue
+            old_rec = taxonomy_map.get(old_id) or {}
+            new_rec = taxonomy_map.get(new_id) or {}
+            old_level = value if old_id == str(record_id) else old_rec.get("level")
+            new_level = value if new_id == str(record_id) else new_rec.get("level")
+            if not synonym_levels_compatible(old_level, new_level):
+                return "changing level would make existing new synonym %s incompatible" % sid
     elif field == "type":
         if str(value) not in TAXONOMY_TYPE_OPTIONS:
-            return "type must be new taxon, new combination, new status, new nomen or common record"
+            return "type must be new taxon, new combination, new status, new nomen, new synonym or common record"
         if str(value) in TAXONOMY_INHERIT_REQUIRED_TYPES:
             if not str(record.get("inherited_tax_id") or "").strip():
                 return "type %s requires an inherited_tax_id" % value
+        if str(value) == "new synonym":
+            if not str(candidate.get("lit_id") or "").strip():
+                return "new synonym requires the literature LITid establishing the synonymy"
+            if str(candidate.get("lit_id") or "").strip() not in store.records.get("literature", {}):
+                return "lit_id must be an existing LITid selected from options"
+            err = taxonomy_synonym_error(taxonomy_map, candidate, record_id)
+            if err:
+                return err
+        elif str(value) != "common record":
+            if not str(record.get("name") or "").strip():
+                return "name is required"
+            if str(record.get("level") or "") not in TAXONOMY_LEVEL_OPTIONS:
+                return "level must be one of the allowed taxonomy levels"
+    elif field == "verbatim_old_name":
+        pass
     return None
 
 
@@ -318,6 +459,13 @@ def record_field_edit_error(store: DatasetStore, dataset: str, record_id: str, f
         err = authors_reference_error(store, value)
         if err:
             return err
+    if dataset in ("sample", "molecular") and field == "tax_id":
+        tax_id = str(value or "").strip()
+        tax_target = store.records.get("taxonomy", {}).get(tax_id)
+        if tax_id and not isinstance(tax_target, dict):
+            return "tax_id must be an existing TAXid"
+        if isinstance(tax_target, dict) and str(tax_target.get("type") or "").strip() in ("new synonym", "type species designation"):
+            return "%s tax_id cannot point to a new synonym or action record TAXid" % dataset
     if dataset == "taxonomist" and field == "name" and not str(value or "").strip():
         return "taxonomist name is required"
     if dataset == "institution" and field in ("abbreviation", "name") and not str(value or "").strip():
@@ -477,8 +625,8 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
             else:
                 continue
 
-        if dataset == "taxonomy" and field == "type" and str(record.get("type") or "").strip() == "common record":
-            record.pop("name", None)
+        if dataset == "taxonomy":
+            sanitize_taxonomy_record(record)
         store.dirty.add(dataset)
         edited_keys.add(f"{dataset}:{record_id}")
         if cid and cid != "anonymous":
@@ -559,8 +707,16 @@ def creation_structural_error(dataset: str, record: dict) -> str | None:
         if not str(record.get("title") or "").strip():
             return "title is required"
     elif dataset == "taxonomy":
-        if str(record.get("type") or "").strip() != "common record" and not str(record.get("name") or "").strip():
+        ttype = str(record.get("type") or "").strip()
+        if ttype not in TAXONOMY_TYPE_OPTIONS:
+            return "type must be new taxon, new combination, new status, new nomen, new synonym or common record"
+        if ttype != "common record" and ttype != "new synonym" and not str(record.get("name") or "").strip():
             return "name is required"
+        if ttype == "new synonym":
+            if not str(record.get("valid_tax_id") or "").strip():
+                return "new synonym requires a designated new taxon TAXid (valid_tax_id)"
+            if not str(record.get("lit_id") or "").strip():
+                return "new synonym requires a literature LITid"
     elif dataset == "sample":
         if not str(record.get("tax_id") or "").strip():
             return "tax_id is required"
@@ -588,28 +744,52 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
         if err:
             return err
     if dataset == "taxonomy":
-        level = str(record.get("level") or "")
-        if level not in TAXONOMY_LEVEL_OPTIONS:
-            return "level must be one of the allowed taxonomy levels"
-        ttype = str(record.get("type") or "")
+        ttype = str(record.get("type") or "").strip()
         if ttype not in TAXONOMY_TYPE_OPTIONS:
-            return "type must be new taxon, new combination, new status, new nomen or common record"
+            return "type must be new taxon, new combination, new status, new nomen, new synonym or common record"
+        if ttype != "new synonym":
+            level = str(record.get("level") or "")
+            if level not in TAXONOMY_LEVEL_OPTIONS:
+                return "level must be one of the allowed taxonomy levels"
         lit_id = str(record.get("lit_id") or "").strip()
+        if ttype == "new synonym" and not lit_id:
+            return "new synonym requires a literature LITid"
         if lit_id and lit_id not in store.records.get("literature", {}):
             return "lit_id must be an existing LITid"
-        inherited_id = str(record.get("inherited_tax_id") or "").strip()
-        if ttype in TAXONOMY_INHERIT_REQUIRED_TYPES and not inherited_id:
-            return "type %s requires an inherited_tax_id" % ttype
-        if inherited_id:
+        if ttype == "new synonym":
             taxonomy_map = store.records.get("taxonomy", {})
-            if inherited_id == str(record_id) or inherited_id not in taxonomy_map:
-                return "inherited_tax_id must be an existing TAXid"
-            target = taxonomy_map.get(inherited_id) or {}
-            if str(target.get("type") or "").strip() not in TAXONOMY_INHERITABLE_TYPES:
-                return "inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)"
-        parent_id = str(record.get("parent_tax_id") or "").strip()
-        if parent_id and (parent_id == str(record_id) or parent_id not in store.records.get("taxonomy", {})):
-            return "parent_tax_id must be an existing TAXid"
+            err = taxonomy_synonym_error(taxonomy_map, record, record_id)
+            if err:
+                return err
+        else:
+            inherited_id = str(record.get("inherited_tax_id") or "").strip()
+            if ttype in TAXONOMY_INHERIT_REQUIRED_TYPES and not inherited_id:
+                return "type %s requires an inherited_tax_id" % ttype
+            if inherited_id:
+                taxonomy_map = store.records.get("taxonomy", {})
+                if inherited_id == str(record_id) or inherited_id not in taxonomy_map:
+                    return "inherited_tax_id must be an existing TAXid"
+                target = taxonomy_map.get(inherited_id) or {}
+                if str(target.get("type") or "").strip() not in TAXONOMY_INHERITABLE_TYPES:
+                    return "inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)"
+            valid_id = str(record.get("valid_tax_id") or "").strip()
+            if valid_id:
+                taxonomy_map = store.records.get("taxonomy", {})
+                if valid_id == str(record_id) or valid_id not in taxonomy_map:
+                    return "valid_tax_id must be an existing TAXid"
+                target = taxonomy_map.get(valid_id) or {}
+                if str(target.get("type") or "").strip() in TAXONOMY_NAME_FORBIDDEN_TYPES:
+                    return "valid_tax_id cannot reference common record, new synonym or an action record"
+            parent_id = str(record.get("parent_tax_id") or "").strip()
+            if parent_id and (parent_id == str(record_id) or parent_id not in store.records.get("taxonomy", {})):
+                return "parent_tax_id must be an existing TAXid"
+    elif dataset == "sample":
+        tax_id = str(record.get("tax_id") or "").strip()
+        if tax_id not in store.records.get("taxonomy", {}):
+            return "tax_id must be an existing TAXid"
+        tax_target = store.records.get("taxonomy", {}).get(tax_id)
+        if isinstance(tax_target, dict) and str(tax_target.get("type") or "").strip() in ("new synonym", "type species designation"):
+            return "sample tax_id cannot point to a new synonym or action record TAXid"
     elif dataset == "molecular":
         lit_id = str(record.get("lit_id") or "").strip()
         if lit_id and lit_id not in store.records.get("literature", {}):
@@ -617,6 +797,9 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
         tax_id = str(record.get("tax_id") or "").strip()
         if tax_id and tax_id not in store.records.get("taxonomy", {}):
             return "tax_id must be an existing TAXid"
+        tax_target = store.records.get("taxonomy", {}).get(tax_id)
+        if isinstance(tax_target, dict) and str(tax_target.get("type") or "").strip() in ("new synonym", "type species designation"):
+            return "molecular tax_id cannot point to a new synonym or action record TAXid"
     return None
 
 
@@ -714,8 +897,8 @@ def preview_creation_with_edits(store: DatasetStore, overlay: dict, dataset: str
                 custom[custom_key] = value
             else:
                 set_record_field(effective, field, value)
-        if dataset == "taxonomy" and str(effective.get("type") or "").strip() == "common record":
-            effective.pop("name", None)
+        if dataset == "taxonomy":
+            sanitize_taxonomy_record(effective)
     return effective
 
 
@@ -766,8 +949,8 @@ def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: d
         for meta_key in META_KEYS:
             rec.pop(meta_key, None)
         rec["id"] = record_id
-        if dataset == "taxonomy" and str(rec.get("type") or "").strip() == "common record":
-            rec.pop("name", None)
+        if dataset == "taxonomy":
+            sanitize_taxonomy_record(rec)
         effective = preview_creation_with_edits(store, overlay, dataset, record_id, rec)
         err = creation_structural_error(dataset, effective)
         if err:
@@ -806,6 +989,225 @@ def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: d
         applied += 1
     report["counts"]["creations_applied"] = applied
     return {f"{dataset}:{rid}" for dataset, rid, _, _ in prepared}
+
+
+TREATMENT_CHAIN_TYPES = {"new combination", "new status", "new nomen", "new synonym"}
+
+
+def resolve_taxonomy_chains(store: DatasetStore) -> dict:
+    """Derive accepted/unaccepted status through taxonomic treatment chains.
+
+    - new combination / new status / new nomen continue a nominal lineage;
+    - new synonym links an old-name lineage to another accepted lineage via valid_tax_id;
+    - the latest publication year among outgoing treatments wins;
+    - if multiple treatments tie for the latest year, all tied TAXids are marked
+      ``taxon inquirendum`` (待考种) instead of silently picking one.
+    """
+    taxmap = store.records.get("taxonomy", {})
+    if not isinstance(taxmap, dict):
+        return {"updated": 0, "changed_ids": [], "conflicts": [], "accepted": []}
+    outgoing = {}
+    targets = set()
+    for rid, rec in list(taxmap.items()):
+        if not isinstance(rec, dict):
+            continue
+        rtype = str(rec.get("type") or "").strip()
+        if rtype == "new synonym":
+            target = str(rec.get("valid_tax_id") or "").strip()
+            if target:
+                targets.add(target)
+        if rtype not in TREATMENT_CHAIN_TYPES:
+            continue
+        old_id = str(rec.get("inherited_tax_id") or "").strip()
+        if not old_id or old_id == rid or old_id not in taxmap:
+            continue
+        outgoing.setdefault(old_id, []).append(rid)
+    if not outgoing:
+        return {"updated": 0, "changed_ids": [], "conflicts": [], "accepted": []}
+
+    def year_of(rid: str) -> int:
+        rec = taxmap.get(rid) or {}
+        y = None
+        lit_id = str(rec.get("lit_id") or "").strip()
+        lit = store.records.get("literature", {}).get(lit_id)
+        if isinstance(lit, dict):
+            y = lit.get("year") or lit.get("year_int")
+        if y in (None, ""):
+            y = rec.get("year")
+        if y in (None, ""):
+            return 0
+        m = re.search(r"(1[5-9]\d{2}|20\d{2})", str(y))
+        if m:
+            return int(m.group(1))
+        try:
+            return int(float(str(y)))
+        except (TypeError, ValueError):
+            return 0
+
+    def follow_valid_fallback(tid: str) -> str:
+        cur = str(tid or "").strip()
+        seen = set()
+        while cur and cur not in seen:
+            seen.add(cur)
+            rec = taxmap.get(cur)
+            if not isinstance(rec, dict):
+                break
+            rtype = str(rec.get("type") or "").strip()
+            if rtype in TREATMENT_CHAIN_TYPES or rtype in ("common record", "type species designation"):
+                break
+            status = str(rec.get("status") or "").strip()
+            nxt = str(rec.get("valid_tax_id") or "").strip()
+            if status in ("unaccepted", "superseded combination", "alternative representation") and nxt and nxt != cur and nxt in taxmap:
+                cur = nxt
+                continue
+            break
+        return cur
+
+    updates = {}
+
+    def set_update(rid: str, key: str, value):
+        updates.setdefault(str(rid), {})[key] = value
+
+    conflicts = []
+    accepted_terms = set()
+    memo = {}
+
+    def resolve(rid: str, stack: set):
+        rid = str(rid)
+        if rid in memo:
+            return memo[rid]
+        if rid in stack:
+            conflict = {"reason": "inheritance cycle", "ids": [rid]}
+            conflicts.append(conflict)
+            return {"terminal": None, "conflict": True, "conflict_ids": [rid]}
+        rec = taxmap.get(rid)
+        if not isinstance(rec, dict):
+            return {"terminal": rid, "conflict": False}
+        succs = outgoing.get(rid) or []
+        if not succs:
+            term = follow_valid_fallback(rid)
+            res = {"terminal": term, "conflict": False}
+            memo[rid] = res
+            return res
+        years = {sid: year_of(sid) for sid in succs}
+        latest_year = max(years.values()) if years else 0
+        latest = [sid for sid in succs if years.get(sid) == latest_year]
+        older = [sid for sid in succs if sid not in latest]
+        next_stack = set(stack)
+        next_stack.add(rid)
+        if len(latest) > 1:
+            conflict_ids = []
+            for cid in latest:
+                set_update(cid, "status", "taxon inquirendum")
+                set_update(cid, "valid_tax_id", cid)
+                conflict_ids.append(cid)
+            if str(rec.get("type") or "").strip() not in TREATMENT_CHAIN_TYPES:
+                set_update(rid, "status", "unaccepted")
+            conflicts.append({
+                "reason": "multiple latest treatments",
+                "year": latest_year,
+                "from": rid,
+                "ids": conflict_ids,
+            })
+            res = {"terminal": None, "conflict": True, "conflict_ids": conflict_ids}
+            memo[rid] = res
+            return res
+        sid = latest[0]
+        srec = taxmap.get(sid) or {}
+        stype = str(srec.get("type") or "").strip()
+        if stype == "new synonym":
+            target = str(srec.get("valid_tax_id") or "").strip()
+            if not target or target not in taxmap or target == sid:
+                set_update(rid, "status", "unaccepted")
+                conflicts.append({"reason": "new synonym target missing", "id": sid, "target": target})
+                res = {"terminal": None, "conflict": True, "conflict_ids": []}
+                memo[rid] = res
+                return res
+            if target == rid or target in next_stack:
+                set_update(sid, "status", "taxon inquirendum")
+                set_update(sid, "valid_tax_id", sid)
+                if str(rec.get("type") or "").strip() not in TREATMENT_CHAIN_TYPES:
+                    set_update(rid, "status", "unaccepted")
+                conflicts.append({"reason": "new synonym cycle", "ids": [rid, sid]})
+                res = {"terminal": None, "conflict": True, "conflict_ids": [sid]}
+                memo[rid] = res
+                return res
+            tres = resolve(target, next_stack)
+            if tres.get("conflict"):
+                set_update(rid, "status", "unaccepted")
+                memo[rid] = tres
+                return tres
+            term = tres.get("terminal") or target
+            set_update(rid, "status", "unaccepted")
+            set_update(rid, "valid_tax_id", term)
+            set_update(sid, "valid_tax_id", term)
+            for oid in older:
+                set_update(oid, "status", "unaccepted")
+                set_update(oid, "valid_tax_id", term)
+            accepted_terms.add(term)
+            res = {"terminal": term, "conflict": False}
+            memo[rid] = res
+            return res
+        # new combination / new status / new nomen
+        sres = resolve(sid, next_stack)
+        if sres.get("conflict"):
+            set_update(rid, "status", "unaccepted")
+            memo[rid] = sres
+            return sres
+        term = sres.get("terminal") or sid
+        if str(rec.get("type") or "").strip() not in TREATMENT_CHAIN_TYPES:
+            set_update(rid, "status", "unaccepted")
+            set_update(rid, "valid_tax_id", term)
+        for oid in older:
+            set_update(oid, "status", "unaccepted")
+            set_update(oid, "valid_tax_id", term)
+        accepted_terms.add(term)
+        res = {"terminal": term, "conflict": False}
+        memo[rid] = res
+        return res
+
+    roots = set(outgoing.keys())
+    for root in sorted(roots):
+        res = resolve(root, set())
+        if res and not res.get("conflict") and res.get("terminal"):
+            accepted_terms.add(res["terminal"])
+
+    conflict_ids = set()
+    for c in conflicts:
+        for cid in c.get("ids") or []:
+            conflict_ids.add(str(cid))
+    for term in sorted(accepted_terms):
+        if not term or term in conflict_ids:
+            continue
+        rec = taxmap.get(term)
+        if not isinstance(rec, dict):
+            continue
+        rtype = str(rec.get("type") or "").strip()
+        if rtype in TAXONOMY_NAME_FORBIDDEN_TYPES:
+            continue
+        set_update(term, "status", "accepted")
+        set_update(term, "valid_tax_id", term)
+
+    changed_ids = []
+    for rid, patch in updates.items():
+        rec = taxmap.get(rid)
+        if not isinstance(rec, dict):
+            continue
+        changed = False
+        for key, value in patch.items():
+            if rec.get(key) != value:
+                rec[key] = value
+                changed = True
+        if changed:
+            changed_ids.append(rid)
+    if changed_ids:
+        store.dirty.add("taxonomy")
+    return {
+        "updated": len(changed_ids),
+        "changed_ids": sorted(changed_ids),
+        "conflicts": conflicts,
+        "accepted": sorted(accepted_terms),
+    }
 
 
 def main():
@@ -899,6 +1301,14 @@ def main():
                 cur_cleanup.curation_dirty = True
     report.pop("_curation", None)
 
+    # 3c) Derive accepted/unaccepted and conflicts through taxonomy treatment chains.
+    chain_resolution = {"updated": 0, "changed_ids": [], "conflicts": [], "accepted": []}
+    if "taxonomy" in store.dirty:
+        chain_resolution = resolve_taxonomy_chains(store)
+        for rid in chain_resolution.get("changed_ids") or []:
+            edited_keys.add(f"taxonomy:{rid}")
+    report["chain_resolution"] = chain_resolution
+
     # 4) Verifications -> verification ledger (after edits so hashes reflect merged content)
     verifications = overlay.get("verifications")
     reverified = set()
@@ -916,6 +1326,14 @@ def main():
             if record is None:
                 report["conflicts"].append({"type": "verification", "reason": "record not found", "dataset": dataset, "id": record_id})
                 continue
+            if ver.get("verified") is True and dataset == "taxonomy":
+                if str(record.get("type") or "").strip() == "new synonym" and not str(record.get("inherited_tax_id") or "").strip():
+                    report["conflicts"].append({
+                        "type": "verification",
+                        "reason": "new synonym has no old-name TAXid (inherited_tax_id) linked yet; verification is blocked via merge policy",
+                        "dataset": dataset, "id": record_id
+                    })
+                    continue
             at = str(ver.get("at") or now_iso())
             cur.apply_verification(dataset, record_id, ver, cid, record, at)
             verification_applied += 1
@@ -956,6 +1374,7 @@ def main():
         stale_count += 1
     report["counts"]["stale_marked"] = stale_count
 
+    report["counts"]["chain_conflicts"] = len(chain_resolution.get("conflicts") or [])
     report["counts"]["conflicts"] = len(report["conflicts"])
     report["counts"]["dataset_files_changed"] = sorted(store.dirty)
     report["curation_would_change"] = cur.curation_dirty or bool(cur.review_events)
