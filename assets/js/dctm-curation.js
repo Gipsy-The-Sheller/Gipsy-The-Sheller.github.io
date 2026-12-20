@@ -386,6 +386,13 @@
         const rec = record || {};
         return String(rec[field.showIf.key] === null || rec[field.showIf.key] === undefined ? '' : rec[field.showIf.key]) === String(field.showIf.value);
       },
+      curationFieldRequired(dataset, field, record) {
+        if (!field) return false;
+        if (dataset === 'taxonomy' && field.key === 'parent_tax_id') {
+          return TAXONOMY_PARENT_REQUIRED_TYPES.indexOf(String((record && record.type) || '')) !== -1;
+        }
+        return false;
+      },
       fieldOptionLabel(field, opt) {
         const labels = field && field.optionLabels;
         if (labels && labels[opt]) {
@@ -3143,9 +3150,9 @@
                       <button type="button" class="btn btn-ghost btn-sm" @click="recordId = $root.generateCurationId(dataset)">{{ $root.L('重新生成', 'Regenerate') }}</button>
                     </div>
                   </div>
-                  <div class="curation-field" v-for="field in fields" :key="field.key" :class="{ full: field.full }">
+                  <div class="curation-field" v-for="field in fields" :key="field.key" :class="{ full: field.full, required: $root.curationFieldRequired(dataset, field, form) }">
                     <div class="curation-field-label">
-                      <label>{{ $root.L(field.labelZh, field.labelEn) }}</label>
+                      <label>{{ $root.L(field.labelZh, field.labelEn) }}<span v-if="$root.curationFieldRequired(dataset, field, form)" class="curation-required-mark" :title="$root.L('必填', 'Required')">*</span></label>
                     </div>
                     <textarea v-if="field.type === 'textarea'" class="input curation-input" rows="2" v-model="form[field.key]" :placeholder="field.placeholder || ''"></textarea>
                     <select v-else-if="field.type === 'select'" class="input curation-input" v-model="form[field.key]">
@@ -3502,9 +3509,9 @@
             <button type="button" class="btn btn-ghost btn-sm" :disabled="dirtyCount === 0" @click.stop="resetEntry">{{ $root.L('重置本条目修改', 'Reset entry edits') }}</button>
           </div>
           <div class="curation-fields">
-            <div class="curation-field" v-for="field in fields" :key="field.key" :class="{ dirty: fieldDirty(field), full: field.full }">
+            <div class="curation-field" v-for="field in fields" :key="field.key" :class="{ dirty: fieldDirty(field), full: field.full, required: $root.curationFieldRequired(dataset, field, entry) }">
               <div class="curation-field-label">
-                <label>{{ $root.L(field.labelZh, field.labelEn) }}</label>
+                <label>{{ $root.L(field.labelZh, field.labelEn) }}<span v-if="$root.curationFieldRequired(dataset, field, entry)" class="curation-required-mark" :title="$root.L('必填', 'Required')">*</span></label>
                 <button v-if="fieldDirty(field)" type="button" class="curation-reset-field" @click.stop="resetField(field)">{{ $root.L('还原', 'Reset') }}</button>
                 <span v-if="fieldDirty(field)" class="curation-dirty-dot" :title="$root.L('本机已修改', 'Edited locally')"></span>
               </div>

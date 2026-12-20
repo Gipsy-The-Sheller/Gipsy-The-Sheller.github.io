@@ -419,6 +419,21 @@
   color: var(--seal-700);
 }
 
+.curation-required-mark {
+  margin-left: 2px;
+  color: var(--seal-600);
+  font-weight: 700;
+}
+
+.curation-field.required .curation-field-label label {
+  color: var(--ink-800);
+}
+
+.curation-field.required .curation-taxon-picker > .input {
+  border-color: rgba(186, 62, 69, 0.42);
+  background-color: rgba(255, 255, 255, 0.86);
+}
+
 .curation-dirty-dot {
   width: 6px;
   height: 6px;
