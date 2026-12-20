@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261231">
   <link rel="stylesheet" href="../../assets/css/base.css?v=20261231">
   <link rel="stylesheet" href="../../assets/css/components.css?v=20261231">
-  <link rel="stylesheet" href="maintain.css?v=20261231">
+  <link rel="stylesheet" href="maintain.css?v=20261232">
 </head>
 <body class="maint-body">
   <div id="app" class="maint-app" v-cloak>
@@ -163,6 +163,7 @@
                     </div>
                   </div>
                   <div class="m-entry-badges">
+                    <span v-if="workspace.literature._syncConflict" class="m-badge conflict" :title="L('总数据已被其他修改更新，本地草稿已保留', 'Canonical data changed elsewhere; local draft kept')">{{ L('冲突', 'conflict') }}</span>
                     <span v-if="workspace.literature._isNew" class="m-badge new">{{ L('新建', 'new') }}</span>
                     <span v-else-if="entryModified('literature', workspace.literature)" class="m-badge edited">{{ L('已改', 'edited') }}</span>
                   </div>
@@ -202,6 +203,7 @@
                     </div>
                   </div>
                   <div class="m-entry-badges">
+                    <span v-if="entry._syncConflict" class="m-badge conflict" :title="L('总数据已被其他修改更新，本地草稿已保留', 'Canonical data changed elsewhere; local draft kept')">{{ L('冲突', 'conflict') }}</span>
                     <span v-if="entry._isNew" class="m-badge new">{{ L('新建', 'new') }}</span>
                     <span v-else-if="entryModified('taxonomy', entry)" class="m-badge edited">{{ L('已改', 'edited') }}</span>
                   </div>
@@ -249,6 +251,7 @@
                     </div>
                   </div>
                   <div class="m-entry-badges">
+                    <span v-if="entry._syncConflict" class="m-badge conflict" :title="L('总数据已被其他修改更新，本地草稿已保留', 'Canonical data changed elsewhere; local draft kept')">{{ L('冲突', 'conflict') }}</span>
                     <span v-if="entry.type_status && entry.type_status !== 'non_type'" class="m-badge type">{{ entry.type_status }}</span>
                     <span v-if="entry._isNew" class="m-badge new">{{ L('新建', 'new') }}</span>
                     <span v-else-if="entryModified('sample', entry)" class="m-badge edited">{{ L('已改', 'edited') }}</span>
@@ -298,6 +301,7 @@
                     </div>
                   </div>
                   <div class="m-entry-badges">
+                    <span v-if="entry._syncConflict" class="m-badge conflict" :title="L('总数据已被其他修改更新，本地草稿已保留', 'Canonical data changed elsewhere; local draft kept')">{{ L('冲突', 'conflict') }}</span>
                     <span v-if="entry._isNew" class="m-badge new">{{ L('新建', 'new') }}</span>
                     <span v-else-if="entryModified('molecular', entry)" class="m-badge edited">{{ L('已改', 'edited') }}</span>
                   </div>
@@ -350,6 +354,6 @@
 
   <script src="../../assets/js/vendor/vue.global.prod.js?v=20261231"></script>
   <script src="../../assets/js/vendor/pdf.min.js?v=20261231"></script>
-  <script src="maintain.js?v=20261231"></script>
+  <script src="maintain.js?v=20261232"></script>
 </body>
 </html>

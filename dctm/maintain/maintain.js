@@ -658,8 +658,12 @@
           taxonomy: taxa,
           sample: samples,
           molecular: molecular,
-          deleted: { taxonomy: [], sample: [], molecular: [] }
+          deleted: { taxonomy: [], sample: [], molecular: [] },
+          origins: this.blankOrigins()
         };
+      },
+      blankOrigins() {
+        return { literature: {}, taxonomy: {}, sample: {}, molecular: {} };
       },
       normalizeWorkspace(ws) {
         if (!ws || typeof ws !== 'object') return ws;
@@ -670,13 +674,268 @@
         ['taxonomy', 'sample', 'molecular'].forEach((key) => {
           if (!Array.isArray(ws.deleted[key])) ws.deleted[key] = [];
         });
+        if (!ws.origins || typeof ws.origins !== 'object' || Array.isArray(ws.origins)) ws.origins = this.blankOrigins();
+        ['literature', 'taxonomy', 'sample', 'molecular'].forEach((key) => {
+          if (!ws.origins[key] || typeof ws.origins[key] !== 'object' || Array.isArray(ws.origins[key])) ws.origins[key] = {};
+        });
         return ws;
       },
+      workspaceValuesEqual(a, b) {
+        const norm = (value) => {
+          if (value === null || value === undefined) return '';
+          if (typeof value === 'object') return JSON.stringify(value);
+          return String(value);
+        };
+        return norm(a) === norm(b);
+      },
+      workspaceRecordsEqual(dataset, a, b) {
+        const clean = (record) => {
+          const out = {};
+          Object.keys(record || {}).forEach((key) => {
+            if (key.charAt(0) === '_' || META_KEYS.indexOf(key) !== -1) return;
+            out[key] = record[key];
+          });
+          if (dataset === 'taxonomy' && String(out.type || '') === 'common record') delete out.name;
+          return out;
+        };
+        const left = clean(a);
+        const right = clean(b);
+        const keys = new Set(Object.keys(left).concat(Object.keys(right)));
+        for (const key of keys) {
+          if (!this.workspaceValuesEqual(left[key], right[key])) return false;
+        }
+        return true;
+      },
+      recordEntryOrigin(dataset, entry) {
+        if (!this.workspace || !entry || !entry.id) return;
+        if (entry._isNew) return;
+        const base = this._baseMaps && this._baseMaps[dataset] && this._baseMaps[dataset][entry.id];
+        if (!base) return;
+        if (!this.workspace.origins || typeof this.workspace.origins !== 'object') this.workspace.origins = this.blankOrigins();
+        if (!this.workspace.origins[dataset] || typeof this.workspace.origins[dataset] !== 'object') this.workspace.origins[dataset] = {};
+        if (!this.workspace.origins[dataset][entry.id]) this.workspace.origins[dataset][entry.id] = clone(base);
+      },
+      workspaceHasLocalChanges(ws) {
+        if (ws === undefined) ws = this.workspace;
+        if (!ws) return false;
+        const litId = ws.litId || (ws.literature && ws.literature.id) || '';
+        const litBase = litId && this._baseLitMap ? this._baseLitMap[litId] : null;
+        if (!litBase) return true;
+        if (!ws.literature || !this.workspaceRecordsEqual('literature', litBase, ws.literature)) return true;
+        const baseMaps = this._baseMaps || {};
+        const datasets = ['taxonomy', 'sample', 'molecular'];
+        for (let i = 0; i < datasets.length; i += 1) {
+          const ds = datasets[i];
+          const baseMap = baseMaps[ds] || {};
+          const deleted = ws.deleted && Array.isArray(ws.deleted[ds]) ? ws.deleted[ds] : [];
+          for (let j = 0; j < deleted.length; j += 1) {
+            if (baseMap[deleted[j]]) return true;
+          }
+          const list = Array.isArray(ws[ds]) ? ws[ds] : [];
+          for (let j = 0; j < list.length; j += 1) {
+            const entry = list[j];
+            if (!entry || !entry.id) continue;
+            const canonical = baseMap[entry.id];
+            if (!canonical) return true;
+            if (!this.workspaceRecordsEqual(ds, canonical, entry)) return true;
+          }
+        }
+        return false;
+      },
+      reconcileEntryDraft(dataset, canonical, entry, origin) {
+        const merged = clone(canonical);
+        const keys = new Set(Object.keys(origin || {}).concat(Object.keys(entry || {})).concat(Object.keys(canonical || {})));
+        let pending = false;
+        let conflicts = 0;
+        let cleaned = 0;
+        keys.forEach((key) => {
+          if (key.charAt(0) === '_' || META_KEYS.indexOf(key) !== -1) return;
+          if (dataset === 'taxonomy' && key === 'name' &&
+              (String((canonical && canonical.type) || '') === 'common record' || String((entry && entry.type) || '') === 'common record')) return;
+          const o = origin ? origin[key] : undefined;
+          const l = entry ? entry[key] : undefined;
+          const c = canonical ? canonical[key] : undefined;
+          if (this.workspaceValuesEqual(l, o)) return;
+          if (this.workspaceValuesEqual(c, l)) {
+            cleaned += 1;
+            return;
+          }
+          if (this.workspaceValuesEqual(c, o)) {
+            if (l === undefined) delete merged[key];
+            else merged[key] = l;
+            pending = true;
+            return;
+          }
+          if (l === undefined) delete merged[key];
+          else merged[key] = l;
+          pending = true;
+          conflicts += 1;
+        });
+        return { merged: merged, pending: pending, conflicts: conflicts, cleaned: cleaned };
+      },
+      reconcileSavedWorkspace(saved, litId) {
+        const fresh = this.normalizeWorkspace(this.buildBaseWorkspace(litId));
+        const savedOrigins = saved && saved.origins && typeof saved.origins === 'object' ? saved.origins : null;
+        const result = {
+          litId: litId,
+          isNewLit: fresh.isNewLit,
+          literature: clone(fresh.literature),
+          taxonomy: [],
+          sample: [],
+          molecular: [],
+          deleted: { taxonomy: [], sample: [], molecular: [] },
+          origins: this.blankOrigins()
+        };
+        let cleaned = 0;
+        let conflicts = 0;
+        const canonicalLit = this._baseLitMap && this._baseLitMap[litId] ? this._baseLitMap[litId] : null;
+        const savedLit = saved && saved.literature ? clone(saved.literature) : null;
+
+        if (!savedLit) {
+          result.literature = clone(fresh.literature);
+          result.isNewLit = !canonicalLit;
+        } else if (saved.isNewLit || savedLit._isNew) {
+          if (canonicalLit) {
+            if (this.workspaceRecordsEqual('literature', canonicalLit, savedLit)) {
+              result.literature = clone(canonicalLit);
+              result.isNewLit = false;
+              cleaned += 1;
+            } else {
+              conflicts += 1;
+              const kept = clone(savedLit);
+              delete kept._isNew;
+              kept._syncConflict = true;
+              result.literature = kept;
+              result.isNewLit = false;
+              result.origins.literature[litId] = clone(canonicalLit);
+            }
+          } else {
+            const kept = clone(savedLit);
+            kept._isNew = true;
+            result.literature = kept;
+            result.isNewLit = true;
+          }
+        } else if (canonicalLit) {
+          const litOriginStore = savedOrigins && savedOrigins.literature ? savedOrigins.literature : null;
+          const origin = litOriginStore && litOriginStore[litId]
+            ? clone(litOriginStore[litId])
+            : clone(canonicalLit);
+          const rec = this.reconcileEntryDraft('literature', canonicalLit, savedLit, origin);
+          cleaned += rec.cleaned;
+          conflicts += rec.conflicts;
+          if (rec.pending) {
+            result.literature = rec.merged;
+            if (rec.conflicts) result.literature._syncConflict = true;
+            result.origins.literature[litId] = clone(origin);
+          } else {
+            result.literature = clone(canonicalLit);
+          }
+        } else {
+          const kept = clone(savedLit);
+          kept._isNew = true;
+          result.literature = kept;
+          result.isNewLit = true;
+        }
+
+        const datasets = ['taxonomy', 'sample', 'molecular'];
+        datasets.forEach((ds) => {
+          const canonicalMap = (this._baseMaps && this._baseMaps[ds]) || {};
+          const pendingDeleted = new Set();
+          const savedDeleted = saved && saved.deleted && Array.isArray(saved.deleted[ds]) ? saved.deleted[ds] : [];
+          savedDeleted.forEach((id) => {
+            if (!id) return;
+            if (canonicalMap[id]) {
+              pendingDeleted.add(id);
+              result.deleted[ds].push(id);
+            } else {
+              cleaned += 1;
+            }
+          });
+          const resultList = [];
+          (fresh[ds] || []).forEach((entry) => {
+            if (!entry || !entry.id || pendingDeleted.has(entry.id)) return;
+            resultList.push(clone(entry));
+          });
+          const savedList = saved && Array.isArray(saved[ds]) ? saved[ds] : [];
+          savedList.forEach((savedEntry) => {
+            if (!savedEntry || !savedEntry.id) return;
+            const id = String(savedEntry.id);
+            if (pendingDeleted.has(id)) return;
+            const entry = clone(savedEntry);
+            const canonical = canonicalMap[id];
+            if (entry._isNew) {
+              if (!canonical) {
+                const idx = resultList.findIndex((x) => x.id === id);
+                if (idx >= 0) resultList[idx] = entry; else resultList.push(entry);
+                return;
+              }
+              if (this.workspaceRecordsEqual(ds, canonical, entry)) {
+                cleaned += 1;
+                return;
+              }
+              conflicts += 1;
+              entry._isNew = false;
+              entry._syncConflict = true;
+              result.origins[ds][id] = clone(canonical);
+              const idx = resultList.findIndex((x) => x.id === id);
+              if (idx >= 0) resultList[idx] = entry; else resultList.push(entry);
+              return;
+            }
+            if (!canonical) {
+              const originStore = savedOrigins && savedOrigins[ds] ? savedOrigins[ds] : null;
+              const origin = originStore && originStore[id] ? originStore[id] : null;
+              if (origin && this.workspaceRecordsEqual(ds, origin, entry)) cleaned += 1;
+              else conflicts += 1;
+              return;
+            }
+            const originStore = savedOrigins && savedOrigins[ds] ? savedOrigins[ds] : null;
+            const origin = originStore && originStore[id] ? clone(originStore[id]) : clone(canonical);
+            const rec = this.reconcileEntryDraft(ds, canonical, entry, origin);
+            cleaned += rec.cleaned;
+            conflicts += rec.conflicts;
+            if (rec.pending) {
+              const kept = rec.merged;
+              if (rec.conflicts) kept._syncConflict = true; else delete kept._syncConflict;
+              result.origins[ds][id] = clone(origin);
+              const idx = resultList.findIndex((x) => x.id === id);
+              if (idx >= 0) resultList[idx] = kept; else resultList.push(kept);
+            }
+          });
+          result[ds] = resultList;
+        });
+
+        const dirty = this.workspaceHasLocalChanges(result);
+        if (!dirty) {
+          return { workspace: this.normalizeWorkspace(fresh), clean: true, changed: true, cleaned: cleaned, conflicts: conflicts };
+        }
+        return { workspace: this.normalizeWorkspace(result), clean: false, changed: true, cleaned: cleaned, conflicts: conflicts };
+      },
       loadWorkspaceState(litId) {
-        const saved = this._store && this._store.workspaces && this._store.workspaces[litId];
-        if (saved && saved.literature) this.workspace = this.normalizeWorkspace(clone(saved));
-        else this.workspace = this.normalizeWorkspace(this.buildBaseWorkspace(litId));
+        const rawSaved = this._store && this._store.workspaces && this._store.workspaces[litId];
+        let reconciled = null;
+        if (rawSaved && rawSaved.literature) {
+          reconciled = this.reconcileSavedWorkspace(rawSaved, litId);
+          if (reconciled.clean) {
+            delete this._store.workspaces[litId];
+            this.draftLitIds = (this.draftLitIds || []).filter((id) => id !== litId);
+          } else {
+            this._store.workspaces[litId] = clone(reconciled.workspace);
+          }
+          this._store.lastLitId = litId;
+          this.writeStore();
+          this.workspace = this.normalizeWorkspace(clone(reconciled.workspace));
+        } else {
+          this.workspace = this.normalizeWorkspace(this.buildBaseWorkspace(litId));
+        }
         this.resetInteractionState();
+        if (reconciled && (reconciled.cleaned || reconciled.conflicts)) {
+          let msg = this.L('已与总数据核对：清理 ' + reconciled.cleaned + ' 项已同步修改',
+            'Reconciled with canonical data: cleared ' + reconciled.cleaned + ' synced change(s)');
+          if (reconciled.conflicts) {
+            msg += this.L('，保留 ' + reconciled.conflicts + ' 项冲突', ', kept ' + reconciled.conflicts + ' conflict(s)');
+          }
+          this.notify(msg);
+        }
       },
       resetInteractionState() {
         this.selectedText = '';
@@ -692,21 +951,31 @@
         this.toastUndo = false;
         this.toast = '';
       },
-      persistStore() {
-        if (!this.workspace || !this.currentLitId) return;
-        if (!this._store) this._store = { schema: 1, lastLitId: '', workspaces: {} };
-        if (!this._store.workspaces) this._store.workspaces = {};
+      writeStore() {
+        if (!this._store) return false;
         try {
-          this._store.workspaces[this.currentLitId] = clone(this.workspace);
-          this._store.lastLitId = this.currentLitId;
-          this._store.schema = 1;
           localStorage.setItem(LS_KEY, JSON.stringify(this._store));
           this.saveState = 'saved';
+          return true;
         } catch (e) {
           this.saveState = 'error';
           this.notify(this.L('本地存储空间不足，无法自动保存；请导出 overlay JSON 以免丢失修改。',
             'Local storage is full and autosave failed; export the overlay JSON so your edits are not lost.'));
+          return false;
         }
+      },
+      persistStore() {
+        if (!this.workspace || !this.currentLitId) return;
+        if (!this._store) this._store = { schema: 1, lastLitId: '', workspaces: {} };
+        if (!this._store.workspaces) this._store.workspaces = {};
+        if (this.workspaceHasLocalChanges()) {
+          this._store.workspaces[this.currentLitId] = clone(this.workspace);
+        } else {
+          delete this._store.workspaces[this.currentLitId];
+        }
+        this._store.lastLitId = this.currentLitId;
+        this._store.schema = 1;
+        this.writeStore();
       },
       scheduleSave() {
         this.saveState = 'saving';
@@ -753,7 +1022,8 @@
           taxonomy: [],
           sample: [],
           molecular: [],
-          deleted: { taxonomy: [], sample: [], molecular: [] }
+          deleted: { taxonomy: [], sample: [], molecular: [] },
+          origins: this.blankOrigins()
         };
         this.resetInteractionState();
         this.scheduleSave();
@@ -1009,6 +1279,7 @@
           else value = s;
         }
         if (dataset === 'taxonomy' && field.key === 'name' && entry.type === 'common record') return;
+        if (!this.workspaceValuesEqual(entry[field.key], value)) this.recordEntryOrigin(dataset, entry);
         entry[field.key] = value;
         if (dataset === 'taxonomy' && field.key === 'type' && String(value) === 'common record') {
           entry.name = '';
@@ -1108,20 +1379,23 @@
           return;
         }
         const incoming = String(text).replace(/\s+/g, ' ').trim();
+        let nextValue;
         if (field.type === 'list') {
           const oldList = Array.isArray(entry[field.key]) ? entry[field.key].slice() : this.parseListValue(entry[field.key]);
           const incomingList = this.parseListValue(incoming);
-          entry[field.key] = mode === 'replace' ? incomingList : oldList.concat(incomingList);
+          nextValue = mode === 'replace' ? incomingList : oldList.concat(incomingList);
         } else {
           const oldStr = String(this.fieldDisplayValue(dataset, entry, field) || '');
           if (mode === 'replace') {
-            entry[field.key] = incoming;
+            nextValue = incoming;
           } else {
-            entry[field.key] = oldStr.trim()
+            nextValue = oldStr.trim()
               ? oldStr.replace(/\s+$/, '') + this.appendSeparator(dataset, field) + incoming
               : incoming;
           }
         }
+        if (!this.workspaceValuesEqual(entry[field.key], nextValue)) this.recordEntryOrigin(dataset, entry);
+        entry[field.key] = nextValue;
         if (this.activeTarget) this.setActiveTarget(dataset, entry, field);
         this.markApplied(dataset, entry, field);
         this.scheduleSave();

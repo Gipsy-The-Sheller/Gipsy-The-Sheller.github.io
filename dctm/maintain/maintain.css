@@ -1123,6 +1123,12 @@ body.maint-body::before {
   font-weight: 500;
 }
 
+.m-badge.conflict {
+  background: rgba(186, 62, 69, 0.14);
+  color: var(--seal-700);
+  border: 1px solid rgba(186, 62, 69, 0.32);
+}
+
 .m-entry-remove {
   width: 22px;
   height: 22px;

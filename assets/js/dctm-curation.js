@@ -236,7 +236,11 @@
         curationFilters: { literature: 'all', taxonomy: 'all', sample: 'all', taxonomist: 'all', institution: 'all', molecular: 'all', ortholog: 'all', zjxc: 'all' },
         curationBaseVerifications: {},
         curationBaseContributors: {},
+        curationBaseReviewEvents: [],
         curationBaseHashes: {},
+        curationVerificationsLoaded: false,
+        curationReviewsLoaded: false,
+        curationLedgerAttempted: false,
         curationDatasetCounts: {}
       };
     },
@@ -900,7 +904,15 @@
         if (this._curationPersistTimer) clearTimeout(this._curationPersistTimer);
         this._curationPersistTimer = setTimeout(() => {
           const snapshot = clone(this.curationOverlay);
-          idbSet('overlay', snapshot).catch(() => {
+          const empty = !Object.keys(snapshot.reviews || {}).length &&
+            !Object.keys(snapshot.verifications || {}).length &&
+            !Object.keys(snapshot.edits || {}).length &&
+            !Object.keys(snapshot.creations || {}).length;
+          idbSet('overlay', snapshot).then(() => {
+            if (empty) {
+              try { localStorage.removeItem(LS_OVERLAY_FALLBACK); } catch (e) { /* ignore */ }
+            }
+          }).catch(() => {
             try { localStorage.setItem(LS_OVERLAY_FALLBACK, JSON.stringify(snapshot)); } catch (e) { /* ignore */ }
           });
         }, 120);
@@ -908,7 +920,16 @@
       persistCurationOverlayNow() {
         if (this._curationPersistTimer) clearTimeout(this._curationPersistTimer);
         const snapshot = clone(this.curationOverlay);
-        return idbSet('overlay', snapshot).catch(() => {
+        const empty = !Object.keys(snapshot.reviews || {}).length &&
+          !Object.keys(snapshot.verifications || {}).length &&
+          !Object.keys(snapshot.edits || {}).length &&
+          !Object.keys(snapshot.creations || {}).length;
+        return idbSet('overlay', snapshot).then(() => {
+          if (empty) {
+            try { localStorage.removeItem(LS_OVERLAY_FALLBACK); } catch (e) { /* ignore */ }
+          }
+          return true;
+        }).catch(() => {
           try { localStorage.setItem(LS_OVERLAY_FALLBACK, JSON.stringify(snapshot)); } catch (e) { /* ignore */ }
         });
       },
@@ -979,7 +1000,9 @@
         return { literature: 'literature', taxonomy: 'taxonomy', sample: 'samples', molecular: 'molecularResources', taxonomist: 'taxonomists', institution: 'institutions' }[dataset] || '';
       },
       buildCurationDatasetItems(dataset, canonicalItems) {
-        const items = Array.isArray(canonicalItems) ? canonicalItems.slice() : [];
+        // Clone items so local overlay edits applied to view entries never mutate
+        // the canonical snapshot used for merge reconciliation.
+        const items = Array.isArray(canonicalItems) ? canonicalItems.map(clone) : [];
         const seen = new Set(items.map((item) => String(item && item.id)));
         const creations = (this.curationOverlay && this.curationOverlay.creations) || {};
         Object.keys(creations).forEach((key) => {
@@ -994,7 +1017,7 @@
       },
       applyCurationCreations(dataset, canonicalItems) {
         if (!this._curationCanonicalItems) this._curationCanonicalItems = {};
-        this._curationCanonicalItems[dataset] = Array.isArray(canonicalItems) ? canonicalItems.slice() : [];
+        this._curationCanonicalItems[dataset] = Array.isArray(canonicalItems) ? canonicalItems.map(clone) : [];
         return this.buildCurationDatasetItems(dataset, this._curationCanonicalItems[dataset]);
       },
       refreshCurationDatasetView(dataset) {
@@ -1178,23 +1201,290 @@
         const base = baseUrl || '';
         let verifications = {};
         let contributors = {};
+        let reviewEvents = [];
+        let verificationsLoaded = false;
+        let reviewsLoaded = false;
         try {
-          const [vRes, cRes] = await Promise.all([
+          const [vRes, cRes, rRes] = await Promise.all([
             fetch(base + 'verifications.json', { cache: 'no-store' }).catch(() => null),
-            fetch(base + 'contributors.json', { cache: 'no-store' }).catch(() => null)
+            fetch(base + 'contributors.json', { cache: 'no-store' }).catch(() => null),
+            fetch(base + 'reviews.jsonl', { cache: 'no-store' }).catch(() => null)
           ]);
           if (vRes && vRes.ok) {
-            const v = await vRes.json();
-            if (v && v.items && typeof v.items === 'object') verifications = v.items;
+            try {
+              const v = await vRes.json();
+              if (v && v.items && typeof v.items === 'object') {
+                verifications = v.items;
+                verificationsLoaded = true;
+              }
+            } catch (e) { /* ignore malformed ledger */ }
           }
           if (cRes && cRes.ok) {
-            const c = await cRes.json();
-            if (c && c.contributors && typeof c.contributors === 'object') contributors = c.contributors;
+            try {
+              const c = await cRes.json();
+              if (c && c.contributors && typeof c.contributors === 'object') contributors = c.contributors;
+            } catch (e) { /* ignore malformed ledger */ }
+          }
+          if (rRes && rRes.ok) {
+            try {
+              const text = await rRes.text();
+              const parsed = [];
+              text.split(/\r?\n/).forEach((line) => {
+                const trimmed = line.trim();
+                if (!trimmed) return;
+                try {
+                  const event = JSON.parse(trimmed);
+                  if (event && typeof event === 'object') parsed.push(event);
+                } catch (e) { /* skip malformed line */ }
+              });
+              reviewEvents = parsed;
+              reviewsLoaded = true;
+            } catch (e) { /* ignore malformed ledger */ }
           }
         } catch (e) { /* ledger is optional */ }
         this.curationBaseVerifications = verifications;
         this.curationBaseContributors = contributors;
+        this.curationBaseReviewEvents = reviewEvents;
+        this.curationVerificationsLoaded = verificationsLoaded;
+        this.curationReviewsLoaded = reviewsLoaded;
+        this.curationLedgerAttempted = true;
         this.refreshCurationHashes();
+      },
+
+      /* ---------- reconcile local overlay against canonical data ---------- */
+
+      curationCompareValue(value) {
+        if (value === null || value === undefined) return '';
+        if (typeof value === 'object') return stableStringify(value);
+        return String(value);
+      },
+      curationValuesEqual(a, b) {
+        return this.curationCompareValue(a) === this.curationCompareValue(b);
+      },
+      curationReadField(obj, fieldPath) {
+        const parts = String(fieldPath || '').split('.');
+        let cur = obj;
+        for (let i = 0; i < parts.length; i += 1) {
+          const part = parts[i];
+          if (cur === null || cur === undefined || typeof cur !== 'object' || !Object.prototype.hasOwnProperty.call(cur, part)) {
+            return { exists: false, value: undefined };
+          }
+          cur = cur[part];
+        }
+        return { exists: true, value: cur };
+      },
+      curationApplyFieldOp(record, fieldPath, op) {
+        const parts = String(fieldPath || '').split('.');
+        if (!parts.length) return;
+        const isRemove = String((op && op.op) || 'set') === 'remove_field';
+        const value = op && op.new_value !== undefined ? op.new_value : (op ? op.value : undefined);
+        if (parts.length === 1) {
+          if (isRemove) delete record[parts[0]];
+          else record[parts[0]] = value;
+          return;
+        }
+        if (parts.length === 2) {
+          const parentKey = parts[0];
+          const childKey = parts[1];
+          let parent = record[parentKey];
+          if (!parent || typeof parent !== 'object' || Array.isArray(parent)) {
+            if (isRemove) return;
+            parent = {};
+            record[parentKey] = parent;
+          }
+          if (isRemove) {
+            delete parent[childKey];
+            if (parentKey === 'custom_fields' && !Object.keys(parent).length) delete record[parentKey];
+          } else {
+            parent[childKey] = value;
+          }
+        }
+      },
+      curationStripMetaRecord(dataset, record) {
+        const out = {};
+        Object.keys(record || {}).forEach((key) => {
+          if (META_KEYS.indexOf(key) !== -1 || key.charAt(0) === '_') return;
+          out[key] = record[key];
+        });
+        if (dataset === 'taxonomy' && String(out.type || '') === 'common record') delete out.name;
+        return out;
+      },
+      curationRecordsEqualIgnoringMeta(dataset, a, b) {
+        const left = this.curationStripMetaRecord(dataset, a);
+        const right = this.curationStripMetaRecord(dataset, b);
+        const keys = new Set(Object.keys(left).concat(Object.keys(right)));
+        for (const key of keys) {
+          if (!this.curationValuesEqual(left[key], right[key])) return false;
+        }
+        return true;
+      },
+      reconcileCurationOverlayWithCanonical(datasets) {
+        const canonicalItems = this._curationCanonicalItems || {};
+        const dsList = Array.isArray(datasets)
+          ? datasets.filter((ds) => Object.prototype.hasOwnProperty.call(canonicalItems, ds))
+          : Object.keys(canonicalItems);
+        if (!dsList.length || !this.curationOverlay) return { removed: 0, conflicts: 0, changed: false };
+        const dsSet = new Set(dsList);
+        const canonicalMaps = {};
+        dsList.forEach((ds) => {
+          const map = new Map();
+          (canonicalItems[ds] || []).forEach((item) => {
+            if (item && item.id !== undefined && item.id !== null) map.set(String(item.id), item);
+          });
+          canonicalMaps[ds] = map;
+        });
+        const overlay = this.curationOverlay;
+        if (!overlay.reviews) overlay.reviews = {};
+        if (!overlay.verifications) overlay.verifications = {};
+        if (!overlay.edits) overlay.edits = {};
+        if (!overlay.creations) overlay.creations = {};
+        let removed = 0;
+        let conflicts = 0;
+        let changed = false;
+        const canonicalRecordFor = (dataset, id) => {
+          const map = canonicalMaps[dataset];
+          return map ? (map.get(String(id)) || null) : null;
+        };
+
+        // 1) Creations: compare canonical record (if it now exists) against local record
+        // plus any local edit operations, since merge applies creations before edits.
+        Object.keys(overlay.creations).forEach((key) => {
+          const sp = splitKey(key);
+          if (!dsSet.has(sp.dataset)) return;
+          const c = overlay.creations[key];
+          if (!c || !c.record) return;
+          const id = String(c.id || sp.id);
+          const canonical = canonicalRecordFor(sp.dataset, id);
+          if (!canonical) return;
+          let matched = this.curationRecordsEqualIgnoringMeta(sp.dataset, canonical, c.record);
+          if (!matched) {
+            const editEntry = overlay.edits[key];
+            if (editEntry && editEntry.fields && Object.keys(editEntry.fields).length) {
+              const effective = clone(c.record);
+              Object.keys(editEntry.fields).forEach((fieldPath) => {
+                this.curationApplyFieldOp(effective, fieldPath, editEntry.fields[fieldPath] || {});
+              });
+              if (sp.dataset === 'taxonomy' && String(effective.type || '') === 'common record') delete effective.name;
+              matched = this.curationRecordsEqualIgnoringMeta(sp.dataset, canonical, effective);
+            }
+          }
+          if (matched) {
+            delete overlay.creations[key];
+            changed = true;
+            removed += 1;
+          } else {
+            conflicts += 1;
+          }
+        });
+
+        // 2) Field edits: a field op is settled once canonical already equals its target value.
+        Object.keys(overlay.edits).forEach((key) => {
+          const sp = splitKey(key);
+          if (!dsSet.has(sp.dataset)) return;
+          const editEntry = overlay.edits[key];
+          const fields = editEntry && editEntry.fields;
+          if (!fields || typeof fields !== 'object') {
+            delete overlay.edits[key];
+            changed = true;
+            return;
+          }
+          const canonical = canonicalRecordFor(sp.dataset, sp.id);
+          if (!canonical) return;
+          let fieldsChanged = false;
+          Object.keys(fields).forEach((fieldPath) => {
+            const op = fields[fieldPath] || {};
+            const opName = String(op.op || 'set');
+            const current = this.curationReadField(canonical, fieldPath);
+            if (opName === 'remove_field') {
+              if (!current.exists) {
+                delete fields[fieldPath];
+                fieldsChanged = true;
+                removed += 1;
+                return;
+              }
+              if (op.old_value !== undefined && op.old_value !== null && !this.curationValuesEqual(current.value, op.old_value)) {
+                conflicts += 1;
+              }
+              return;
+            }
+            const expected = op.new_value !== undefined ? op.new_value : op.value;
+            if (current.exists && this.curationValuesEqual(current.value, expected)) {
+              delete fields[fieldPath];
+              fieldsChanged = true;
+              removed += 1;
+              return;
+            }
+            if (op.old_value !== undefined && op.old_value !== null && !this.curationValuesEqual(current.value, op.old_value)) {
+              conflicts += 1;
+            }
+          });
+          if (fieldsChanged) {
+            changed = true;
+            if (!Object.keys(fields).length) delete overlay.edits[key];
+          }
+        });
+
+        // 3) Verifications: match canonical ledger by timestamp/state/basis.
+        if (this.curationVerificationsLoaded) {
+          Object.keys(overlay.verifications).forEach((key) => {
+            const sp = splitKey(key);
+            if (!dsSet.has(sp.dataset)) return;
+            const local = overlay.verifications[key] || {};
+            const base = this.curationBaseVerifications && this.curationBaseVerifications[key];
+            if (!base || typeof base !== 'object') return;
+            const localAt = String(local.updated_at || local.at || '').trim();
+            if (!localAt || String(base.at || '').trim() !== localAt) return;
+            if ((local.verified === true) !== (base.verified === true)) return;
+            if (local.verified !== true && base.stale !== undefined && !!base.stale !== !!local.stale) return;
+            if (String(local.basis || '').trim() !== String(base.basis || '').trim()) return;
+            delete overlay.verifications[key];
+            changed = true;
+            removed += 1;
+          });
+        }
+
+        // 4) Reviews: match append-only ledger events by dataset/id/decision/note/at.
+        if (this.curationReviewsLoaded) {
+          const events = Array.isArray(this.curationBaseReviewEvents) ? this.curationBaseReviewEvents : [];
+          Object.keys(overlay.reviews).forEach((key) => {
+            const sp = splitKey(key);
+            if (!dsSet.has(sp.dataset)) return;
+            const local = overlay.reviews[key] || {};
+            const at = String(local.updated_at || local.at || '').trim();
+            if (!at) return;
+            const decision = String(local.decision || '');
+            const note = String(local.note || '');
+            const matched = events.some((event) => (
+              event &&
+              String(event.dataset || '') === sp.dataset &&
+              String(event.id || '') === sp.id &&
+              String(event.decision || '') === decision &&
+              String(event.note || '') === note &&
+              String(event.at || '').trim() === at
+            ));
+            if (matched) {
+              delete overlay.reviews[key];
+              changed = true;
+              removed += 1;
+            }
+          });
+        }
+
+        if (changed) {
+          if (typeof this.refreshAllCurationViews === 'function') this.refreshAllCurationViews();
+          if (typeof this.syncAllRegisteredViews === 'function') this.syncAllRegisteredViews();
+          Promise.resolve(this.persistCurationOverlayNow()).catch(() => {});
+        }
+        if (removed > 0 || conflicts > 0) {
+          let message = this.L('已与总数据核对：清理 ' + removed + ' 项已合并草稿',
+            'Reconciled with canonical data: cleared ' + removed + ' synced draft(s)');
+          if (conflicts > 0) {
+            message += this.L('，保留 ' + conflicts + ' 项冲突草稿',
+              ', kept ' + conflicts + ' conflicting draft(s)');
+          }
+          this.notifyCuration(message);
+        }
+        return { removed: removed, conflicts: conflicts, changed: changed };
       },
       refreshCurationHashes() {
         if (!this._curationBase) return;

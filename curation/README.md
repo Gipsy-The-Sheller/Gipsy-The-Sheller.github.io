@@ -26,6 +26,17 @@ python scripts/merge_overlay.py --overlay dctm-overlay.json --repo .
 Accepted field edits / custom fields also add `contributors` and `provenance` to
 the modified entry.
 
+After a merged overlay has been committed/pushed, reopening either the main
+DCTM curation UI (IndexedDB/localStorage overlay) or the immersive maintenance
+page (localStorage workspace) reconciles local drafts against the latest
+canonical JSON and curation ledgers. Edits, creations, deletions, reviews, and
+verifications already present in canonical data/ledgers are removed
+automatically; unmerged changes remain, and conflicting drafts are kept with a
+conflict badge (immersive page) and reported in the toast. The immersive page
+stores per-record edit baselines (`origins`) for three-way comparison and drops
+pristine workspaces from localStorage; legacy workspaces without baselines are
+matched conservatively (only values already equal to canonical are cleared).
+
 Maintain mode can also create brand-new locally drafted entries (`literature`,
 `taxonomy`, `sample`, `taxonomist`, `institution`, `molecular`); these are
 exported under `creations[]` in the same overlay JSON and applied by
