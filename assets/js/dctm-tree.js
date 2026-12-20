@@ -242,11 +242,18 @@
       }
 
       function buildTree(records) {
+        var allById = new Map();
+        records.forEach(function (r) { if (r && r.id) allById.set(r.id, r); });
         var accepted = records.filter(function (r) { return r && r.status === 'accepted' && r.id; });
         var nodes = accepted.map(function (r) {
+          var displayName = r.name || '';
+          if ((!displayName || r.type === 'common record') && r.inherited_tax_id) {
+            var src = allById.get(r.inherited_tax_id);
+            if (src && src.name && src.type !== 'common record') displayName = src.name;
+          }
           return {
             id: r.id,
-            name: r.name || '—',
+            name: displayName || '—',
             chinese_name: r.chinese_name || '',
             level: r.level || r.rank || '',
             type: r.type || '',
@@ -254,6 +261,7 @@
             status: r.status,
             aphia_id: r.aphia_id,
             molluscabase_url: r.molluscabase_url || '',
+            inherited_tax_id: r.inherited_tax_id || '',
             lit_id: r.lit_id || '',
             lit_ids: Array.isArray(r.lit_ids) ? r.lit_ids : [],
             description: r.description || '',

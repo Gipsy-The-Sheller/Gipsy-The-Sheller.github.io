@@ -351,12 +351,13 @@
                     <span class="id-badge">TAXid: {{ taxon.id }}</span>
                     <curation-star dataset="taxonomy" :id="taxon.id" :entry="taxon"></curation-star>
                   </div>
-                  <h3 class="card-title">{{ taxon.name }}<span v-if="taxon.chinese_name" class="zjxc-zh"> · {{ taxon.chinese_name }}</span></h3>
+                  <h3 class="card-title">{{ taxonomyDisplayName(taxon) }}<span v-if="taxon.chinese_name" class="zjxc-zh"> · {{ taxon.chinese_name }}</span></h3>
                 </div>
                 <p class="card-desc"><strong>{{ L('级别', 'Level') }}:</strong> {{ taxon.level }}</p>
                 <p class="card-desc"><strong>{{ L('类型', 'Type') }}:</strong> {{ taxon.type || '—' }}</p>
                 <p class="card-desc"><strong>{{ L('文献ID', 'Literature ID') }}:</strong> {{ taxon.lit_id || '—' }}</p>
-                <p v-if="taxon.parent_tax_id" class="card-desc"><strong>{{ L('继承TAXid', 'Parent TAXid') }}:</strong> {{ taxon.parent_tax_id }}</p>
+                <p v-if="taxon.parent_tax_id" class="card-desc"><strong>{{ L('上一级分类 TAXid', 'Parent TAXid') }}:</strong> {{ taxon.parent_tax_id }}</p>
+                <p v-if="taxon.inherited_tax_id" class="card-desc"><strong>{{ L('继承 TAXid', 'Inherited TAXid') }}:</strong> {{ taxon.inherited_tax_id }}</p>
                 <curation-card-actions dataset="taxonomy" :id="taxon.id"></curation-card-actions>
               </article>
             </div>
@@ -369,7 +370,7 @@
             </div>
             <curation-create-trigger></curation-create-trigger>
             <div v-if="selected_item && selected_item_type === 'taxonomy'">
-              <h3>{{ selected_item.name }}</h3>
+              <h3>{{ taxonomyDisplayName(selected_item) }}</h3>
               <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
               <div v-if="selected_item.chinese_name" class="detail-item"><label>{{ L('中文名', 'Chinese name') }}:</label><span>{{ selected_item.chinese_name }}</span></div>
               <div class="detail-item"><label>{{ L('级别', 'Level') }}:</label><span>{{ selected_item.level }}</span></div>
@@ -377,12 +378,19 @@
               <div v-if="selected_item.valid_tax_id && selected_item.valid_tax_id !== selected_item.id" class="detail-item">
                 <label>{{ L('有效名称 TAXid', 'Valid TAXid') }}:</label>
                 <span>
-                  <button v-if="taxaById[selected_item.valid_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[selected_item.valid_tax_id])">{{ taxaById[selected_item.valid_tax_id].name }}</button>
+                  <button v-if="taxaById[selected_item.valid_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[selected_item.valid_tax_id])">{{ taxonomyDisplayName(taxaById[selected_item.valid_tax_id]) }}</button>
                   <span v-else class="lit-id-code">{{ selected_item.valid_tax_id }}</span>
                 </span>
               </div>
               <div class="detail-item"><label>{{ L('文献ID', 'Literature ID') }}:</label><span>{{ selected_item.lit_id || '—' }}</span></div>
-              <div v-if="selected_item.parent_tax_id" class="detail-item"><label>{{ L('继承TAXid', 'Parent TAXid') }}:</label><span>{{ selected_item.parent_tax_id }}</span></div>
+              <div v-if="selected_item.inherited_tax_id" class="detail-item">
+                <label>{{ L('继承 TAXid', 'Inherited TAXid') }}:</label>
+                <span>
+                  <button v-if="taxaById[selected_item.inherited_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[selected_item.inherited_tax_id])">{{ taxonomyDisplayName(taxaById[selected_item.inherited_tax_id]) }}</button>
+                  <span v-else class="lit-id-code">{{ selected_item.inherited_tax_id }}</span>
+                </span>
+              </div>
+              <div v-if="selected_item.parent_tax_id" class="detail-item"><label>{{ L('上一级分类 TAXid', 'Parent TAXid') }}:</label><span>{{ selected_item.parent_tax_id }}</span></div>
               <div v-if="selected_item.family" class="detail-item"><label>{{ L('科', 'Family') }}:</label><span>{{ selected_item.family }}</span></div>
               <div v-if="selected_item.zoobank" class="detail-item">
                 <label>ZooBank URN:</label>
@@ -758,7 +766,7 @@
                   <div v-if="selectedResource.tax_id" class="detail-item">
                     <label>TAXid:</label>
                     <span>
-                      <button v-if="taxaById[selectedResource.tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[selectedResource.tax_id])">{{ taxaById[selectedResource.tax_id].name }}</button>
+                      <button v-if="taxaById[selectedResource.tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[selectedResource.tax_id])">{{ taxonomyDisplayName(taxaById[selectedResource.tax_id]) }}</button>
                       <span v-else>{{ selectedResource.tax_id }}</span>
                     </span>
                   </div>
@@ -948,7 +956,7 @@
                   <h3>{{ L('关联分类 TAXid', 'Linked taxa (TAXid)') }}</h3>
                   <div class="link-list">
                     <div class="link-row" v-for="taxon in litConnections(selectedLiterature.id).taxa" :key="taxon.id">
-                      <a href="#" @click.prevent="jumpToTaxon(taxon)">{{ taxon.name }}</a>
+                      <a href="#" @click.prevent="jumpToTaxon(taxon)">{{ taxonomyDisplayName(taxon) }}</a>
                       <span v-if="taxon.chinese_name"> · {{ taxon.chinese_name }}</span>
                       <span class="tag sm" v-if="taxon.type">{{ taxon.type }}</span>
                       <span class="tag sm accent" v-if="samplesByTaxId[taxon.id]">SMPid ×{{ samplesByTaxId[taxon.id].length }}</span>
@@ -1032,7 +1040,7 @@
                   <div v-for="gen in fam.genera" :key="gen.genus" class="taxa-genus">
                     <div class="taxa-genus-name">{{ gen.genus }}</div>
                     <button type="button" class="taxa-leaf" v-for="t in gen.taxa" :key="t.taxon.id" @click="jumpToTaxon(t.taxon)">
-                      <span class="taxon-name">{{ t.taxon.name }}</span>
+                      <span class="taxon-name">{{ taxonomyDisplayName(t.taxon) }}</span>
                       <span v-if="t.taxon.chinese_name"> · {{ t.taxon.chinese_name }}</span>
                       <span class="tag sm" :class="{ accent: t.isNew }">{{ t.badge }}</span>
                       <span v-if="t.use" class="form-hint">{{ t.use }}</span>
@@ -1105,14 +1113,14 @@
 
           <!-- Taxonomy modal -->
           <div v-if="modalType === 'taxonomy'">
-            <h3 class="modal-title">{{ modalItem.name }}<span v-if="modalItem.chinese_name"> · {{ modalItem.chinese_name }}</span></h3>
+            <h3 class="modal-title">{{ taxonomyDisplayName(modalItem) }}<span v-if="modalItem.chinese_name"> · {{ modalItem.chinese_name }}</span></h3>
             <div class="detail-item"><label>TAXid:</label><span>{{ modalItem.id }}</span></div>
             <div class="detail-item"><label>{{ L('级别', 'Level') }}:</label><span>{{ modalItem.level }}</span></div>
             <div class="detail-item"><label>{{ L('类型', 'Type') }}:</label><span>{{ modalItem.type || '—' }}</span></div>
             <div v-if="modalItem.valid_tax_id && modalItem.valid_tax_id !== modalItem.id" class="detail-item">
               <label>{{ L('有效名称 TAXid', 'Valid TAXid') }}:</label>
               <span>
-                <button v-if="taxaById[modalItem.valid_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.valid_tax_id])">{{ taxaById[modalItem.valid_tax_id].name }}</button>
+                <button v-if="taxaById[modalItem.valid_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.valid_tax_id])">{{ taxonomyDisplayName(taxaById[modalItem.valid_tax_id]) }}</button>
                 <span v-else class="lit-id-code">{{ modalItem.valid_tax_id }}</span>
               </span>
             </div>
@@ -1124,10 +1132,17 @@
                 <template v-else>{{ modalItem.lit_id || '—' }}</template>
               </span>
             </div>
-            <div v-if="modalItem.parent_tax_id" class="detail-item">
-              <label>{{ L('继承TAXid', 'Parent TAXid') }}:</label>
+            <div v-if="modalItem.inherited_tax_id" class="detail-item">
+              <label>{{ L('继承 TAXid', 'Inherited TAXid') }}:</label>
               <span>
-                <button v-if="taxaById[modalItem.parent_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.parent_tax_id])">{{ taxaById[modalItem.parent_tax_id].name }}</button>
+                <button v-if="taxaById[modalItem.inherited_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.inherited_tax_id])">{{ taxonomyDisplayName(taxaById[modalItem.inherited_tax_id]) }}</button>
+                <template v-else>{{ modalItem.inherited_tax_id }}</template>
+              </span>
+            </div>
+            <div v-if="modalItem.parent_tax_id" class="detail-item">
+              <label>{{ L('上一级分类 TAXid', 'Parent TAXid') }}:</label>
+              <span>
+                <button v-if="taxaById[modalItem.parent_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.parent_tax_id])">{{ taxonomyDisplayName(taxaById[modalItem.parent_tax_id]) }}</button>
                 <template v-else>{{ modalItem.parent_tax_id }}</template>
               </span>
             </div>
@@ -1232,7 +1247,7 @@
             <div class="detail-item"><label>SMPid:</label><span>{{ modalItem.id }}</span></div>
             <div class="detail-item"><label>{{ L('分类ID', 'Taxon ID') }}:</label>
               <span>
-                <button v-if="taxaById[modalItem.tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.tax_id])">{{ taxaById[modalItem.tax_id].name }}</button>
+                <button v-if="taxaById[modalItem.tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.tax_id])">{{ taxonomyDisplayName(taxaById[modalItem.tax_id]) }}</button>
                 <template v-else>{{ modalItem.tax_id }}</template>
               </span>
             </div>
@@ -1307,7 +1322,7 @@
             <div v-if="modalItem.tax_id" class="detail-item">
               <label>TAXid:</label>
               <span>
-                <button v-if="taxaById[modalItem.tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.tax_id])">{{ taxaById[modalItem.tax_id].name }}</button>
+                <button v-if="taxaById[modalItem.tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.tax_id])">{{ taxonomyDisplayName(taxaById[modalItem.tax_id]) }}</button>
                 <span v-else>{{ modalItem.tax_id }}</span>
               </span>
             </div>
@@ -1842,11 +1857,12 @@
         },
         legacyFilteredTaxonomy() {
           const term = (this.taxonomySearch || '').trim().toLowerCase();
-          const fields = ['id', 'name', 'chinese_name', 'level', 'type', 'lit_id', 'description', 'family', 'authority', 'zoobank'];
+          const fields = ['id', 'name', 'chinese_name', 'level', 'type', 'inherited_tax_id', 'lit_id', 'description', 'family', 'authority', 'zoobank'];
           return this.taxonomy.filter((item) => {
             if (!this.curationFilterMatch('taxonomy', item.id, item)) return false;
             if (!term) return true;
-            return fields.some((f) => String(item[f] || '').toLowerCase().includes(term));
+            return fields.some((f) => String(item[f] || '').toLowerCase().includes(term))
+              || this.taxonomyDisplayName(item).toLowerCase().includes(term);
           });
         },
         legacyFilteredSamples() {
@@ -1874,7 +1890,7 @@
             const hay = [
               lit.title, this.authorDisplay(lit.authors), lit.journal, lit.year, lit.id,
               lit.volume, lit.issue, lit.pages, lit.article_number, lit.reference, lit.zoobank,
-              linked.map((t) => t.name).join(' '),
+              linked.map((t) => this.taxonomyDisplayName(t)).join(' '),
               linked.map((t) => t.chinese_name || '').join(' ')
             ].join(' ').toLowerCase();
             return hay.includes(q);
@@ -2390,7 +2406,8 @@
           const groups = {};
           for (const t of Object.values(taxonMap)) {
             const fam = t.family || this.L('其他', 'Other');
-            const gen = t.genus || (t.name ? String(t.name).split(' ')[0] : '');
+            const tname = this.taxonomyDisplayName(t);
+            const gen = t.genus || (tname ? String(tname).split(' ')[0] : '');
             if (!groups[fam]) groups[fam] = {};
             if (!groups[fam][gen]) groups[fam][gen] = [];
             const use = edgeUse[t.id] || '';
@@ -2413,7 +2430,7 @@
             family: fam,
             genera: Object.keys(groups[fam]).sort().map((gen) => ({
               genus: gen,
-              taxa: groups[fam][gen].sort((a, b) => String(a.taxon.name).localeCompare(String(b.taxon.name)))
+              taxa: groups[fam][gen].sort((a, b) => String(this.taxonomyDisplayName(a.taxon)).localeCompare(String(this.taxonomyDisplayName(b.taxon))))
             }))
           }));
         },
@@ -2425,7 +2442,7 @@
             const key = [year || '', use || '', litId || ''].join('|');
             let ev = byKey.get(key);
             if (!ev) {
-              ev = { year: year, use: use || 'taxonomic change', lit_id: litId || '', chains: [], taxonName: fallbackName || taxon.name };
+              ev = { year: year, use: use || 'taxonomic change', lit_id: litId || '', chains: [], taxonName: fallbackName || this.taxonomyDisplayName(taxon) };
               byKey.set(key, ev);
               events.push(ev);
             }
@@ -2442,16 +2459,16 @@
             const chain = (nc.chain_names && nc.chain_names.length)
               ? nc.chain_names
               : [nc.orig_name, nc.accepted_name].filter(Boolean);
-            addEvent(nc.year, nc.use || 'taxonomic change', nc.lit_id, chain, nc.accepted_name || taxon.name);
+            addEvent(nc.year, nc.use || 'taxonomic change', nc.lit_id, chain, nc.accepted_name || this.taxonomyDisplayName(taxon));
           }
           for (const ev of (this.network && this.network.timeline) || []) {
             if (ev.taxon_id !== taxon.id) continue;
-            addEvent(ev.year, ev.relation || 'literature link', ev.lit_id, [], ev.taxon_name || taxon.name);
+            addEvent(ev.year, ev.relation || 'literature link', ev.lit_id, [], ev.taxon_name || this.taxonomyDisplayName(taxon));
           }
           if (!events.length && taxon.lit_id) {
             const lit = this.litById[taxon.lit_id];
             const lYear = lit ? this.litYearNumber(lit) : 9999;
-            addEvent(lYear === 9999 ? '' : lYear, taxon.type || 'original description', taxon.lit_id, [taxon.name], taxon.name);
+            addEvent(lYear === 9999 ? '' : lYear, taxon.type || 'original description', taxon.lit_id, [this.taxonomyDisplayName(taxon)], this.taxonomyDisplayName(taxon));
           }
           const useOrder = ['original description', 'new taxon', 'new combination', 'source of synonymy', 'additional source', 'basis of record', 'literature link'];
           return events.sort((a, b) => {
@@ -2572,7 +2589,7 @@
           const sample = this.sampleById[smpId];
           if (!sample) return '';
           const taxon = this.taxaById[sample.tax_id];
-          return taxon ? taxon.name : '';
+          return taxon ? this.taxonomyDisplayName(taxon) : '';
         },
         rawResourceFor(resource) {
           if (!resource || !resource.id) return resource || null;
@@ -2842,7 +2859,7 @@
           if (lit.zoobank) notes.push('ZooBank URN: ' + lit.zoobank);
           if (lit.molluscabase_source_id) notes.push('MolluscaBase source: ' + lit.molluscabase_source_id);
           const linked = this.taxaByLitId[lit.id] || [];
-          if (linked.length) notes.push('Linked taxa: ' + linked.map((t) => t.name).join('; '));
+          if (linked.length) notes.push('Linked taxa: ' + linked.map((t) => this.taxonomyDisplayName(t)).join('; '));
           notes.forEach((note) => add('N1', note));
           lines.push('ER  - ');
           return lines.join('\r\n');

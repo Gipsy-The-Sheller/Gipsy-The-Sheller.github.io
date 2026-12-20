@@ -93,7 +93,7 @@
             <div v-if="database === 'taxonomy'" class="adv-result-list">
               <a v-for="entry in pagedEntries" :key="entry.record.id" class="adv-result" :href="detailHref(entry)">
                 <div class="adv-result-head">
-                  <div class="adv-result-title">{{ entry.record.name }}<span v-if="entry.record.chinese_name"> · {{ entry.record.chinese_name }}</span></div>
+                  <div class="adv-result-title">{{ taxonomyDisplayName(entry.record) }}<span v-if="entry.record.chinese_name"> · {{ entry.record.chinese_name }}</span></div>
                   <span class="tag sm accent">{{ entry.record.level }}</span>
                 </div>
                 <div class="adv-result-meta">TAXid: {{ entry.record.id }} · {{ L('科', 'Family') }}: {{ entry.record.family || 'Other' }}<span v-if="entry.record.genus"> · {{ L('属', 'Genus') }}: {{ entry.record.genus }}</span><span v-if="entry.record.authority"> · {{ entry.record.authority }}</span></div>
@@ -118,7 +118,7 @@
                 </div>
                 <div class="adv-result-meta">{{ authorDisplay(entry.record.authors) }}<span v-if="entry.record.journal"> · {{ entry.record.journal }}</span><span v-if="entry.record.year"> · {{ entry.record.year }}</span> · LITid: {{ entry.record.id }}</div>
                 <div class="adv-result-tags" v-if="entry.linkedTaxa.length">
-                  <span class="tag sm" v-for="t in entry.linkedTaxa.slice(0, 8)" :key="t.id">{{ t.name }}</span>
+                  <span class="tag sm" v-for="t in entry.linkedTaxa.slice(0, 8)" :key="t.id">{{ taxonomyDisplayName(t) }}</span>
                   <span v-if="entry.linkedTaxa.length > 8" class="form-hint">+{{ entry.linkedTaxa.length - 8 }}</span>
                 </div>
                 <div class="adv-result-snippet" v-if="entry.record.abstract">{{ truncate(entry.record.abstract, 180) }}</div>
@@ -129,7 +129,7 @@
               <a v-for="entry in pagedEntries" :key="entry.record.id" class="adv-result" :href="detailHref(entry)">
                 <div class="adv-result-head">
                   <div class="adv-result-title">SMPid: {{ entry.record.id }}</div>
-                  <span class="tag sm accent">{{ entry.linkedTaxon ? entry.linkedTaxon.name : '—' }}</span>
+                  <span class="tag sm accent">{{ entry.linkedTaxon ? taxonomyDisplayName(entry.linkedTaxon) : '—' }}</span>
                 </div>
                 <div class="adv-result-meta">{{ L('分类ID', 'Taxon ID') }}: {{ entry.record.tax_id }} · {{ L('采集者', 'Collector') }}: {{ entry.record.collector || '—' }} · {{ L('纬度', 'Lat') }} {{ entry.record.latitude }}, {{ L('经度', 'Lon') }} {{ entry.record.longitude }}</div>
                 <div class="adv-result-tags" v-if="entry.voucherText || entry.typeStatusLabel || entry.provinces.length || entry.localityText || entry.record.bioproject || entry.record.biosample">
@@ -218,7 +218,7 @@
             list.sort((a, b) => {
               const ra = rank[a.record.level] === undefined ? 20 : rank[a.record.level];
               const rb = rank[b.record.level] === undefined ? 20 : rank[b.record.level];
-              return ra - rb || String(a.record.name || '').localeCompare(String(b.record.name || ''));
+              return ra - rb || String(this.taxonomyDisplayName(a.record) || '').localeCompare(String(this.taxonomyDisplayName(b.record) || ''));
             });
           } else if (this.database === 'literature') {
             list.sort((a, b) => this.litYearNumber(b.record) - this.litYearNumber(a.record) || String(a.record.title || '').localeCompare(String(b.record.title || '')));
@@ -394,7 +394,7 @@
             const fields = {
               family: t.family || 'Other',
               genus: t.genus || '',
-              species: t.name || '',
+              species: this.taxonomyDisplayName(t, taxonById),
               chinese: t.chinese_name || '',
               taxid: t.id || '',
               litid: [t.lit_id].concat(t.lit_ids || []).filter(Boolean).join(' '),
@@ -408,7 +408,7 @@
               lit: linkedLitText
             };
             const allText = [
-              t.name, t.chinese_name, t.family, t.genus, t.level, t.type, t.authority, t.id, t.aphia_id, t.description,
+              this.taxonomyDisplayName(t, taxonById), t.name, t.chinese_name, t.family, t.genus, t.level, t.type, t.authority, t.id, t.aphia_id, t.description,
               legacy.locality, legacy.type_locality, legacy.original_literature_text, legacy.synonyms_text, legacy.classification_change,
               provincesText, synonymsText, linkedLitText
             ].filter(Boolean).join(' ').toLowerCase();
@@ -422,7 +422,7 @@
                 if (!provinces.includes(p)) provinces.push(p);
               }
             }
-            const names = linkedTaxa.map((t) => t.name || '').filter(Boolean).join(' ');
+            const names = linkedTaxa.map((t) => this.taxonomyDisplayName(t, taxonById) || '').filter(Boolean).join(' ');
             const chinese = linkedTaxa.map((t) => t.chinese_name || '').filter(Boolean).join(' ');
             const familySet = [];
             const genusSet = [];
@@ -492,7 +492,7 @@
               longitude: s.longitude !== undefined && s.longitude !== null ? String(s.longitude) : '',
               locality: localityText,
               province: provinces.join(' '),
-              species: t ? t.name || '' : '',
+              species: t ? this.taxonomyDisplayName(t, taxonById) || '' : '',
               chinese: t ? t.chinese_name || '' : '',
               family: t ? t.family || 'Other' : 'Other',
               genus: t ? t.genus || '' : '',
@@ -501,10 +501,18 @@
             };
             const allText = [
               s.id, s.tax_id, typeStatusKey, typeStatusLabel, s.country, s.province, s.verbatim_locality, s.collector, voucherSearch, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
-              t ? t.name : '', t ? t.chinese_name : '', t ? t.family : '', t ? t.genus : '', provinces.join(' ')
+              t ? this.taxonomyDisplayName(t, taxonById) : '', t ? t.name : '', t ? t.chinese_name : '', t ? t.family : '', t ? t.genus : '', provinces.join(' ')
             ].filter(Boolean).join(' ').toLowerCase();
             return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText, voucherText: voucherSearch, typeStatusLabel: typeStatusLabel };
           });
+        },
+        taxonomyDisplayName(taxon, map) {
+          if (!taxon) return '';
+          if (taxon.type !== 'common record' && taxon.name) return taxon.name;
+          const byId = map || (() => { const m = {}; (this.taxonomy || []).forEach((t) => { if (t && t.id) m[t.id] = t; }); return m; })();
+          const target = taxon.inherited_tax_id ? byId[taxon.inherited_tax_id] : null;
+          if (target && target.name && target.id !== taxon.id) return target.name;
+          return taxon.name || '';
         },
         detectProvinces(text) {
           const low = String(text || '').toLowerCase();

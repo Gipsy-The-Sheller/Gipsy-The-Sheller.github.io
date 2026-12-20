@@ -693,12 +693,22 @@ def dctm_admin_save(entity):
             if not str(record.get('title') or '').strip():
                 return jsonify({'error': 'title is required'}), 400
         elif entity == 'taxonomy':
-            if not str(record.get('name') or '').strip():
+            tax_type = str(record.get('type') or '').strip()
+            if tax_type != 'common record' and not str(record.get('name') or '').strip():
                 return jsonify({'error': 'name is required'}), 400
             parent_id = str(record.get('parent_tax_id') or '').strip()
-            tax_type = str(record.get('type') or '').strip()
-            if tax_type in ('new combination', 'new status', 'new nomen', 'common record') and not parent_id:
-                return jsonify({'error': 'type %s requires an inherited parent_tax_id' % tax_type}), 400
+            inherited_id = str(record.get('inherited_tax_id') or '').strip()
+            if tax_type in ('new combination', 'new status', 'new nomen', 'common record') and not inherited_id:
+                return jsonify({'error': 'type %s requires an inherited_tax_id' % tax_type}), 400
+            if inherited_id:
+                taxonomy_map = {str(x.get('id')): x for x in records if isinstance(x, dict) and x.get('id')}
+                if inherited_id == str(record.get('id') or '') or inherited_id not in taxonomy_map:
+                    return jsonify({'error': 'inherited_tax_id must be an existing TAXid selected from suggestions'}), 400
+                target = taxonomy_map.get(inherited_id) or {}
+                if str(target.get('type') or '').strip() not in ('new taxon', 'new combination', 'new status', 'new nomen'):
+                    return jsonify({'error': 'inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)'}), 400
+            if tax_type == 'common record':
+                record.pop('name', None)
             if parent_id:
                 existing_ids = {str(x.get('id')) for x in records if isinstance(x, dict) and x.get('id')}
                 if parent_id == str(record.get('id') or '') or parent_id not in existing_ids:

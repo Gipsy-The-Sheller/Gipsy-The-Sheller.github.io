@@ -33,8 +33,11 @@
   const TAXONOMY_TYPE_OPTIONS = [
     'new taxon', 'new combination', 'new status', 'new nomen', 'common record'
   ];
-  const TAXONOMY_PARENT_REQUIRED_TYPES = [
+  const TAXONOMY_INHERIT_REQUIRED_TYPES = [
     'new combination', 'new status', 'new nomen', 'common record'
+  ];
+  const TAXONOMY_INHERITABLE_TYPES = [
+    'new taxon', 'new combination', 'new status', 'new nomen'
   ];
   const CHINA_PROVINCES = [
     '北京市', '天津市', '河北省', '山西省', '内蒙古自治区', '辽宁省', '吉林省', '黑龙江省',
@@ -55,6 +58,7 @@
   const TSV_REF_FIELDS = {
     taxonomy: {
       lit_id: { dataset: 'literature', prefix: 'LIT-', list: false },
+      inherited_tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false },
       parent_tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false }
     },
     sample: {
@@ -99,7 +103,8 @@
       { key: 'zoobank', labelZh: 'ZooBank URN', labelEn: 'ZooBank URN', type: 'text', full: true, placeholder: 'urn:lsid:zoobank.org:act:...' },
       { key: 'molluscabase_url', labelZh: 'MolluscaBase URL', labelEn: 'MolluscaBase URL', type: 'url', full: true },
       { key: 'lit_id', labelZh: '母级文献（LITid）', labelEn: 'Mother literature (LITid)', type: 'lit_ref', full: true },
-      { key: 'parent_tax_id', labelZh: '上一级分类（继承 TAXid）', labelEn: 'Parent taxonomy (inherited TAXid)', type: 'taxon_ref', full: true, hintZh: 'new combination / new status / new nomen / common record 必须继承一个已有 TAXid；仅可从搜索结果中已有的 TAXid 点选。', hintEn: 'new combination / new status / new nomen / common record must inherit an existing TAXid; select an existing TAXid from the search results.' },
+      { key: 'inherited_tax_id', labelZh: '继承 TAXid', labelEn: 'Inherited TAXid', type: 'taxon_ref', full: true, hintZh: 'new combination / new status / new nomen / common record 必须继承一个 TAXid；被继承的 TAXid 类型必须为 new taxon（n. tax.）/ new combination（n. comb.）/ new status（n. stat.）/ new nomen（n. nom.），不能继承 common record。common record 不保存名称，UI 展示时从被继承的 TAXid 读取。', hintEn: 'new combination / new status / new nomen / common record must inherit a TAXid whose type is new taxon (n. tax.), new combination (n. comb.), new status (n. stat.), or new nomen (n. nom.); common record cannot be inherited. common record does not store a name; its UI name is derived from the inherited TAXid.' },
+      { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref', full: true },
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true }
     ],
     taxonomist: [
@@ -388,10 +393,46 @@
       },
       curationFieldRequired(dataset, field, record) {
         if (!field) return false;
-        if (dataset === 'taxonomy' && field.key === 'parent_tax_id') {
-          return TAXONOMY_PARENT_REQUIRED_TYPES.indexOf(String((record && record.type) || '')) !== -1;
+        if (dataset === 'taxonomy' && field.key === 'inherited_tax_id') {
+          return TAXONOMY_INHERIT_REQUIRED_TYPES.indexOf(String((record && record.type) || '')) !== -1;
         }
         return false;
+      },
+      isInheritableTaxon(taxon) {
+        return !!(taxon && TAXONOMY_INHERITABLE_TYPES.indexOf(String(taxon.type || '')) !== -1);
+      },
+      curationTaxonList() {
+        const map = this._curationEntries && this._curationEntries.taxonomy;
+        if (map && typeof map.forEach === 'function') {
+          const list = [];
+          map.forEach((value) => list.push(value));
+          return list;
+        }
+        return Array.isArray(this.taxonomy) ? this.taxonomy : [];
+      },
+      curationTaxonById(id) {
+        const key = String(id === null || id === undefined ? '' : id).trim();
+        if (!key) return null;
+        const map = this._curationEntries && this._curationEntries.taxonomy;
+        if (map && map.has(key)) return map.get(key);
+        if (this.taxaById && this.taxaById[key]) return this.taxaById[key];
+        if (Array.isArray(this.taxonomy)) return this.taxonomy.find((t) => t && String(t.id) === key) || null;
+        return null;
+      },
+      taxonomyDisplayName(taxon) {
+        if (!taxon) return '';
+        const own = String(taxon.name === null || taxon.name === undefined ? '' : taxon.name).trim();
+        if (own && taxon.type !== 'common record') return own;
+        const target = taxon.inherited_tax_id ? this.curationTaxonById(taxon.inherited_tax_id) : null;
+        if (target && target.id !== taxon.id) {
+          const targetName = String(target.name === null || target.name === undefined ? '' : target.name).trim();
+          if (targetName && target.type !== 'common record') return targetName;
+          if (target.inherited_tax_id) {
+            const t2 = this.curationTaxonById(target.inherited_tax_id);
+            if (t2 && t2.name) return String(t2.name);
+          }
+        }
+        return own;
       },
       fieldOptionLabel(field, opt) {
         const labels = field && field.optionLabels;
@@ -1053,10 +1094,21 @@
         }
         if (dataset === 'institution' && field === 'name' && !String(newValue === null || newValue === undefined ? '' : newValue).trim()) return;
         if (dataset === 'taxonomy') {
-          if (field === 'parent_tax_id') {
+          const entryMap = this._curationEntries && this._curationEntries.taxonomy;
+          const currentEntry = entryMap && entryMap.get(String(id));
+          if (field === 'name' && currentEntry && currentEntry.type === 'common record') {
+            return;
+          }
+          if (field === 'inherited_tax_id') {
+            const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
+            const target = entryMap && entryMap.get(value);
+            if (!value || !target || value === String(id) || !this.isInheritableTaxon(target)) {
+              this.notifyCuration(this.L('继承的 TAXid 必须存在，且类型为 new taxon / new combination / new status / new nomen（不能继承 common record）', 'Inherited TAXid must exist and be new taxon, new combination, new status or new nomen (common record cannot be inherited)'));
+              return;
+            }
+          } else if (field === 'parent_tax_id') {
             // Only an existing TAXid selected from the picker may be saved as parent.
             const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
-            const entryMap = this._curationEntries && this._curationEntries.taxonomy;
             if (!value || !entryMap || !entryMap.has(value) || value === String(id)) return;
           } else if (field === 'lit_id') {
             const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
@@ -1066,14 +1118,10 @@
             if (TAXONOMY_LEVEL_OPTIONS.indexOf(String(newValue)) === -1) return;
           } else if (field === 'type') {
             if (TAXONOMY_TYPE_OPTIONS.indexOf(String(newValue)) === -1) return;
-            if (TAXONOMY_PARENT_REQUIRED_TYPES.indexOf(String(newValue)) !== -1) {
-              const baseMap = this._curationBase && this._curationBase[dataset];
-              const base = baseMap && baseMap.get(String(id));
-              const editsEntry = this.curationOverlay.edits[this.curationKey(dataset, id)];
-              const parentEdit = editsEntry && editsEntry.fields && editsEntry.fields.parent_tax_id;
-              const curParent = parentEdit ? parentEdit.new_value : (base && base.parent_tax_id);
-              if (!String(curParent === null || curParent === undefined ? '' : curParent).trim()) {
-                this.notifyCuration(this.L('该 Type 必须继承一个 TAXid，请先选择上一级分类', 'This Type must inherit a parent TAXid; select the parent taxonomy first'));
+            if (TAXONOMY_INHERIT_REQUIRED_TYPES.indexOf(String(newValue)) !== -1) {
+              const curInherited = currentEntry ? currentEntry.inherited_tax_id : '';
+              if (!String(curInherited === null || curInherited === undefined ? '' : curInherited).trim()) {
+                this.notifyCuration(this.L('该 Type 必须继承一个 TAXid，请先选择继承 TAXid', 'This Type must inherit a TAXid; select the inherited TAXid first'));
                 return;
               }
             }
@@ -1153,7 +1201,10 @@
           const c = creations[key] || {};
           const rec = c.record || {};
           let label = rec.title || rec.name || rec.accession || rec.id || c.id || '';
-          if (c.dataset === 'taxonomy' && rec.name) label = rec.name + (rec.chinese_name ? ' · ' + rec.chinese_name : '');
+          if (c.dataset === 'taxonomy') {
+            const derivedName = this.taxonomyDisplayName(rec);
+            if (derivedName) label = derivedName + (rec.chinese_name ? ' · ' + rec.chinese_name : '');
+          }
           if (c.dataset === 'literature' && rec.title) label = rec.title;
           return {
             key: key, dataset: c.dataset || splitKey(key).dataset, id: c.id || splitKey(key).id,
@@ -1223,11 +1274,14 @@
         if (dataset === 'literature') {
           if (!String(rec.title || '').trim()) return this.L('文献题名不能为空', 'Literature title is required');
         } else if (dataset === 'taxonomy') {
-          if (!String(rec.name || '').trim()) return this.L('学名不能为空', 'Taxon name is required');
+          const recType = String(rec.type || '');
+          if (recType !== 'common record' && !String(rec.name || '').trim()) {
+            return this.L('学名不能为空', 'Taxon name is required');
+          }
           if (TAXONOMY_LEVEL_OPTIONS.indexOf(String(rec.level || '')) === -1) {
             return this.L('请选择有效的 Level', 'Select a valid Level');
           }
-          if (TAXONOMY_TYPE_OPTIONS.indexOf(String(rec.type || '')) === -1) {
+          if (TAXONOMY_TYPE_OPTIONS.indexOf(recType) === -1) {
             return this.L('请选择有效的 Type', 'Select a valid Type');
           }
           const litId = String(rec.lit_id || '').trim();
@@ -1235,10 +1289,21 @@
             const litMap = this._curationEntries && this._curationEntries.literature;
             if (!litMap || !litMap.has(litId)) return this.L('母级文献 LITid 必须存在', 'Mother literature LITid must exist');
           }
-          const parentId = String(rec.parent_tax_id || '').trim();
-          if (TAXONOMY_PARENT_REQUIRED_TYPES.indexOf(String(rec.type || '')) !== -1 && !parentId) {
-            return this.L('该 Type 必须继承一个 TAXid（上一级分类）', 'This Type must inherit a parent TAXid');
+          const inheritedId = String(rec.inherited_tax_id || '').trim();
+          if (TAXONOMY_INHERIT_REQUIRED_TYPES.indexOf(recType) !== -1 && !inheritedId) {
+            return this.L('该 Type 必须继承一个 TAXid', 'This Type must inherit a TAXid');
           }
+          if (inheritedId) {
+            const taxMap = this._curationEntries && this._curationEntries.taxonomy;
+            const target = (taxMap && taxMap.get(inheritedId)) || this.curationTaxonById(inheritedId);
+            if (inheritedId === id || !target) {
+              return this.L('继承的 TAXid 必须存在且不能是自己', 'Inherited TAXid must exist and cannot be itself');
+            }
+            if (!this.isInheritableTaxon(target)) {
+              return this.L('被继承的 TAXid 类型必须为 new taxon / new combination / new status / new nomen（不能继承 common record）', 'Inherited TAXid must be new taxon, new combination, new status or new nomen (common record cannot be inherited)');
+            }
+          }
+          const parentId = String(rec.parent_tax_id || '').trim();
           if (parentId) {
             const taxMap = this._curationEntries && this._curationEntries.taxonomy;
             if (parentId === id || !taxMap || !taxMap.has(parentId)) {
@@ -1279,6 +1344,9 @@
         const error = this.validateCurationRecord(dataset, rec);
         if (error) return { ok: false, error: error };
         if (dataset === 'taxonomy') {
+          if (String(rec.type || '') === 'common record') {
+            delete rec.name;
+          }
           if (!rec.genus && rec.name) {
             if (rec.level === 'Genus') rec.genus = rec.name;
             else if (['Species', 'Subspecies', 'Variety'].indexOf(rec.level) !== -1) rec.genus = String(rec.name).split(/\s+/)[0] || '';
@@ -1500,6 +1568,13 @@
         const idCounts = {};
         prepared.forEach((row) => { idCounts[row.rowId] = (idCounts[row.rowId] || 0) + 1; });
         const batchNewIds = new Set(prepared.filter((r) => r.mode === 'new' && r.rowId).map((r) => r.rowId));
+        const batchTypeById = {};
+        if (dataset === 'taxonomy') {
+          prepared.forEach((row) => {
+            const tv = String((row.values && row.values.type) || '').trim();
+            if (tv) batchTypeById[row.rowId] = tv;
+          });
+        }
 
         const analyzedRows = prepared.map((row) => {
           const warnings = {};
@@ -1517,6 +1592,7 @@
           }
           if (row.mode === 'new') {
             requiredKeys.forEach((key) => {
+              if (dataset === 'taxonomy' && key === 'name' && cell('type') === 'common record') return;
               if (!cell(key)) warnings[key] = this.L('必填字段', 'Required field');
             });
           }
@@ -1570,8 +1646,10 @@
                 ? this.splitListFieldValue(field, val)
                 : (val ? [val] : []);
               for (const token of tokens) {
-                if (dataset === 'taxonomy' && key === 'parent_tax_id' && token === row.rowId) {
-                  warnings[key] = this.L('上一级分类不能是条目自身', 'Parent TAXid cannot be the record itself');
+                if (dataset === 'taxonomy' && (key === 'parent_tax_id' || key === 'inherited_tax_id') && token === row.rowId) {
+                  warnings[key] = key === 'inherited_tax_id'
+                    ? this.L('继承的 TAXid 不能是条目自身', 'Inherited TAXid cannot be the record itself')
+                    : this.L('上一级分类不能是条目自身', 'Parent TAXid cannot be the record itself');
                   break;
                 }
                 const resolved = refExists(ref.dataset, token) || (ref.dataset === dataset && batchNewIds.has(token));
@@ -1588,8 +1666,24 @@
               }
             }
           }
-          if (dataset === 'taxonomy' && TAXONOMY_PARENT_REQUIRED_TYPES.indexOf(cell('type')) !== -1 && !cell('parent_tax_id')) {
-            warnings.parent_tax_id = this.L('该 Type 必须继承一个 TAXid（parent_tax_id）', 'This Type must inherit a parent TAXid (parent_tax_id)');
+          if (dataset === 'taxonomy') {
+            const rowType = cell('type');
+            const inheritedId = cell('inherited_tax_id');
+            if (TAXONOMY_INHERIT_REQUIRED_TYPES.indexOf(rowType) !== -1 && !inheritedId) {
+              warnings.inherited_tax_id = this.L('该 Type 必须继承一个 TAXid', 'This Type must inherit a TAXid');
+            }
+            if (inheritedId && inheritedId !== row.rowId && !warnings.inherited_tax_id) {
+              let targetType = '';
+              if (existingMap.has(inheritedId)) {
+                const targetRec = existingMap.get(inheritedId);
+                targetType = String((targetRec && targetRec.type) || '');
+              } else if (Object.prototype.hasOwnProperty.call(batchTypeById, inheritedId)) {
+                targetType = batchTypeById[inheritedId];
+              }
+              if (targetType && TAXONOMY_INHERITABLE_TYPES.indexOf(targetType) === -1) {
+                warnings.inherited_tax_id = this.L('被继承的 TAXid 类型必须为 new taxon / new combination / new status / new nomen（不能继承 common record）', 'Inherited TAXid must be new taxon, new combination, new status or new nomen (common record cannot be inherited)');
+              }
+            }
           }
           const warningKeys = Object.keys(warnings);
           return Object.assign({}, row, {
@@ -1656,6 +1750,7 @@
             });
             if (dataset === 'sample' && rec.country !== 'China') rec.province = '';
             if (dataset === 'taxonomy') {
+              if (String(rec.type || '') === 'common record') delete rec.name;
               if (!rec.genus && rec.name) {
                 if (rec.level === 'Genus') rec.genus = rec.name;
                 else if (['Species', 'Subspecies', 'Variety'].indexOf(rec.level) !== -1) rec.genus = String(rec.name).split(/\s+/)[0] || '';
@@ -1680,7 +1775,11 @@
           this.refreshCurationDatasetView(dataset);
         }
         existingRows.forEach((row) => {
+          const existingRowType = dataset === 'taxonomy'
+            ? (String(row.values.type || '').trim() || String(this._curationEffectiveValue(dataset, row.rowId, 'type') || '').trim())
+            : '';
           schema.forEach((field) => {
+            if (dataset === 'taxonomy' && field.key === 'name' && existingRowType === 'common record') return;
             const raw = row.values[field.key];
             const valText = String(raw === undefined || raw === null ? '' : raw).trim();
             if (field.type === 'boolean') {
@@ -2737,6 +2836,7 @@
         error: '',
         taxonQuery: '',
         taxonPickerOpen: false,
+        taxonPickerField: '',
         litQuery: '',
         litPickerOpen: false,
         tsvPreview: null,
@@ -2758,6 +2858,7 @@
         return all.filter((field) => this.$root.curationFieldVisible(field, this.form));
       },
       taxonCatalog() {
+        if (typeof this.$root.curationTaxonList === 'function') return this.$root.curationTaxonList();
         const list = this.$root.taxonomy;
         return Array.isArray(list) ? list : [];
       },
@@ -2765,13 +2866,21 @@
         const list = this.$root.literature;
         return Array.isArray(list) ? list : [];
       },
+      commonRecordDisplayName() {
+        if (!this.form || this.form.type !== 'common record') return '';
+        const target = this.$root.curationTaxonById(this.form.inherited_tax_id);
+        return target ? this.$root.taxonomyDisplayName(target) : '';
+      },
       taxonMatches() {
         const q = String(this.taxonQuery || '').trim().toLowerCase();
         let list = this.taxonCatalog.slice();
-        if (q) {
-          list = list.filter((t) => [t.name, t.chinese_name, t.family, t.genus, t.authority, t.level, t.id].join(' ').toLowerCase().includes(q));
+        if (this.taxonPickerField === 'inherited_tax_id') {
+          list = list.filter((t) => this.$root.isInheritableTaxon(t));
         }
-        list = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        if (q) {
+          list = list.filter((t) => [this.$root.taxonomyDisplayName(t), t.chinese_name, t.family, t.genus, t.authority, t.level, t.type, t.id].join(' ').toLowerCase().includes(q));
+        }
+        list = list.slice().sort((a, b) => String(this.$root.taxonomyDisplayName(a) || '').localeCompare(String(this.$root.taxonomyDisplayName(b) || '')));
         return list.slice(0, 40);
       },
       litMatches() {
@@ -2819,6 +2928,9 @@
         if (this.dataset === 'sample' && val !== 'China' && this.form && this.form.province) {
           this.form.province = '';
         }
+      },
+      'form.type'(val) {
+        if (this.form && val === 'common record') this.form.name = '';
       }
     },
     methods: {
@@ -2838,6 +2950,7 @@
         this.error = '';
         this.taxonQuery = '';
         this.taxonPickerOpen = false;
+        this.taxonPickerField = '';
         this.litQuery = '';
         this.litPickerOpen = false;
         this.recordId = this.$root.generateCurationId(dataset);
@@ -2960,6 +3073,10 @@
       formTaxonFor(field) {
         const value = String((this.form && this.form[field.key]) || '').trim();
         if (!value) return null;
+        if (typeof this.$root.curationTaxonById === 'function') {
+          const hit = this.$root.curationTaxonById(value);
+          if (hit) return hit;
+        }
         if (this.$root.taxaById && this.$root.taxaById[value]) return this.$root.taxaById[value];
         return this.taxonCatalog.find((t) => String(t.id) === value) || null;
       },
@@ -2969,18 +3086,29 @@
         if (this.$root.litById && this.$root.litById[value]) return this.$root.litById[value];
         return this.litCatalog.find((l) => String(l.id) === value) || null;
       },
-      openTaxonPicker() { this.taxonPickerOpen = true; },
-      onTaxonQueryInput() { this.taxonPickerOpen = true; },
-      closeTaxonPicker() { this.taxonPickerOpen = false; },
+      openTaxonPicker(field) {
+        this.taxonPickerField = field ? field.key : '';
+        this.taxonPickerOpen = true;
+      },
+      onTaxonQueryInput(field) {
+        this.taxonPickerField = field ? field.key : '';
+        this.taxonPickerOpen = true;
+      },
+      closeTaxonPicker() { this.taxonPickerOpen = false; this.taxonPickerField = ''; },
       onTaxonBlur() {
         const self = this;
-        setTimeout(function () { self.taxonPickerOpen = false; self.taxonQuery = ''; }, 150);
+        setTimeout(function () { self.taxonPickerOpen = false; self.taxonPickerField = ''; self.taxonQuery = ''; }, 150);
       },
       selectFormTaxon(field, taxon) {
         if (!field || !taxon || !taxon.id) return;
+        if (field.key === 'inherited_tax_id' && !this.$root.isInheritableTaxon(taxon)) {
+          this.$root.notifyCuration(this.$root.L('被继承的 TAXid 类型必须为 new taxon / new combination / new status / new nomen（不能继承 common record）', 'Inherited TAXid must be new taxon, new combination, new status or new nomen (common record cannot be inherited)'));
+          return;
+        }
         this.form[field.key] = taxon.id;
         this.taxonQuery = '';
         this.taxonPickerOpen = false;
+        this.taxonPickerField = '';
       },
       openLitPicker() { this.litPickerOpen = true; },
       onLitQueryInput() { this.litPickerOpen = true; },
@@ -3163,14 +3291,20 @@
                       <input type="checkbox" v-model="form[field.key]"> {{ $root.L('是', 'Yes') }}
                     </label>
                     <div v-else-if="field.key === 'name' && dataset === 'taxonomy'" class="curation-name-field">
-                      <input class="input curation-input" type="text" v-model="form[field.key]" autocomplete="off">
-                      <div v-if="dupSuggestions.length" class="curation-dup-suggest">
-                        <div class="curation-dup-head">{{ $root.L('同一 LITid 下已有相似学名：', 'Similar names already registered under this LITid:') }}</div>
-                        <div class="curation-dup-row" v-for="s in dupSuggestions" :key="s.id">
-                          <span class="curation-dup-name">{{ s.name }}<span v-if="s.chinese_name"> · {{ s.chinese_name }}</span></span>
-                          <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @click="goEditSuggestion(s)">{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
+                      <template v-if="form.type === 'common record'">
+                        <input class="input curation-input" type="text" :value="commonRecordDisplayName" disabled :placeholder="$root.L('从继承的 TAXid 自动读取', 'Derived from the inherited TAXid')">
+                        <p class="form-hint">{{ $root.L('common record 不保存名称，展示时直接使用继承 TAXid 的学名。', 'common record does not store a name; its displayed name is read from the inherited TAXid.') }}</p>
+                      </template>
+                      <template v-else>
+                        <input class="input curation-input" type="text" v-model="form[field.key]" autocomplete="off">
+                        <div v-if="dupSuggestions.length" class="curation-dup-suggest">
+                          <div class="curation-dup-head">{{ $root.L('同一 LITid 下已有相似学名：', 'Similar names already registered under this LITid:') }}</div>
+                          <div class="curation-dup-row" v-for="s in dupSuggestions" :key="s.id">
+                            <span class="curation-dup-name">{{ s.name }}<span v-if="s.chinese_name"> · {{ s.chinese_name }}</span></span>
+                            <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @click="goEditSuggestion(s)">{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
+                          </div>
                         </div>
-                      </div>
+                      </template>
                     </div>
                     <author-field v-else-if="field.type === 'authors'" :model-value="form[field.key]" @update:model-value="form[field.key] = $event"></author-field>
                     <voucher-field v-else-if="field.type === 'voucher'" :model-value="form[field.key]" @update:model-value="form[field.key] = $event"></voucher-field>
@@ -3211,21 +3345,21 @@
                         type="text"
                         v-model="taxonQuery"
                         autocomplete="off"
-                        @focus="openTaxonPicker"
-                        @input="onTaxonQueryInput"
+                        @focus="openTaxonPicker(field)"
+                        @input="onTaxonQueryInput(field)"
                         @keydown.esc="closeTaxonPicker"
                         @blur="onTaxonBlur"
-                        :placeholder="$root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')"
+                        :placeholder="field.key === 'inherited_tax_id' ? $root.L('搜索可继承的 TAXid（new taxon / new combination / new status / new nomen）...', 'Search inheritable TAXid (new taxon / new combination / new status / new nomen)...') : $root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')"
                       >
-                      <div v-if="taxonPickerOpen" class="curation-taxon-menu" role="listbox">
+                      <div v-if="taxonPickerOpen && taxonPickerField === field.key" class="curation-taxon-menu" role="listbox">
                         <button type="button" class="curation-taxon-option" v-for="t in taxonMatches" :key="t.id" @mousedown.prevent="selectFormTaxon(field, t)">
-                          <span class="curation-taxon-name">{{ t.name }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
-                          <span class="curation-taxon-meta">{{ t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
+                          <span class="curation-taxon-name">{{ $root.taxonomyDisplayName(t) }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
+                          <span class="curation-taxon-meta">{{ t.type || t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
                         </button>
                         <div v-if="taxonMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 TAXid', 'No matching TAXid') }}</div>
                       </div>
                       <div class="curation-taxon-current">
-                        <template v-if="formTaxonFor(field)"><strong>{{ formTaxonFor(field).name }}</strong> <span class="lit-id-code">{{ formTaxonFor(field).id }}</span></template>
+                        <template v-if="formTaxonFor(field)"><strong>{{ $root.taxonomyDisplayName(formTaxonFor(field)) }}</strong> <span class="lit-id-code">{{ formTaxonFor(field).id }}</span></template>
                         <span v-else-if="form[field.key]" class="lit-id-code">{{ form[field.key] }}</span>
                         <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
                       </div>
@@ -3272,6 +3406,7 @@
         addError: '',
         taxonQuery: '',
         taxonPickerOpen: false,
+        taxonPickerField: '',
         litQuery: '',
         litPickerOpen: false,
         nameQuery: ''
@@ -3295,12 +3430,22 @@
       dirtyCount() { return this.$root.entryDirtyCount(this.dataset, this.entry.id); },
       parentId() { return this.entry && this.entry.parent_tax_id ? String(this.entry.parent_tax_id) : ''; },
       taxonCatalog() {
+        if (typeof this.$root.curationTaxonList === 'function') return this.$root.curationTaxonList();
         const list = this.$root.taxonomy;
         return Array.isArray(list) ? list : [];
+      },
+      commonRecordDisplayName() {
+        if (!this.entry || this.entry.type !== 'common record') return '';
+        const target = this.$root.curationTaxonById(this.entry.inherited_tax_id);
+        return target ? this.$root.taxonomyDisplayName(target) : '';
       },
       currentParentTaxon() {
         const pid = this.parentId;
         if (!pid) return null;
+        if (typeof this.$root.curationTaxonById === 'function') {
+          const hit = this.$root.curationTaxonById(pid);
+          if (hit) return hit;
+        }
         if (this.$root.taxaById && this.$root.taxaById[pid]) return this.$root.taxaById[pid];
         return this.taxonCatalog.find((t) => String(t.id) === pid) || null;
       },
@@ -3308,13 +3453,16 @@
         const q = String(this.taxonQuery || '').trim().toLowerCase();
         const selfId = this.entry ? String(this.entry.id) : '';
         let list = this.taxonCatalog.filter((t) => t && String(t.id) !== selfId);
+        if (this.taxonPickerField === 'inherited_tax_id') {
+          list = list.filter((t) => this.$root.isInheritableTaxon(t));
+        }
         if (q) {
           list = list.filter((t) => {
-            const hay = [t.name, t.chinese_name, t.family, t.genus, t.authority, t.level, t.id].join(' ').toLowerCase();
+            const hay = [this.$root.taxonomyDisplayName(t), t.chinese_name, t.family, t.genus, t.authority, t.level, t.type, t.id].join(' ').toLowerCase();
             return hay.includes(q);
           });
         }
-        list = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        list = list.slice().sort((a, b) => String(this.$root.taxonomyDisplayName(a) || '').localeCompare(String(this.$root.taxonomyDisplayName(b) || '')));
         return list.slice(0, 40);
       },
       litCatalog() {
@@ -3352,6 +3500,7 @@
         this.addError = '';
         this.taxonQuery = '';
         this.taxonPickerOpen = false;
+        this.taxonPickerField = '';
         this.litQuery = '';
         this.litPickerOpen = false;
         this.nameQuery = this.entry && this.entry.name ? String(this.entry.name) : '';
@@ -3387,6 +3536,7 @@
         if (this.dataset === 'sample' && field.key === 'country' && val !== 'China') {
           this.$root.setFieldEdit('sample', this.entry.id, 'province', '');
         }
+        event.target.value = String(this.fieldValue(field) || '');
       },
       onNameInput(event) { this.nameQuery = event.target.value; },
       onAuthorChange(field, value) {
@@ -3409,6 +3559,10 @@
       currentTaxonFor(field) {
         const value = String(this.fieldValue(field) || '').trim();
         if (!value) return null;
+        if (typeof this.$root.curationTaxonById === 'function') {
+          const hit = this.$root.curationTaxonById(value);
+          if (hit) return hit;
+        }
         if (this.$root.taxaById && this.$root.taxaById[value]) return this.$root.taxaById[value];
         return this.taxonCatalog.find((t) => String(t.id) === value) || null;
       },
@@ -3420,13 +3574,20 @@
       },
       resetField(field) { this.$root.clearFieldEdit(this.dataset, this.entry.id, field.key); },
       resetEntry() { this.$root.resetEntryEdits(this.dataset, this.entry.id); },
-      openTaxonPicker() { this.taxonPickerOpen = true; },
-      onTaxonQueryInput() { this.taxonPickerOpen = true; },
-      closeTaxonPicker() { this.taxonPickerOpen = false; },
+      openTaxonPicker(field) {
+        this.taxonPickerField = field ? field.key : '';
+        this.taxonPickerOpen = true;
+      },
+      onTaxonQueryInput(field) {
+        this.taxonPickerField = field ? field.key : '';
+        this.taxonPickerOpen = true;
+      },
+      closeTaxonPicker() { this.taxonPickerOpen = false; this.taxonPickerField = ''; },
       onTaxonBlur() {
         const self = this;
         setTimeout(function () {
           self.taxonPickerOpen = false;
+          self.taxonPickerField = '';
           self.taxonQuery = '';
         }, 150);
       },
@@ -3435,6 +3596,7 @@
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, taxon.id);
         this.taxonQuery = '';
         this.taxonPickerOpen = false;
+        this.taxonPickerField = '';
       },
       openLitPicker() { this.litPickerOpen = true; },
       onLitQueryInput() { this.litPickerOpen = true; },
@@ -3525,14 +3687,20 @@
                 <option v-for="opt in field.options" :key="opt" :value="opt">{{ $root.fieldOptionLabel(field, opt) }}</option>
               </select>
               <div v-else-if="field.key === 'name' && dataset === 'taxonomy'" class="curation-name-field">
-                <input class="input curation-input" type="text" :value="nameQuery" @input="onNameInput($event)" @change="onFieldChange(field, $event)">
-                <div v-if="nameSuggestions.length" class="curation-dup-suggest">
-                  <div class="curation-dup-head">{{ $root.L('同一 LITid 下已有相似学名：', 'Similar names already registered under this LITid:') }}</div>
-                  <div class="curation-dup-row" v-for="s in nameSuggestions" :key="s.id">
-                    <span class="curation-dup-name">{{ s.name }}<span v-if="s.chinese_name"> · {{ s.chinese_name }}</span></span>
-                    <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @mousedown.prevent="$root.goToCurationEntry('taxonomy', s.id)" @click.stop>{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
+                <template v-if="entry.type === 'common record'">
+                  <input class="input curation-input" type="text" :value="commonRecordDisplayName" disabled :placeholder="$root.L('从继承的 TAXid 自动读取', 'Derived from the inherited TAXid')">
+                  <p class="form-hint">{{ $root.L('common record 不保存名称，展示时直接使用继承 TAXid 的学名。', 'common record does not store a name; its displayed name is read from the inherited TAXid.') }}</p>
+                </template>
+                <template v-else>
+                  <input class="input curation-input" type="text" :value="nameQuery" @input="onNameInput($event)" @change="onFieldChange(field, $event)">
+                  <div v-if="nameSuggestions.length" class="curation-dup-suggest">
+                    <div class="curation-dup-head">{{ $root.L('同一 LITid 下已有相似学名：', 'Similar names already registered under this LITid:') }}</div>
+                    <div class="curation-dup-row" v-for="s in nameSuggestions" :key="s.id">
+                      <span class="curation-dup-name">{{ s.name }}<span v-if="s.chinese_name"> · {{ s.chinese_name }}</span></span>
+                      <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @mousedown.prevent="$root.goToCurationEntry('taxonomy', s.id)" @click.stop>{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
+                    </div>
                   </div>
-                </div>
+                </template>
               </div>
               <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
                 <input
@@ -3573,13 +3741,13 @@
                   type="text"
                   v-model="taxonQuery"
                   autocomplete="off"
-                  @focus="openTaxonPicker"
-                  @input="onTaxonQueryInput"
+                  @focus="openTaxonPicker(field)"
+                  @input="onTaxonQueryInput(field)"
                   @keydown.esc="closeTaxonPicker"
                   @blur="onTaxonBlur"
-                  :placeholder="$root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')"
+                  :placeholder="field.key === 'inherited_tax_id' ? $root.L('搜索可继承的 TAXid（new taxon / new combination / new status / new nomen）...', 'Search inheritable TAXid (new taxon / new combination / new status / new nomen)...') : $root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')"
                 >
-                <div v-if="taxonPickerOpen" class="curation-taxon-menu" role="listbox">
+                <div v-if="taxonPickerOpen && taxonPickerField === field.key" class="curation-taxon-menu" role="listbox">
                   <button
                     type="button"
                     class="curation-taxon-option"
@@ -3587,14 +3755,14 @@
                     :key="t.id"
                     @mousedown.prevent="selectTaxonRef(field, t)"
                   >
-                    <span class="curation-taxon-name">{{ t.name }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
-                    <span class="curation-taxon-meta">{{ t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
+                    <span class="curation-taxon-name">{{ $root.taxonomyDisplayName(t) }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
+                    <span class="curation-taxon-meta">{{ t.type || t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
                   </button>
                   <div v-if="taxonMatches.length === 0" class="curation-taxon-empty">{{ $root.L('没有匹配的 TAXid', 'No matching TAXid') }}</div>
                 </div>
                 <div class="curation-taxon-current">
-                  <span class="curation-taxon-current-label">{{ field.key === 'parent_tax_id' ? $root.L('当前上级', 'Current parent') : $root.L('当前 TAXid', 'Current TAXid') }}:</span>
-                  <template v-if="currentTaxonFor(field)"><strong>{{ currentTaxonFor(field).name }}</strong> <span class="lit-id-code">{{ currentTaxonFor(field).id }}</span></template>
+                  <span class="curation-taxon-current-label">{{ field.key === 'parent_tax_id' ? $root.L('当前上级', 'Current parent') : (field.key === 'inherited_tax_id' ? $root.L('当前继承 TAXid', 'Current inherited TAXid') : $root.L('当前 TAXid', 'Current TAXid')) }}:</span>
+                  <template v-if="currentTaxonFor(field)"><strong>{{ $root.taxonomyDisplayName(currentTaxonFor(field)) }}</strong> <span class="lit-id-code">{{ currentTaxonFor(field).id }}</span></template>
                   <span v-else-if="fieldValue(field)" class="lit-id-code">{{ fieldValue(field) }}</span>
                   <span v-else class="form-hint">{{ $root.L('未设置', 'Not set') }}</span>
                 </div>

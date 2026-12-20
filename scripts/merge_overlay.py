@@ -249,14 +249,29 @@ TAXONOMY_LEVEL_OPTIONS = {
     "Subfamily", "Family", "Superfamily", "Order", "Subclass",
 }
 TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen", "common record"}
-TAXONOMY_PARENT_REQUIRED_TYPES = {"new combination", "new status", "new nomen", "common record"}
-RESTRICTED_TAXONOMY_FIELDS = {"parent_tax_id", "lit_id", "level", "type"}
+TAXONOMY_INHERIT_REQUIRED_TYPES = {"new combination", "new status", "new nomen", "common record"}
+TAXONOMY_INHERITABLE_TYPES = {"new taxon", "new combination", "new status", "new nomen"}
+RESTRICTED_TAXONOMY_FIELDS = {"parent_tax_id", "inherited_tax_id", "lit_id", "level", "type"}
 
 
 def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
-    if field == "parent_tax_id":
+    taxonomy_map = store.records.get("taxonomy", {})
+    record = taxonomy_map.get(str(record_id)) or {}
+    if field == "name":
+        if str(record.get("type") or "").strip() == "common record":
+            return "common record name is derived from inherited_tax_id and cannot be edited or saved"
+        if not str(value or "").strip():
+            return "name is required"
+    elif field == "inherited_tax_id":
+        inherited_val = str(value or "").strip()
+        if not inherited_val or inherited_val == str(record_id) or inherited_val not in taxonomy_map:
+            return "inherited_tax_id must be an existing TAXid selected from options"
+        target = taxonomy_map.get(inherited_val) or {}
+        if str(target.get("type") or "").strip() not in TAXONOMY_INHERITABLE_TYPES:
+            return "inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)"
+    elif field == "parent_tax_id":
         parent_val = str(value or "").strip()
-        if not parent_val or parent_val == str(record_id) or parent_val not in store.records.get("taxonomy", {}):
+        if not parent_val or parent_val == str(record_id) or parent_val not in taxonomy_map:
             return "parent_tax_id must be an existing TAXid selected from options"
     elif field == "lit_id":
         lit_val = str(value or "").strip()
@@ -268,10 +283,9 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
     elif field == "type":
         if str(value) not in TAXONOMY_TYPE_OPTIONS:
             return "type must be new taxon, new combination, new status, new nomen or common record"
-        if str(value) in TAXONOMY_PARENT_REQUIRED_TYPES:
-            record = store.records.get("taxonomy", {}).get(str(record_id)) or {}
-            if not str(record.get("parent_tax_id") or "").strip():
-                return "type %s requires an inherited parent_tax_id" % value
+        if str(value) in TAXONOMY_INHERIT_REQUIRED_TYPES:
+            if not str(record.get("inherited_tax_id") or "").strip():
+                return "type %s requires an inherited_tax_id" % value
     return None
 
 
@@ -462,6 +476,8 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
             else:
                 continue
 
+        if dataset == "taxonomy" and field == "type" and str(record.get("type") or "").strip() == "common record":
+            record.pop("name", None)
         store.dirty.add(dataset)
         edited_keys.add(f"{dataset}:{record_id}")
         if cid and cid != "anonymous":
@@ -484,7 +500,7 @@ def creation_structural_error(dataset: str, record: dict) -> str | None:
         if not str(record.get("title") or "").strip():
             return "title is required"
     elif dataset == "taxonomy":
-        if not str(record.get("name") or "").strip():
+        if str(record.get("type") or "").strip() != "common record" and not str(record.get("name") or "").strip():
             return "name is required"
     elif dataset == "sample":
         if not str(record.get("tax_id") or "").strip():
@@ -522,9 +538,17 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
         lit_id = str(record.get("lit_id") or "").strip()
         if lit_id and lit_id not in store.records.get("literature", {}):
             return "lit_id must be an existing LITid"
+        inherited_id = str(record.get("inherited_tax_id") or "").strip()
+        if ttype in TAXONOMY_INHERIT_REQUIRED_TYPES and not inherited_id:
+            return "type %s requires an inherited_tax_id" % ttype
+        if inherited_id:
+            taxonomy_map = store.records.get("taxonomy", {})
+            if inherited_id == str(record_id) or inherited_id not in taxonomy_map:
+                return "inherited_tax_id must be an existing TAXid"
+            target = taxonomy_map.get(inherited_id) or {}
+            if str(target.get("type") or "").strip() not in TAXONOMY_INHERITABLE_TYPES:
+                return "inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)"
         parent_id = str(record.get("parent_tax_id") or "").strip()
-        if ttype in TAXONOMY_PARENT_REQUIRED_TYPES and not parent_id:
-            return "type %s requires an inherited parent_tax_id" % ttype
         if parent_id and (parent_id == str(record_id) or parent_id not in store.records.get("taxonomy", {})):
             return "parent_tax_id must be an existing TAXid"
     elif dataset == "molecular":
@@ -583,6 +607,8 @@ def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: d
         for meta_key in META_KEYS:
             rec.pop(meta_key, None)
         rec["id"] = record_id
+        if dataset == "taxonomy" and str(rec.get("type") or "").strip() == "common record":
+            rec.pop("name", None)
         err = creation_structural_error(dataset, rec)
         if err:
             report["conflicts"].append({

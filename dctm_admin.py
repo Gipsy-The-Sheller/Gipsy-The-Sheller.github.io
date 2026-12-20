@@ -418,6 +418,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'authority', label: 'Authority' },
             { key: 'zoobank', label: 'ZooBank URN', placeholder: 'urn:lsid:zoobank.org:act:...' },
             { key: 'lit_id', label: 'Mother literature LITid', type: 'lit-ref', hint: '输入题名/作者/年份/LITid 搜索并点选；只有点选有效 LITid 才会保存' },
+            { key: 'inherited_tax_id', label: 'Inherited TAXid', type: 'taxon-ref', hint: '必填（new combination / new status / new nomen / common record）；只能继承 new taxon / new combination / new status / new nomen，不能继承 common record' },
             { key: 'parent_tax_id', label: 'Parent TAXid', type: 'taxon-ref', hint: '输入学名/中文名/TAXid 搜索并点选；只有点选有效 TAXid 才会保存' },
             { key: 'description', label: 'Description', type: 'textarea' }
           ]
@@ -664,6 +665,16 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             const ctrl = form.querySelector('[data-field="' + key + '"]');
             wrap.style.display = ctrl && String(ctrl.value) === expected ? '' : 'none';
           });
+          if (state.entity === 'taxonomy') {
+            const typeSel = form.querySelector('select[data-field="type"]');
+            const nameInp = form.querySelector('[data-field="name"]');
+            if (typeSel && nameInp) {
+              const isCommon = typeSel.value === 'common record';
+              nameInp.disabled = isCommon;
+              nameInp.placeholder = isCommon ? '名称从继承 TAXid 自动读取，不保存' : '';
+              if (isCommon) nameInp.value = '';
+            }
+          }
         }
         applyConditional();
         Array.prototype.forEach.call(form.querySelectorAll('select[data-field]'), function (sel) {
@@ -740,6 +751,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             let list = (state.data.taxonomy || []).filter(function (t) {
               if (!t || !t.id) return false;
               if (selfRecord && String(t.id) === String(selfRecord.id)) return false;
+              if (key === 'inherited_tax_id' && ['new taxon', 'new combination', 'new status', 'new nomen'].indexOf(String(t.type || '').trim()) === -1) return false;
               return true;
             });
             if (query) {
@@ -890,9 +902,29 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         }
         if (state.entity === 'taxonomy') {
           const parentVal = String(payload.parent_tax_id || '').trim();
+          const inheritedVal = String(payload.inherited_tax_id || '').trim();
           const taxType = String(payload.type || '').trim();
-          if (['new combination', 'new status', 'new nomen', 'common record'].indexOf(taxType) !== -1 && !parentVal) {
-            setMsg('该 Type 必须继承一个上一级分类 TAXid（parent_tax_id）', true);
+          const inheritRequired = ['new combination', 'new status', 'new nomen', 'common record'];
+          const inheritableTypes = ['new taxon', 'new combination', 'new status', 'new nomen'];
+          if (inheritRequired.indexOf(taxType) !== -1 && !inheritedVal) {
+            setMsg('该 Type 必须继承一个 TAXid（inherited_tax_id）', true);
+            return;
+          }
+          if (inheritedVal) {
+            const target = (state.data.taxonomy || []).find(function (t) { return String(t.id) === inheritedVal; });
+            if (!target || inheritedVal === String((state.editing && state.editing.id) || '')) {
+              setMsg('继承 TAXid 必须从下拉列表点选有效的已有 TAXid', true);
+              return;
+            }
+            if (inheritableTypes.indexOf(String(target.type || '').trim()) === -1) {
+              setMsg('被继承的 TAXid 类型必须为 new taxon / new combination / new status / new nomen（不能继承 common record）', true);
+              return;
+            }
+          }
+          if (taxType === 'common record') {
+            payload.name = '';
+          } else if (!String(payload.name || '').trim()) {
+            setMsg('学名不能为空（common record 除外）', true);
             return;
           }
           if (parentVal) {
