@@ -33,6 +33,9 @@
   const TAXONOMY_TYPE_OPTIONS = [
     'new taxon', 'new combination', 'new status', 'new nomen', 'common record'
   ];
+  const TAXONOMY_PARENT_REQUIRED_TYPES = [
+    'new combination', 'new status', 'new nomen', 'common record'
+  ];
   const CHINA_PROVINCES = [
     '北京市', '天津市', '河北省', '山西省', '内蒙古自治区', '辽宁省', '吉林省', '黑龙江省',
     '上海市', '江苏省', '浙江省', '安徽省', '福建省', '江西省', '山东省', '河南省',
@@ -96,7 +99,7 @@
       { key: 'zoobank', labelZh: 'ZooBank URN', labelEn: 'ZooBank URN', type: 'text', full: true, placeholder: 'urn:lsid:zoobank.org:act:...' },
       { key: 'molluscabase_url', labelZh: 'MolluscaBase URL', labelEn: 'MolluscaBase URL', type: 'url', full: true },
       { key: 'lit_id', labelZh: '母级文献（LITid）', labelEn: 'Mother literature (LITid)', type: 'lit_ref', full: true },
-      { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref', full: true },
+      { key: 'parent_tax_id', labelZh: '上一级分类（继承 TAXid）', labelEn: 'Parent taxonomy (inherited TAXid)', type: 'taxon_ref', full: true, hintZh: 'new combination / new status / new nomen / common record 必须继承一个已有 TAXid；仅可从搜索结果中已有的 TAXid 点选。', hintEn: 'new combination / new status / new nomen / common record must inherit an existing TAXid; select an existing TAXid from the search results.' },
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true }
     ],
     taxonomist: [
@@ -1056,6 +1059,17 @@
             if (TAXONOMY_LEVEL_OPTIONS.indexOf(String(newValue)) === -1) return;
           } else if (field === 'type') {
             if (TAXONOMY_TYPE_OPTIONS.indexOf(String(newValue)) === -1) return;
+            if (TAXONOMY_PARENT_REQUIRED_TYPES.indexOf(String(newValue)) !== -1) {
+              const baseMap = this._curationBase && this._curationBase[dataset];
+              const base = baseMap && baseMap.get(String(id));
+              const editsEntry = this.curationOverlay.edits[this.curationKey(dataset, id)];
+              const parentEdit = editsEntry && editsEntry.fields && editsEntry.fields.parent_tax_id;
+              const curParent = parentEdit ? parentEdit.new_value : (base && base.parent_tax_id);
+              if (!String(curParent === null || curParent === undefined ? '' : curParent).trim()) {
+                this.notifyCuration(this.L('该 Type 必须继承一个 TAXid，请先选择上一级分类', 'This Type must inherit a parent TAXid; select the parent taxonomy first'));
+                return;
+              }
+            }
           }
         }
         if (dataset === 'molecular') {
@@ -1215,6 +1229,9 @@
             if (!litMap || !litMap.has(litId)) return this.L('母级文献 LITid 必须存在', 'Mother literature LITid must exist');
           }
           const parentId = String(rec.parent_tax_id || '').trim();
+          if (TAXONOMY_PARENT_REQUIRED_TYPES.indexOf(String(rec.type || '')) !== -1 && !parentId) {
+            return this.L('该 Type 必须继承一个 TAXid（上一级分类）', 'This Type must inherit a parent TAXid');
+          }
           if (parentId) {
             const taxMap = this._curationEntries && this._curationEntries.taxonomy;
             if (parentId === id || !taxMap || !taxMap.has(parentId)) {
@@ -1563,6 +1580,9 @@
                 }
               }
             }
+          }
+          if (dataset === 'taxonomy' && TAXONOMY_PARENT_REQUIRED_TYPES.indexOf(cell('type')) !== -1 && !cell('parent_tax_id')) {
+            warnings.parent_tax_id = this.L('该 Type 必须继承一个 TAXid（parent_tax_id）', 'This Type must inherit a parent TAXid (parent_tax_id)');
           }
           const warningKeys = Object.keys(warnings);
           return Object.assign({}, row, {

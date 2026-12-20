@@ -249,6 +249,7 @@ TAXONOMY_LEVEL_OPTIONS = {
     "Subfamily", "Family", "Superfamily", "Order", "Subclass",
 }
 TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen", "common record"}
+TAXONOMY_PARENT_REQUIRED_TYPES = {"new combination", "new status", "new nomen", "common record"}
 RESTRICTED_TAXONOMY_FIELDS = {"parent_tax_id", "lit_id", "level", "type"}
 
 
@@ -267,6 +268,10 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
     elif field == "type":
         if str(value) not in TAXONOMY_TYPE_OPTIONS:
             return "type must be new taxon, new combination, new status, new nomen or common record"
+        if str(value) in TAXONOMY_PARENT_REQUIRED_TYPES:
+            record = store.records.get("taxonomy", {}).get(str(record_id)) or {}
+            if not str(record.get("parent_tax_id") or "").strip():
+                return "type %s requires an inherited parent_tax_id" % value
     return None
 
 
@@ -518,6 +523,8 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
         if lit_id and lit_id not in store.records.get("literature", {}):
             return "lit_id must be an existing LITid"
         parent_id = str(record.get("parent_tax_id") or "").strip()
+        if ttype in TAXONOMY_PARENT_REQUIRED_TYPES and not parent_id:
+            return "type %s requires an inherited parent_tax_id" % ttype
         if parent_id and (parent_id == str(record_id) or parent_id not in store.records.get("taxonomy", {})):
             return "parent_tax_id must be an existing TAXid"
     elif dataset == "molecular":

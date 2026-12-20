@@ -696,6 +696,9 @@ def dctm_admin_save(entity):
             if not str(record.get('name') or '').strip():
                 return jsonify({'error': 'name is required'}), 400
             parent_id = str(record.get('parent_tax_id') or '').strip()
+            tax_type = str(record.get('type') or '').strip()
+            if tax_type in ('new combination', 'new status', 'new nomen', 'common record') and not parent_id:
+                return jsonify({'error': 'type %s requires an inherited parent_tax_id' % tax_type}), 400
             if parent_id:
                 existing_ids = {str(x.get('id')) for x in records if isinstance(x, dict) and x.get('id')}
                 if parent_id == str(record.get('id') or '') or parent_id not in existing_ids:

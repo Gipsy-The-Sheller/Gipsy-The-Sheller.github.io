@@ -890,6 +890,11 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         }
         if (state.entity === 'taxonomy') {
           const parentVal = String(payload.parent_tax_id || '').trim();
+          const taxType = String(payload.type || '').trim();
+          if (['new combination', 'new status', 'new nomen', 'common record'].indexOf(taxType) !== -1 && !parentVal) {
+            setMsg('该 Type 必须继承一个上一级分类 TAXid（parent_tax_id）', true);
+            return;
+          }
           if (parentVal) {
             const selfId = state.isNew ? '' : String((state.editing && state.editing.id) || '');
             const valid = parentVal !== selfId && (state.data.taxonomy || []).some(function (t) { return String(t.id) === parentVal; });

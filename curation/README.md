@@ -51,6 +51,11 @@ present (or `pages` is a single code), it is written to `SP` and `EP` is
 omitted. `scripts/backfill_literature_pages.py` can conservatively backfill
 these fields from reference text and Crossref without overwriting existing
 values.
+Taxonomy TAXid types `new combination`, `new status`, `new nomen`, and
+`common record` must inherit an existing parent TAXid via `parent_tax_id`
+(enforced in the curation UI, TSV validation, `scripts/merge_overlay.py`, and
+the local admin API); `new taxon` and other types may leave it empty when the
+parent is not yet established.
 Optional ZooBank URNs live in the `zoobank` field of literature and taxonomy
 records. The create-entry dialog also offers TSV templates and batch upload with
 an editable preview table; unknown template columns become `custom_fields`, and
