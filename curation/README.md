@@ -60,7 +60,12 @@ the local admin API). The inherited TAXid must itself be one of `new taxon`
 no taxonomic claim. `parent_tax_id` remains the taxonomic hierarchy parent
 (e.g., genus for a species) and is optional when not established. A
 `common record` stores no `name`: its displayed scientific name is derived
-from the inherited TAXid.
+from the inherited TAXid. In pickers and lists a common record is disambiguated
+by its literature citation, e.g. `Acusta ravida [CR: Zhang, 2013]`,
+`Acusta ravida [CR: Zhang & Li, 2014]`, or `Acusta ravida [CR: Zhang et al., 2015]`,
+using the first author(s) and year of its `lit_id`. Specimen `tax_id` values may
+point to common record TAXids, and the pickers search by taxon name as well as
+the CR author/year/citation terms.
 Optional ZooBank URNs live in the `zoobank` field of literature and taxonomy
 records. The create-entry dialog also offers TSV templates and batch upload with
 an editable preview table; unknown template columns become `custom_fields`, and

@@ -460,7 +460,7 @@
                     <curation-star dataset="sample" :id="sample.id" :entry="sample"></curation-star>
                   </div>
                 </div>
-                <p class="card-desc"><strong>{{ L('分类ID', 'Taxon ID') }}:</strong> {{ sample.tax_id }}</p>
+                <p class="card-desc"><strong>{{ L('分类', 'Taxon') }}:</strong> {{ taxonLabelById(sample.tax_id) }}<span v-if="taxaById[sample.tax_id]" class="lit-id-code"> · {{ sample.tax_id }}</span></p>
                 <p v-if="sample.country || sample.province" class="card-desc"><strong>{{ L('国家 / 省份', 'Country / region') }}:</strong> {{ sample.country === 'Other' ? L('其他国家', 'Other countries / regions') : (sample.country || '—') }}<span v-if="sample.country === 'China' && sample.province"> · {{ sample.province }}</span></p>
                 <p v-if="sample.verbatim_locality" class="card-desc"><strong>{{ L('原始采集地点描述', 'Original locality') }}:</strong> {{ sample.verbatim_locality }}</p>
                 <div v-if="sampleVoucherEntries(sample).length" class="card-desc"><strong>{{ L('凭证标本', 'Voucher') }}:</strong> <voucher-display :value="sample.voucher"></voucher-display></div>
@@ -484,7 +484,7 @@
             <div v-if="selected_item && selected_item_type === 'sample'">
               <h3>{{ L('样本', 'Specimen') }} {{ selected_item.id }}</h3>
               <div class="detail-item"><label>ID:</label><span>{{ selected_item.id }}</span></div>
-              <div class="detail-item"><label>{{ L('分类ID', 'Taxon ID') }}:</label><span>{{ selected_item.tax_id }}</span></div>
+              <div class="detail-item"><label>{{ L('分类', 'Taxon') }}:</label><span>{{ taxonLabelById(selected_item.tax_id) }}<span v-if="taxaById[selected_item.tax_id]" class="lit-id-code"> · {{ selected_item.tax_id }}</span></span></div>
               <div v-if="selected_item.country || selected_item.province" class="detail-item"><label>{{ L('国家', 'Country') }}:</label><span>{{ selected_item.country === 'Other' ? L('其他国家', 'Other countries / regions') : (selected_item.country || '—') }}</span></div>
               <div v-if="selected_item.country === 'China' && selected_item.province" class="detail-item"><label>{{ L('省 / 直辖市 / 自治区', 'Province / municipality / autonomous region') }}:</label><span>{{ selected_item.province }}</span></div>
               <div v-if="selected_item.verbatim_locality" class="detail-item"><label>{{ L('原始采集地点描述', 'Original locality description') }}:</label><p>{{ selected_item.verbatim_locality }}</p></div>
@@ -1857,12 +1857,10 @@
         },
         legacyFilteredTaxonomy() {
           const term = (this.taxonomySearch || '').trim().toLowerCase();
-          const fields = ['id', 'name', 'chinese_name', 'level', 'type', 'inherited_tax_id', 'lit_id', 'description', 'family', 'authority', 'zoobank'];
           return this.taxonomy.filter((item) => {
             if (!this.curationFilterMatch('taxonomy', item.id, item)) return false;
             if (!term) return true;
-            return fields.some((f) => String(item[f] || '').toLowerCase().includes(term))
-              || this.taxonomyDisplayName(item).toLowerCase().includes(term);
+            return this.taxonomyMatchesQuery(item, term);
           });
         },
         legacyFilteredSamples() {
@@ -2590,6 +2588,12 @@
           if (!sample) return '';
           const taxon = this.taxaById[sample.tax_id];
           return taxon ? this.taxonomyDisplayName(taxon) : '';
+        },
+        taxonLabelById(taxId) {
+          const id = String(taxId === null || taxId === undefined ? '' : taxId).trim();
+          if (!id) return '—';
+          const taxon = this.curationTaxonById ? this.curationTaxonById(id) : this.taxaById[id];
+          return taxon ? this.taxonomyDisplayName(taxon) : id;
         },
         rawResourceFor(resource) {
           if (!resource || !resource.id) return resource || null;

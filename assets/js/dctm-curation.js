@@ -125,7 +125,7 @@
       { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true }
     ],
     sample: [
-      { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'taxon_ref', full: true },
+      { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'taxon_ref', full: true, hintZh: '可搜索学名、中文名、TAXid，或 common record 的作者与年份（如 Acusta ravida 2024）。', hintEn: 'Search by scientific name, Chinese name, TAXid, or common-record author/year (e.g. Acusta ravida 2024).' },
       { key: 'country', labelZh: '国家', labelEn: 'Country', type: 'select', options: ['China', 'Other'], optionLabels: { Other: ['其他国家', 'Other countries / regions'] } },
       { key: 'province', labelZh: '省 / 直辖市 / 自治区', labelEn: 'Province / municipality / autonomous region', type: 'select', options: CHINA_PROVINCES, showIf: { key: 'country', value: 'China' } },
       { key: 'verbatim_locality', labelZh: '原始采集地点描述', labelEn: 'Original locality description', type: 'textarea', full: true, placeholder: '尽量使用源语言记录原始地名（可包含无法核实的地名）', hintZh: '尽量使用源语言（原始文献 / 标本标签中的语言）记录；用于收纳无法核实或未标准化的地名。', hintEn: 'Use the source language whenever possible; store unverified or non-standardized place names verbatim here.' },
@@ -419,10 +419,89 @@
         if (Array.isArray(this.taxonomy)) return this.taxonomy.find((t) => t && String(t.id) === key) || null;
         return null;
       },
+      curationLiteratureById(id) {
+        const key = String(id === null || id === undefined ? '' : id).trim();
+        if (!key) return null;
+        const map = this._curationEntries && this._curationEntries.literature;
+        if (map && map.has(key)) return map.get(key);
+        if (this.litById && this.litById[key]) return this.litById[key];
+        if (Array.isArray(this.literature)) return this.literature.find((l) => l && String(l.id) === key) || null;
+        return null;
+      },
+      citationAuthorTokens(authors) {
+        const rawOriginal = String(authors === null || authors === undefined ? '' : authors).trim();
+        if (!rawOriginal) return [];
+        const taxMap = (this.taxonomistById && typeof this.taxonomistById === 'object') ? this.taxonomistById : {};
+        const authSurname = (token) => {
+          const norm = this.normalizeAuthorToken(token);
+          const who = taxMap[norm] || null;
+          const name = who && who.name ? String(who.name) : norm;
+          if (name.indexOf(',') !== -1) return name.split(',')[0].trim();
+          const parts = name.split(/\s+/).filter(Boolean);
+          return parts.length > 1 ? parts[parts.length - 1] : name;
+        };
+        const raw = rawOriginal.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!raw) return [];
+        const authorRe = /([A-ZÀ-ÖØ-Þ][\p{L}'’.-]+(?:\s+(?:[A-ZÀ-ÖØ-Þ][\p{L}'’.-]+|de|van|von|der|den|la|le|da|do)){0,2})\s*,\s*((?:[A-Z][a-z]?\.(?:\s*-\s*[A-Z][a-z]?\.?)?\s*)+|[A-Z][a-z]+(?:[-\s][A-Z][a-z]+)*)/gu;
+        const names = [];
+        for (const m of raw.matchAll(authorRe)) {
+          const surname = String(m[1] || '').trim();
+          if (surname) names.push(surname);
+        }
+        if (names.length) return names;
+        const chunks = raw.split(/[;\n]+|\s*(?:&|\band\b)\s*/i).map((s) => s.trim()).filter(Boolean);
+        chunks.forEach((chunk) => {
+          if (/^AUTH-/i.test(chunk)) {
+            names.push(authSurname(chunk));
+            return;
+          }
+          const beforeComma = chunk.indexOf(',') !== -1 ? chunk.split(',')[0].trim() : '';
+          if (beforeComma) {
+            names.push(beforeComma);
+            return;
+          }
+          const words = chunk.split(/\s+/).filter(Boolean);
+          if (words.length) names.push(words[0].replace(/[,.;]+$/g, ''));
+        });
+        return names.filter(Boolean);
+      },
+      literatureShortCitation(lit) {
+        if (!lit) return '';
+        const names = this.citationAuthorTokens(lit.authors);
+        let authors = '';
+        if (names.length === 1) authors = names[0];
+        else if (names.length === 2) authors = names[0] + ' & ' + names[1];
+        else if (names.length > 2) authors = names[0] + ' et al.';
+        const yraw = String(lit.year || lit.year_int || '').trim();
+        const ym = yraw.match(/\b(1[5-9]\d{2}|20\d{2})\b/);
+        const year = ym ? ym[1] : yraw;
+        return [authors, year].filter(Boolean).join(', ');
+      },
+      commonRecordCitation(taxon) {
+        if (!taxon) return '';
+        const lit = taxon.lit_id ? this.curationLiteratureById(taxon.lit_id) : null;
+        const cite = lit ? this.literatureShortCitation(lit) : '';
+        const fallback = String(taxon.lit_id || taxon.id || '?');
+        return 'CR: ' + (cite || fallback);
+      },
       taxonomyDisplayName(taxon) {
         if (!taxon) return '';
         const own = String(taxon.name === null || taxon.name === undefined ? '' : taxon.name).trim();
-        if (own && taxon.type !== 'common record') return own;
+        if (taxon.type === 'common record') {
+          const target = taxon.inherited_tax_id ? this.curationTaxonById(taxon.inherited_tax_id) : null;
+          let base = own;
+          if (target && target.id !== taxon.id) {
+            const targetName = String(target.name === null || target.name === undefined ? '' : target.name).trim();
+            if (targetName && target.type !== 'common record') base = targetName;
+            else if (target.inherited_tax_id) {
+              const t2 = this.curationTaxonById(target.inherited_tax_id);
+              if (t2 && t2.name) base = String(t2.name);
+            } else if (targetName) base = targetName;
+          }
+          const cite = this.commonRecordCitation(taxon);
+          return [base, cite ? '[' + cite + ']' : ''].filter(Boolean).join(' ').trim();
+        }
+        if (own) return own;
         const target = taxon.inherited_tax_id ? this.curationTaxonById(taxon.inherited_tax_id) : null;
         if (target && target.id !== taxon.id) {
           const targetName = String(target.name === null || target.name === undefined ? '' : target.name).trim();
@@ -433,6 +512,68 @@
           }
         }
         return own;
+      },
+      taxonomySearchText(taxon) {
+        if (!taxon) return '';
+        const parts = [
+          this.taxonomyDisplayName(taxon), taxon.name, taxon.chinese_name, taxon.family, taxon.genus,
+          taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.lit_id,
+          taxon.description, taxon.zoobank
+        ];
+        if (taxon.type === 'common record') {
+          const lit = taxon.lit_id ? this.curationLiteratureById(taxon.lit_id) : null;
+          const cite = lit ? this.literatureShortCitation(lit) : '';
+          if (cite) parts.push(cite, cite.replace(/,/g, ' '), 'CR ' + cite);
+          if (lit) {
+            const taxMap = (this.taxonomistById && typeof this.taxonomistById === 'object') ? this.taxonomistById : {};
+            const tokens = this.citationAuthorTokens(lit.authors);
+            const ym = String(lit.year || lit.year_int || '').match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/);
+            const year = ym ? ym[1] : '';
+            parts.push(lit.id, lit.title, lit.journal, this.authorDisplayText(lit.authors, taxMap), lit.authors, lit.year, lit.year_int);
+            if (tokens.length) {
+              parts.push(tokens.join(' '), tokens.join(' & '));
+              if (year) parts.push(tokens[0] + ' ' + year, tokens[0] + ' et al ' + year, tokens.join(' & ') + ' ' + year);
+            }
+          } else if (taxon.lit_id) {
+            parts.push(taxon.lit_id);
+          }
+        }
+        return parts.filter((x) => x !== null && x !== undefined && String(x).trim() !== '').join(' ').toLowerCase();
+      },
+      taxonomyPickerText(taxon) {
+        if (!taxon) return '';
+        const parts = [
+          this.taxonomyDisplayName(taxon), taxon.name, taxon.chinese_name, taxon.family, taxon.genus,
+          taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.lit_id
+        ];
+        if (taxon.type === 'common record') {
+          const lit = taxon.lit_id ? this.curationLiteratureById(taxon.lit_id) : null;
+          const cite = lit ? this.literatureShortCitation(lit) : '';
+          if (cite) parts.push(cite, cite.replace(/,/g, ' '), 'CR ' + cite);
+          if (lit) {
+            const tokens = this.citationAuthorTokens(lit.authors);
+            const ym = String(lit.year || lit.year_int || '').match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/);
+            const year = ym ? ym[1] : '';
+            parts.push(lit.id, lit.title, lit.journal, lit.authors, lit.year, lit.year_int);
+            if (tokens.length) {
+              parts.push(tokens.join(' '), tokens.join(' & '));
+              if (year) parts.push(tokens[0] + ' ' + year, tokens[0] + ' et al ' + year, tokens.join(' & ') + ' ' + year);
+            }
+          }
+        }
+        return parts.filter((x) => x !== null && x !== undefined && String(x).trim() !== '').join(' ').toLowerCase();
+      },
+      taxonomyPickerMatchesQuery(taxon, query) {
+        const q = String(query === null || query === undefined ? '' : query).trim().toLowerCase();
+        if (!q) return true;
+        const hay = this.taxonomyPickerText(taxon);
+        return q.split(/\s+/).filter(Boolean).every((term) => hay.includes(term));
+      },
+      taxonomyMatchesQuery(taxon, query) {
+        const q = String(query === null || query === undefined ? '' : query).trim().toLowerCase();
+        if (!q) return true;
+        const hay = this.taxonomySearchText(taxon);
+        return q.split(/\s+/).filter(Boolean).every((term) => hay.includes(term));
       },
       fieldOptionLabel(field, opt) {
         const labels = field && field.optionLabels;
@@ -2878,7 +3019,7 @@
           list = list.filter((t) => this.$root.isInheritableTaxon(t));
         }
         if (q) {
-          list = list.filter((t) => [this.$root.taxonomyDisplayName(t), t.chinese_name, t.family, t.genus, t.authority, t.level, t.type, t.id].join(' ').toLowerCase().includes(q));
+          list = list.filter((t) => this.$root.taxonomyPickerMatchesQuery(t, q));
         }
         list = list.slice().sort((a, b) => String(this.$root.taxonomyDisplayName(a) || '').localeCompare(String(this.$root.taxonomyDisplayName(b) || '')));
         return list.slice(0, 40);
@@ -3457,10 +3598,7 @@
           list = list.filter((t) => this.$root.isInheritableTaxon(t));
         }
         if (q) {
-          list = list.filter((t) => {
-            const hay = [this.$root.taxonomyDisplayName(t), t.chinese_name, t.family, t.genus, t.authority, t.level, t.type, t.id].join(' ').toLowerCase();
-            return hay.includes(q);
-          });
+          list = list.filter((t) => this.$root.taxonomyPickerMatchesQuery(t, q));
         }
         list = list.slice().sort((a, b) => String(this.$root.taxonomyDisplayName(a) || '').localeCompare(String(this.$root.taxonomyDisplayName(b) || '')));
         return list.slice(0, 40);
