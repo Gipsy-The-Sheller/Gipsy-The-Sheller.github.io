@@ -5,9 +5,59 @@
     "collector": "陈德牛; 高家祥",
     "latitude": 0.0,
     "longitude": 0.0,
-    "description": "IZ CAS / 正模标本",
+    "description": "",
     "bioproject": "",
-    "biosample": ""
+    "biosample": "",
+    "country": "China",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:28:03.667Z",
+        "fields": [
+          "country"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:28:09.300Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:28:23.445Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:28:23.668Z",
+        "fields": [
+          "type_status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-16T12:29:32.344Z"
+      }
+    ],
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": ""
+      }
+    ],
+    "type_status": "holotype"
   },
   {
     "id": "SMP-892599f7-234a-4382-b4cf-6634308edfd8",
@@ -15,8 +65,1839 @@
     "collector": "陈德牛; 高家祥",
     "latitude": 0.0,
     "longitude": 0.0,
-    "description": "IZ CAS / 副模标本",
+    "description": "",
     "bioproject": "",
-    "biosample": ""
+    "biosample": "",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": ""
+      }
+    ],
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:28:35.491Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:28:41.645Z",
+        "fields": [
+          "type_status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:28:47.336Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-16T12:28:49.514Z"
+      }
+    ],
+    "type_status": "paratype"
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: Jichi, Hualien County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-010"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": 23.71188,
+    "longitude": 121.54028,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-046326c5-789e-4a7c-9e78-f7c370b2c207",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:45:37.835Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:45:40.693Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Neiwen, Shizi, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-037"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-07ab9cbc-4a04-49f4-9098-0ef5cde1dbb1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T08:44:25.768Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:44:29.324Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Fuyuan Forest Recreation Area, Fuyuan, Hualian County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-014"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-0abb368d-379f-435b-a8e2-dbf030a9113d",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:52:10.077Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:52:12.476Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-fbda5bb6-296e-56e6-9cec-3514d6b29e14",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: trail beside Aohua Waterfall, Nanao, Ilan County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-042"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": 24.35113,
+    "longitude": 121.738,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-181cbe6f-f7ad-4cc6-8ba4-9aaf0e4d2321",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:35:15.310Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:38:10.308Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:38:14.889Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:39:37.550Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-fbda5bb6-296e-56e6-9cec-3514d6b29e14",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: trail beside Aohua Waterfall, Nanao, Ilan County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-043"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": 24.35113,
+    "longitude": 121.738,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-2183bce6-691a-43a5-9c2e-e4f2d600b5a8",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:37:49.668Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:37:58.465Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Beidawushan, Taiwu, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-027"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Shu-Ping Wu",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-2ad4c41c-d914-4360-8dbf-056fa73261bf",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:21:43.078Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:21:48.251Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: Lilongshan, Shizi, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-034"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Shu-Ping Wu",
+    "latitude": 22.17027,
+    "longitude": 120.72557,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-2fca5921-87e8-4b8d-b3f3-34be46dce0b6",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T08:42:53.150Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:42:55.862Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Dananshan, Beinan, Taidong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-025"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-30d2e488-bddd-4971-b11d-4bab232914a4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:24:38.841Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:24:41.894Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Xinshe, Xinshe, Taichung County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-004"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-39f41c9f-0005-4e32-a622-8ed5c3109ba8",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T10:59:45.878Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T10:59:48.889Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Beidawushan, Taiwu, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-026"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Wei-Hsuan Tsai",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-3d1fb753-d4a7-415d-8931-bea0cd9b53c1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:22:46.602Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:22:49.504Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Huisun Experimental Forest Station, Guoshing, Nantou County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-003"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-548a085a-a7f5-47cb-a833-73210d067f09",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:03:12.596Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:03:39.103Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:06:32.407Z",
+        "fields": [
+          "verbatim_locality"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:07:14.274Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Chachayalaishan, Shizi, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-041"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Gao-Shih Hsiang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-572fd258-1001-4103-88ac-ae02bb33043b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T08:49:12.300Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:49:15.892Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Liyutan, Shoufeng, Hualian County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-018"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-5b855381-06eb-44be-91b3-71602d98d627",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T10:09:06.185Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T10:09:08.156Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Jinlun, Taimali, Taidong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-024"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-5c8d7346-e044-48c4-818e-dabd820806eb",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:26:31.726Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:26:33.694Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Neiwen, Shizi, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-036"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-7189281d-9467-4e42-b35e-66fa4ecbbbb1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T08:43:48.697Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:43:51.593Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: Jhiben Forest Road, Taidung County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-031"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": 22.70636,
+    "longitude": 120.99739,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-77d58cab-05bd-4835-b0ad-b6d368a2262a",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:20:09.505Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:20:13.162Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Jinlun, Taimali, Taidong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-023"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-7d47ce79-8372-4cfd-b5f9-27116acadbdc",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:30:04.479Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:30:08.553Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-fbda5bb6-296e-56e6-9cec-3514d6b29e14",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: trail beside Aohua Waterfall, Nanao, Ilan County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-044"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": 24.35113,
+    "longitude": 121.738,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-83330f26-7e24-4adb-a062-1098965f5746",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:41:02.992Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:41:04.965Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Jinshuiying, Chunri, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-028"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Wei-Hsuan Tsai",
+    "latitude": -11,
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-834f8c5a-5cd5-427c-8d59-6f348e5375ea",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:38:53.699Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:38:56.693Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Fuyuan Forest Recreation Area, Fuyuan, Hualian County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-012"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-847ac256-35e8-427d-94ce-db13525c85a3",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:51:21.938Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:51:24.810Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Lianhuachih, Yuchih, Nantou County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-007"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-85d275c6-020a-4d21-9308-f449bd16c5d2",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:27:08.980Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:27:42.478Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiheshan, Daren, Taidong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-035"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-8e753943-9e6f-4f7b-b77b-7107425957c2",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T08:47:43.651Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:47:47.697Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Neiwen, Shizi, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-039"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-a27b37f4-fd00-4dd7-9973-159c1337063e",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T08:47:01.968Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:47:07.765Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Fongshan, Shoufeng, Hualian County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-017"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-a2d5ce2d-8f92-4ff2-a62f-ef75580e8cfe",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:49:25.134Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:49:26.936Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Jinshuiying, Chunri, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-029"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Wei-Hsuan Tsai",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-a415c0c3-2cde-4e6b-ab7f-84a048828924",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:39:29.868Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:39:44.001Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Lianhuachih, Yuchih, Nantou County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-006"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-ac903555-f207-4de1-83e6-20ab3286e287",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:24:11.724Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:24:14.549Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: Jichi, Hualien County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-016"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": 23.71188,
+    "longitude": 121.54028,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-ae29a24c-a989-484d-bf23-dd6681a6a544",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:48:23.887Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:48:29.289Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Chihnan, Shoufeng, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "5553"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.91838,
+    "longitude": 121.50233,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-afa016e0-4ac6-4ff8-bbcb-ba279a3d6330",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T10:15:31.322Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T10:15:51.017Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-009"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-b3064d84-94c8-4b46-aad1-671acc22f14d",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-16T12:32:45.497Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:01:24.103Z",
+        "fields": [
+          "verbatim_locality"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:07:20.962Z"
+      }
+    ],
+    "verbatim_locality": "Maanliao, Dongshi, Taichung County"
+  },
+  {
+    "tax_id": "TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Neiwen, Shizi, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-038"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-b68b8293-261c-42fb-b016-6a6f44391755",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T08:45:57.125Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:46:01.402Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: Jhiben Forest Road, Taidung County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-019"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": 22.70636,
+    "longitude": 120.99739,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-bb06a693-a429-41ad-9c8e-1420aaaec582",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:11:57.772Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:12:03.115Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Lianhuachih, Yuchih, Nantou County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-008"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-c09e2df1-d0c1-4fa7-bf3c-aeae4dbe342b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:28:40.110Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:28:47.831Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-fbda5bb6-296e-56e6-9cec-3514d6b29e14",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Bilu, Sioulin, Hualian County",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "6498"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-c5216244-998f-46d2-b4e3-cac24d45710e",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-19T10:15:42.408Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:22:31.954Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Jinlun, Taimali, Taidong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-022"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-dd2031cb-edfa-4796-8510-b72217ae185b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:29:12.736Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:29:14.804Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "16219"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.93416,
+    "longitude": 121.5129,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-df4b409c-831e-4565-8f72-b0c7678e8748",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T10:17:00.300Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T10:17:11.444Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-001"
+      }
+    ],
+    "collector": "Shu-Ping Wu",
+    "latitude": 24.24379,
+    "longitude": 120.91343,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-e070fa14-8338-482b-8e70-f5aec1d524dd",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-16T12:16:55.061Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:29:19.476Z",
+        "fields": [
+          "type_status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:00:40.196Z",
+        "fields": [
+          "verbatim_locality"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:07:19.465Z"
+      }
+    ],
+    "type_status": "holotype",
+    "verbatim_locality": "Taiwan: Dahsuehshan Forest Road, Heping, Taichung County"
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: Jhiben Forest Road, Taidung County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-030"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": 22.70636,
+    "longitude": 120.99739,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-e1024209-165b-461f-96a8-262466cec817",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:13:28.580Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:13:33.350Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: Lilongshan, Shizi, Pingdong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-033"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Shu-Ping Wu",
+    "latitude": 22.17027,
+    "longitude": 120.72557,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-e60879e1-f324-4591-829a-16d2567e80c6",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T08:40:51.098Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:41:01.088Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Taiwan: Jhiben Forest Road, Taidung County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-032"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": 22.70636,
+    "longitude": 120.99739,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-e61764c0-1efe-43ae-aec3-3e73098fe5d4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:14:28.490Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:14:31.381Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Huisun Experimental Forest Station, Guoshing, Nantou County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-002"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-e9ffb66b-1571-478b-ab2f-45ce289bed4b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:06:21.993Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:06:25.353Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Lianhuachih, Yuchih, Nantou County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-005"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-ebc5bca2-80df-4489-9969-414bd44f967a",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:23:23.497Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:23:27.567Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Fuyuan Forest Recreation Area, Fuyuan, Hualian County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-011"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-ec50b9bb-c79d-4a14-be06-e1f2b57dd515",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:50:26.594Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T10:00:35.240Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Yuemeishan, Shoufeng, Hualian County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-015"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "Shu-Ping Wu",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-f19ec1d0-08bc-4cab-acf9-d8a18875913c",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T10:10:43.815Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T10:10:46.140Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Fuyuan Forest Recreation Area, Fuyuan, Hualian County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-013"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-f1acdfc2-27bb-4e45-9d52-36edd2074c65",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T10:04:36.859Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T10:04:39.139Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Jinlun, Taimali, Taidong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-021"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-f5f39e11-8da1-4399-b73d-063a75a9f055",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:27:19.336Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T10:16:05.995Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-12ca18e2-8bfa-50ac-8809-ae778bd3a783",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Yao Mountain [瑶山], Binyang County [宾阳县], Nanning City [南宁市], Guangxi Zhuang Autonomous Region [广西壮族自治区]",
+    "voucher": [
+      {
+        "institution": "INST-da499a70-19b7-4831-80f1-a96d390b6369",
+        "number": "23_YG01"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-f94f9f8b-ced0-47cc-9d06-772045af29e1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-19T10:24:00.883Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-19T10:25:46.629Z",
+        "fields": [
+          "voucher"
+        ]
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Jinlun, Taimali, Taidong County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-020"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-fa2f7702-90ca-4fbb-a32e-7cc4bee99c9c",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T09:25:53.862Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:25:56.465Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Lianhuachih, Yuchih, Nantou County",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-005"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "Chung-Chi Hwang",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-fb6342f8-c950-4768-ab4f-7d6a5c6f0735",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:26:12.618Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:26:17.537Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Chihnan, Shoufeng, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "5546"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.91838,
+    "longitude": 121.50233,
+    "bioproject": "",
+    "biosample": "",
+    "description": "",
+    "id": "SMP-fc2a91f6-4003-4716-8a3c-fdfea8ef127f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-20T10:14:50.884Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T10:15:39.618Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T10:15:43.715Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T10:15:49.999Z"
+      }
+    ]
   }
 ]

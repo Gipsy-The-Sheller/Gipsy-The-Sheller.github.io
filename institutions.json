@@ -7,11 +7,135 @@
     "aliases": [
       "IZCAS",
       "IZ CA",
-      "IOZ",
-      "中国科学院动物研究所"
+      "IOZ"
     ],
     "kind": "institution",
-    "country": "China",
-    "notes": ""
+    "country": "Beijing, China",
+    "notes": "",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:42:57.822Z",
+        "fields": [
+          "country"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:43:08.581Z",
+        "fields": [
+          "aliases"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:43:09.686Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "HCC",
+    "name": "黄重期",
+    "name_en": "collection of Chung-Chi Hwang",
+    "aliases": [],
+    "kind": "personal",
+    "country": "Taiwan, China",
+    "notes": "",
+    "id": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-18T11:42:36.710Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:42:46.251Z",
+        "fields": [
+          "country"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-18T11:42:47.575Z"
+      }
+    ]
+  },
+  {
+    "name": "国立自然科学博物馆",
+    "name_en": "National Museum of Natural Sciences",
+    "aliases": [],
+    "kind": "institution",
+    "country": "Taichung, Taiwan, China",
+    "notes": "",
+    "id": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-16T12:01:13.119Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:25:19.446Z",
+        "fields": [
+          "aliases"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T12:25:23.117Z",
+        "fields": [
+          "abbreviation"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-16T12:25:23.955Z"
+      }
+    ],
+    "abbreviation": "NMNS"
+  },
+  {
+    "abbreviation": "NCU_XPWU",
+    "name": "南昌大学吴小平实验室",
+    "name_en": "Laboratory of Xiao-Ping Wu, Nanchang University (Nanchang, Jiangxi, China)",
+    "aliases": [],
+    "kind": "institution",
+    "country": "Jiangxi, China",
+    "notes": "",
+    "id": "INST-da499a70-19b7-4831-80f1-a96d390b6369",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-19T10:24:58.668Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-19T10:25:03.754Z"
+      }
+    ]
   }
 ]

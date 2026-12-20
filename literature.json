@@ -9508,7 +9508,7 @@
   {
     "id": "LIT-5415a01b-d775-52f5-a334-f4b713de175a",
     "title": "A new species of Grandinenia Minato & Chen, 1984 (Gastropoda, Stylommatophora, Clausiliidae, Garnieriinae) from Guangxi, China",
-    "authors": "Chen, Z.-G. [Zhong-Guang], Jiang, J. [Jiao], Lin, R.-X. [Ran-Xi], Xie, G.-L. [Guang-Long], Dai, Y.-T. [Yu-Ting], Wu, X.-P. [Xiao-Ping] & Ouyang, S. [Shan]",
+    "authors": "Chen, Z.-G. [Zhong-Guang], Jiang, J. [Jiao], Lin, R.-X. [Ran-Xi], Xie, G.-L. [Guang-Long], Dai, Y.-T. [Yu-Ting], Wu, X.-P. [Xiao-Ping] & Ouyang, S. [Shan]; AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a",
     "journal": "Zoosystematics and Evolution",
     "year": "2024",
     "volume": "100",
@@ -9558,7 +9558,25 @@
         "bold": 0
       },
       "duplicate_files": []
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-19T10:18:58.359Z",
+        "fields": [
+          "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-19T10:19:36.456Z"
+      }
+    ]
   },
   {
     "id": "LIT-88cf40b1-40c1-5096-aa5e-0d9e7d2f4bb6",
@@ -12239,17 +12257,17 @@
   },
   {
     "id": "LIT-df57f978-4893-5f8b-8d76-ebcec16c7644",
-    "title": "新疆农牧区拟蛹螺属2种蜗牛形态特征_br+__和分子数据的比较研究",
-    "authors": "",
-    "journal": "",
+    "title": "新疆农牧区拟蛹螺属2种蜗牛形态特征和分子数据的比较研究",
+    "authors": "杨吕娟; 张子俊; 张卫红",
+    "journal": "江苏农业科学",
     "year": "2020",
-    "doi": "",
+    "doi": "10.15889/j.issn.1002-1302.2020.04.020",
     "url": "",
-    "abstract": "",
+    "abstract": "拟蛹螺属（Pseudonapaeus）种类多为农牧业的害虫，不仅危害各种蔬菜、花卉，其中某些种类还是家畜、家禽双腔科吸虫的中间宿主。本研究主要探究该属形态相似2种蜗牛的形态解剖学和分子生物学特征，确定它们分类，为该类动物的防治和系统分类学研究提供数据基础。形态结果显示，2种蜗牛的生境，贝壳质地、大小和颜色，齿舌以及颚片的形态结构相似；但贝壳形状、壳口齿数、生殖系统的解剖特征等存在显著差异。其中，一种为钻拟蛹螺 Pseudonapaeus miser (Martens, 1874)，另一种为新种，即吐尔根拟蛹螺 Pseudonapaeus tuegenensis sp. nov.。分子结果显示：(1) 基于 COI 基因序列(651 bp)构建的系统发育树中，3个新种个体和钻拟蛹螺以高支持率(后验概率96%)形成一个单系(支系A)，显示二者有密切的亲缘关系，但是钻拟蛹螺3个个体以高支持率(后验概率100%)聚为一支，与新种产生分歧；(2)基于ITS2基因序列(610 bp)，新种与钻拟蛹螺之间的遗传距离为13.7%(12.5% ~ 15.1%)，(与本属其他种间的遗传距离更大)，显著高于种内遗传距离2.5% (1.3% ~ 3.5% )。结合 COI 基因系统发育树的结果，支持二者为不同种。分子分析的结果支持比较形态学的结果，确定吐尔根拟蛹螺 P. tuegenensis sp. nov.不同于钻拟蛹螺 P. miser (Martens, 1874)为一新种，利用分子系统学方法研究该属的分类问题在国内为首次。",
     "is_oa": false,
     "source": "extraction_2019_2024",
     "molluscabase_source_id": null,
-    "reference": "(2020). 新疆农牧区拟蛹螺属2种蜗牛形态特征_br+__和分子数据的比较研究",
+    "reference": "",
     "suffix": "",
     "link": "",
     "fulltext": "",
@@ -12280,7 +12298,60 @@
         "bold": 0
       },
       "duplicate_files": []
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T03:25:02.213Z",
+        "fields": [
+          "title"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T03:25:15.763Z",
+        "fields": [
+          "reference"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T03:26:01.836Z",
+        "fields": [
+          "journal"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T03:26:44.884Z",
+        "fields": [
+          "doi"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T03:27:50.927Z",
+        "fields": [
+          "abstract"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T03:29:03.891Z",
+        "fields": [
+          "authors"
+        ]
+      }
+    ]
   },
   {
     "id": "LIT-b02f80f7-6f03-5f5b-9efc-5353971d1473",

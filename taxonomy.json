@@ -27328,9 +27328,9 @@
     "type": "new taxon",
     "lit_id": "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1",
     "parent_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
-    "description": "Treatment: Formosana hsuehshanensis sp. n. (urn:lsid:zoobank. org:act: C7FA477A-E4A4-45F9-9E5F-4F6A3102CD92; Figures S5–S6, S7J–L, S8H–I; Tables S7–S8). Formosana albiapex Chang & Ookubo, 1994 (Figures S5–S6, S9A–B, S10A–B; Tables S7–S8). Formosana lilongshanensis sp. n. (urn:lsid:zoobank. org:act: BDE528D0-48FE-43C8-AB4A-010043337753; Figures S5–S6, S9C–D, S10C–D; Tables S7–S8). Formosana katipulensis sp. n. (urn:lsid:zoobank. org:act: 5A4C2E17-887E-417F-81BA-8C5051C0E568; Figures S5–S6, S9E–G, S10E–F; Tables S7–S8). Formosana kaluluanensis sp. n. (urn:lsid:zoobank. org:act: 8D6920D2-A790-44EF-B9AD-16B89ED132D1; Figures S5–S6, S9H–I, S10G–H; Tables S7–S8). Formosana taiwanica (Pilsbry, 1909; Figures S5–S6, S11A–D, S12A–B; Tables S7–S8). Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships base",
+    "description": "贝壳.​ 左旋，由细长至短粗不等。壳顶螺层白色至浅褐色，未断顶。螺层平坦至微凸；上部螺层具细密、规则而密集的条纹，向体螺层逐渐增强。体螺层上的纵肋间距为每毫米 5–8 条，粗强，呈不规则波状，局部具锤纹状凹痕；肋间螺旋纹饰清晰、粗强且不规则。螺层褐色至深褐色；如有缝合线下浅色带，则见于上部 8 个螺层。\n壳口贴生于前一螺层，卵形至四边形，轴唇与壁唇之间呈角状相接；侧视时或直向后倾，或近垂直。口缘连续、单层，增厚并外展。轴唇由垂直平直至弯曲不等。\n诸板.​ 上板斜位，与螺旋板相连，连接处渐降低，稀见凹入。下板显露于口缘，略分叉或单一，陡峭上升，向内延伸的深度超过螺旋板在壳壁上的延伸。下轴板于壳口正面观可见，或显露于口缘边缘，沿壳轴向内一直延伸至壳壁。\n襞褶与闭板.​ 腭褶相互平行、短小，4–8 枚；主襞褶延伸至螺层末四分之一处。闭板狭小。\n\n测量：13个标本，壳高 25.3–32.2 mm，宽 6.5–7.6 mm，高宽比 3.58–4.74，螺层 9.0–11.0。\n\n生殖系统：受精囊卵圆形。受精囊盲管细长，表面微具沟纹。雌道较受精囊盲管为粗。前庭短。阴茎中等长；近前庭端细而光滑，内具 6–8 条光滑阴茎内褶；外表光滑或具沟纹，向阴茎乳突方向内具与之相应的 10–13 条阴茎内褶；阴茎乳突周围变细并缢缩。阴茎乳突低圆锥形。阴茎本体肌肉质，内具 2 条粗强而具皱的阴茎内褶，其间夹有微弱、具皱、不规则的褶。阴茎牵引肌着生于阴茎本体近输精管处，具 2–3 分枝。",
     "aphia_id": null,
-    "authority": "",
+    "authority": "Hwang, Ger & Wu, 2022",
     "status": "extraction candidate",
     "valid_aphia_id": null,
     "family": "Clausiliidae",
@@ -27368,7 +27368,51 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "雪山丽管螺",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T11:40:14.956Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T11:41:43.597Z",
+        "fields": [
+          "zoobank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-16T11:45:07.712Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:04:04.356Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:09:51.979Z"
+      }
+    ],
+    "zoobank": "urn:lsid:zoobank.org:act:C7FA477A-E4A4-45F9-9E5F-4F6A3102CD92"
   },
   {
     "id": "TAX-04b617d2-421c-57d5-9ed7-248eb1e626b2",
@@ -27457,14 +27501,14 @@
     "type": "new taxon",
     "lit_id": "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1",
     "parent_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
-    "description": "Treatment: Formosana kaluluanensis sp. n. (urn:lsid:zoobank. org:act: 8D6920D2-A790-44EF-B9AD-16B89ED132D1; Figures S5–S6, S9H–I, S10G–H; Tables S7–S8). Formosana taiwanica (Pilsbry, 1909; Figures S5–S6, S11A–D, S12A–B; Tables S7–S8). Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships based on molecular markers from different organelles or loci has been increasingly reported, after the growing use of multilocus molecular data (Choleva et al., 2014; Mallet, 2007). Such incongruity is being recorded with increasing frequency in animals and plants (Dowling & Secor, 1997; Zhou et al., 2017), including several lineages of land snails, e.g. Mandarina, Euhadra, Ainohelix, and Ezohelix of the family Camaenidae (Chiba, 2005; Morii et al., 2015; Shimizu & Ueshima, 2000), Xerocrassa of the family Geomit",
+    "description": "贝壳。​ 左旋，纺锤形。壳顶螺层白色至淡褐色，稀断顶（5%）。螺层微凸，上部螺层具细密、规则而稠密的条纹，向体螺层渐次增粗；体螺层纵肋平滑弯曲，纤细，由较疏至稍密（约每毫米 7–11 条），稀具 V 形缺刻；肋间螺旋纹几不可见。螺层深褐色，缝合线下色带有或无。壳口贴生于前一螺层，卵圆形，轴唇与壁唇相接处平滑；侧视向后弯折。口缘连续、单层、增厚、外展。轴唇垂直或斜走。上板斜走，多与螺旋板相连，接合处平滑渐降或骤降，稀（2/36）不连续。下板显于口缘，单一或微分叉，陡斜上升，其内段在壁板上的延伸超过螺旋板。下轴板正视图可见，或自口缘边缘露出，沿壳轴向内延伸至壁板。腭褶平行、短，5–9 条。主襞褶延伸至体螺层的末四分之一。闭板狭窄。\n标本测量。​ n = 57，壳高 24.1–32.3 mm，壳宽 6.1–7.4 mm，高宽比 3.75–4.63，螺层数 9.5–11.5（图 S5，表 S7）。\n生殖系统。​ 受精囊卵圆形。受精囊盲管细长，长于受精囊柄顶段与基段。雌道与阴茎等粗。前庭短。阴茎中等长；近前庭端细而光滑，内具 7–8 条光滑阴茎内褶；外表渐呈微沟纹，向阴茎乳突方向内具与之相应的 6–10 条阴茎内褶；阴茎乳突周围变细并缢缩。阴茎乳突低圆锥形。阴茎本体肌肉质，内具 2 条粗强而具皱的阴茎内褶，其间夹有微弱、具皱、不规则的褶。阴茎牵引肌着生于阴茎本体近输精管处，分枝或不分枝。\n卵。​ 卵呈卵圆形，胶质、半透明的卵外壳内嵌有众多钙质结晶。未见具壳胚胎。",
     "aphia_id": null,
-    "authority": "",
-    "status": "extraction candidate",
+    "authority": "Hwang, Ger & Wu, 2022",
+    "status": "",
     "valid_aphia_id": null,
     "family": "Clausiliidae",
     "genus": "Formosana",
-    "rank": "Species",
+    "rank": "",
     "molluscabase_url": "",
     "lit_ids": [
       "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1"
@@ -27497,7 +27541,67 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:40:41.229Z",
+        "fields": [
+          "rank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:40:50.595Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:41:13.650Z",
+        "fields": [
+          "status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:41:24.776Z",
+        "fields": [
+          "zoobank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:42:28.045Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:42:43.460Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:42:46.323Z"
+      }
+    ],
+    "zoobank": "urn:lsid:zoobank.org:act:8D6920D2-A790-44EF-B9AD-16B89ED132D1",
+    "chinese_name": "矶崎丽管螺"
   },
   {
     "id": "TAX-36c2a717-34cc-55ad-af52-66454dc17b6e",
@@ -27506,14 +27610,14 @@
     "type": "new taxon",
     "lit_id": "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1",
     "parent_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
-    "description": "Treatment: Formosana katipulensis sp. n. (urn:lsid:zoobank. org:act: 5A4C2E17-887E-417F-81BA-8C5051C0E568; Figures S5–S6, S9E–G, S10E–F; Tables S7–S8). Formosana kaluluanensis sp. n. (urn:lsid:zoobank. org:act: 8D6920D2-A790-44EF-B9AD-16B89ED132D1; Figures S5–S6, S9H–I, S10G–H; Tables S7–S8). Formosana taiwanica (Pilsbry, 1909; Figures S5–S6, S11A–D, S12A–B; Tables S7–S8). Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships based on molecular markers from different organelles or loci has been increasingly reported, after the growing use of multilocus molecular data (Choleva et al., 2014; Mallet, 2007). Such incongruity is being recorded with increasing frequency in animals and plants (Dowling & Secor, 1997; Zhou et al., 2017), including several lineages of land snails, e.g. Mandarina, Euhadra,",
+    "description": "贝壳左旋，纺锤形。壳顶螺层白色或淡褐色，多断顶（93%）。螺层微凸，上部螺层具细密、规则而稠密的条纹，向体螺层渐次增粗；体螺层纵肋弯曲，由较疏至密集（约每毫米 6.5–13 条），略呈波状，部分个体微弱而局部呈锤纹状；肋间螺旋纹在螺层不同部位由缺失、微弱至明显不等，部分延伸至纵肋上，但很少截断纵肋。螺层深褐色，无缝合线下色带。壳口贴生于前一螺层，卵圆形，轴唇与壁唇相接处平滑弯曲至微成角；侧视近垂直至微向后弯折。口缘连续、单层、增厚、外展。轴唇斜走，微外展。上板斜走，与螺旋板相连，接合处连续、平滑渐降。下板显于口缘，单一，稀分叉，陡斜上升，其内段在壁板上的延伸超过螺旋板。下轴板自口缘内缘露出，沿壳轴向内延伸至壁板。腭褶平行、短，5–8 条。主襞褶延伸至体螺层的末四分之一。闭板狭窄。\n标本测量。​ n = 40，壳高 23.7–28.6 mm，壳宽 5.9–7.5 mm，高宽比 3.54–4.27，螺层数 8.5–10.0（图 S5，表 S7）。\n生殖系统。​ 受精囊卵圆形。受精囊盲管细，中等长，与受精囊柄顶段与基段等长。雌道较阴茎为细。前庭短。阴茎中等长；近前庭端细而光滑，内具 6–7 条光滑阴茎内褶；外表具沟纹，向阴茎乳突方向内具与之相应的 9–12 条阴茎内褶；阴茎乳突周围变细并缢缩。阴茎乳突低圆锥形。阴茎本体中等长，肌肉质，内具 2 条粗强而具皱的阴茎内褶，其间夹有微弱、具皱、不规则的褶。阴茎牵引肌着生于阴茎本体近输精管处，分枝或不分枝。卵呈卵圆形，胶质、半透明的卵外壳内嵌有众多钙质结晶。未见具壳胚胎。",
     "aphia_id": null,
-    "authority": "",
-    "status": "extraction candidate",
+    "authority": "Hwang, Ger & Wu, 2022",
+    "status": "",
     "valid_aphia_id": null,
     "family": "Clausiliidae",
     "genus": "Formosana",
-    "rank": "Species",
+    "rank": "",
     "molluscabase_url": "",
     "lit_ids": [
       "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1"
@@ -27546,7 +27650,67 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "知本丽管螺",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:06:11.604Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:06:13.414Z",
+        "fields": [
+          "rank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:06:15.535Z",
+        "fields": [
+          "status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:06:25.635Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:06:36.402Z",
+        "fields": [
+          "zoobank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T09:09:20.253Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T09:09:24.605Z"
+      }
+    ],
+    "zoobank": "urn:lsid:zoobank.org:act:5A4C2E17-887E-417F-81BA-8C5051C0E568"
   },
   {
     "id": "TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87",
@@ -27555,10 +27719,10 @@
     "type": "new taxon",
     "lit_id": "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1",
     "parent_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
-    "description": "Treatment: Formosana lilongshanensis sp. n. (urn:lsid:zoobank. org:act: BDE528D0-48FE-43C8-AB4A-010043337753; Figures S5–S6, S9C–D, S10C–D; Tables S7–S8). Formosana katipulensis sp. n. (urn:lsid:zoobank. org:act: 5A4C2E17-887E-417F-81BA-8C5051C0E568; Figures S5–S6, S9E–G, S10E–F; Tables S7–S8). Formosana kaluluanensis sp. n. (urn:lsid:zoobank. org:act: 8D6920D2-A790-44EF-B9AD-16B89ED132D1; Figures S5–S6, S9H–I, S10G–H; Tables S7–S8). Formosana taiwanica (Pilsbry, 1909; Figures S5–S6, S11A–D, S12A–B; Tables S7–S8). Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships based on molecular markers from different organelles or loci has been increasingly reported, after the growing use of multilocus molecular data (Choleva et al., 2014; Mallet, 2007). Such incongruity is being recorded with increasing",
+    "description": "贝壳左旋，细长。壳顶螺层淡褐至深褐色，稀断顶（25%）。螺层微凸，上部螺层具细密、规则而稠密的条纹，向体螺层渐次增粗。体螺层纵肋平滑弯曲，排列较疏（约每毫米 5–8.5 条），少数个体具不规则而稀疏的 V 形缺刻，风化后略呈波状；肋间螺旋纹几不可见，如有亦微弱，从不呈锤纹状。螺层深褐色，无缝合线下色带。壳口贴生于前一螺层，四边形，轴唇与壁唇相接处成角；侧视垂直至微向后弯折。口缘连续、单层、增厚、外展。轴唇平直至微外展。上板斜走，与螺旋板相连，接合处渐降至微凹。下板显于口缘，单一，陡斜上升，其内段在壁板上的延伸超过螺旋板。下轴板自口缘边缘露出至突出，沿壳轴向内延伸至壁板。腭褶平行、短，5–9 条。主襞褶延伸至体螺层的末四分之一。闭板狭窄。\n\n测量：28个个体，壳高26.4–30.2 mm，宽 6.8–7.7 mm，高宽比 3.66–4.07，螺层8.5–10.5。\n\n生殖系统：受精囊卵圆形。受精囊盲管细长，长于受精囊柄的顶段与基段。雌道较阴茎为粗。前庭短。阴茎中等长；近前庭端细而光滑，内具 6 条光滑阴茎内褶；外表光滑，向阴茎乳突方向内具 7–10 条阴茎内褶；阴茎乳突周围变细并缢缩。阴茎乳突扁平。阴茎本体中等长，肌肉质，内具 2 条粗强而具皱的阴茎内褶，其间夹有微弱、具皱、不规则的褶。阴茎牵引肌着生于阴茎本体近输精管处，分枝或不分枝。",
     "aphia_id": null,
-    "authority": "",
-    "status": "extraction candidate",
+    "authority": "Hwang, Ger & Wu, 2022",
+    "status": "",
     "valid_aphia_id": null,
     "family": "Clausiliidae",
     "genus": "Formosana",
@@ -27595,7 +27759,59 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "里龙山丽管螺",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T08:35:58.766Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T08:36:05.543Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T08:36:12.812Z",
+        "fields": [
+          "status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T08:52:42.638Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T08:52:54.072Z",
+        "fields": [
+          "zoobank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:53:00.510Z"
+      }
+    ],
+    "zoobank": "urn:lsid:zoobank.org:act:BDE528D0-48FE-43C8-AB4A-010043337753"
   },
   {
     "id": "TAX-fbda5bb6-296e-56e6-9cec-3514d6b29e14",
@@ -27604,10 +27820,10 @@
     "type": "new taxon",
     "lit_id": "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1",
     "parent_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
-    "description": "Treatment: Formosana nanaoensis sp. n. (urn:lsid:zoobank.org:act: 5F3B0BD1-275E-4B91-8543-1608C02FBE65; Figures S5– S6, S7D–F, S8D–E; Tables S7–S8). Formosana lingchuanensis Chang, 1989 (Figures S5– S6, S7G–I, S8F–G; Tables S7–S8). FIGURE 4 Time-calibrated molecular phylogeny based on the concatenated dataset of four genes. The numbers beside nodes correspond to the median age inferred in the BEAST analysis. Horizontal bars at the nodes mean 95% height posterior distribution (HPD) of the age. The red arrows indicate the three calibration points used in the dating analyses FIGURE 3 Phylogenetic relationships of Formosana species based on Bayesian analysis of four molecular markers. Numbers at nodes correspond to Bayesian posterior probability (left) greater than 0.7 and maximum likelihood bootstrap support values (right) greater than 50%. The photographs are F. f. formosensis (above) and F. taiwanica (below) 18 | HWANG et al. Formosana hsuehshanensis sp. n. (urn:lsid:zoobank. org:act: C7FA477A-E4A4-45F9-9E5F-4F6A3102CD92; Figures S5–S6, S7J–L, S8H–I; Tables S7–S8). Formosana albiapex Chang & Ookubo, 1994 (Figures S5–S6, S9A–B, S10A–B; Tables S7–S8). Formosana lilongshanensis sp. n. (urn:lsid:z",
+    "description": "贝壳左旋，中等至大型，纺锤形。壳顶螺层浅白色，多断顶（占 86%）。螺层微凸，上部螺层具细密、规则而稠密的条纹，向体螺层渐次增粗；体螺层纵肋密集，每毫米 10–12.5 条，平滑弯曲，几无 V 形缺刻或仅微弱凹缺；肋间螺旋纹几不可见。螺层深褐色，无缝合线下浅色带。壳口贴生于前一螺层，多呈四边形，轴唇与壁唇相接处成角，稀呈卵圆形；轴唇近垂直，侧视向后弯折。口缘连续、单层、增厚、外展。上板斜走，与螺旋板相连，接合处高度渐降而平滑过渡。下板显于口缘，单一，稀分叉，陡斜上升，其内段在壁板上的延伸超过螺旋板。下轴板自口缘内缘露出，沿壳轴向内延伸至壁板。腭褶平行、短，6–8 条。主襞褶延伸至体螺层的末四分之一。闭板狭窄。\n\n测量：7个个体，仅正模不断顶，壳高 31.8 mm，宽6.9–7.6 mm，高宽比4.36, 螺层11.0。\n\n生殖系统：受精囊卵圆形。受精囊盲管细长，表面具沟纹。雌道与受精囊盲管等粗。前庭短。阴茎长；近前庭端细而光滑，内具 6 条光滑阴茎内褶；外表光滑或具沟纹，中段内具与之相应的 8–11 条阴茎内褶；阴茎乳突周围变细并缢缩，具微弱横皱。阴茎乳突不发达，扁平至低圆锥形。阴茎本体肌肉质，内具 2 条粗强而具皱的阴茎内褶，其间夹有微弱、具皱、不规则的褶。阴茎牵引肌着生于阴茎本体近输精管处，具 3–4 分枝。",
     "aphia_id": null,
-    "authority": "",
-    "status": "extraction candidate",
+    "authority": "Hwang, Ger & Wu, 2022",
+    "status": "",
     "valid_aphia_id": null,
     "family": "Clausiliidae",
     "genus": "Formosana",
@@ -27653,7 +27869,59 @@
           "context": "GURE S7 Shell and clausilial apparatus of Formosana. A–C, Formosana swinhoei. A, lectotype, NHMUK 20040583/1. B, HCC 15859b. C, \"subformosensis\" [nomen nudum], SMF 62069. D–F, Formosana nanaoensis sp. n. D, holotype, NMNS 8469-042. E, paratype, NMNS 8469-044. F, paratype, NMNS 8469-043. G–I, Formosana lingchuanensis. G, HCC 7093. H, HCC 16628. I, HCC 16585a."
         }
       ]
-    }
+    },
+    "chinese_name": "南澳丽管螺",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:30:32.838Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:30:50.302Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:31:02.506Z",
+        "fields": [
+          "status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-18T11:31:16.633Z",
+        "fields": [
+          "zoobank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-20T08:54:55.923Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-20T08:54:56.151Z"
+      }
+    ],
+    "zoobank": "urn:lsid:zoobank.org:act:5F3B0BD1-275E-4B91-8543-1608C02FBE65"
   },
   {
     "id": "TAX-e1cf161a-c17c-527d-aca4-7d9dc46575ce",

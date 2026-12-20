@@ -24,5 +24,101 @@
         "at": "2026-12-20T05:56:15.123Z"
       }
     ]
+  },
+  {
+    "name": "Mang-Jye Ger",
+    "full_name": "葛孟杰",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-3f4846db-faad-46a1-949c-70498a1c7000",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-16T12:11:58.960Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-16T12:12:04.377Z"
+      }
+    ]
+  },
+  {
+    "name": "Shu-Ping Wu",
+    "full_name": "吴舒平",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-c5fe8eeb-c732-42dc-b7a3-8504f18886bd",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-16T12:12:28.973Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-16T12:12:33.578Z"
+      }
+    ]
+  },
+  {
+    "name": "Zhong-Guang Chen",
+    "full_name": "陈重光",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-19T10:18:37.714Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-19T10:18:40.745Z"
+      }
+    ]
+  },
+  {
+    "name": "Chung-Chi Hwang",
+    "full_name": "黄重期",
+    "aliases": [],
+    "orcid": "https://orcid.org/0000-0002-4780-4909",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-f5969043-87dd-4b88-b49c-08007bca24b8",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-16T12:11:23.013Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-16T12:12:03.275Z"
+      }
+    ]
   }
 ]

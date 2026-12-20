@@ -2,9 +2,9 @@
   "counts": {
     "literature": 314,
     "taxa": 675,
-    "samples": 2,
+    "samples": 51,
     "zjxc_specimens": 145,
-    "localities_considered": 0,
+    "localities_considered": 49,
     "localities_unmatched": 0
   },
   "families": [
@@ -162,7 +162,8 @@
       "2020": 209
     },
     "samples": {
-      "1980": 2
+      "1980": 2,
+      "2020": 49
     },
     "new_taxa": {
       "1840": 2,
@@ -270,6 +271,15 @@
   },
   "contributors": [
     {
+      "id": "C-0001",
+      "name": "Zhi-Jie Xu",
+      "orcid": "0009-0003-3855-0921",
+      "edit": 55,
+      "add": 56,
+      "total": 111,
+      "affiliation": "Donghua University"
+    },
+    {
       "id": "C-0002",
       "name": "Yutong Ding",
       "orcid": "0009-0000-5604-2988",
@@ -281,9 +291,17 @@
   "contributor_overview": {
     "basis": "record provenance action counts (edit / create)",
     "limit": 10,
-    "total_contributors": 1
+    "total_contributors": 2
   },
   "provinces": [
+    {
+      "name": "台湾省",
+      "count": 48
+    },
+    {
+      "name": "广西壮族自治区",
+      "count": 1
+    },
     {
       "name": "上海市",
       "count": 0
@@ -298,10 +316,6 @@
     },
     {
       "name": "北京市",
-      "count": 0
-    },
-    {
-      "name": "台湾省",
       "count": 0
     },
     {
@@ -334,10 +348,6 @@
     },
     {
       "name": "广东省",
-      "count": 0
-    },
-    {
-      "name": "广西壮族自治区",
       "count": 0
     },
     {

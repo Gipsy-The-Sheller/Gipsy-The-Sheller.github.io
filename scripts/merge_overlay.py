@@ -620,11 +620,111 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
     return None
 
 
+def get_record_field(record: dict, field_path: str):
+    parts = field_path.split(".")
+    cur = record
+    for part in parts:
+        if not isinstance(cur, dict) or part not in cur:
+            return False, None
+        cur = cur[part]
+    return True, cur
+
+
+def set_record_field(record: dict, field_path: str, value):
+    parts = field_path.split(".")
+    if len(parts) == 1:
+        record[parts[0]] = value
+        return
+    parent = record.get(parts[0])
+    if not isinstance(parent, dict):
+        parent = {}
+        record[parts[0]] = parent
+    parent[parts[1]] = value
+
+
+def preview_creation_with_edits(store: DatasetStore, overlay: dict, dataset: str, record_id: str, record: dict) -> dict:
+    """Return the effective created record after applying local edits that target it.
+
+    The curation UI can store edits to a newly created record in edits[] (e.g.
+    filling a required field after creation). Validate the final shape, while
+    keeping the raw creation record for apply_edits' old_value checks.
+    """
+    effective = copy.deepcopy(record)
+    edits = overlay.get("edits")
+    if not isinstance(edits, list):
+        return effective
+    edits_sorted = sorted(enumerate(edits), key=lambda pair: (str((pair[1] or {}).get("at") or ""), pair[0]))
+    for _, edit in edits_sorted:
+        if not isinstance(edit, dict):
+            continue
+        if str(edit.get("dataset") or "") != dataset or str(edit.get("id") or "") != record_id:
+            continue
+        field = str(edit.get("field") or "").strip()
+        if not field:
+            continue
+        if field in PROTECTED_FIELDS or field.startswith("verification"):
+            continue
+        op = normalize_edit_op(edit.get("op"))
+        is_custom = field.startswith("custom_fields.")
+        parts = field.split(".")
+        if is_custom:
+            custom_key = field[len("custom_fields."):]
+            if not CUSTOM_KEY_RE.match(custom_key):
+                continue
+            custom = effective.get("custom_fields") if isinstance(effective.get("custom_fields"), dict) else {}
+            exists = custom_key in custom
+            current = custom.get(custom_key)
+        else:
+            if parts[0] in PROTECTED_FIELDS or len(parts) > 2:
+                continue
+            exists, current = get_record_field(effective, field)
+        if op == "remove_field":
+            if dataset == "taxonomy" and field in RESTRICTED_TAXONOMY_FIELDS:
+                continue
+            if not exists:
+                continue
+            expected_old = edit.get("old_value")
+            if expected_old is not None and norm_value(expected_old) != norm_value(current):
+                continue
+            if is_custom:
+                custom = effective.get("custom_fields")
+                if isinstance(custom, dict):
+                    custom.pop(custom_key, None)
+                    if not custom:
+                        effective.pop("custom_fields", None)
+            elif len(parts) == 2:
+                parent = effective.get(parts[0])
+                if isinstance(parent, dict):
+                    parent.pop(parts[1], None)
+            else:
+                effective.pop(field, None)
+        else:
+            expected_old = edit.get("old_value")
+            if expected_old is not None and norm_value(expected_old) != norm_value(current if exists else None):
+                continue
+            value = edit.get("new_value") if edit.get("new_value") is not None else edit.get("value")
+            err = record_field_edit_error(store, dataset, record_id, field, value)
+            if err:
+                continue
+            if is_custom:
+                custom = effective.get("custom_fields")
+                if not isinstance(custom, dict):
+                    custom = {}
+                    effective["custom_fields"] = custom
+                custom[custom_key] = value
+            else:
+                set_record_field(effective, field, value)
+        if dataset == "taxonomy" and str(effective.get("type") or "").strip() == "common record":
+            effective.pop("name", None)
+    return effective
+
+
 def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: dict):
     creations = overlay.get("creations")
     if not isinstance(creations, list):
         return set()
     prepared = []
+    effective_by_key = {}
     seen_ids = set()
     for c in creations:
         if not isinstance(c, dict):
@@ -668,7 +768,8 @@ def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: d
         rec["id"] = record_id
         if dataset == "taxonomy" and str(rec.get("type") or "").strip() == "common record":
             rec.pop("name", None)
-        err = creation_structural_error(dataset, rec)
+        effective = preview_creation_with_edits(store, overlay, dataset, record_id, rec)
+        err = creation_structural_error(dataset, effective)
         if err:
             report["conflicts"].append({
                 "type": "creation", "reason": err,
@@ -680,12 +781,14 @@ def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: d
             store.data[dataset] = []
         store.records[dataset][record_id] = rec
         store.data[dataset].append(rec)
+        effective_by_key[(dataset, record_id)] = effective
         seen_ids.add((dataset, record_id))
         prepared.append((dataset, record_id, rec, at))
 
     applied = 0
     for dataset, record_id, rec, at in prepared:
-        err = creation_reference_error(store, dataset, rec, record_id)
+        effective_rec = effective_by_key.get((dataset, record_id), rec)
+        err = creation_reference_error(store, dataset, effective_rec, record_id)
         if err:
             store.records.get(dataset, {}).pop(record_id, None)
             try:
