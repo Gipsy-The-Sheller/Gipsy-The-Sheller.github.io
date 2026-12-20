@@ -414,7 +414,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'name', label: 'Name *', required: true },
             { key: 'chinese_name', label: '中文名' },
             { key: 'level', label: 'Level', type: 'select', options: [['Species', 'Species'], ['Subspecies', 'Subspecies'], ['Variety', 'Variety'], ['Genus', 'Genus'], ['Tribe', 'Tribe'], ['Subfamily', 'Subfamily'], ['Family', 'Family'], ['Superfamily', 'Superfamily'], ['Order', 'Order'], ['Subclass', 'Subclass']] },
-            { key: 'type', label: 'Type', type: 'select', options: [['new taxon', 'new taxon'], ['new combination', 'new combination'], ['new status', 'new status'], ['new nomen', 'new nomen']] },
+            { key: 'type', label: 'Type', type: 'select', options: [['new taxon', 'new taxon'], ['new combination', 'new combination'], ['new status', 'new status'], ['new nomen', 'new nomen'], ['common record', 'common record']] },
             { key: 'authority', label: 'Authority' },
             { key: 'zoobank', label: 'ZooBank URN', placeholder: 'urn:lsid:zoobank.org:act:...' },
             { key: 'lit_id', label: 'Mother literature LITid', type: 'lit-ref', hint: '输入题名/作者/年份/LITid 搜索并点选；只有点选有效 LITid 才会保存' },

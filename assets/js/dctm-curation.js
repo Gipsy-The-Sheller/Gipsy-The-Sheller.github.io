@@ -31,7 +31,7 @@
     'Subfamily', 'Family', 'Superfamily', 'Order', 'Subclass'
   ];
   const TAXONOMY_TYPE_OPTIONS = [
-    'new taxon', 'new combination', 'new status', 'new nomen'
+    'new taxon', 'new combination', 'new status', 'new nomen', 'common record'
   ];
   const CHINA_PROVINCES = [
     '北京市', '天津市', '河北省', '山西省', '内蒙古自治区', '辽宁省', '吉林省', '黑龙江省',
@@ -71,6 +71,10 @@
       { key: 'authors', labelZh: '作者（; 分隔，可填 AUTHid）', labelEn: 'Authors (semicolon-delimited; AUTHid allowed)', type: 'authors', full: true },
       { key: 'journal', labelZh: '期刊', labelEn: 'Journal', type: 'text' },
       { key: 'year', labelZh: '年份', labelEn: 'Year', type: 'number' },
+      { key: 'volume', labelZh: '卷', labelEn: 'Volume', type: 'text', placeholder: '如 43 / Supplement 2' },
+      { key: 'issue', labelZh: '期', labelEn: 'Issue', type: 'text', placeholder: '如 2 / 1–2' },
+      { key: 'pages', labelZh: '页码范围', labelEn: 'Pages', type: 'text', placeholder: '如 62–69', hintZh: '可填起止页码（123–145）或单个页码/文章编号（e12345 / 106999）；复杂格式会原样写入 RIS 的 SP。', hintEn: 'Accepts a page range (123–145) or a single page/article code (e12345 / 106999). Unparseable values are written to RIS SP as-is.' },
+      { key: 'article_number', labelZh: '文章编号（无连续页码时）', labelEn: 'Article number (online-only)', type: 'text', placeholder: '如 e12345 / 106999', hintZh: '在线期刊没有连续页码时填写；RIS 导出写入 SP 并省略 EP。与页码范围同时填写时以此字段优先。', hintEn: 'For online-only journals without continuous pages; exported as RIS SP with no EP. Takes precedence over Pages.' },
       { key: 'doi', labelZh: 'DOI', labelEn: 'DOI', type: 'text' },
       { key: 'url', labelZh: 'URL', labelEn: 'URL', type: 'url' },
       { key: 'zoobank', labelZh: 'ZooBank URN', labelEn: 'ZooBank URN', type: 'text', full: true, placeholder: 'urn:lsid:zoobank.org:pub:...' },
@@ -396,6 +400,47 @@
       joinListFieldValue(field, value) {
         const arr = Array.isArray(value) ? value : (value ? [value] : []);
         return arr.join(field && field.listSeparator === ';' ? '; ' : ', ');
+      },
+      normalizeLiteratureDash(value) {
+        return String(value === null || value === undefined ? '' : value)
+          .replace(/[‐-―−]/g, '-')
+          .replace(/\s*-\s*/g, '-')
+          .replace(/\s+/g, ' ')
+          .trim();
+      },
+      literaturePageInfo(pages, articleNumber) {
+        const rawPages = String(pages === null || pages === undefined ? '' : pages).trim();
+        const article = String(articleNumber === null || articleNumber === undefined ? '' : articleNumber).trim();
+        if (article) {
+          return { sp: article, ep: '', kind: 'article', valid: true, raw: rawPages };
+        }
+        const norm = this.normalizeLiteratureDash(rawPages);
+        if (!norm) return { sp: '', ep: '', kind: '', valid: true, raw: '' };
+        // Hyphenated e-locators (e.g. e2024-123) are article numbers, not page ranges.
+        const eloc = /^e\d+-\d+$/i.test(norm);
+        const range = eloc
+          ? null
+          : (norm.match(/^([A-Za-z]{0,3}\d+[A-Za-z]?)-([A-Za-z]{0,3}\d+[A-Za-z]?)$/)
+            || norm.match(/^([ivxlcdm]+)-([ivxlcdm]+)$/i));
+        if (range) {
+          return { sp: range[1], ep: range[2], kind: 'range', valid: true, raw: rawPages };
+        }
+        const single = eloc || /^[A-Za-z]{0,4}\d+[A-Za-z0-9.]*$/.test(norm) || /^[ivxlcdm]+$/i.test(norm);
+        if (single) {
+          return { sp: norm, ep: '', kind: 'single', valid: true, raw: rawPages };
+        }
+        return { sp: norm, ep: '', kind: 'raw', valid: false, raw: rawPages };
+      },
+      literatureCitation(lit) {
+        const rec = lit || {};
+        const volume = String(rec.volume === null || rec.volume === undefined ? '' : rec.volume).trim();
+        const issue = String(rec.issue === null || rec.issue === undefined ? '' : rec.issue).trim();
+        const info = this.literaturePageInfo(rec.pages, rec.article_number);
+        const pageText = info.sp ? (info.ep ? (info.sp + '–' + info.ep) : info.sp) : '';
+        let head = volume;
+        if (issue) head += (head ? '(' + issue + ')' : '(' + issue + ')');
+        if (head && pageText) return head + ': ' + pageText;
+        return head || pageText;
       },
       normalizeAuthorToken(token) {
         const s = String(token === null || token === undefined ? '' : token).trim();
@@ -1337,7 +1382,10 @@
       buildCurationTsvTemplate(dataset) {
         const schema = this.curationFields(dataset) || [];
         const headers = ['id'].concat(schema.map((f) => f.key));
-        return headers.join('\t') + '\n';
+        // Excel ignores the Windows regional list separator for .tsv files and
+        // leaves tabs inside column A. A leading "sep=<tab>" directive tells
+        // Excel to parse the file as tab-delimited.
+        return 'sep=\t\r\n' + headers.join('\t') + '\r\n';
       },
       downloadCurationTsvTemplate(dataset) {
         const text = '﻿' + this.buildCurationTsvTemplate(dataset);
@@ -1354,7 +1402,9 @@
       },
       parseCurationTsvText(dataset, text) {
         const clean = String(text || '').replace(/^﻿/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-        const lines = clean.split('\n').filter((line) => line.trim() !== '' && !line.trim().startsWith('#'));
+        const rawLines = clean.split('\n');
+        if (rawLines.length && /^sep=.$/.test(rawLines[0])) rawLines.shift();
+        const lines = rawLines.filter((line) => line.trim() !== '' && !line.trim().startsWith('#'));
         if (!lines.length) return { ok: false, error: this.L('TSV 文件为空', 'TSV file is empty') };
         const splitLine = (line) => {
           // Normal TSV; tolerate a comma-separated first line only when no tab is present.
@@ -1478,6 +1528,14 @@
                   break;
                 }
               }
+            }
+            if (dataset === 'literature' && key === 'pages' && val && !cell('article_number')) {
+              if (!this.literaturePageInfo(val, '').valid) {
+                warnings[key] = this.L('无法解析为页码范围或单个文章编号；RIS 将原样写入 SP', 'Not a recognizable page range or single article number; RIS will write it to SP as-is');
+              }
+            }
+            if (dataset === 'literature' && key === 'article_number' && val && cell('pages')) {
+              warnings[key] = this.L('同时填写了页码范围与文章编号；请只保留一个（RIS 优先使用文章编号）', 'Both pages and article number are filled; keep only one (RIS prefers the article number)');
             }
             if (dataset === 'sample' && key === 'province' && cell('country') !== 'China' && val !== '') {
               warnings[key] = this.L('仅当国家为 China 时可填写省份', 'Province is only allowed when country is China');
@@ -2992,7 +3050,7 @@
                 <button type="button" class="btn btn-ghost btn-sm" @click="downloadTemplate">{{ $root.L('下载模板', 'Download template') }} ({{ $root.datasetLabel(dataset) }})</button>
                 <button type="button" class="btn btn-ghost btn-sm" @click="triggerTsvUpload">{{ $root.L('上传模板', 'Upload template') }}</button>
                 <input ref="tsvFileInput" type="file" accept=".tsv,.txt,.tab,text/tab-separated-values" class="sr-only" @change="onTsvFileChange">
-                <span class="form-hint">{{ $root.L('TSV 表头使用字段名；额外列将作为自定义字段', 'TSV headers use field keys; extra columns become custom fields') }}</span>
+                <span class="form-hint">{{ $root.L('TSV 表头使用字段名；额外列将作为自定义字段。模板首行含 sep=Tab 指令以兼容 Excel，上传时自动忽略', 'TSV headers use field keys; extra columns become custom fields. The template starts with a sep=Tab directive for Excel; uploads ignore it') }}</span>
               </div>
               <p v-if="error" class="curation-add-error">{{ error }}</p>
 

@@ -158,7 +158,8 @@
         'new combination': ['新组合', 'new combination'],
         'higher taxon': ['高级阶元', 'higher taxon'],
         'new status': ['新地位', 'new status'],
-        'new name': ['新名称', 'new name']
+        'new name': ['新名称', 'new name'],
+        'common record': ['普通记录', 'common record']
       };
 
       function rankPriority(level) {

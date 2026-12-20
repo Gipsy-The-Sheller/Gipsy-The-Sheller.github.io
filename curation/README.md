@@ -43,7 +43,18 @@ SMPid `type_status` radio choices are `holotype` (正模), `paratype` (副模),
 excluded because syntypes are treated as holotypes at publication.
 SMPid `verbatim_locality` stores the original locality description (source
 language preferred) for unverified or non-standardized place names.
+Literature records also carry optional `volume`, `issue`, `pages`, and
+`article_number` strings (all kept as text to support values such as
+`Supplement 2`, `1–2`, `123-145`, `e12345`, or `106999`). RIS export emits
+`VL`/`IS`, then `SP`/`EP` from a page range; when only `article_number` is
+present (or `pages` is a single code), it is written to `SP` and `EP` is
+omitted. `scripts/backfill_literature_pages.py` can conservatively backfill
+these fields from reference text and Crossref without overwriting existing
+values.
 Optional ZooBank URNs live in the `zoobank` field of literature and taxonomy
 records. The create-entry dialog also offers TSV templates and batch upload with
 an editable preview table; unknown template columns become `custom_fields`, and
 yellow cells flag finite/enum, numeric, required, and cross-reference issues.
+Downloaded TSV templates start with a `sep=<tab>` directive so Excel (which
+otherwise uses the Windows regional list separator and puts the whole row in one
+cell) splits the columns correctly; the upload parser ignores that directive line.

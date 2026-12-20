@@ -248,7 +248,7 @@ TAXONOMY_LEVEL_OPTIONS = {
     "Species", "Subspecies", "Variety", "Genus", "Tribe",
     "Subfamily", "Family", "Superfamily", "Order", "Subclass",
 }
-TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen"}
+TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen", "common record"}
 RESTRICTED_TAXONOMY_FIELDS = {"parent_tax_id", "lit_id", "level", "type"}
 
 
@@ -266,7 +266,7 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
             return "level must be one of the allowed taxonomy levels"
     elif field == "type":
         if str(value) not in TAXONOMY_TYPE_OPTIONS:
-            return "type must be new taxon, new combination, new status or new nomen"
+            return "type must be new taxon, new combination, new status, new nomen or common record"
     return None
 
 
@@ -513,7 +513,7 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
             return "level must be one of the allowed taxonomy levels"
         ttype = str(record.get("type") or "")
         if ttype not in TAXONOMY_TYPE_OPTIONS:
-            return "type must be new taxon, new combination, new status or new nomen"
+            return "type must be new taxon, new combination, new status, new nomen or common record"
         lit_id = str(record.get("lit_id") or "").strip()
         if lit_id and lit_id not in store.records.get("literature", {}):
             return "lit_id must be an existing LITid"
