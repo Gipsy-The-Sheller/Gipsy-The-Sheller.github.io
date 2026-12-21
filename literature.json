@@ -862,6 +862,11 @@
         "fields": [
           "authors"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T09:29:45.800Z"
       }
     ]
   },
@@ -20157,6 +20162,11 @@
         "contributor_id": "C-0002",
         "action": "verify",
         "at": "2026-12-20T05:54:37.709Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:54:37.709Z"
       }
     ]
   },
@@ -20180,6 +20190,11 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-20T05:48:36.859Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:54:50.555Z"
       },
       {
         "contributor_id": "C-0002",
@@ -20241,6 +20256,11 @@
         "contributor_id": "C-0002",
         "action": "verify",
         "at": "2026-12-20T05:55:13.528Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:13.528Z"
       }
     ]
   },
@@ -20269,6 +20289,11 @@
         "contributor_id": "C-0002",
         "action": "verify",
         "at": "2026-12-20T05:55:26.195Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:26.195Z"
       }
     ]
   },
@@ -20292,6 +20317,11 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-20T05:43:50.390Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:34.266Z"
       },
       {
         "contributor_id": "C-0002",
@@ -20344,6 +20374,11 @@
         "fields": [
           "authors"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:55:43.324Z"
       },
       {
         "contributor_id": "C-0002",
@@ -20405,6 +20440,34 @@
         "contributor_id": "C-0002",
         "action": "verify",
         "at": "2026-12-20T05:54:24.760Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "verify",
+        "at": "2026-12-20T05:54:24.760Z"
+      }
+    ]
+  },
+  {
+    "title": "Descriptions of three new eulotae (helices) from Central Asia",
+    "authors": "AUTH-45d6d55e-9d32-4652-81f3-7a51d012dc96",
+    "journal": "The Nautilus",
+    "year": 1897,
+    "doi": "",
+    "url": "https://www.biodiversitylibrary.org/page/1774659",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "",
+    "reference": "Ancey, C. F. (1897). Descriptions of three new eulotae (helices) from Central Asia. The Nautilus. 11(2): 16-17.",
+    "id": "LIT-cf9d7797-eb59-412a-ba30-7dc6fe0798c5",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-20T08:43:34.534Z"
       }
     ]
   }

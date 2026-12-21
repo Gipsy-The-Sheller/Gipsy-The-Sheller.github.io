@@ -479,7 +479,7 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
             if err:
                 return err
         elif valid_val:
-            if valid_val == str(record_id) or valid_val not in taxonomy_map:
+            if valid_val not in taxonomy_map:
                 return "valid_tax_id must be an existing TAXid selected from options"
             target = taxonomy_map.get(valid_val) or {}
             if str(target.get("type") or "").strip() in TAXONOMY_NAME_FORBIDDEN_TYPES:
@@ -917,7 +917,7 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
             valid_id = str(record.get("valid_tax_id") or "").strip()
             if valid_id:
                 taxonomy_map = store.records.get("taxonomy", {})
-                if valid_id == str(record_id) or valid_id not in taxonomy_map:
+                if valid_id not in taxonomy_map:
                     return "valid_tax_id must be an existing TAXid"
                 target = taxonomy_map.get(valid_id) or {}
                 if str(target.get("type") or "").strip() in TAXONOMY_NAME_FORBIDDEN_TYPES:

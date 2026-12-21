@@ -798,8 +798,8 @@ def dctm_admin_save(entity):
                 record.pop('type_species_mode', None)
                 record.pop('type_species_id', None)
             if not is_synonym and not is_designation and valid_tax_id:
-                if valid_tax_id == self_id or valid_tax_id not in taxonomy_map:
-                    return jsonify({'error': 'valid_tax_id must be an existing TAXid and cannot be itself'}), 400
+                if valid_tax_id != self_id and valid_tax_id not in taxonomy_map:
+                    return jsonify({'error': 'valid_tax_id must be an existing TAXid'}), 400
             if tax_type == 'common record':
                 record.pop('name', None)
             if not is_synonym and not is_designation and parent_id:

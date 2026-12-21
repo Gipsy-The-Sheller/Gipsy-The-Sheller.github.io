@@ -10,10 +10,10 @@
     "summary": {
       "literature": 239,
       "taxa": 456,
-      "taxon_source_edges": 991,
-      "mother_links": 539,
-      "timeline_events": 539,
-      "name_changes": 409
+      "taxon_source_edges": 983,
+      "mother_links": 536,
+      "timeline_events": 536,
+      "name_changes": 405
     }
   },
   "taxon_source_edges": [
@@ -977,15 +977,6 @@
       "aphia_id": 1321018,
       "source_id": 295639,
       "lit_id": "LIT-f67474ec-39be-5ced-bfbd-491c2995c93f",
-      "use": "original description",
-      "year": 1887
-    },
-    {
-      "taxon_id": "TAX-64fdcb4c-2b65-563f-aa86-75c8cd6284aa",
-      "taxon_name": "Nenia orientalis",
-      "aphia_id": 1321072,
-      "source_id": 290204,
-      "lit_id": "LIT-b2eb829f-92e3-5ba8-bb1c-fc0a22d644a4",
       "use": "original description",
       "year": 1887
     },
@@ -6579,33 +6570,6 @@
       "year": 2001
     },
     {
-      "taxon_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
-      "taxon_name": "Mirus armandi",
-      "aphia_id": 1378077,
-      "source_id": 355620,
-      "lit_id": "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9",
-      "use": "basis of record",
-      "year": 2018
-    },
-    {
-      "taxon_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
-      "taxon_name": "Mirus armandi",
-      "aphia_id": 1378077,
-      "source_id": 298794,
-      "lit_id": "LIT-f258e3f6-6858-5052-8d24-c61e34cac34a",
-      "use": "additional source",
-      "year": 2008
-    },
-    {
-      "taxon_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
-      "taxon_name": "Mirus armandi",
-      "aphia_id": 1378077,
-      "source_id": 442301,
-      "lit_id": "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
-      "use": "original description",
-      "year": 1882
-    },
-    {
       "taxon_id": "TAX-c131f003-b9c0-54e8-a029-c7b33ba32436",
       "taxon_name": "Papilliphaedusa",
       "aphia_id": 1393066,
@@ -6802,24 +6766,6 @@
       "lit_id": "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "use": "original description",
       "year": 2001
-    },
-    {
-      "taxon_id": "TAX-8452393d-aa06-50ff-b573-301071cf5fe9",
-      "taxon_name": "Zaptyx hemmeni",
-      "aphia_id": 1334414,
-      "source_id": 353739,
-      "lit_id": "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb",
-      "use": "basis of record",
-      "year": 2006
-    },
-    {
-      "taxon_id": "TAX-8452393d-aa06-50ff-b573-301071cf5fe9",
-      "taxon_name": "Zaptyx hemmeni",
-      "aphia_id": 1334414,
-      "source_id": 296389,
-      "lit_id": "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
-      "use": "original description",
-      "year": 2005
     },
     {
       "taxon_id": "TAX-131eebea-19dc-40e2-a011-1b7e675d708d",
@@ -8913,24 +8859,6 @@
       "taxon_id": "TAX-a056e4eb-243f-541d-9999-2e26dd6c66f3",
       "taxon_name": "Mollusca",
       "aphia_id": 51,
-      "source_id": 3,
-      "lit_id": "LIT-612d69b1-52ad-57df-a02d-ef49d497a17d",
-      "use": "basis of record",
-      "year": 1998
-    },
-    {
-      "taxon_id": "TAX-b5090588-2467-572f-8278-ef6ca885a96a",
-      "taxon_name": "Animalia",
-      "aphia_id": 2,
-      "source_id": 3,
-      "lit_id": "LIT-612d69b1-52ad-57df-a02d-ef49d497a17d",
-      "use": "basis of record",
-      "year": 1998
-    },
-    {
-      "taxon_id": "TAX-87f0c603-ac3a-54a1-ae7d-cad00c3aefb0",
-      "taxon_name": "Biota",
-      "aphia_id": 1,
       "source_id": 3,
       "lit_id": "LIT-612d69b1-52ad-57df-a02d-ef49d497a17d",
       "use": "basis of record",
@@ -13097,28 +13025,6 @@
       "source_id": 296386
     },
     {
-      "mother_lit_id": "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
-      "child_lit_id": "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9",
-      "via_taxon_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
-      "via_taxon_name": "Mirus armandi",
-      "aphia_id": 1378077,
-      "relation": "basis of record",
-      "mother_year": 1882,
-      "child_year": 2018,
-      "source_id": 355620
-    },
-    {
-      "mother_lit_id": "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
-      "child_lit_id": "LIT-f258e3f6-6858-5052-8d24-c61e34cac34a",
-      "via_taxon_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
-      "via_taxon_name": "Mirus armandi",
-      "aphia_id": 1378077,
-      "relation": "additional source",
-      "mother_year": 1882,
-      "child_year": 2008,
-      "source_id": 298794
-    },
-    {
       "mother_lit_id": "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba",
       "child_lit_id": "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975",
       "via_taxon_id": "TAX-c131f003-b9c0-54e8-a029-c7b33ba32436",
@@ -13260,17 +13166,6 @@
       "mother_year": 2001,
       "child_year": 2016,
       "source_id": 259926
-    },
-    {
-      "mother_lit_id": "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
-      "child_lit_id": "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb",
-      "via_taxon_id": "TAX-8452393d-aa06-50ff-b573-301071cf5fe9",
-      "via_taxon_name": "Zaptyx hemmeni",
-      "aphia_id": 1334414,
-      "relation": "basis of record",
-      "mother_year": 2005,
-      "child_year": 2006,
-      "source_id": 353739
     },
     {
       "mother_lit_id": "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
@@ -17039,15 +16934,6 @@
       "source_id": 353739
     },
     {
-      "taxon_id": "TAX-8452393d-aa06-50ff-b573-301071cf5fe9",
-      "taxon_name": "Zaptyx hemmeni",
-      "year": 2006,
-      "lit_id": "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb",
-      "mother_lit_id": "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
-      "relation": "basis of record",
-      "source_id": 353739
-    },
-    {
       "taxon_id": "TAX-a45c163b-808b-5bc2-b653-f4cd5d6216f5",
       "taxon_name": "Atractophaedusa ookuboi",
       "year": 2007,
@@ -17365,15 +17251,6 @@
     {
       "taxon_id": "TAX-85316506-a048-5cfe-aa92-7724a3510e28",
       "taxon_name": "Buliminus (Napaeus) praelongus",
-      "year": 2008,
-      "lit_id": "LIT-f258e3f6-6858-5052-8d24-c61e34cac34a",
-      "mother_lit_id": "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
-      "relation": "additional source",
-      "source_id": 298794
-    },
-    {
-      "taxon_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
-      "taxon_name": "Mirus armandi",
       "year": 2008,
       "lit_id": "LIT-f258e3f6-6858-5052-8d24-c61e34cac34a",
       "mother_lit_id": "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
@@ -18439,15 +18316,6 @@
       "year": 2018,
       "lit_id": "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9",
       "mother_lit_id": "LIT-615ccde8-1684-5f63-9f38-d5104e122305",
-      "relation": "basis of record",
-      "source_id": 355620
-    },
-    {
-      "taxon_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
-      "taxon_name": "Mirus armandi",
-      "year": 2018,
-      "lit_id": "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9",
-      "mother_lit_id": "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
       "relation": "basis of record",
       "source_id": 355620
     },
@@ -21035,25 +20903,6 @@
       "accepted_name": "Mirus alboreflexus",
       "orig_id": 1375144,
       "accepted_id": 1375143
-    },
-    {
-      "taxon_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
-      "source_id": 442301,
-      "lit_id": "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
-      "year": 1882,
-      "use": "original description",
-      "chain_ids": [
-        1617976,
-        1378077
-      ],
-      "chain_names": [
-        "Buliminus (Napaeus) armandi",
-        "Mirus armandi"
-      ],
-      "orig_name": "Buliminus (Napaeus) armandi",
-      "accepted_name": "Mirus armandi",
-      "orig_id": 1617976,
-      "accepted_id": 1378077
     },
     {
       "taxon_id": "TAX-bcd786bf-132c-5bff-9513-342759d6d865",
@@ -25792,27 +25641,6 @@
       "accepted_id": 1374593
     },
     {
-      "taxon_id": "TAX-8452393d-aa06-50ff-b573-301071cf5fe9",
-      "source_id": 296389,
-      "lit_id": "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
-      "year": 2005,
-      "use": "original description",
-      "chain_ids": [
-        1358207,
-        1334416,
-        1334414
-      ],
-      "chain_names": [
-        "Hemiphaedusa (Hemizaptyx) hemmeni",
-        "Zaptyx (Taiwanphaedusa) hemmeni",
-        "Zaptyx hemmeni"
-      ],
-      "orig_name": "Hemiphaedusa (Hemizaptyx) hemmeni",
-      "accepted_name": "Zaptyx hemmeni",
-      "orig_id": 1358207,
-      "accepted_id": 1334414
-    },
-    {
       "taxon_id": "TAX-52c91a22-9f12-5731-8182-52658b1efabc",
       "source_id": 296389,
       "lit_id": "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
@@ -25912,27 +25740,6 @@
       "accepted_id": 1253506
     },
     {
-      "taxon_id": "TAX-8452393d-aa06-50ff-b573-301071cf5fe9",
-      "source_id": 353739,
-      "lit_id": "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb",
-      "year": 2006,
-      "use": "basis of record",
-      "chain_ids": [
-        1363169,
-        1334416,
-        1334414
-      ],
-      "chain_names": [
-        "Hemiphaedusa hemmeni",
-        "Zaptyx (Taiwanphaedusa) hemmeni",
-        "Zaptyx hemmeni"
-      ],
-      "orig_name": "Hemiphaedusa hemmeni",
-      "accepted_name": "Zaptyx hemmeni",
-      "orig_id": 1363169,
-      "accepted_id": 1334414
-    },
-    {
       "taxon_id": "TAX-597ef5dc-3ecc-58ac-815e-de64446b029f",
       "source_id": 260823,
       "lit_id": "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
@@ -25969,25 +25776,6 @@
       "accepted_name": "Bathyptychia strictilabris",
       "orig_id": 1357113,
       "accepted_id": 1357112
-    },
-    {
-      "taxon_id": "TAX-be01dc33-09a0-5bbd-9dd8-c2cabe840033",
-      "source_id": 298794,
-      "lit_id": "LIT-f258e3f6-6858-5052-8d24-c61e34cac34a",
-      "year": 2008,
-      "use": "additional source",
-      "chain_ids": [
-        1617976,
-        1378077
-      ],
-      "chain_names": [
-        "Buliminus (Napaeus) armandi",
-        "Mirus armandi"
-      ],
-      "orig_name": "Buliminus (Napaeus) armandi",
-      "accepted_name": "Mirus armandi",
-      "orig_id": 1617976,
-      "accepted_id": 1378077
     },
     {
       "taxon_id": "TAX-bcd786bf-132c-5bff-9513-342759d6d865",

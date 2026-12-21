@@ -525,6 +525,13 @@
       "at": "2026-12-20T08:54:56.151Z",
       "basis": "",
       "record_hash": "sha256:7b4fa3e7058bafa2e1b6891ee3603187c6d83306b0f006d1bb1c397ca3d0dac4"
+    },
+    "literature:LIT-495accc5-7077-55fa-a25c-5621903ece4e": {
+      "verified": true,
+      "by": "C-0002",
+      "at": "2026-12-20T09:29:45.800Z",
+      "basis": "",
+      "record_hash": "sha256:a0c3a565b8f41b35f14119e55e424246853c27d82db0dadfa33a8ceff7562ba3"
     }
   }
 }
