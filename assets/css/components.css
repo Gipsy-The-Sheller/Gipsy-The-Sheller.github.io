@@ -3663,7 +3663,7 @@ textarea.input {
   width: 10px;
   height: 10px;
   border-radius: 0;
-  background: linear-gradient(135deg, #f3cdd0, #861520);
+  background: linear-gradient(135deg, rgba(243, 205, 208, 0.5), rgba(134, 21, 32, 0.5));
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 

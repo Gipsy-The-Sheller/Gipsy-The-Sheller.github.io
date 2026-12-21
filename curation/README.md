@@ -61,7 +61,9 @@ on its direct parent TAXid and effective `valid_tax_id` TAXid pages. The same
 TAXid detail panels draw a local GeoJSON + D3 map of the linked SMPid
 coordinate points and province-level counts (zero/zero placeholder coordinates
 are ignored). Coordinate points are binned into a regular hexagonal grid
-(shaded light to deep red by SMPid count); a custom hover tooltip lists the
+(50% fill opacity, shaded light to deep red by SMPid count; the full-map hex
+side length is one third of the earlier base size, and the grid re-bins finer
+at each 2× zoom threshold, iNaturalist-style); a custom hover tooltip lists the
 specific SMPids in each hex cell and allows opening their specimen previews.
 The map is zoomable/pannable (scroll wheel, drag, and +/−/reset controls).
 Literature records also carry optional `volume`, `issue`, `pages`, and

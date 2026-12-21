@@ -344,53 +344,71 @@
           });
 
         // Bin specimens into a regular hexagonal grid in projected map space.
-        // Hexagons scale with zoom and are shaded from light to deep red by SMPid count.
-        const hexRadius = Math.max(9, Math.min(13, width / 68));
+        // Full-map hex side length is one third of the previous base size;
+        // at each 2x zoom threshold the grid is re-binned finer (iNaturalist-style).
+        const baseHexRadius = Math.max(9, Math.min(13, width / 68)) / 3;
         const sqrt3 = Math.sqrt(3);
-        const hexBins = [];
-        const hexSeen = {};
-        points.forEach((p) => {
-          const xy = projection([p.lon, p.lat]);
-          if (!xy || !isFinite(xy[0]) || !isFinite(xy[1])) return;
-          const qf = (sqrt3 / 3 * xy[0] - xy[1] / 3) / hexRadius;
-          const rf = (2 / 3 * xy[1]) / hexRadius;
-          const cell = this.roundHexAxial(qf, rf);
-          const key = cell.q + ',' + cell.r;
-          let bin = hexSeen[key];
-          if (!bin) {
-            bin = { key: key, q: cell.q, r: cell.r, latSum: 0, lonSum: 0, samples: [] };
-            hexSeen[key] = bin;
-            hexBins.push(bin);
-          }
-          bin.samples.push(p.sample);
-          bin.latSum += p.lat;
-          bin.lonSum += p.lon;
-        });
-        const maxBin = hexBins.reduce((m, b) => Math.max(m, b.samples.length), 1);
+        const hexAngles = d3.range(6).map((i) => Math.PI / 6 + i * Math.PI / 3);
         const hexColor = d3.interpolateRgb('#f3cdd0', '#861520');
-        const hexShade = (n) => {
-          if (maxBin <= 1) return 0.35;
-          return 0.18 + 0.82 * ((Math.max(1, n) - 1) / (maxBin - 1));
+        let hexLevel = -1;
+        const hexZoomLevel = (scale) => {
+          const s = Math.max(1, Number(scale) || 1);
+          return Math.max(0, Math.floor(Math.log2(s) + 1e-6));
         };
-        hexBins.forEach((bin) => {
-          bin.cx = hexRadius * sqrt3 * (bin.q + bin.r / 2);
-          bin.cy = hexRadius * 1.5 * bin.r;
-          const n = bin.samples.length || 1;
-          bin.lat = bin.latSum / n;
-          bin.lon = bin.lonSum / n;
-        });
-        hexBins.sort((a, b) => a.samples.length - b.samples.length);
 
-        if (hexBins.length) {
-          const hexAngles = d3.range(6).map((i) => Math.PI / 6 + i * Math.PI / 3);
-          const hexPathD = 'M' + hexAngles.map((a) => (Math.cos(a) * hexRadius).toFixed(2) + ',' + (Math.sin(a) * hexRadius).toFixed(2)).join('L') + 'Z';
+        const renderHexBins = (level, scale) => {
+          if (level === hexLevel) return;
+          hexLevel = level;
+          const oldGroup = zoomLayer.select('g.taxon-map-hexbins');
+          if (!oldGroup.empty()) oldGroup.remove();
+          const hexRadius = baseHexRadius / Math.pow(2, level);
+          const hexBins = [];
+          const hexSeen = {};
+          points.forEach((p) => {
+            const xy = projection([p.lon, p.lat]);
+            if (!xy || !isFinite(xy[0]) || !isFinite(xy[1])) return;
+            const qf = (sqrt3 / 3 * xy[0] - xy[1] / 3) / hexRadius;
+            const rf = (2 / 3 * xy[1]) / hexRadius;
+            const cell = this.roundHexAxial(qf, rf);
+            const key = cell.q + ',' + cell.r;
+            let bin = hexSeen[key];
+            if (!bin) {
+              bin = { key: key, q: cell.q, r: cell.r, latSum: 0, lonSum: 0, samples: [] };
+              hexSeen[key] = bin;
+              hexBins.push(bin);
+            }
+            bin.samples.push(p.sample);
+            bin.latSum += p.lat;
+            bin.lonSum += p.lon;
+          });
+          const maxBin = hexBins.reduce((m, b) => Math.max(m, b.samples.length), 1);
+          const hexShade = (n) => {
+            if (maxBin <= 1) return 0.35;
+            return 0.18 + 0.82 * ((Math.max(1, n) - 1) / (maxBin - 1));
+          };
+          hexBins.forEach((bin) => {
+            bin.cx = hexRadius * sqrt3 * (bin.q + bin.r / 2);
+            bin.cy = hexRadius * 1.5 * bin.r;
+            const n = bin.samples.length || 1;
+            bin.lat = bin.latSum / n;
+            bin.lon = bin.lonSum / n;
+          });
+          hexBins.sort((a, b) => a.samples.length - b.samples.length);
+          if (!hexBins.length) return;
+
+          const hexPathD = 'M' + hexAngles.map((a) => (Math.cos(a) * hexRadius).toFixed(3) + ',' + (Math.sin(a) * hexRadius).toFixed(3)).join('L') + 'Z';
+          const zoomScale = Math.max(1, Number(scale) || 1);
+          const nominalScale = Math.pow(2, level);
+          const visualRadius = baseHexRadius * (zoomScale / nominalScale);
+          const targetFont = Math.max(5, Math.min(9, visualRadius * 0.95));
+          const fontSize = targetFont / zoomScale;
           const hexGroups = zoomLayer.append('g')
             .attr('class', 'taxon-map-hexbins')
             .selectAll('g.taxon-map-hexbin')
             .data(hexBins, (d) => d.key)
             .join('g')
             .attr('class', 'taxon-map-hexbin')
-            .attr('transform', (d) => 'translate(' + d.cx.toFixed(2) + ',' + d.cy.toFixed(2) + ')')
+            .attr('transform', (d) => 'translate(' + d.cx.toFixed(3) + ',' + d.cy.toFixed(3) + ')')
             .style('cursor', 'pointer')
             .on('mouseenter', (event, d) => this.showTooltip(event, d))
             .on('mousemove', (event) => this.moveTooltip(event))
@@ -410,8 +428,11 @@
             .attr('class', 'taxon-map-hex')
             .attr('d', hexPathD)
             .attr('fill', (d) => hexColor(hexShade(d.samples.length)))
+            .attr('fill-opacity', 0.5)
             .attr('stroke', '#ffffff')
-            .attr('stroke-width', 1.1)
+            .attr('stroke-opacity', 0.8)
+            .attr('stroke-width', 0.8)
+            .attr('vector-effect', 'non-scaling-stroke')
             .attr('stroke-linejoin', 'round');
 
           hexGroups.filter((d) => d.samples.length > 1)
@@ -420,11 +441,13 @@
             .attr('text-anchor', 'middle')
             .attr('dy', '0.35em')
             .attr('fill', (d) => hexShade(d.samples.length) > 0.58 ? '#ffffff' : '#5d1118')
-            .attr('font-size', Math.max(7.5, Math.min(10, hexRadius * 0.72)))
+            .attr('font-size', fontSize)
             .attr('font-weight', 700)
             .attr('pointer-events', 'none')
             .text((d) => String(d.samples.length));
-        }
+        };
+
+        renderHexBins(0, 1);
 
         const zoomBehavior = d3.zoom()
           .scaleExtent([1, 12])
@@ -432,6 +455,9 @@
           .translateExtent([[0, 0], [width, height]])
           .on('zoom', (event) => {
             zoomLayer.attr('transform', event.transform);
+            const scale = event.transform && event.transform.k ? event.transform.k : 1;
+            const level = hexZoomLevel(scale);
+            if (level !== hexLevel) renderHexBins(level, scale);
             if (event.sourceEvent) this.hideTooltipNow();
           });
         svg.call(zoomBehavior);
@@ -454,7 +480,7 @@
           </div>
           <div class="taxon-map-legend">
             <span><i class="taxon-map-swatch province"></i>{{ L('省份：按 SMPid 数量着色', 'Provinces: shaded by SMPid count') }}</span>
-            <span v-if="pointCount"><i class="taxon-map-swatch hex"></i>{{ L('六边形：SMPid 坐标格（颜色越深数量越多，悬停查看 SMPid）', 'Hexagons: SMPid coordinate bins (darker = more specimens; hover for SMPids)') }}</span>
+            <span v-if="pointCount"><i class="taxon-map-swatch hex"></i>{{ L('六边形：SMPid 坐标格（50% 透明；颜色越深数量越多；放大后自动重新分割）', 'Hexagons: SMPid coordinate bins (50% opacity; darker = more specimens; re-binned as you zoom in)') }}</span>
             <span v-else>{{ L('仅展示省级分布（暂无可用坐标）', 'Province-level distribution only (no valid coordinates yet)') }}</span>
             <span class="taxon-map-zoom-hint">{{ L('滚轮缩放 · 拖拽平移', 'Scroll to zoom · drag to pan') }}</span>
           </div>
