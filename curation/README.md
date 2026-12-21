@@ -184,7 +184,9 @@ an experimental split-pane workbench. The left pane previews a local/URL PDF
 `/download/xml/`; direct fetch falls back to public CORS proxies when needed);
 XML metadata can fill empty literature fields. The right pane exposes collapsible
 Literature / Taxonomy / Sample / Molecular sections for the selected LITid.
-Selecting text on the left offers two ways to fill fields: click a right-hand
+Taxonomy, sample and molecular entry cards are collapsed by default (click an
+entry header or its chevron to expand it) so long papers open as a compact
+record list. Selecting text on the left offers two ways to fill fields: click a right-hand
 field or entry first to get a floating `r` (replace) / `+` (append) menu, or
 select text first and use the `+` / `r` actions on every text field box. With an
 active target field, keyboard shortcuts `Alt+R` (replace) and `Alt+=` (append;

@@ -204,9 +204,9 @@
               </div>
               <p class="m-section-note">{{ L('仅列出 lit_id 或 lit_ids 关联本文献的 TAXid。点击条目或字段框选中目标；common record 的学名由继承 TAXid 派生，不可直接编辑。', 'Lists TAXids linked to this paper through lit_id or lit_ids. Click an entry or field to target it; a common record name is derived from its inherited TAXid and is not directly editable.') }}</p>
               <div v-if="!filteredTaxa.length" class="m-section-empty">{{ workspace.taxonomy.length ? L('没有匹配的 TAXid 条目', 'No matching TAXid records') : L('本文献下暂无 TAXid 条目', 'No TAXid records under this paper') }}</div>
-              <div v-for="entry in visibleTaxa" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('taxonomy', entry), 'is-collapsed': !!collapsedEntries[entryKey('taxonomy', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('taxonomy', entry)">
+              <div v-for="entry in visibleTaxa" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('taxonomy', entry), 'is-collapsed': !expandedEntries[entryKey('taxonomy', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('taxonomy', entry)">
                 <div class="m-entry-head" @click="selectEntry('taxonomy', entry)">
-                  <button type="button" class="m-entry-toggle" :aria-expanded="collapsedEntries[entryKey('taxonomy', entry)] ? 'false' : 'true'" :title="L('折叠 / 展开', 'Collapse / expand')" @click.stop="toggleEntry(entryKey('taxonomy', entry))">▾</button>
+                  <button type="button" class="m-entry-toggle" :aria-expanded="expandedEntries[entryKey('taxonomy', entry)] ? 'true' : 'false'" :title="L('折叠 / 展开', 'Collapse / expand')" @click.stop="toggleEntry(entryKey('taxonomy', entry))">▾</button>
                   <div class="m-entry-heading">
                     <div class="m-entry-title">{{ taxonomyDisplayName(entry) || L('（未命名 TAXid）', '(Unnamed TAXid)') }}</div>
                     <div class="m-entry-sub">
@@ -229,7 +229,7 @@
                     </svg>
                   </button>
                 </div>
-                <div class="m-entry-body" v-show="!collapsedEntries[entryKey('taxonomy', entry)]">
+                <div class="m-entry-body" v-show="expandedEntries[entryKey('taxonomy', entry)]">
                   <div class="m-fields">
                     <field-box v-for="f in fieldsFor('taxonomy', entry)" :key="f.key" :field="f" :entry="entry" dataset="taxonomy"></field-box>
                   </div>
@@ -254,9 +254,9 @@
               </div>
               <p class="m-section-note">{{ L('列出 tax_id 指向本文献下属 TAXid 的样本。新建样本默认关联本文献 taxa；可在分类字段输入 TAXid。', 'Lists samples whose tax_id points to a TAXid under this paper. New samples are attached to this paper’s taxa scope; enter a TAXid in the taxonomy field.') }}</p>
               <div v-if="!filteredSamples.length" class="m-section-empty">{{ workspace.sample.length ? L('没有匹配的样本条目', 'No matching samples') : L('本文献下暂无 SMPid 样本', 'No SMPid samples under this paper') }}</div>
-              <div v-for="entry in visibleSamples" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('sample', entry), 'is-collapsed': !!collapsedEntries[entryKey('sample', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('sample', entry)">
+              <div v-for="entry in visibleSamples" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('sample', entry), 'is-collapsed': !expandedEntries[entryKey('sample', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('sample', entry)">
                 <div class="m-entry-head" @click="selectEntry('sample', entry)">
-                  <button type="button" class="m-entry-toggle" :aria-expanded="collapsedEntries[entryKey('sample', entry)] ? 'false' : 'true'" :title="L('折叠 / 展开', 'Collapse / expand')" @click.stop="toggleEntry(entryKey('sample', entry))">▾</button>
+                  <button type="button" class="m-entry-toggle" :aria-expanded="expandedEntries[entryKey('sample', entry)] ? 'true' : 'false'" :title="L('折叠 / 展开', 'Collapse / expand')" @click.stop="toggleEntry(entryKey('sample', entry))">▾</button>
                   <div class="m-entry-heading">
                     <div class="m-entry-title">{{ sampleEntryTitle(entry) }}</div>
                     <div class="m-entry-sub">
@@ -279,7 +279,7 @@
                     </svg>
                   </button>
                 </div>
-                <div class="m-entry-body" v-show="!collapsedEntries[entryKey('sample', entry)]">
+                <div class="m-entry-body" v-show="expandedEntries[entryKey('sample', entry)]">
                   <div class="m-fields">
                     <field-box v-for="f in fieldsFor('sample', entry)" :key="f.key" :field="f" :entry="entry" dataset="sample"></field-box>
                   </div>
@@ -304,9 +304,9 @@
               </div>
               <p class="m-section-note">{{ L('列出 lit_id 关联本文献的分子资源，以及 smp_ids 关联到本文献 SMPid 的记录。', 'Lists molecular resources linked by lit_id, or by smp_ids to this paper’s SMPids.') }}</p>
               <div v-if="!filteredMolecular.length" class="m-section-empty">{{ workspace.molecular.length ? L('没有匹配的分子资源条目', 'No matching molecular resources') : L('本文献下暂无分子资源', 'No molecular resources under this paper') }}</div>
-              <div v-for="entry in visibleMolecular" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('molecular', entry), 'is-collapsed': !!collapsedEntries[entryKey('molecular', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('molecular', entry)">
+              <div v-for="entry in visibleMolecular" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('molecular', entry), 'is-collapsed': !expandedEntries[entryKey('molecular', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('molecular', entry)">
                 <div class="m-entry-head" @click="selectEntry('molecular', entry)">
-                  <button type="button" class="m-entry-toggle" :aria-expanded="collapsedEntries[entryKey('molecular', entry)] ? 'false' : 'true'" :title="L('折叠 / 展开', 'Collapse / expand')" @click.stop="toggleEntry(entryKey('molecular', entry))">▾</button>
+                  <button type="button" class="m-entry-toggle" :aria-expanded="expandedEntries[entryKey('molecular', entry)] ? 'true' : 'false'" :title="L('折叠 / 展开', 'Collapse / expand')" @click.stop="toggleEntry(entryKey('molecular', entry))">▾</button>
                   <div class="m-entry-heading">
                     <div class="m-entry-title">{{ molecularEntryTitle(entry) }}</div>
                     <div class="m-entry-sub">
@@ -329,7 +329,7 @@
                     </svg>
                   </button>
                 </div>
-                <div class="m-entry-body" v-show="!collapsedEntries[entryKey('molecular', entry)]">
+                <div class="m-entry-body" v-show="expandedEntries[entryKey('molecular', entry)]">
                   <div class="m-fields">
                     <field-box v-for="f in fieldsFor('molecular')" :key="f.key" :field="f" :entry="entry" dataset="molecular"></field-box>
                   </div>
@@ -372,6 +372,6 @@
   <script src="../../assets/js/vendor/pdf.min.js?v=20261231"></script>
   <script src="../../assets/js/dms-coordinate.js?v=20261233"></script>
   <script src="../../assets/js/dctm-molecular-tools.js?v=20261240"></script>
-  <script src="maintain.js?v=20261240"></script>
+  <script src="maintain.js?v=20261241"></script>
 </body>
 </html>

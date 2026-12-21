@@ -585,7 +585,7 @@
           sample: true,
           molecular: true
         },
-        collapsedEntries: {},
+        expandedEntries: {},
         sectionFilters: { taxonomy: '', sample: '', molecular: '' },
         sectionLimits: { taxonomy: PAGE_STEP, sample: PAGE_STEP, molecular: PAGE_STEP },
         toast: '',
@@ -1202,7 +1202,7 @@
         this.activeTarget = null;
         this.activeRecordKey = '';
         this.appliedKey = '';
-        this.collapsedEntries = {};
+        this.expandedEntries = {};
         this.sectionFilters = { taxonomy: '', sample: '', molecular: '' };
         this.sectionLimits = { taxonomy: PAGE_STEP, sample: PAGE_STEP, molecular: PAGE_STEP };
         this._lastRange = null;
@@ -1802,13 +1802,13 @@
           if (String(value) === 'common record') entry.name = '';
           if (String(value) === 'new synonym') {
             TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.forEach((key) => { entry[key] = ''; });
-            this.collapsedEntries[this.entryKey('taxonomy', entry)] = false;
+            this.expandedEntries[this.entryKey('taxonomy', entry)] = true;
           }
           if (String(value) === 'type species designation') {
             TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS.forEach((key) => { entry[key] = ''; });
             entry.level = 'Genus';
             entry.type_species_mode = '';
-            this.collapsedEntries[this.entryKey('taxonomy', entry)] = false;
+            this.expandedEntries[this.entryKey('taxonomy', entry)] = true;
           }
         }
         this.setActiveTarget(dataset, entry, field);
@@ -1991,13 +1991,16 @@
       selectEntry(dataset, entry) {
         if (!entry) return;
         this.activeRecordKey = this.entryKey(dataset, entry);
+        if (dataset === 'taxonomy' || dataset === 'sample' || dataset === 'molecular') {
+          this.expandedEntries[this.entryKey(dataset, entry)] = true;
+        }
         const existing = this.activeTargetResolved;
         if (existing && existing.dataset === dataset && existing.entry.id === entry.id) return;
         const field = this.defaultFieldFor(dataset, entry);
         if (field) this.setActiveTarget(dataset, entry, field);
       },
       toggleEntry(key) {
-        this.collapsedEntries[key] = !this.collapsedEntries[key];
+        this.expandedEntries[key] = !this.expandedEntries[key];
       },
       toggleSection(key) {
         this.openSections[key] = !this.openSections[key];
