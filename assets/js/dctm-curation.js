@@ -13,6 +13,7 @@
   const LS_PROFILE_FALLBACK = 'dctm-curation-profile-v1';
   const IDB_NAME = 'dctm-curation';
   const IDB_STORE = 'kv';
+  const OverlayStore = window.DctmOverlayStore || null;
   const META_KEYS = ['contributors', 'provenance', 'verification', 'verifications'];
   const DmsCoordinate = (window.DmsCoordinate && window.DmsCoordinate.component)
     ? window.DmsCoordinate.component
@@ -268,7 +269,7 @@
         curationCreateOpen: false,
         curationCreateDataset: 'literature',
         curationToast: '',
-        curationOverlay: { reviews: {}, verifications: {}, edits: {}, creations: {} },
+        curationOverlay: { reviews: {}, verifications: {}, edits: {}, creations: {}, deletions: {} },
         curationReviewer: { name: '', contact: '' },
         curationFilters: { literature: 'all', taxonomy: 'all', sample: 'all', taxonomist: 'all', institution: 'all', molecular: 'all', ortholog: 'all', zjxc: 'all' },
         curationBaseVerifications: {},
@@ -288,6 +289,7 @@
         Object.keys(this.curationOverlay.verifications).forEach((k) => keys.add(k));
         Object.keys(this.curationOverlay.edits).forEach((k) => keys.add(k));
         Object.keys(this.curationOverlay.creations || {}).forEach((k) => keys.add(k));
+        Object.keys(this.curationOverlay.deletions || {}).forEach((k) => keys.add(k));
         return keys.size;
       },
       curationCounts() {
@@ -317,13 +319,14 @@
           if (n) { editedRecords += 1; editedFields += n; }
         });
         const created = Object.keys(this.curationOverlay.creations || {}).length;
+        const deleted = Object.keys(this.curationOverlay.deletions || {}).length;
         return {
           reviewsTotal: Object.keys(reviews).length,
           approved: approved, unsure: unsure, rejected: rejected, noted: noted,
           verificationsTotal: Object.keys(verifications).length,
           verified: verified, unverified: unverified,
           editedRecords: editedRecords, editedFields: editedFields,
-          created: created
+          created: created, deleted: deleted
         };
       },
       curationDatasetStats() {
@@ -334,7 +337,7 @@
               dataset: ds,
               total: this.curationDatasetCounts[ds] || 0,
               reviews: 0, approved: 0, unsure: 0, rejected: 0,
-              verified: 0, edited: 0, created: 0
+              verified: 0, edited: 0, created: 0, deleted: 0
             };
           }
           return map[ds];
@@ -369,6 +372,10 @@
           const sp = splitKey(key); if (!sp.dataset) return;
           ensure(sp.dataset).created += 1;
         });
+        Object.keys(this.curationOverlay.deletions || {}).forEach((key) => {
+          const sp = splitKey(key); if (!sp.dataset) return;
+          ensure(sp.dataset).deleted += 1;
+        });
         const order = ['literature', 'taxonomy', 'sample', 'taxonomist', 'institution', 'molecular', 'ortholog', 'zjxc'];
         return Object.keys(map).sort((a, b) => {
           const ia = order.indexOf(a); const ib = order.indexOf(b);
@@ -395,10 +402,11 @@
           '- 审核决定：' + counts.reviewsTotal + ' 条（通过 ' + counts.approved + ' / 存疑 ' + counts.unsure + ' / 拒绝 ' + counts.rejected + '），含备注 ' + counts.noted + ' 条',
           '- 核验标记：' + counts.verificationsTotal + ' 条（标记已核验 ' + counts.verified + ' / 取消或待复核 ' + counts.unverified + '）',
           '- 字段修改：' + counts.editedRecords + ' 条记录，共 ' + counts.editedFields + ' 个字段',
-          '- 本机新建：' + counts.created + ' 条'
+          '- 本机新建：' + counts.created + ' 条',
+          '- 删除记录：' + counts.deleted + ' 条'
         ];
         this.curationDatasetStats.forEach((row) => {
-          lines.push('- ' + this.datasetLabel(row.dataset) + '：审核 ' + row.reviews + ' / 核验 ' + row.verified + ' / 修改 ' + row.edited + ' / 新建 ' + row.created + '（共 ' + row.total + '）');
+          lines.push('- ' + this.datasetLabel(row.dataset) + '：审核 ' + row.reviews + ' / 核验 ' + row.verified + ' / 修改 ' + row.edited + ' / 新建 ' + row.created + ' / 删除 ' + row.deleted + '（共 ' + row.total + '）');
         });
         lines.push('- 贡献者：' + name + (contact ? '（' + contact + '）' : ''));
         lines.push('');
@@ -415,6 +423,17 @@
         if (['browse', 'review', 'maintain'].indexOf(mode) !== -1) this.curationMode = mode;
       } catch (e) { /* ignore */ }
       this._curationReadyPromise = this.loadCurationState();
+      if (OverlayStore && OverlayStore.onExternalChange) {
+        this._curationOverlayExternalUnsub = OverlayStore.onExternalChange(() => {
+          this.reloadCurationOverlayFromStore();
+        });
+      }
+    },
+    beforeUnmount() {
+      if (this._curationOverlayExternalUnsub) {
+        this._curationOverlayExternalUnsub();
+        this._curationOverlayExternalUnsub = null;
+      }
     },
     methods: {
       /* ---------- labels & helpers ---------- */
@@ -1153,7 +1172,8 @@
         let overlay = null;
         let profile = null;
         try {
-          overlay = await idbGet('overlay');
+          if (OverlayStore) overlay = await OverlayStore.loadOverlay();
+          else overlay = await idbGet('overlay');
           profile = await idbGet('profile');
         } catch (e) {
           try {
@@ -1164,11 +1184,12 @@
           } catch (err) { /* ignore */ }
         }
         if (overlay && typeof overlay === 'object') {
-          this.curationOverlay = {
+          this.curationOverlay = OverlayStore ? OverlayStore.normalizeOverlay(overlay) : {
             reviews: overlay.reviews && typeof overlay.reviews === 'object' ? overlay.reviews : {},
             verifications: overlay.verifications && typeof overlay.verifications === 'object' ? overlay.verifications : {},
             edits: overlay.edits && typeof overlay.edits === 'object' ? overlay.edits : {},
-            creations: overlay.creations && typeof overlay.creations === 'object' ? overlay.creations : {}
+            creations: overlay.creations && typeof overlay.creations === 'object' ? overlay.creations : {},
+            deletions: overlay.deletions && typeof overlay.deletions === 'object' ? overlay.deletions : {}
           };
         }
         if (profile && typeof profile === 'object') {
@@ -1184,27 +1205,24 @@
       persistCurationOverlay() {
         if (this._curationPersistTimer) clearTimeout(this._curationPersistTimer);
         this._curationPersistTimer = setTimeout(() => {
-          const snapshot = clone(this.curationOverlay);
-          const empty = !Object.keys(snapshot.reviews || {}).length &&
-            !Object.keys(snapshot.verifications || {}).length &&
-            !Object.keys(snapshot.edits || {}).length &&
-            !Object.keys(snapshot.creations || {}).length;
-          idbSet('overlay', snapshot).then(() => {
-            if (empty) {
-              try { localStorage.removeItem(LS_OVERLAY_FALLBACK); } catch (e) { /* ignore */ }
-            }
-          }).catch(() => {
-            try { localStorage.setItem(LS_OVERLAY_FALLBACK, JSON.stringify(snapshot)); } catch (e) { /* ignore */ }
-          });
+          this._curationPersistTimer = null;
+          this.persistCurationOverlayNow();
         }, 120);
       },
       persistCurationOverlayNow() {
-        if (this._curationPersistTimer) clearTimeout(this._curationPersistTimer);
+        if (this._curationPersistTimer) {
+          clearTimeout(this._curationPersistTimer);
+          this._curationPersistTimer = null;
+        }
         const snapshot = clone(this.curationOverlay);
+        if (OverlayStore) {
+          return OverlayStore.saveOverlay(snapshot).then(() => true).catch(() => false);
+        }
         const empty = !Object.keys(snapshot.reviews || {}).length &&
           !Object.keys(snapshot.verifications || {}).length &&
           !Object.keys(snapshot.edits || {}).length &&
-          !Object.keys(snapshot.creations || {}).length;
+          !Object.keys(snapshot.creations || {}).length &&
+          !Object.keys(snapshot.deletions || {}).length;
         return idbSet('overlay', snapshot).then(() => {
           if (empty) {
             try { localStorage.removeItem(LS_OVERLAY_FALLBACK); } catch (e) { /* ignore */ }
@@ -1213,6 +1231,19 @@
         }).catch(() => {
           try { localStorage.setItem(LS_OVERLAY_FALLBACK, JSON.stringify(snapshot)); } catch (e) { /* ignore */ }
         });
+      },
+      async reloadCurationOverlayFromStore() {
+        if (!OverlayStore) return false;
+        if (this._curationPersistTimer) return false;
+        try {
+          const overlay = await OverlayStore.loadOverlay();
+          this.curationOverlay = overlay;
+          if (typeof this.refreshAllCurationViews === 'function') this.refreshAllCurationViews();
+          if (typeof this.syncAllRegisteredViews === 'function') this.syncAllRegisteredViews();
+          return true;
+        } catch (e) {
+          return false;
+        }
       },
       persistCurationProfile() {
         if (this._curationProfileTimer) clearTimeout(this._curationProfileTimer);
@@ -1286,15 +1317,19 @@
         const items = Array.isArray(canonicalItems) ? canonicalItems.map(clone) : [];
         const seen = new Set(items.map((item) => String(item && item.id)));
         const creations = (this.curationOverlay && this.curationOverlay.creations) || {};
+        const deletions = (this.curationOverlay && this.curationOverlay.deletions) || {};
         Object.keys(creations).forEach((key) => {
           const c = creations[key];
           if (!c || c.dataset !== dataset || !c.id || !c.record) return;
           const id = String(c.id);
-          if (seen.has(id)) return;
+          if (seen.has(id) || deletions[this.curationKey(dataset, id)]) return;
           seen.add(id);
           items.push(clone(c.record));
         });
-        return items;
+        return items.filter((item) => {
+          if (!item || item.id === undefined || item.id === null) return true;
+          return !deletions[this.curationKey(dataset, item.id)];
+        });
       },
       applyCurationCreations(dataset, canonicalItems) {
         if (!this._curationCanonicalItems) this._curationCanonicalItems = {};
@@ -1654,6 +1689,7 @@
         if (!overlay.verifications) overlay.verifications = {};
         if (!overlay.edits) overlay.edits = {};
         if (!overlay.creations) overlay.creations = {};
+        if (!overlay.deletions) overlay.deletions = {};
         let removed = 0;
         let conflicts = 0;
         let changed = false;
@@ -1691,6 +1727,17 @@
           } else {
             conflicts += 1;
           }
+        });
+
+        // 1b) Deletions: settled once the canonical record no longer exists.
+        Object.keys(overlay.deletions).forEach((key) => {
+          const sp = splitKey(key);
+          if (!dsSet.has(sp.dataset)) return;
+          const canonical = canonicalRecordFor(sp.dataset, sp.id);
+          if (canonical) return;
+          delete overlay.deletions[key];
+          changed = true;
+          removed += 1;
         });
 
         // 2) Field edits: a field op is settled once canonical already equals its target value.
@@ -2307,6 +2354,10 @@
         }
         if (this.curationOverlay.verifications && this.curationOverlay.verifications[key]) {
           delete this.curationOverlay.verifications[key];
+          changed = true;
+        }
+        if (this.curationOverlay.deletions && this.curationOverlay.deletions[key]) {
+          delete this.curationOverlay.deletions[key];
           changed = true;
         }
         if (changed) {
@@ -2989,6 +3040,16 @@
             at: c.created_at || c.at || ''
           });
         });
+        const deletions = [];
+        Object.keys(this.curationOverlay.deletions || {}).sort().forEach((key) => {
+          const sp = splitKey(key);
+          const d = this.curationOverlay.deletions[key] || {};
+          deletions.push({
+            dataset: d.dataset || sp.dataset,
+            id: d.id || sp.id,
+            at: d.deleted_at || d.at || ''
+          });
+        });
         const counts = {};
         Object.keys(this.curationDatasetCounts || {}).forEach((ds) => { counts[ds] = this.curationDatasetCounts[ds]; });
         return {
@@ -3003,7 +3064,8 @@
           reviews: reviews,
           verifications: verifications,
           edits: edits,
-          creations: creations
+          creations: creations,
+          deletions: deletions
         };
       },
       exportCurationOverlay() {
@@ -3087,6 +3149,7 @@
             const verificationsMap = {};
             const editsMap = {};
             const creationsMap = {};
+            const deletionsMap = {};
             let count = 0;
             (Array.isArray(parsed.reviews) ? parsed.reviews : []).forEach((r) => {
               if (!r || !r.dataset || !r.id) return;
@@ -3144,6 +3207,12 @@
               };
               count += 1;
             });
+            (Array.isArray(parsed.deletions) ? parsed.deletions : []).forEach((d) => {
+              if (!d || !d.dataset || !d.id) return;
+              const key = this.curationKey(d.dataset, d.id);
+              deletionsMap[key] = { dataset: d.dataset, id: String(d.id), deleted_at: d.at || d.deleted_at || nowIso() };
+              count += 1;
+            });
             if (!count) throw new Error(this.L('没有可识别的审核/修改记录', 'No review/edit records found'));
             if (this.curationOverlayEntryCount && !window.confirm(this.L('导入将替换当前浏览器中的全部审核/修改草稿，继续？', 'Importing will replace all current review/edit drafts in this browser. Continue?'))) {
               return;
@@ -3153,7 +3222,7 @@
               if (!this.curationReviewer.contact && typeof parsed.reviewer.contact === 'string') this.curationReviewer.contact = parsed.reviewer.contact;
               this.persistCurationProfile();
             }
-            this.curationOverlay = { reviews: reviewsMap, verifications: verificationsMap, edits: editsMap, creations: creationsMap };
+            this.curationOverlay = { reviews: reviewsMap, verifications: verificationsMap, edits: editsMap, creations: creationsMap, deletions: deletionsMap };
             this.refreshAllCurationViews();
             this.syncAllRegisteredViews();
             this.persistCurationOverlayNow();
@@ -3176,7 +3245,7 @@
           return;
         }
         if (!window.confirm(this.L('确定清除当前浏览器中的全部审核、核验、字段修改和本机新建条目草稿？已保存到原数据的修改不受影响。', 'Clear all review, verification, field-edit, and locally created entry drafts stored in this browser? Canonical data is unaffected.'))) return;
-        this.curationOverlay = { reviews: {}, verifications: {}, edits: {}, creations: {} };
+        this.curationOverlay = { reviews: {}, verifications: {}, edits: {}, creations: {}, deletions: {} };
         this.refreshAllCurationViews();
         this.syncAllRegisteredViews();
         this.persistCurationOverlayNow();

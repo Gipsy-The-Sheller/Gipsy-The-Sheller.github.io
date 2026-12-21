@@ -648,7 +648,19 @@
       },
       literatureOptions() {
         if (!this.dataVersion) return [];
-        const rows = (this._base ? this._base.literature : []).map((lit) => ({
+        const map = new Map();
+        (this._base ? this._base.literature : []).forEach((lit) => { if (lit && lit.id) map.set(lit.id, lit); });
+        Object.keys((this._overlay && this._overlay.creations) || {}).forEach((key) => {
+          if (key.indexOf('literature:') !== 0) return;
+          const id = key.slice('literature:'.length);
+          if (!id || map.has(id)) return;
+          const c = this._overlay.creations[key];
+          if (!c || !c.record) return;
+          const rec = clone(c.record);
+          if (window.DctmOverlayStore) window.DctmOverlayStore.applyEditsToRecord('literature', rec, this._overlay, id);
+          map.set(id, rec);
+        });
+        const rows = Array.from(map.values()).map((lit) => ({
           id: lit.id,
           label: this.litOptionLabel(lit),
           year: Number(lit.year_int || String(lit.year || '').slice(0, 4)) || 0
@@ -668,6 +680,7 @@
           else {
             const saved = this._store && this._store.workspaces && this._store.workspaces[id];
             if (saved && saved.literature) lit = saved.literature;
+            if (!lit) lit = this.overlayLiteratureRecord(id);
           }
           return { id: id, label: this.L('草稿', 'Draft') + ' · ' + (lit && lit.title ? lit.title : id) };
         });
@@ -700,6 +713,16 @@
           deleted.forEach((id) => map.delete(id));
           (this.workspace.sample || []).forEach((s) => { if (s && s.id) map.set(String(s.id), s); });
         }
+        Object.keys((this._overlay && this._overlay.creations) || {}).forEach((key) => {
+          if (key.indexOf('sample:') !== 0) return;
+          const id = key.slice('sample:'.length);
+          if (!id || map.has(id)) return;
+          const c = this._overlay.creations[key];
+          if (!c || !c.record) return;
+          const rec = clone(c.record);
+          if (window.DctmOverlayStore) window.DctmOverlayStore.applyEditsToRecord('sample', rec, this._overlay, id);
+          map.set(id, rec);
+        });
         return Array.from(map.values());
       },
       visibleTaxa() { return this.filteredTaxa.slice(0, this.sectionLimits.taxonomy); },
@@ -733,6 +756,16 @@
         Object.keys(base).forEach((id) => {
           if (!map.has(id) && deletedTaxa.indexOf(id) === -1) map.set(id, base[id]);
         });
+        Object.keys((this._overlay && this._overlay.creations) || {}).forEach((key) => {
+          if (key.indexOf('taxonomy:') !== 0) return;
+          const id = key.slice('taxonomy:'.length);
+          if (!id || map.has(id) || deletedTaxa.indexOf(id) !== -1) return;
+          const c = this._overlay.creations[key];
+          if (!c || !c.record) return;
+          const rec = clone(c.record);
+          if (window.DctmOverlayStore) window.DctmOverlayStore.applyEditsToRecord('taxonomy', rec, this._overlay, id);
+          map.set(id, rec);
+        });
         const list = Array.from(map.values());
         list.sort((a, b) => String(this.taxonomyDisplayName(a)).localeCompare(String(this.taxonomyDisplayName(b))));
         return list;
@@ -747,6 +780,16 @@
         if (this.workspace && this.workspace.literature && this.workspace.literature.id) {
           map.set(this.workspace.literature.id, this.workspace.literature);
         }
+        Object.keys((this._overlay && this._overlay.creations) || {}).forEach((key) => {
+          if (key.indexOf('literature:') !== 0) return;
+          const id = key.slice('literature:'.length);
+          if (!id || map.has(id)) return;
+          const c = this._overlay.creations[key];
+          if (!c || !c.record) return;
+          const rec = clone(c.record);
+          if (window.DctmOverlayStore) window.DctmOverlayStore.applyEditsToRecord('literature', rec, this._overlay, id);
+          map.set(id, rec);
+        });
         return Array.from(map.values());
       }
     },
@@ -829,15 +872,30 @@
           this._baseMaps.molecular = this._base.molecular.reduce((acc, r) => { if (r && r.id) acc[r.id] = r; return acc; }, {});
           this._baseLitMap = this._baseMaps.literature;
           this._baseTaxMap = this._baseMaps.taxonomy;
-          this._store = this.loadStore();
-          this.draftLitIds = Object.keys(this._store.workspaces || {}).filter((id) => !this._baseLitMap[id]);
+          const Store = window.DctmOverlayStore;
+          if (!Store) throw new Error('dctm-overlay-store.js is not loaded');
+          const legacyStore = this.loadStore();
+          let overlay = await Store.loadOverlay();
+          let migration = null;
+          if (Store.legacyStoreHasChanges(legacyStore)) {
+            migration = await Store.migrateLegacyImmersive(legacyStore, this._baseMaps, { clearLegacy: true });
+            overlay = migration.overlay;
+          }
+          this._overlay = Store.normalizeOverlay(overlay);
+          this._store = {
+            schema: 2,
+            lastLitId: legacyStore && typeof legacyStore.lastLitId === 'string' ? legacyStore.lastLitId : '',
+            workspaces: {}
+          };
+          this.writeStore();
+          this.refreshDraftLitIds();
           this.dataVersion += 1;
 
           const params = new URLSearchParams(window.location.search);
           const queryId = params.get('litid') || params.get('lit') || '';
           let target = queryId;
           if (!target) target = this._store.lastLitId || '';
-          if (!target || (!this._baseLitMap[target] && !(this._store.workspaces && this._store.workspaces[target]))) {
+          if (!target || !this.hasLiteratureId(target)) {
             target = this.defaultLiteratureId();
           }
           if (!target) throw new Error(this.L('没有可用的文献记录', 'No literature records available'));
@@ -845,6 +903,15 @@
           this.loadWorkspaceState(target);
           this.ensurePdfJs();
           this.loading = false;
+          if (migration && migration.migrated) {
+            const c = migration.counts || { edits: 0, creations: 0, deletions: 0 };
+            if (c.edits || c.creations || c.deletions) {
+              this.notify(this.L(
+                '已把旧的沉浸式维护草稿迁移到共享维护数据（修改 ' + c.edits + ' / 新建 ' + c.creations + ' / 删除 ' + c.deletions + '）',
+                'Migrated legacy immersive drafts into shared maintenance data (' + c.edits + ' edits / ' + c.creations + ' creations / ' + c.deletions + ' deletions)'
+              ));
+            }
+          }
         } catch (e) {
           this.loadError = this.L('加载基础数据失败：', 'Failed to load base data: ') + (e && e.message ? e.message : String(e));
           this.loading = false;
@@ -857,6 +924,29 @@
           if (tax && tax.lit_id && this._baseLitMap[tax.lit_id]) return tax.lit_id;
         }
         return this._base && this._base.literature[0] ? this._base.literature[0].id : '';
+      },
+      overlayLiteratureRecord(id) {
+        const key = 'literature:' + String(id || '');
+        const c = this._overlay && this._overlay.creations && this._overlay.creations[key];
+        return c && c.record ? c.record : null;
+      },
+      hasLiteratureId(id) {
+        if (!id) return false;
+        if (this._baseLitMap && this._baseLitMap[id]) return true;
+        return !!this.overlayLiteratureRecord(id);
+      },
+      refreshDraftLitIds() {
+        const ids = [];
+        Object.keys((this._overlay && this._overlay.creations) || {}).forEach((key) => {
+          if (key.indexOf('literature:') !== 0) return;
+          const id = key.slice('literature:'.length);
+          if (!id || (this._baseLitMap && this._baseLitMap[id])) return;
+          if (ids.indexOf(id) === -1) ids.push(id);
+        });
+        (this.draftLitIds || []).forEach((id) => {
+          if (ids.indexOf(id) === -1 && !(this._baseLitMap && this._baseLitMap[id])) ids.push(id);
+        });
+        this.draftLitIds = ids;
       },
       loadStore() {
         try {
@@ -891,33 +981,134 @@
         };
       },
       buildBaseWorkspace(litId) {
+        const Store = window.DctmOverlayStore;
+        const overlay = this._overlay || (Store ? Store.emptyOverlay() : { edits: {}, creations: {}, deletions: {} });
+        const isDeleted = (dataset, id) => !!(overlay.deletions && overlay.deletions[dataset + ':' + id]);
+        const creationFor = (dataset, id) => {
+          const c = overlay.creations && overlay.creations[dataset + ':' + id];
+          return c && c.record ? c.record : null;
+        };
+        const applyEdits = (dataset, record) => {
+          if (!record) return record;
+          if (Store) Store.applyEditsToRecord(dataset, record, overlay, record.id);
+          return record;
+        };
+
         const litBase = this._baseLitMap[litId];
-        const lit = litBase ? clone(litBase) : this.blankLiterature(litId);
-        const taxa = this._base.taxonomy.filter((t) => {
-          if (!t) return false;
-          if (t.lit_id === litId) return true;
-          return Array.isArray(t.lit_ids) && t.lit_ids.indexOf(litId) !== -1;
-        }).map(clone);
+        const litCreated = !litBase ? creationFor('literature', litId) : null;
+        let lit = null;
+        let isNewLit = !litBase;
+        if (litCreated) {
+          lit = clone(litCreated);
+          lit.id = litId;
+          lit._isNew = true;
+          isNewLit = true;
+        } else if (litBase) {
+          lit = clone(litBase);
+        } else {
+          lit = this.blankLiterature(litId);
+        }
+        applyEdits('literature', lit);
+
+        const taxa = [];
+        const taxSeen = new Set();
+        this._base.taxonomy.forEach((t) => {
+          if (!t || !t.id || taxSeen.has(t.id)) return;
+          const linked = t.lit_id === litId || (Array.isArray(t.lit_ids) && t.lit_ids.indexOf(litId) !== -1);
+          if (!linked || isDeleted('taxonomy', t.id)) return;
+          const rec = clone(t);
+          applyEdits('taxonomy', rec);
+          taxa.push(rec);
+          taxSeen.add(t.id);
+        });
+        Object.keys(overlay.creations || {}).forEach((key) => {
+          const c = overlay.creations[key];
+          if (!c || c.dataset !== 'taxonomy' || !c.record || !c.id) return;
+          const id = String(c.id);
+          if (taxSeen.has(id) || isDeleted('taxonomy', id)) return;
+          const rec = c.record;
+          const linked = rec.lit_id === litId || (Array.isArray(rec.lit_ids) && rec.lit_ids.indexOf(litId) !== -1);
+          if (!linked) return;
+          const copy = clone(rec);
+          copy.id = id;
+          copy._isNew = true;
+          applyEdits('taxonomy', copy);
+          taxa.push(copy);
+          taxSeen.add(id);
+        });
         const taxIds = new Set(taxa.map((t) => t.id));
-        const samples = this._base.sample.filter((s) => {
-          if (!s) return false;
-          if (s.lit_id === litId) return true;
-          return s.tax_id && taxIds.has(s.tax_id);
-        }).map(clone);
+
+        const samples = [];
+        const sampleSeen = new Set();
+        this._base.sample.forEach((s) => {
+          if (!s || !s.id || sampleSeen.has(s.id)) return;
+          const linked = s.lit_id === litId || (s.tax_id && taxIds.has(s.tax_id));
+          if (!linked || isDeleted('sample', s.id)) return;
+          const rec = clone(s);
+          applyEdits('sample', rec);
+          samples.push(rec);
+          sampleSeen.add(s.id);
+        });
+        Object.keys(overlay.creations || {}).forEach((key) => {
+          const c = overlay.creations[key];
+          if (!c || c.dataset !== 'sample' || !c.record || !c.id) return;
+          const id = String(c.id);
+          if (sampleSeen.has(id) || isDeleted('sample', id)) return;
+          const rec = c.record;
+          const linked = rec.lit_id === litId || (rec.tax_id && taxIds.has(rec.tax_id));
+          if (!linked) return;
+          const copy = clone(rec);
+          copy.id = id;
+          copy._isNew = true;
+          applyEdits('sample', copy);
+          samples.push(copy);
+          sampleSeen.add(id);
+        });
         const sampleIds = new Set(samples.map((s) => s.id));
-        const molecular = this._base.molecular.filter((m) => {
-          if (!m) return false;
-          if (m.lit_id === litId) return true;
-          return Array.isArray(m.smp_ids) && m.smp_ids.some((id) => sampleIds.has(id));
-        }).map(clone);
+
+        const molecular = [];
+        const molSeen = new Set();
+        this._base.molecular.forEach((m) => {
+          if (!m || !m.id || molSeen.has(m.id)) return;
+          const linked = m.lit_id === litId || (Array.isArray(m.smp_ids) && m.smp_ids.some((id) => sampleIds.has(id)));
+          if (!linked || isDeleted('molecular', m.id)) return;
+          const rec = clone(m);
+          applyEdits('molecular', rec);
+          molecular.push(rec);
+          molSeen.add(m.id);
+        });
+        Object.keys(overlay.creations || {}).forEach((key) => {
+          const c = overlay.creations[key];
+          if (!c || c.dataset !== 'molecular' || !c.record || !c.id) return;
+          const id = String(c.id);
+          if (molSeen.has(id) || isDeleted('molecular', id)) return;
+          const rec = c.record;
+          const linked = rec.lit_id === litId || (Array.isArray(rec.smp_ids) && rec.smp_ids.some((sid) => sampleIds.has(sid)));
+          if (!linked) return;
+          const copy = clone(rec);
+          copy.id = id;
+          copy._isNew = true;
+          applyEdits('molecular', copy);
+          molecular.push(copy);
+          molSeen.add(id);
+        });
+
+        const deleted = { taxonomy: [], sample: [], molecular: [] };
+        ['taxonomy', 'sample', 'molecular'].forEach((dataset) => {
+          const prefix = dataset + ':';
+          Object.keys(overlay.deletions || {}).forEach((key) => {
+            if (key.indexOf(prefix) === 0) deleted[dataset].push(key.slice(prefix.length));
+          });
+        });
+
         return {
           litId: litId,
-          isNewLit: !litBase,
+          isNewLit: isNewLit,
           literature: lit,
           taxonomy: taxa,
           sample: samples,
           molecular: molecular,
-          deleted: { taxonomy: [], sample: [], molecular: [] },
+          deleted: deleted,
           origins: this.blankOrigins()
         };
       },
@@ -1170,31 +1361,24 @@
         return { workspace: this.normalizeWorkspace(result), clean: false, changed: true, cleaned: cleaned, conflicts: conflicts };
       },
       loadWorkspaceState(litId) {
-        const rawSaved = this._store && this._store.workspaces && this._store.workspaces[litId];
-        let reconciled = null;
-        if (rawSaved && rawSaved.literature) {
-          reconciled = this.reconcileSavedWorkspace(rawSaved, litId);
-          if (reconciled.clean) {
-            delete this._store.workspaces[litId];
-            this.draftLitIds = (this.draftLitIds || []).filter((id) => id !== litId);
-          } else {
-            this._store.workspaces[litId] = clone(reconciled.workspace);
-          }
-          this._store.lastLitId = litId;
-          this.writeStore();
-          this.workspace = this.normalizeWorkspace(clone(reconciled.workspace));
-        } else {
-          this.workspace = this.normalizeWorkspace(this.buildBaseWorkspace(litId));
-        }
+        if (!this._store) this._store = { schema: 2, lastLitId: '', workspaces: {} };
+        this.workspace = this.normalizeWorkspace(this.buildBaseWorkspace(litId));
+        this._store.lastLitId = litId;
+        this.writeStore();
         this.resetInteractionState();
-        if (reconciled && (reconciled.cleaned || reconciled.conflicts)) {
-          let msg = this.L('已与总数据核对：清理 ' + reconciled.cleaned + ' 项已同步修改',
-            'Reconciled with canonical data: cleared ' + reconciled.cleaned + ' synced change(s)');
-          if (reconciled.conflicts) {
-            msg += this.L('，保留 ' + reconciled.conflicts + ' 项冲突', ', kept ' + reconciled.conflicts + ' conflict(s)');
+      },
+      async onExternalOverlayChange() {
+        if (!window.DctmOverlayStore || this.loading) return;
+        if (this.saveState === 'saving' || this._saveTimer) return;
+        try {
+          const overlay = await window.DctmOverlayStore.loadOverlay();
+          this._overlay = overlay;
+          this.refreshDraftLitIds();
+          if (this.workspace && this.currentLitId) {
+            this.loadWorkspaceState(this.currentLitId);
+            this.notify(this.L('已同步主页面维护数据', 'Synced maintenance drafts from the main page'));
           }
-          this.notify(msg);
-        }
+        } catch (e) { /* ignore */ }
       },
       resetInteractionState() {
         this.selectedText = '';
@@ -1213,7 +1397,14 @@
       writeStore() {
         if (!this._store) return false;
         try {
-          localStorage.setItem(LS_KEY, JSON.stringify(this._store));
+          const persistent = {
+            schema: 2,
+            lastLitId: this._store.lastLitId || '',
+            workspaces: {}
+          };
+          localStorage.setItem(LS_KEY, JSON.stringify(persistent));
+          this._store.schema = 2;
+          this._store.workspaces = {};
           this.saveState = 'saved';
           return true;
         } catch (e) {
@@ -1224,17 +1415,43 @@
         }
       },
       persistStore() {
-        if (!this.workspace || !this.currentLitId) return;
-        if (!this._store) this._store = { schema: 1, lastLitId: '', workspaces: {} };
-        if (!this._store.workspaces) this._store.workspaces = {};
-        if (this.workspaceHasLocalChanges()) {
-          this._store.workspaces[this.currentLitId] = clone(this.workspace);
-        } else {
-          delete this._store.workspaces[this.currentLitId];
-        }
+        if (!this.workspace || !this.currentLitId) return Promise.resolve();
+        if (!this._store) this._store = { schema: 2, lastLitId: '', workspaces: {} };
         this._store.lastLitId = this.currentLitId;
-        this._store.schema = 1;
         this.writeStore();
+        const Store = window.DctmOverlayStore;
+        if (!Store) return Promise.resolve();
+        const snapshot = clone(this.workspace);
+        const now = new Date().toISOString();
+        try {
+          this._overlay = Store.applyWorkspaceToOverlay(
+            Store.normalizeOverlay(clone(this._overlay || {})),
+            snapshot,
+            this._baseMaps || {},
+            now
+          );
+          this.refreshDraftLitIds();
+        } catch (e) { /* keep going; async update below will report */ }
+        const seq = (this._overlaySaveSeq = (this._overlaySaveSeq || 0) + 1);
+        this.saveState = 'saving';
+        const run = () => Store.updateOverlay((overlay) => {
+          return Store.applyWorkspaceToOverlay(overlay, snapshot, this._baseMaps || {}, now);
+        }).then((overlay) => {
+          if (seq === this._overlaySaveSeq) {
+            this._overlay = overlay;
+            this.refreshDraftLitIds();
+            this.saveState = 'saved';
+          }
+          return overlay;
+        }).catch(() => {
+          if (seq === this._overlaySaveSeq) {
+            this.saveState = 'error';
+            this.notify(this.L('本地维护数据保存失败；请导出 overlay JSON 以免丢失修改。',
+              'Failed to save local maintenance data; export the overlay JSON so your edits are not lost.'));
+          }
+        });
+        this._saveChain = (this._saveChain || Promise.resolve()).then(run, run);
+        return this._saveChain;
       },
       scheduleSave() {
         this.saveState = 'saving';
@@ -1249,13 +1466,14 @@
           clearTimeout(this._saveTimer);
           this._saveTimer = null;
         }
-        if (this.workspace && this.currentLitId) this.persistStore();
+        if (this.workspace && this.currentLitId) return this.persistStore();
+        return Promise.resolve();
       },
       switchLiterature(id) {
         if (!id || id === this.currentLitId) return;
         this.flushSave();
         this.currentLitId = id;
-        if (this.draftLitIds.indexOf(id) === -1 && !this._baseLitMap[id]) this.draftLitIds.push(id);
+        this.refreshDraftLitIds();
         this.loadWorkspaceState(id);
         try {
           const url = new URL(window.location.href);
@@ -1290,6 +1508,11 @@
         if (this._store && this._store.workspaces) {
           Object.keys(this._store.workspaces).forEach((id) => { if (ids.indexOf(id) === -1) ids.push(id); });
         }
+        Object.keys((this._overlay && this._overlay.creations) || {}).forEach((key) => {
+          if (key.indexOf('literature:') !== 0) return;
+          const id = key.slice('literature:'.length);
+          if (id && ids.indexOf(id) === -1) ids.push(id);
+        });
         let matched = '';
         for (let i = 0; i < ids.length; i += 1) {
           if (String(ids[i]).toLowerCase() === query) { matched = ids[i]; break; }
@@ -1413,6 +1636,12 @@
           ? this.workspace.deleted.taxonomy : [];
         if (deletedTaxa.indexOf(key) !== -1) return null;
         if (this._baseTaxMap && this._baseTaxMap[key]) return this._baseTaxMap[key];
+        const c = this._overlay && this._overlay.creations && this._overlay.creations['taxonomy:' + key];
+        if (c && c.record) {
+          const rec = clone(c.record);
+          if (window.DctmOverlayStore) window.DctmOverlayStore.applyEditsToRecord('taxonomy', rec, this._overlay, key);
+          return rec;
+        }
         return null;
       },
       findLiterature(id) {
@@ -1420,6 +1649,8 @@
         if (!key) return null;
         if (this.workspace && this.workspace.literature && this.workspace.literature.id === key) return this.workspace.literature;
         if (this._baseLitMap && this._baseLitMap[key]) return this._baseLitMap[key];
+        const created = this.overlayLiteratureRecord(key);
+        if (created) return created;
         const saved = this._store && this._store.workspaces && this._store.workspaces[key];
         if (saved && saved.literature) return saved.literature;
         return null;
@@ -2127,12 +2358,10 @@
         if (index === -1) return;
         const isBase = !!(this._baseMaps && this._baseMaps[dataset] && this._baseMaps[dataset][entry.id]);
         this.workspace[key] = list.filter((x) => !(x && x.id === entry.id));
-        if (isBase) {
-          if (!this.workspace.deleted || typeof this.workspace.deleted !== 'object') this.workspace.deleted = {};
-          if (!Array.isArray(this.workspace.deleted[dataset])) this.workspace.deleted[dataset] = [];
-          if (this.workspace.deleted[dataset].indexOf(entry.id) === -1) {
-            this.workspace.deleted[dataset].push(entry.id);
-          }
+        if (!this.workspace.deleted || typeof this.workspace.deleted !== 'object') this.workspace.deleted = {};
+        if (!Array.isArray(this.workspace.deleted[dataset])) this.workspace.deleted[dataset] = [];
+        if (this.workspace.deleted[dataset].indexOf(entry.id) === -1) {
+          this.workspace.deleted[dataset].push(entry.id);
         }
         if (this.activeTarget && this.activeTarget.dataset === dataset && this.activeTarget.recordId === entry.id) {
           this.activeTarget = null;
@@ -2152,7 +2381,7 @@
         if (!this.workspace || !entry) return;
         const key = ENTRY_COLLECTION[dataset];
         if (!key || !Array.isArray(this.workspace[key])) return;
-        if (isBase && this.workspace.deleted && Array.isArray(this.workspace.deleted[dataset])) {
+        if (this.workspace.deleted && Array.isArray(this.workspace.deleted[dataset])) {
           this.workspace.deleted[dataset] = this.workspace.deleted[dataset].filter((id) => id !== entry.id);
         }
         const list = this.workspace[key];
@@ -2804,81 +3033,31 @@
         return rec;
       },
       buildOverlayPayload() {
-        const now = new Date().toISOString();
-        const edits = [];
-        const creations = [];
-        const datasets = ['literature', 'taxonomy', 'sample', 'molecular'];
-        datasets.forEach((dataset) => {
-          const entries = this.entriesFor(dataset);
-          const baseMap = (this._baseMaps && this._baseMaps[dataset]) || {};
-          entries.forEach((entry) => {
-            if (!entry || !entry.id) return;
-            const base = baseMap[entry.id];
-            if (!base) {
-              creations.push({
-                dataset: dataset,
-                id: entry.id,
-                record: this.cleanRecord(dataset, entry),
-                at: now
-              });
-              return;
-            }
-            const keys = new Set(Object.keys(base).concat(Object.keys(entry)));
-            keys.forEach((key) => {
-              if (key.charAt(0) === '_' || META_KEYS.indexOf(key) !== -1) return;
-              if (dataset === 'taxonomy' && this.taxonomyFieldDisabledForType(entry.type, key)) return;
-              const oldVal = base[key] === undefined ? null : base[key];
-              const newVal = entry[key] === undefined ? null : entry[key];
-              if (JSON.stringify(oldVal) === JSON.stringify(newVal)) return;
-              edits.push({
-                op: 'set',
-                dataset: dataset,
-                id: entry.id,
-                field: key,
-                old_value: base[key] === undefined ? null : base[key],
-                new_value: entry[key] === undefined ? '' : entry[key],
-                at: now
-              });
-            });
-          });
-        });
         const counts = {
-          literature: 1,
-          taxonomy: this.workspace ? this.workspace.taxonomy.length : 0,
-          sample: this.workspace ? this.workspace.sample.length : 0,
-          molecular: this.workspace ? this.workspace.molecular.length : 0
+          literature: this._base && Array.isArray(this._base.literature) ? this._base.literature.length : 0,
+          taxonomy: this._base && Array.isArray(this._base.taxonomy) ? this._base.taxonomy.length : 0,
+          sample: this._base && Array.isArray(this._base.sample) ? this._base.sample.length : 0,
+          molecular: this._base && Array.isArray(this._base.molecular) ? this._base.molecular.length : 0
         };
-        const deletions = [];
-        if (this.workspace && this.workspace.deleted) {
-          ['taxonomy', 'sample', 'molecular'].forEach((dataset) => {
-            const ids = Array.isArray(this.workspace.deleted[dataset]) ? this.workspace.deleted[dataset] : [];
-            const baseMap = (this._baseMaps && this._baseMaps[dataset]) || {};
-            ids.forEach((id) => {
-              if (!id || !baseMap[id]) return;
-              deletions.push({ dataset: dataset, id: id, at: now });
-            });
-          });
+        const Store = window.DctmOverlayStore;
+        if (Store) {
+          const payload = Store.overlayToPayload(this._overlay || {}, counts, { tool: 'dctm-immersive-maintenance' });
+          payload.context = { lit_id: this.currentLitId };
+          return payload;
         }
         return {
-          kind: 'dctm-overlay',
-          schema_version: 1,
-          created_at: now,
-          tool: 'dctm-immersive-maintenance',
-          context: { lit_id: this.currentLitId },
-          base: { dataset: 'dctm-main', counts: counts },
-          reviewer: { name: '', contact: '' },
-          reviews: [],
-          verifications: [],
-          edits: edits,
-          creations: creations,
-          deletions: deletions
+          kind: 'dctm-overlay', schema_version: 1, created_at: new Date().toISOString(),
+          tool: 'dctm-immersive-maintenance', context: { lit_id: this.currentLitId },
+          base: { dataset: 'dctm-main', counts: counts }, reviewer: { name: '', contact: '' },
+          reviews: [], verifications: [], edits: [], creations: [], deletions: []
         };
       },
       exportOverlay() {
         if (!this.workspace) return;
         this.flushSave();
         const payload = this.buildOverlayPayload();
-        if (!payload.edits.length && !payload.creations.length && !payload.deletions.length) {
+        if (!payload.edits.length && !payload.creations.length && !payload.deletions.length &&
+            !payload.reviews.length && !payload.verifications.length) {
           this.notify(this.L('没有修改、新建或删除条目可导出', 'No edits, new records or deletions to export'));
           return;
         }
@@ -2940,11 +3119,20 @@
         }
         if (this.workspace && this.currentLitId) this.persistStore();
       });
+      if (window.DctmOverlayStore && window.DctmOverlayStore.onExternalChange) {
+        this._overlayExternalUnsub = window.DctmOverlayStore.onExternalChange(() => {
+          this.onExternalOverlayChange();
+        });
+      }
       this.loadBaseData();
     },
     beforeUnmount() {
       window.removeEventListener('keydown', this.onKeydown);
       window.removeEventListener('resize', this.onViewerScroll);
+      if (this._overlayExternalUnsub) {
+        this._overlayExternalUnsub();
+        this._overlayExternalUnsub = null;
+      }
     }
   });
 

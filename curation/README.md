@@ -15,7 +15,17 @@ Text-only curation data used by the DCTM main site and `scripts/merge_overlay.py
 - `reviews.jsonl` — append-only review event log written by `merge_overlay.py`
   (`approved` / `unsure` / `rejected` + note + reviewer + timestamp).
 
-Browser edits in 审核 / 维护 mode stay in IndexedDB and are exported as
+Browser edits in 审核 / 维护 mode and in the immersive maintenance page share one
+local overlay store (IndexedDB `dctm-curation` / `kv` / `overlay`, mirrored to
+localStorage `dctm-curation-overlay-fallback-v1`). The shared overlay also stores
+`deletions` (`dataset:id` → `{dataset, id, deleted_at}`), which the main page
+filters out of its views and includes in exported overlays. Both pages listen for
+overlay revisions and refresh when the other page saves; the main page can be
+edited and the immersive page reflects those drafts on its next refresh, while
+immersive edits/creations/deletions appear on the main page immediately. Legacy
+`dctm-immersive-maintenance-v1` workspace data is automatically converted into
+the shared overlay on first load of either page (and its workspaces cleared after
+successful migration; `lastLitId` is retained). Overlays are exported as
 `dctm-overlay-*.json`, then applied locally with:
 
 ```bash
@@ -190,11 +200,15 @@ record list. Selecting text on the left offers two ways to fill fields: click a 
 field or entry first to get a floating `r` (replace) / `+` (append) menu, or
 select text first and use the `+` / `r` actions on every text field box. With an
 active target field, keyboard shortcuts `Alt+R` (replace) and `Alt+=` (append;
-`Alt+Shift+=` or numpad `+` also accepted) act on the current selection. Edits
-and new drafts stay in localStorage under `dctm-immersive-maintenance-v1`; the
+`Alt+Shift+=` or numpad `+` also accepted) act on the current selection. Edits,
+new drafts and deletions are stored in the shared local overlay store (legacy
+`dctm-immersive-maintenance-v1` workspace data is migrated automatically); the
 “导出 overlay JSON” button emits the same `dctm-overlay` schema handled by
 `scripts/merge_overlay.py`. Taxonomy, sample and molecular entry cards have a
 top-right trash button that deletes the entry locally (new drafts are simply
 removed; base-record deletions are exported under `deletions[]` and applied by
 `merge_overlay.py` for the `taxonomy`, `sample`, and `molecular` datasets); the
-toast offers an immediate Undo.
+toast offers an immediate Undo. Immersive edits, new drafts and deletions are
+saved into the shared local overlay store rather than a separate workspace file;
+the page shows main-page drafts (edits, creations and deletions) and the main
+DCTM page shows immersive drafts in turn.

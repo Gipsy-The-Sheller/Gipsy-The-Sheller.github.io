@@ -15,7 +15,8 @@
   <script src="../assets/js/dms-coordinate.js?v=20261233"></script>
   <script src="../assets/js/taxon-media.js?v=20261241"></script>
   <script src="../assets/js/dctm-molecular-tools.js?v=20261240"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261243"></script>
+  <script src="../assets/js/dctm-overlay-store.js?v=20261242"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261244"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
   <script src="../assets/js/dctm-tree.js?v=20261232"></script>
@@ -1544,7 +1545,7 @@
               <div class="curation-submit-stat"><span class="n">{{ curationCounts.editedRecords }} / {{ curationCounts.editedFields }}</span><span class="l">{{ L('修改记录 / 字段', 'Edited records / fields') }}</span></div>
             </div>
             <div class="curation-submit-cat-list">
-              <span class="tag sm" v-for="row in curationDatasetStats" :key="'cur-' + row.dataset">{{ datasetLabel(row.dataset) }}: 审核 {{ row.reviews }} · 核验 {{ row.verified }} · 修改 {{ row.edited }} · 新建 {{ row.created }} / {{ row.total }}</span>
+              <span class="tag sm" v-for="row in curationDatasetStats" :key="'cur-' + row.dataset">{{ datasetLabel(row.dataset) }}: 审核 {{ row.reviews }} · 核验 {{ row.verified }} · 修改 {{ row.edited }} · 新建 {{ row.created }} · 删除 {{ row.deleted }} / {{ row.total }}</span>
             </div>
             <p v-if="curationOverlayEntryCount === 0" class="curation-add-error">{{ L('当前还没有审核/修改草稿。请先进入审核或维护模式，对条目进行标记、核验或编辑字段。', 'No review/edit drafts yet. Switch to Review or Maintain mode, then mark, verify, or edit some entries.') }}</p>
           </div>
@@ -2124,6 +2125,46 @@
             this.adminAvailable = false;
           }
         },
+        async migrateLegacyImmersiveDrafts(litData, taxData, sampleData) {
+          const Store = window.DctmOverlayStore;
+          if (!Store) return;
+          const legacy = Store.readLegacyImmersiveStore();
+          if (!Store.legacyStoreHasChanges(legacy)) return;
+          const toMap = (list) => (Array.isArray(list) ? list : []).reduce((acc, item) => {
+            if (item && item.id !== undefined && item.id !== null) acc[String(item.id)] = item;
+            return acc;
+          }, {});
+          let molData = null;
+          if (Store.legacyStoreHasDataset(legacy, 'molecular')) {
+            try {
+              const res = await fetch('../molecular_resources.json', { cache: 'no-store' });
+              if (res.ok) molData = await res.json();
+            } catch (e) { molData = null; }
+          }
+          const canonicalMaps = {
+            literature: toMap(litData),
+            taxonomy: toMap(taxData),
+            sample: toMap(sampleData),
+            molecular: Store.legacyStoreHasDataset(legacy, 'molecular') ? (molData ? toMap(molData) : null) : {}
+          };
+          try {
+            const res = await Store.migrateLegacyImmersive(legacy, canonicalMaps, { clearLegacy: true });
+            if (res && res.overlay) this.curationOverlay = res.overlay;
+            const c = (res && res.counts) || { edits: 0, creations: 0, deletions: 0 };
+            if (res && res.migrated && (c.edits || c.creations || c.deletions)) {
+              let msg = this.L(
+                '已把沉浸式维护草稿迁移到共享维护数据（修改 ' + c.edits + ' / 新建 ' + c.creations + ' / 删除 ' + c.deletions + '）',
+                'Migrated immersive maintenance drafts into shared maintenance data (' + c.edits + ' edits / ' + c.creations + ' creations / ' + c.deletions + ' deletions)'
+              );
+              if (res.skippedDatasets && res.skippedDatasets.length) {
+                msg += this.L('；未迁移：' + res.skippedDatasets.join(', '), '; skipped: ' + res.skippedDatasets.join(', '));
+              }
+              this.notifyCuration(msg);
+            }
+          } catch (err) {
+            if (window.console && console.warn) console.warn('[DCTM] legacy immersive migration failed:', err);
+          }
+        },
         async loadAll() {
           try {
             const fallbackFetch = (url) => fetch(url, { cache: 'no-store' }).then((res) => {
@@ -2147,6 +2188,7 @@
             this.overviewData = ovRes && ovRes.ok ? await ovRes.json() : null;
             this.chinaGeo = geoRes && geoRes.ok ? this.rewindGeoJson(await geoRes.json()) : null;
             await this.whenCurationReady();
+            await this.migrateLegacyImmersiveDrafts(litData, taxData, sampleData);
             this.literature = this.applyCurationCreations('literature', litData);
             this.taxonomy = this.applyCurationCreations('taxonomy', taxData);
             this.samples = this.applyCurationCreations('sample', sampleData);
