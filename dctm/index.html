@@ -14,7 +14,7 @@
   <script src="../assets/js/site.js?v=20261230"></script>
   <script src="../assets/js/dms-coordinate.js?v=20261233"></script>
   <script src="../assets/js/taxon-media.js?v=20261234"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261234"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261236"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
   <script src="../assets/js/dctm-tree.js?v=20261232"></script>
@@ -376,8 +376,9 @@
                 <p class="card-desc"><strong>{{ L('类型', 'Type') }}:</strong> {{ taxon.type || '—' }}</p>
                 <p class="card-desc"><strong>{{ L('文献ID', 'Literature ID') }}:</strong> {{ taxon.lit_id || '—' }}</p>
                 <p v-if="taxon.parent_tax_id" class="card-desc"><strong>{{ L('上一级分类 TAXid', 'Parent TAXid') }}:</strong> {{ taxon.parent_tax_id }}</p>
-                <p v-if="taxon.inherited_tax_id" class="card-desc"><strong>{{ taxon.type === 'new synonym' ? L('旧名 TAXid', 'Old-name TAXid') : L('继承 TAXid', 'Inherited TAXid') }}:</strong> {{ taxon.inherited_tax_id }}</p>
+                <p v-if="taxon.inherited_tax_id" class="card-desc"><strong>{{ taxon.type === 'new synonym' ? L('旧名 TAXid', 'Old-name TAXid') : (taxon.type === 'type species designation' ? L('继承属 TAXid', 'Inherited genus TAXid') : L('继承 TAXid', 'Inherited TAXid')) }}:</strong> {{ taxon.inherited_tax_id }}</p>
                 <p v-if="taxon.verbatim_old_name" class="card-desc"><strong>{{ L('旧名原文', 'Verbatim old name') }}:</strong> {{ taxon.verbatim_old_name }}</p>
+                <p v-if="taxon.type_species_mode || taxon.type_species_id" class="card-desc"><strong>{{ L('模式种', 'Type species') }}:</strong> <span v-if="taxon.type_species_mode">{{ taxonomyTypeSpeciesModeLabel(taxon.type_species_mode) }}</span><span v-if="taxon.type_species_mode && taxon.type_species_id"> · </span><span v-if="taxon.type_species_id">{{ taxonLabelById(taxon.type_species_id) }}</span></p>
                 <curation-card-actions dataset="taxonomy" :id="taxon.id"></curation-card-actions>
               </article>
             </div>
@@ -404,13 +405,21 @@
               </div>
               <div class="detail-item"><label>{{ L('文献ID', 'Literature ID') }}:</label><span>{{ selected_item.lit_id || '—' }}</span></div>
               <div v-if="selected_item.inherited_tax_id" class="detail-item">
-                <label>{{ selected_item.type === 'new synonym' ? L('旧名 TAXid', 'Old-name TAXid') : L('继承 TAXid', 'Inherited TAXid') }}:</label>
+                <label>{{ selected_item.type === 'new synonym' ? L('旧名 TAXid', 'Old-name TAXid') : (selected_item.type === 'type species designation' ? L('继承属 TAXid', 'Inherited genus TAXid') : L('继承 TAXid', 'Inherited TAXid')) }}:</label>
                 <span>
                   <button v-if="taxaById[selected_item.inherited_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[selected_item.inherited_tax_id])">{{ taxonomyDisplayName(taxaById[selected_item.inherited_tax_id]) }}</button>
                   <span v-else class="lit-id-code">{{ selected_item.inherited_tax_id }}</span>
                 </span>
               </div>
               <div v-if="selected_item.verbatim_old_name" class="detail-item"><label>{{ L('旧名原文', 'Verbatim old name') }}:</label><span>{{ selected_item.verbatim_old_name }}</span></div>
+              <div v-if="selected_item.type_species_mode" class="detail-item"><label>{{ L('属模式种指定方式', 'Type species designation mode') }}:</label><span>{{ taxonomyTypeSpeciesModeLabel(selected_item.type_species_mode) }}</span></div>
+              <div v-if="selected_item.type_species_id" class="detail-item">
+                <label>{{ L('模式种 TAXid', 'Type species TAXid') }}:</label>
+                <span>
+                  <button v-if="taxaById[selected_item.type_species_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[selected_item.type_species_id])">{{ taxonomyDisplayName(taxaById[selected_item.type_species_id]) }}</button>
+                  <span v-else class="lit-id-code">{{ selected_item.type_species_id }}</span>
+                </span>
+              </div>
               <div v-if="selected_item.parent_tax_id" class="detail-item"><label>{{ L('上一级分类 TAXid', 'Parent TAXid') }}:</label><span>{{ selected_item.parent_tax_id }}</span></div>
               <div v-if="selected_item.family" class="detail-item"><label>{{ L('科', 'Family') }}:</label><span>{{ selected_item.family }}</span></div>
               <div v-if="selected_item.zoobank" class="detail-item">
@@ -1173,13 +1182,21 @@
               </span>
             </div>
             <div v-if="modalItem.inherited_tax_id" class="detail-item">
-              <label>{{ modalItem.type === 'new synonym' ? L('旧名 TAXid', 'Old-name TAXid') : L('继承 TAXid', 'Inherited TAXid') }}:</label>
+              <label>{{ modalItem.type === 'new synonym' ? L('旧名 TAXid', 'Old-name TAXid') : (modalItem.type === 'type species designation' ? L('继承属 TAXid', 'Inherited genus TAXid') : L('继承 TAXid', 'Inherited TAXid')) }}:</label>
               <span>
                 <button v-if="taxaById[modalItem.inherited_tax_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.inherited_tax_id])">{{ taxonomyDisplayName(taxaById[modalItem.inherited_tax_id]) }}</button>
                 <template v-else>{{ modalItem.inherited_tax_id }}</template>
               </span>
             </div>
             <div v-if="modalItem.verbatim_old_name" class="detail-item"><label>{{ L('旧名原文', 'Verbatim old name') }}:</label><span>{{ modalItem.verbatim_old_name }}</span></div>
+            <div v-if="modalItem.type_species_mode" class="detail-item"><label>{{ L('属模式种指定方式', 'Type species designation mode') }}:</label><span>{{ taxonomyTypeSpeciesModeLabel(modalItem.type_species_mode) }}</span></div>
+            <div v-if="modalItem.type_species_id" class="detail-item">
+              <label>{{ L('模式种 TAXid', 'Type species TAXid') }}:</label>
+              <span>
+                <button v-if="taxaById[modalItem.type_species_id]" type="button" class="name-change-link" @click="jumpToTaxon(taxaById[modalItem.type_species_id])">{{ taxonomyDisplayName(taxaById[modalItem.type_species_id]) }}</button>
+                <span v-else class="lit-id-code">{{ modalItem.type_species_id }}</span>
+              </span>
+            </div>
             <div v-if="modalItem.parent_tax_id" class="detail-item">
               <label>{{ L('上一级分类 TAXid', 'Parent TAXid') }}:</label>
               <span>
@@ -1701,6 +1718,7 @@
             'new nomen': ['new nomen', 'new nomen'],
             'higher taxon': ['higher taxon', 'higher taxon'],
             'new synonym': ['新异名', 'new synonym'],
+            'type species designation': ['模式种指定', 'type species designation'],
             'common record': ['普通记录', 'common record'],
             '': ['未指定类型', 'Unspecified type']
           };
@@ -1711,6 +1729,7 @@
             'new nomen': '#7d5ba6',
             'higher taxon': '#1f7a8c',
             'new synonym': '#8a5a44',
+            'type species designation': '#5c5470',
             'common record': '#6b7c93',
             '': '#6c7a89'
           };

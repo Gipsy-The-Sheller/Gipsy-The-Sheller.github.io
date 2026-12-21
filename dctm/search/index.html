@@ -549,6 +549,17 @@
           const nextSeen = Object.assign({}, seen);
           if (tid) nextSeen[tid] = true;
           const own = String(taxon.name === null || taxon.name === undefined ? '' : taxon.name).trim();
+          if (taxon.type === 'type species designation') {
+            const hostId = String(taxon.inherited_tax_id || '').trim();
+            const host = hostId ? byId[hostId] : null;
+            let hostName = host && host.id !== taxon.id ? this._taxonomyDisplayNameInternal(host, byId, litMap, nextSeen) : '';
+            if (!hostName) hostName = hostId || this.L('[属 TAXid 待关联]', '[genus TAXid pending]');
+            const spId = String(taxon.type_species_id || '').trim();
+            const sp = spId ? byId[spId] : null;
+            let spName = sp && sp.id !== taxon.id ? this._taxonomyDisplayNameInternal(sp, byId, litMap, nextSeen) : '';
+            if (!spName) spName = spId || this.L('[模式种 TAXid 待关联]', '[type species TAXid pending]');
+            return hostName + this.L(' — 模式种：', ' — type species: ') + spName + this.L('（后续指定）', ' (subsequent designation)');
+          }
           if (taxon.type === 'new synonym') {
             const oldId = String(taxon.inherited_tax_id || '').trim();
             const oldTaxon = oldId ? byId[oldId] : null;
@@ -587,7 +598,7 @@
           const parts = [
             this.taxonomyDisplayName(taxon, map, litMap), taxon.name, taxon.chinese_name, taxon.family, taxon.genus,
             taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.valid_tax_id,
-            taxon.verbatim_old_name, taxon.description,
+            taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.description,
             cite, cite ? cite.replace(/,/g, ' ') : '', cite ? ('CR ' + cite) : '',
             lit ? lit.id : '', lit ? lit.title : '', lit ? lit.journal : '', lit ? lit.authors : '', lit ? lit.year : '', lit ? lit.year_int : ''
           ];

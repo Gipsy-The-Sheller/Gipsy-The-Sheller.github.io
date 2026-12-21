@@ -110,6 +110,24 @@ one, and upstream names are marked `unaccepted`; inheritance cycles are also
 reported. The result is written to `chain_resolution` in the merge report and
 the existing `status` / `valid_tax_id` fields are updated accordingly.
 
+Genus-level `new taxon` records require a type-species designation mode
+(`type_species_mode`: `monotypy`, `original_designation`, or `tautonymy`) and a
+`type_species_id` TAXid (the target must be an existing name-bearing `Species`
+or `Subspecies`, and the field is disabled for non-applicable types).
+Subsequent type-species designations are recorded as TAXid type `type species
+designation`: they inherit an existing genus-level TAXid via `inherited_tax_id`
+(allowed inherited types: `new taxon`, `new status` (n. stat.), and `new nomen`
+(n. nom.); the inherited TAXid must have `level = Genus`), require
+`type_species_id` and `lit_id`, store `level = Genus`, and disable/strip name,
+Chinese name, authority, and other name-derived fields. These designation
+actions do not enter the accepted tree and cannot be inherited. On merge,
+`resolve_type_species_designations` applies ICZN priority: an original fixation
+on the genus (`type_species_mode` + `type_species_id`) makes subsequent
+designations `invalid`; otherwise the earliest subsequent designation by
+literature year is `effective` and later ones are `superseded` (ties for the
+earliest year with different species are marked `conflict` and reported under
+`type_species_resolution`).
+
 Optional ZooBank LSIDs live in the `zoobank` field of literature and taxonomy
 records. Latitude / longitude fields in the main curation forms and the
 immersive maintenance page use the shared DMS popover

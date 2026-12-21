@@ -249,15 +249,31 @@ TAXONOMY_LEVEL_OPTIONS = {
     "Species", "Subspecies", "Variety", "Genus", "Tribe",
     "Subfamily", "Family", "Superfamily", "Order", "Subclass",
 }
-TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen", "new synonym", "common record"}
+TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen", "new synonym", "type species designation", "common record"}
 TAXONOMY_INHERIT_REQUIRED_TYPES = {"new combination", "new status", "new nomen", "common record"}
 TAXONOMY_INHERITABLE_TYPES = {"new taxon", "new combination", "new status", "new nomen"}
 TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS = {
     "name", "chinese_name", "level", "authority", "rank", "aphia_id",
     "valid_aphia_id", "status", "parent_tax_id", "zoobank", "molluscabase_url",
 }
+TAXONOMY_TYPE_SPECIES_MODES = {"monotypy", "original_designation", "tautonymy"}
+TAXONOMY_TYPE_SPECIES_HOST_TYPES = {"new taxon", "new status", "new nomen"}
+TAXONOMY_TYPE_SPECIES_LEVELS = {"species", "subspecies"}
+TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS = {
+    "name", "chinese_name", "level", "authority", "rank", "aphia_id",
+    "valid_aphia_id", "status", "parent_tax_id", "zoobank", "molluscabase_url",
+    "valid_tax_id", "verbatim_old_name",
+}
 TAXONOMY_NAME_FORBIDDEN_TYPES = {"common record", "new synonym", "type species designation"}
-RESTRICTED_TAXONOMY_FIELDS = {"parent_tax_id", "inherited_tax_id", "lit_id", "level", "type"}
+RESTRICTED_TAXONOMY_FIELDS = {"parent_tax_id", "inherited_tax_id", "lit_id", "level", "type", "type_species_mode", "type_species_id"}
+
+
+def is_genus_level(level) -> bool:
+    return str(level or "").strip().lower() == "genus"
+
+
+def is_type_species_level(level) -> bool:
+    return str(level or "").strip().lower() in TAXONOMY_TYPE_SPECIES_LEVELS
 
 
 def synonym_levels_compatible(a, b) -> bool:
@@ -274,11 +290,20 @@ def sanitize_taxonomy_record(record: dict) -> dict:
     if not isinstance(record, dict):
         return record
     ttype = str(record.get("type") or "").strip()
+    level = str(record.get("level") or "").strip()
     if ttype == "common record":
         record.pop("name", None)
     elif ttype == "new synonym":
         for key in TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS:
             record.pop(key, None)
+    elif ttype == "type species designation":
+        for key in TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS:
+            record.pop(key, None)
+        record["level"] = "Genus"
+        record.pop("type_species_mode", None)
+    if not (ttype == "new taxon" and is_genus_level(level)) and ttype != "type species designation":
+        record.pop("type_species_mode", None)
+        record.pop("type_species_id", None)
     return record
 
 
@@ -334,6 +359,49 @@ def taxonomy_synonym_error(taxonomy_map: dict, record: dict, record_id: str):
     return None
 
 
+def taxonomy_type_species_id_error(taxonomy_map: dict, value, record_id: str):
+    sp_id = str(value or "").strip()
+    if not sp_id:
+        return "type_species_id is required"
+    if sp_id == str(record_id):
+        return "type species TAXid cannot be the record itself"
+    target = taxonomy_map.get(sp_id)
+    if not isinstance(target, dict):
+        return "type species TAXid must be an existing TAXid"
+    if str(target.get("type") or "").strip() in TAXONOMY_NAME_FORBIDDEN_TYPES:
+        return "type species cannot be a common record, new synonym or an action record"
+    if not is_type_species_level(target.get("level")):
+        return "type species must be Species or Subspecies"
+    return None
+
+
+def taxonomy_genus_type_species_error(taxonomy_map: dict, record: dict, record_id: str):
+    rec = record or {}
+    mode = str(rec.get("type_species_mode") or "").strip()
+    if not mode:
+        return "genus-level new taxon requires a type species mode (monotypy / original_designation / tautonymy)"
+    if mode not in TAXONOMY_TYPE_SPECIES_MODES:
+        return "type_species_mode must be monotypy, original_designation or tautonymy"
+    return taxonomy_type_species_id_error(taxonomy_map, rec.get("type_species_id"), record_id)
+
+
+def taxonomy_type_species_designation_error(taxonomy_map: dict, record: dict, record_id: str):
+    rec = record or {}
+    host_id = str(rec.get("inherited_tax_id") or "").strip()
+    if not host_id:
+        return "type species designation requires an inherited genus TAXid (inherited_tax_id)"
+    if host_id == str(record_id):
+        return "inherited genus TAXid cannot be the record itself"
+    host = taxonomy_map.get(host_id)
+    if not isinstance(host, dict):
+        return "inherited genus TAXid must be an existing TAXid"
+    if not is_genus_level(host.get("level")):
+        return "inherited TAXid level must be Genus"
+    if str(host.get("type") or "").strip() not in TAXONOMY_TYPE_SPECIES_HOST_TYPES:
+        return "type species designation can only inherit a genus-level new taxon, new status (n. stat.) or new nomen (n. nom.) TAXid"
+    return taxonomy_type_species_id_error(taxonomy_map, rec.get("type_species_id"), record_id)
+
+
 def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
     taxonomy_map = store.records.get("taxonomy", {})
     record = taxonomy_map.get(str(record_id)) or {}
@@ -341,6 +409,8 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
     effective_type = str(value or "").strip() if field == "type" else current_type
     if effective_type == "new synonym" and field in TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS:
         return "name, Chinese name, level, authority and related fields of new synonym are derived and cannot be edited"
+    if effective_type == "type species designation" and field in TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS:
+        return "name, Chinese name, level, authority and related fields of type species designation are derived and cannot be edited"
     candidate = copy.deepcopy(record)
     candidate[field] = value
     if field == "name":
@@ -350,7 +420,19 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
             return "name is required"
     elif field == "inherited_tax_id":
         inherited_val = str(value or "").strip()
-        if effective_type == "new synonym":
+        if effective_type == "type species designation":
+            if not inherited_val or inherited_val == str(record_id) or inherited_val not in taxonomy_map:
+                return "inherited_tax_id must be an existing genus TAXid selected from options"
+            target = taxonomy_map.get(inherited_val) or {}
+            if not is_genus_level(target.get("level")):
+                return "inherited TAXid level must be Genus"
+            if str(target.get("type") or "").strip() not in TAXONOMY_TYPE_SPECIES_HOST_TYPES:
+                return "type species designation can only inherit a genus-level new taxon, new status or new nomen TAXid"
+            if str(candidate.get("type_species_id") or "").strip():
+                err = taxonomy_type_species_designation_error(taxonomy_map, candidate, record_id)
+                if err:
+                    return err
+        elif effective_type == "new synonym":
             if inherited_val:
                 target = taxonomy_map.get(inherited_val) or {}
                 if inherited_val == str(record_id) or not isinstance(target, dict) or not target:
@@ -366,6 +448,25 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
             target = taxonomy_map.get(inherited_val) or {}
             if str(target.get("type") or "").strip() not in TAXONOMY_INHERITABLE_TYPES:
                 return "inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)"
+    elif field == "type_species_mode":
+        if not (effective_type == "new taxon" and is_genus_level(candidate.get("level"))):
+            return "type_species_mode only applies to genus-level new taxon records"
+        mode_val = str(value or "").strip()
+        if not mode_val:
+            return "genus-level new taxon requires type_species_mode"
+        if mode_val not in TAXONOMY_TYPE_SPECIES_MODES:
+            return "type_species_mode must be monotypy, original_designation or tautonymy"
+    elif field == "type_species_id":
+        applicable = effective_type == "type species designation" or (effective_type == "new taxon" and is_genus_level(candidate.get("level")))
+        if not applicable:
+            return "type_species_id only applies to genus-level new taxon or type species designation records"
+        sp_err = taxonomy_type_species_id_error(taxonomy_map, value, record_id)
+        if sp_err:
+            return sp_err
+        if effective_type == "type species designation" and str(candidate.get("inherited_tax_id") or "").strip():
+            err = taxonomy_type_species_designation_error(taxonomy_map, candidate, record_id)
+            if err:
+                return err
     elif field == "valid_tax_id":
         valid_val = str(value or "").strip()
         if effective_type == "new synonym":
@@ -407,9 +508,16 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
             new_level = value if new_id == str(record_id) else new_rec.get("level")
             if not synonym_levels_compatible(old_level, new_level):
                 return "changing level would make existing new synonym %s incompatible" % sid
+        for tid, rec in taxonomy_map.items():
+            if not isinstance(rec, dict):
+                continue
+            if str(rec.get("type_species_id") or "").strip() == str(record_id) and not is_type_species_level(value):
+                return "record %s is used as a type species; its level must remain Species or Subspecies" % tid
+            if str(rec.get("type") or "").strip() == "type species designation" and str(rec.get("inherited_tax_id") or "").strip() == str(record_id) and not is_genus_level(value):
+                return "record %s is inherited by a type species designation; its level must remain Genus" % tid
     elif field == "type":
         if str(value) not in TAXONOMY_TYPE_OPTIONS:
-            return "type must be new taxon, new combination, new status, new nomen, new synonym or common record"
+            return "type must be new taxon, new combination, new status, new nomen, new synonym, type species designation or common record"
         if str(value) in TAXONOMY_INHERIT_REQUIRED_TYPES:
             if not str(record.get("inherited_tax_id") or "").strip():
                 return "type %s requires an inherited_tax_id" % value
@@ -419,6 +527,18 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
             if str(candidate.get("lit_id") or "").strip() not in store.records.get("literature", {}):
                 return "lit_id must be an existing LITid selected from options"
             err = taxonomy_synonym_error(taxonomy_map, candidate, record_id)
+            if err:
+                return err
+        elif str(value) == "type species designation":
+            if not str(candidate.get("lit_id") or "").strip():
+                return "type species designation requires a literature LITid"
+            if str(candidate.get("lit_id") or "").strip() not in store.records.get("literature", {}):
+                return "lit_id must be an existing LITid selected from options"
+            err = taxonomy_type_species_designation_error(taxonomy_map, candidate, record_id)
+            if err:
+                return err
+        elif str(value) == "new taxon" and is_genus_level(candidate.get("level")):
+            err = taxonomy_genus_type_species_error(taxonomy_map, candidate, record_id)
             if err:
                 return err
         elif str(value) != "common record":
@@ -709,14 +829,26 @@ def creation_structural_error(dataset: str, record: dict) -> str | None:
     elif dataset == "taxonomy":
         ttype = str(record.get("type") or "").strip()
         if ttype not in TAXONOMY_TYPE_OPTIONS:
-            return "type must be new taxon, new combination, new status, new nomen, new synonym or common record"
-        if ttype != "common record" and ttype != "new synonym" and not str(record.get("name") or "").strip():
+            return "type must be new taxon, new combination, new status, new nomen, new synonym, type species designation or common record"
+        if ttype not in ("common record", "new synonym", "type species designation") and not str(record.get("name") or "").strip():
             return "name is required"
         if ttype == "new synonym":
             if not str(record.get("valid_tax_id") or "").strip():
                 return "new synonym requires a designated new taxon TAXid (valid_tax_id)"
             if not str(record.get("lit_id") or "").strip():
                 return "new synonym requires a literature LITid"
+        if ttype == "type species designation":
+            if not str(record.get("inherited_tax_id") or "").strip():
+                return "type species designation requires an inherited genus TAXid"
+            if not str(record.get("type_species_id") or "").strip():
+                return "type species designation requires type_species_id"
+            if not str(record.get("lit_id") or "").strip():
+                return "type species designation requires a literature LITid"
+        if ttype == "new taxon" and is_genus_level(record.get("level")):
+            if not str(record.get("type_species_mode") or "").strip():
+                return "genus-level new taxon requires type_species_mode"
+            if not str(record.get("type_species_id") or "").strip():
+                return "genus-level new taxon requires type_species_id"
     elif dataset == "sample":
         if not str(record.get("tax_id") or "").strip():
             return "tax_id is required"
@@ -746,14 +878,14 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
     if dataset == "taxonomy":
         ttype = str(record.get("type") or "").strip()
         if ttype not in TAXONOMY_TYPE_OPTIONS:
-            return "type must be new taxon, new combination, new status, new nomen, new synonym or common record"
-        if ttype != "new synonym":
+            return "type must be new taxon, new combination, new status, new nomen, new synonym, type species designation or common record"
+        if ttype not in ("new synonym", "type species designation"):
             level = str(record.get("level") or "")
             if level not in TAXONOMY_LEVEL_OPTIONS:
                 return "level must be one of the allowed taxonomy levels"
         lit_id = str(record.get("lit_id") or "").strip()
-        if ttype == "new synonym" and not lit_id:
-            return "new synonym requires a literature LITid"
+        if ttype in ("new synonym", "type species designation") and not lit_id:
+            return "%s requires a literature LITid" % ttype
         if lit_id and lit_id not in store.records.get("literature", {}):
             return "lit_id must be an existing LITid"
         if ttype == "new synonym":
@@ -761,7 +893,17 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
             err = taxonomy_synonym_error(taxonomy_map, record, record_id)
             if err:
                 return err
+        elif ttype == "type species designation":
+            taxonomy_map = store.records.get("taxonomy", {})
+            err = taxonomy_type_species_designation_error(taxonomy_map, record, record_id)
+            if err:
+                return err
         else:
+            if ttype == "new taxon" and is_genus_level(record.get("level")):
+                taxonomy_map = store.records.get("taxonomy", {})
+                err = taxonomy_genus_type_species_error(taxonomy_map, record, record_id)
+                if err:
+                    return err
             inherited_id = str(record.get("inherited_tax_id") or "").strip()
             if ttype in TAXONOMY_INHERIT_REQUIRED_TYPES and not inherited_id:
                 return "type %s requires an inherited_tax_id" % ttype
@@ -1210,6 +1352,115 @@ def resolve_taxonomy_chains(store: DatasetStore) -> dict:
     }
 
 
+def _taxonomy_lit_year(store: DatasetStore, rec: dict) -> int:
+    y = None
+    lit_id = str((rec or {}).get("lit_id") or "").strip()
+    lit = store.records.get("literature", {}).get(lit_id)
+    if isinstance(lit, dict):
+        y = lit.get("year") or lit.get("year_int")
+    if y in (None, ""):
+        y = (rec or {}).get("year")
+    if y in (None, ""):
+        return 0
+    m = re.search(r"(1[5-9]\d{2}|20\d{2})", str(y))
+    if m:
+        return int(m.group(1))
+    try:
+        return int(float(str(y)))
+    except (TypeError, ValueError):
+        return 0
+
+
+def resolve_type_species_designations(store: DatasetStore) -> dict:
+    """Apply ICZN priority to type species designation actions.
+
+    - Original fixation on a genus-level ``new taxon`` (original designation,
+      monotypy or absolute tautonymy) takes precedence; any subsequent
+      designation actions for that genus are marked ``invalid``.
+    - Otherwise the earliest subsequent designation by literature year is
+      ``effective`` and later ones are ``superseded`` (ICZN first subsequent
+      designation rule). If several earliest designations tie in year and
+      point to different species, they are marked ``conflict`` and reported.
+    """
+    taxmap = store.records.get("taxonomy", {})
+    if not isinstance(taxmap, dict):
+        return {"updated": 0, "changed_ids": [], "conflicts": []}
+    groups = {}
+    for rid, rec in taxmap.items():
+        if not isinstance(rec, dict) or str(rec.get("type") or "").strip() != "type species designation":
+            continue
+        host_id = str(rec.get("inherited_tax_id") or "").strip()
+        if not host_id:
+            continue
+        groups.setdefault(host_id, []).append(str(rid))
+    if not groups:
+        return {"updated": 0, "changed_ids": [], "conflicts": []}
+    updates = {}
+    conflicts = []
+
+    def set_status(rid: str, value: str):
+        rec = taxmap.get(rid)
+        if isinstance(rec, dict):
+            updates[str(rid)] = value
+
+    for host_id, rids in groups.items():
+        host = taxmap.get(host_id)
+        host_rec = host if isinstance(host, dict) else {}
+        original_fixed = (
+            str(host_rec.get("type") or "").strip() == "new taxon"
+            and is_genus_level(host_rec.get("level"))
+            and str(host_rec.get("type_species_mode") or "").strip() in TAXONOMY_TYPE_SPECIES_MODES
+            and bool(str(host_rec.get("type_species_id") or "").strip())
+        )
+        if original_fixed:
+            for rid in rids:
+                set_status(rid, "invalid")
+            continue
+        items = []
+        for rid in rids:
+            rec = taxmap.get(rid) or {}
+            items.append((_taxonomy_lit_year(store, rec), rid, str(rec.get("type_species_id") or "").strip()))
+        items.sort(key=lambda x: (x[0], x[1]))
+        first_year = items[0][0]
+        earliest = [it for it in items if it[0] == first_year]
+        later = [it for it in items if it[0] != first_year]
+        for _, rid, _ in later:
+            set_status(rid, "superseded")
+        distinct_targets = sorted({it[2] for it in earliest})
+        if len(earliest) == 1 or len(distinct_targets) == 1:
+            winner = earliest[0][1]
+            set_status(winner, "effective")
+            for _, rid, _ in earliest[1:]:
+                set_status(rid, "superseded")
+        else:
+            conflict_ids = [it[1] for it in earliest]
+            for rid in conflict_ids:
+                set_status(rid, "conflict")
+            conflicts.append({
+                "reason": "multiple earliest same-year subsequent designations with different type species",
+                "genus": host_id,
+                "year": first_year,
+                "ids": conflict_ids,
+                "type_species_ids": distinct_targets,
+            })
+
+    changed_ids = []
+    for rid, status_value in updates.items():
+        rec = taxmap.get(rid)
+        if not isinstance(rec, dict):
+            continue
+        if rec.get("designation_status") != status_value:
+            rec["designation_status"] = status_value
+            changed_ids.append(rid)
+    if changed_ids:
+        store.dirty.add("taxonomy")
+    return {
+        "updated": len(changed_ids),
+        "changed_ids": sorted(changed_ids),
+        "conflicts": conflicts,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--overlay", required=True, help="dctm-overlay JSON exported by the site")
@@ -1303,11 +1554,16 @@ def main():
 
     # 3c) Derive accepted/unaccepted and conflicts through taxonomy treatment chains.
     chain_resolution = {"updated": 0, "changed_ids": [], "conflicts": [], "accepted": []}
+    type_species_resolution = {"updated": 0, "changed_ids": [], "conflicts": []}
     if "taxonomy" in store.dirty:
         chain_resolution = resolve_taxonomy_chains(store)
         for rid in chain_resolution.get("changed_ids") or []:
             edited_keys.add(f"taxonomy:{rid}")
+        type_species_resolution = resolve_type_species_designations(store)
+        for rid in type_species_resolution.get("changed_ids") or []:
+            edited_keys.add(f"taxonomy:{rid}")
     report["chain_resolution"] = chain_resolution
+    report["type_species_resolution"] = type_species_resolution
 
     # 4) Verifications -> verification ledger (after edits so hashes reflect merged content)
     verifications = overlay.get("verifications")
@@ -1375,6 +1631,7 @@ def main():
     report["counts"]["stale_marked"] = stale_count
 
     report["counts"]["chain_conflicts"] = len(chain_resolution.get("conflicts") or [])
+    report["counts"]["type_species_conflicts"] = len(type_species_resolution.get("conflicts") or [])
     report["counts"]["conflicts"] = len(report["conflicts"])
     report["counts"]["dataset_files_changed"] = sorted(store.dirty)
     report["curation_would_change"] = cur.curation_dirty or bool(cur.review_events)

@@ -34,8 +34,11 @@
     'Subfamily', 'Family', 'Superfamily', 'Order', 'Subclass'
   ];
   const TAXONOMY_TYPE_OPTIONS = [
-    'new taxon', 'new combination', 'new status', 'new nomen', 'new synonym', 'common record'
+    'new taxon', 'new combination', 'new status', 'new nomen', 'new synonym', 'type species designation', 'common record'
   ];
+  const TAXONOMY_TYPE_SPECIES_MODES = ['monotypy', 'original_designation', 'tautonymy'];
+  const TAXONOMY_TYPE_SPECIES_HOST_TYPES = ['new taxon', 'new status', 'new nomen'];
+  const TAXONOMY_TYPE_SPECIES_LEVELS = ['species', 'subspecies'];
   const TAXONOMY_INHERIT_REQUIRED_TYPES = [
     'new combination', 'new status', 'new nomen', 'common record'
   ];
@@ -47,7 +50,18 @@
     'valid_aphia_id', 'status', 'parent_tax_id', 'zoobank', 'molluscabase_url'
   ];
   const TAXONOMY_ACTION_TYPES = ['new synonym', 'type species designation'];
+  const TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS = [
+    'name', 'chinese_name', 'level', 'authority', 'rank', 'aphia_id',
+    'valid_aphia_id', 'status', 'parent_tax_id', 'zoobank', 'molluscabase_url',
+    'valid_tax_id', 'verbatim_old_name'
+  ];
   const TAXONOMY_NAME_FORBIDDEN_TYPES = ['common record', 'new synonym', 'type species designation'];
+  function isGenusLevel(level) {
+    return String(level === null || level === undefined ? '' : level).trim().toLowerCase() === 'genus';
+  }
+  function isTypeSpeciesLevel(level) {
+    return TAXONOMY_TYPE_SPECIES_LEVELS.indexOf(String(level === null || level === undefined ? '' : level).trim().toLowerCase()) !== -1;
+  }
   function synonymLevelsCompatible(a, b) {
     const la = String(a === null || a === undefined ? '' : a).trim().toLowerCase();
     const lb = String(b === null || b === undefined ? '' : b).trim().toLowerCase();
@@ -76,6 +90,7 @@
       lit_id: { dataset: 'literature', prefix: 'LIT-', list: false },
       inherited_tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false },
       valid_tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false },
+      type_species_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false },
       parent_tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false }
     },
     sample: {
@@ -111,6 +126,8 @@
       { key: 'chinese_name', labelZh: '中文名', labelEn: 'Chinese name', type: 'text' },
       { key: 'level', labelZh: '级别', labelEn: 'Level', type: 'select', options: TAXONOMY_LEVEL_OPTIONS },
       { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: TAXONOMY_TYPE_OPTIONS },
+      { key: 'type_species_mode', labelZh: '属模式种指定方式', labelEn: 'Type species designation mode', type: 'radio', defaultEmpty: true, full: true, options: TAXONOMY_TYPE_SPECIES_MODES, optionLabels: { monotypy: ['单型', 'Monotypy'], original_designation: ['原始指定（人工指定）', 'Original designation'], tautonymy: ['属种同名', 'Absolute tautonymy'] }, hintZh: '仅当 level 为 Genus 且 type 为 new taxon 时必填。', hintEn: 'Required when level is Genus and type is new taxon.' },
+      { key: 'type_species_id', labelZh: '模式种 TAXid', labelEn: 'Type species TAXid', type: 'taxon_ref', full: true, hintZh: '属级 new taxon 的原始指定 / 单型 / 同名，以及 type species designation 后续指定均必填；允许 Species 或 Subspecies。', hintEn: 'Required for original designation / monotypy / tautonymy on a genus new taxon and for subsequent type species designation records; Species or Subspecies allowed.' },
       { key: 'rank', labelZh: '阶元', labelEn: 'Rank', type: 'text' },
       { key: 'authority', labelZh: '命名人/年份', labelEn: 'Authority', type: 'text' },
       { key: 'status', labelZh: '状态', labelEn: 'Status', type: 'text' },
@@ -413,8 +430,24 @@
         if (!field) return true;
         const rec = record || {};
         const recType = String(rec.type || '');
-        if (recType === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(field.key) !== -1) {
-          return ['name', 'chinese_name', 'level', 'authority'].indexOf(field.key) !== -1;
+        if (recType === 'new synonym') {
+          if (TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(field.key) !== -1) {
+            return ['name', 'chinese_name', 'level', 'authority'].indexOf(field.key) !== -1;
+          }
+          if (field.key === 'type_species_mode' || field.key === 'type_species_id') return false;
+        }
+        if (recType === 'type species designation') {
+          if (TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS.indexOf(field.key) !== -1) {
+            return ['name', 'chinese_name', 'level', 'authority'].indexOf(field.key) !== -1;
+          }
+          if (field.key === 'type_species_mode') return false;
+          if (field.key === 'valid_tax_id' || field.key === 'verbatim_old_name') return false;
+        }
+        if (field.key === 'type_species_mode') {
+          return recType === 'new taxon' && isGenusLevel(rec.level);
+        }
+        if (field.key === 'type_species_id') {
+          return (recType === 'new taxon' && isGenusLevel(rec.level)) || recType === 'type species designation';
         }
         if (!field.showIf) return true;
         return String(rec[field.showIf.key] === null || rec[field.showIf.key] === undefined ? '' : rec[field.showIf.key]) === String(field.showIf.value);
@@ -423,6 +456,7 @@
         const t = String(recType || '');
         if (t === 'common record' && fieldKey === 'name') return true;
         if (t === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
+        if (t === 'type species designation' && TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
         return false;
       },
       curationFieldDisabled(dataset, field, record) {
@@ -432,12 +466,19 @@
       curationFieldRequired(dataset, field, record) {
         if (!field) return false;
         const recType = String((record && record.type) || '');
+        const recLevel = String((record && record.level) || '');
         if (dataset === 'taxonomy') {
           if (field.key === 'inherited_tax_id') {
-            return TAXONOMY_INHERIT_REQUIRED_TYPES.indexOf(recType) !== -1;
+            return TAXONOMY_INHERIT_REQUIRED_TYPES.indexOf(recType) !== -1 || recType === 'type species designation';
           }
           if (recType === 'new synonym') {
             if (field.key === 'valid_tax_id' || field.key === 'lit_id') return true;
+          }
+          if (recType === 'type species designation') {
+            if (field.key === 'inherited_tax_id' || field.key === 'type_species_id' || field.key === 'lit_id') return true;
+          }
+          if (recType === 'new taxon' && isGenusLevel(recLevel)) {
+            if (field.key === 'type_species_mode' || field.key === 'type_species_id') return true;
           }
         }
         return false;
@@ -483,6 +524,45 @@
           current = String(taxon.inherited_tax_id || '').trim();
         }
         return false;
+      },
+      isTypeSpeciesHostTaxon(taxon) {
+        return !!(taxon && taxon.id && TAXONOMY_TYPE_SPECIES_HOST_TYPES.indexOf(String(taxon.type || '')) !== -1 && isGenusLevel(taxon.level));
+      },
+      isTypeSpeciesTargetTaxon(taxon) {
+        return !!(taxon && taxon.id && this.isNameBearingTaxon(taxon) && isTypeSpeciesLevel(taxon.level));
+      },
+      taxonomyTypeSpeciesIdError(value, selfId) {
+        const val = String(value === null || value === undefined ? '' : value).trim();
+        if (!val) return this.L('请选择模式种 TAXid（type_species_id）', 'Select a type species TAXid (type_species_id)');
+        if (String(selfId === null || selfId === undefined ? '' : selfId).trim() === val) return this.L('模式种 TAXid 不能是本条目自身', 'Type species TAXid cannot be the record itself');
+        const target = this.curationTaxonById(val);
+        if (!target) return this.L('模式种 TAXid 不存在', 'Type species TAXid does not exist');
+        if (!this.isTypeSpeciesTargetTaxon(target)) {
+          return this.L('模式种必须是 Species 或 Subspecies，且不能是 common record / new synonym / 行为记录', 'Type species must be a Species or Subspecies and cannot be a common record, new synonym, or action record');
+        }
+        return '';
+      },
+      taxonomyGenusSpeciesError(rec, selfId) {
+        const r = rec || {};
+        const mode = String(r.type_species_mode || '').trim();
+        if (!mode) return this.L('属级 new taxon 必须选择模式种指定方式（单型 / 原始指定 / 属种同名）', 'Genus new taxon requires a type species mode (monotypy / original designation / tautonymy)');
+        if (TAXONOMY_TYPE_SPECIES_MODES.indexOf(mode) === -1) return this.L('请选择有效的属模式种指定方式', 'Select a valid type species designation mode');
+        const idErr = this.taxonomyTypeSpeciesIdError(r.type_species_id, selfId);
+        return idErr;
+      },
+      taxonomyDesignationError(rec, selfId) {
+        const r = rec || {};
+        const id = String(selfId === null || selfId === undefined ? (r.id || '') : selfId).trim();
+        const inheritedId = String(r.inherited_tax_id || '').trim();
+        if (!inheritedId) return this.L('type species designation 必须继承一个属级 TAXid（inherited_tax_id）', 'type species designation requires an inherited genus TAXid (inherited_tax_id)');
+        if (inheritedId === id) return this.L('继承属 TAXid 不能是本条目自身', 'Inherited genus TAXid cannot be the record itself');
+        const host = this.curationTaxonById(inheritedId);
+        if (!host) return this.L('继承属 TAXid 不存在', 'Inherited genus TAXid does not exist');
+        if (!isGenusLevel(host.level)) return this.L('被继承的 TAXid 级别必须为 Genus', 'Inherited TAXid level must be Genus');
+        if (TAXONOMY_TYPE_SPECIES_HOST_TYPES.indexOf(String(host.type || '')) === -1) {
+          return this.L('后续指定只能继承 new taxon（新属）/ new status（n. stat.）/ new nomen（n. nom.）属级 TAXid', 'Subsequent designation can only inherit a genus-level new taxon, new status (n. stat.) or new nomen (n. nom.) TAXid');
+        }
+        return this.taxonomyTypeSpeciesIdError(r.type_species_id, id);
       },
       taxonomySynonymError(rec, selfId) {
         const r = rec || {};
@@ -615,6 +695,17 @@
         const nextSeen = Object.assign({}, seen);
         if (tid) nextSeen[tid] = true;
         const own = String(taxon.name === null || taxon.name === undefined ? '' : taxon.name).trim();
+        if (taxon.type === 'type species designation') {
+          const hostId = String(taxon.inherited_tax_id || '').trim();
+          const host = hostId ? this.curationTaxonById(hostId) : null;
+          let hostName = host && host.id !== taxon.id ? this._taxonomyDisplayNameInternal(host, nextSeen) : '';
+          if (!hostName) hostName = hostId || this.L('[属 TAXid 待关联]', '[genus TAXid pending]');
+          const spId = String(taxon.type_species_id || '').trim();
+          const sp = spId ? this.curationTaxonById(spId) : null;
+          let spName = sp && sp.id !== taxon.id ? this._taxonomyDisplayNameInternal(sp, nextSeen) : '';
+          if (!spName) spName = spId || this.L('[模式种 TAXid 待关联]', '[type species TAXid pending]');
+          return hostName + this.L(' — 模式种：', ' — type species: ') + spName + this.L('（后续指定）', ' (subsequent designation)');
+        }
         if (taxon.type === 'new synonym') {
           const oldId = String(taxon.inherited_tax_id || '').trim();
           const oldTaxon = oldId ? this.curationTaxonById(oldId) : null;
@@ -648,8 +739,19 @@
         }
         return own;
       },
+      taxonomyTypeSpeciesModeLabel(mode) {
+        const m = String(mode === null || mode === undefined ? '' : mode).trim();
+        if (m === 'monotypy') return this.L('单型', 'Monotypy');
+        if (m === 'original_designation') return this.L('原始指定（人工指定）', 'Original designation');
+        if (m === 'tautonymy') return this.L('属种同名', 'Absolute tautonymy');
+        return m;
+      },
       taxonomyDisplayLevel(taxon) {
         if (!taxon) return '';
+        if (String(taxon.type || '') === 'type species designation') {
+          const host = taxon.inherited_tax_id ? this.curationTaxonById(taxon.inherited_tax_id) : null;
+          return (host && host.level) || 'Genus';
+        }
         if (String(taxon.type || '') === 'new synonym') {
           const oldTaxon = taxon.inherited_tax_id ? this.curationTaxonById(taxon.inherited_tax_id) : null;
           if (oldTaxon && oldTaxon.level) return oldTaxon.level;
@@ -664,7 +766,7 @@
         const parts = [
           this.taxonomyDisplayName(taxon), taxon.name, taxon.chinese_name, taxon.family, taxon.genus,
           taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.valid_tax_id,
-          taxon.verbatim_old_name, taxon.lit_id, taxon.description, taxon.zoobank
+          taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.lit_id, taxon.description, taxon.zoobank
         ];
         if (taxon.type === 'common record') {
           const lit = taxon.lit_id ? this.curationLiteratureById(taxon.lit_id) : null;
@@ -691,7 +793,7 @@
         const parts = [
           this.taxonomyDisplayName(taxon), taxon.name, taxon.chinese_name, taxon.family, taxon.genus,
           taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.valid_tax_id,
-          taxon.verbatim_old_name, taxon.lit_id
+          taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.lit_id
         ];
         if (taxon.type === 'common record') {
           const lit = taxon.lit_id ? this.curationLiteratureById(taxon.lit_id) : null;
@@ -986,6 +1088,15 @@
       },
       curationDisplayValue(entry, field) {
         if (!entry) return '';
+        if (String(entry.type || '') === 'type species designation') {
+          const key = field && field.key;
+          const host = entry.inherited_tax_id ? this.curationTaxonById(entry.inherited_tax_id) : null;
+          if (key === 'name') return this.taxonomyDisplayName(entry);
+          if (key === 'level') return this.taxonomyDisplayLevel(entry);
+          if (key === 'chinese_name') return (host && host.chinese_name) || '';
+          if (key === 'authority') return (host && host.authority) || '';
+          if (TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS.indexOf(key) !== -1) return '';
+        }
         if (String(entry.type || '') === 'new synonym') {
           const key = field && field.key;
           const oldTaxon = entry.inherited_tax_id ? this.curationTaxonById(entry.inherited_tax_id) : null;
@@ -1475,10 +1586,19 @@
       curationSanitizeTaxonomyRecord(record) {
         const out = record || {};
         const type = String(out.type || '').trim();
+        const level = String(out.level || '').trim();
         if (type === 'common record') {
           delete out.name;
         } else if (type === 'new synonym') {
           TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.forEach((key) => { delete out[key]; });
+        } else if (type === 'type species designation') {
+          TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS.forEach((key) => { delete out[key]; });
+          out.level = 'Genus';
+          delete out.type_species_mode;
+        }
+        if (!(type === 'new taxon' && isGenusLevel(level)) && type !== 'type species designation') {
+          delete out.type_species_mode;
+          delete out.type_species_id;
         }
         return out;
       },
@@ -1712,16 +1832,39 @@
           const currentType = String((currentEntry && currentEntry.type) || '');
           const effectiveType = field === 'type' ? String(newValue === null || newValue === undefined ? '' : newValue).trim() : currentType;
           const candidate = Object.assign({}, currentEntry || {}, { [field]: newValue });
-          if (effectiveType === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(field) !== -1) {
-            this.notifyCuration(this.L('new synonym 的学名、中文名、级别、命名人等字段由两端 TAXid 派生，不可直接编辑', 'Name, Chinese name, level, authority and related fields of a new synonym are derived and cannot be edited'));
+          if (field === 'name' && currentType === 'common record') {
             return;
           }
-          if (field === 'name' && currentType === 'common record') {
+          if (this.isTaxonomyFieldDisabledForType(effectiveType, field)) {
+            const msg = effectiveType === 'type species designation'
+              ? this.L('type species designation 的学名、中文名、级别、命名人等字段由继承属 TAXid 派生，不可直接编辑', 'Name, Chinese name, level, authority and related fields of a type species designation are derived and cannot be edited')
+              : (effectiveType === 'new synonym'
+                ? this.L('new synonym 的学名、中文名、级别、命名人等字段由两端 TAXid 派生，不可直接编辑', 'Name, Chinese name, level, authority and related fields of a new synonym are derived and cannot be edited')
+                : this.L('该字段当前不可编辑', 'This field is disabled for this record type'));
+            this.notifyCuration(msg);
             return;
           }
           if (field === 'inherited_tax_id') {
             const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
-            if (effectiveType === 'new synonym') {
+            if (effectiveType === 'type species designation') {
+              if (!value || value === String(id) || !entryMap || !entryMap.has(value)) {
+                this.notifyCuration(this.L('type species designation 必须继承一个有效的属级 TAXid', 'type species designation requires an existing genus-level TAXid'));
+                return;
+              }
+              const host = entryMap.get(value);
+              if (!isGenusLevel(host.level)) {
+                this.notifyCuration(this.L('被继承的 TAXid 级别必须为 Genus', 'Inherited TAXid level must be Genus'));
+                return;
+              }
+              if (TAXONOMY_TYPE_SPECIES_HOST_TYPES.indexOf(String(host.type || '')) === -1) {
+                this.notifyCuration(this.L('后续指定只能继承 new taxon / new status（n. stat.）/ new nomen（n. nom.）属级 TAXid', 'Subsequent designation can only inherit a genus-level new taxon, new status (n. stat.) or new nomen (n. nom.) TAXid'));
+                return;
+              }
+              if (candidate.type_species_id) {
+                const derr = this.taxonomyDesignationError(candidate, id);
+                if (derr) { this.notifyCuration(derr); return; }
+              }
+            } else if (effectiveType === 'new synonym') {
               if (value) {
                 const target = entryMap && entryMap.get(value);
                 if (!target || value === String(id) || !this.isNameBearingTaxon(target)) {
@@ -1737,6 +1880,37 @@
                 this.notifyCuration(this.L('继承的 TAXid 必须存在，且类型为 new taxon / new combination / new status / new nomen（不能继承 common record）', 'Inherited TAXid must exist and be new taxon, new combination, new status or new nomen (common record cannot be inherited)'));
                 return;
               }
+            }
+          } else if (field === 'type_species_mode') {
+            const mode = String(newValue === null || newValue === undefined ? '' : newValue).trim();
+            if (!(effectiveType === 'new taxon' && isGenusLevel(candidate.level))) {
+              this.notifyCuration(this.L('属模式种指定方式仅适用于 level=Genus 且 type=new taxon 的记录', 'Type species mode only applies to genus-level new taxon records'));
+              return;
+            }
+            if (!mode) {
+              this.notifyCuration(this.L('属级 new taxon 必须选择模式种指定方式', 'Genus-level new taxon requires a type species designation mode'));
+              return;
+            }
+            if (TAXONOMY_TYPE_SPECIES_MODES.indexOf(mode) === -1) {
+              this.notifyCuration(this.L('请选择有效的属模式种指定方式', 'Select a valid type species designation mode'));
+              return;
+            }
+          } else if (field === 'type_species_id') {
+            const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
+            const applicable = effectiveType === 'type species designation' || (effectiveType === 'new taxon' && isGenusLevel(candidate.level));
+            if (!applicable) {
+              this.notifyCuration(this.L('模式种 TAXid 仅适用于属级 new taxon 或 type species designation 记录', 'Type species TAXid only applies to genus-level new taxon or type species designation records'));
+              return;
+            }
+            if (!value) {
+              this.notifyCuration(this.L('模式种 TAXid 必填', 'Type species TAXid is required'));
+              return;
+            }
+            const spErr = this.taxonomyTypeSpeciesIdError(value, id);
+            if (spErr) { this.notifyCuration(spErr); return; }
+            if (effectiveType === 'type species designation') {
+              const derr = this.taxonomyDesignationError(candidate, id);
+              if (derr) { this.notifyCuration(derr); return; }
             }
           } else if (field === 'valid_tax_id') {
             const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
@@ -1764,16 +1938,26 @@
             if (TAXONOMY_LEVEL_OPTIONS.indexOf(String(newValue)) === -1) return;
             const allTaxa = this.curationTaxonList();
             for (const syn of allTaxa) {
-              if (!syn || String(syn.type || '') !== 'new synonym') continue;
-              const oldId = String(syn.inherited_tax_id || '').trim();
-              const newId = String(syn.valid_tax_id || '').trim();
-              if (oldId !== String(id) && newId !== String(id)) continue;
-              const oldTaxon = oldId ? (entryMap && entryMap.get(oldId)) || this.curationTaxonById(oldId) : null;
-              const newTaxon = newId ? (entryMap && entryMap.get(newId)) || this.curationTaxonById(newId) : null;
-              const oldLevel = oldId === String(id) ? newValue : (oldTaxon && oldTaxon.level);
-              const newLevel = newId === String(id) ? newValue : (newTaxon && newTaxon.level);
-              if (!synonymLevelsCompatible(oldLevel, newLevel)) {
-                this.notifyCuration(this.L('修改 level 会使已有 new synonym 条目的两端级别不兼容，请先处理异名记录', 'Changing level would make an existing new synonym incompatible; fix the synonym record first'));
+              if (!syn) continue;
+              if (String(syn.type || '') === 'new synonym') {
+                const oldId = String(syn.inherited_tax_id || '').trim();
+                const newId = String(syn.valid_tax_id || '').trim();
+                if (oldId !== String(id) && newId !== String(id)) continue;
+                const oldTaxon = oldId ? (entryMap && entryMap.get(oldId)) || this.curationTaxonById(oldId) : null;
+                const newTaxon = newId ? (entryMap && entryMap.get(newId)) || this.curationTaxonById(newId) : null;
+                const oldLevel = oldId === String(id) ? newValue : (oldTaxon && oldTaxon.level);
+                const newLevel = newId === String(id) ? newValue : (newTaxon && newTaxon.level);
+                if (!synonymLevelsCompatible(oldLevel, newLevel)) {
+                  this.notifyCuration(this.L('修改 level 会使已有 new synonym 条目的两端级别不兼容，请先处理异名记录', 'Changing level would make an existing new synonym incompatible; fix the synonym record first'));
+                  return;
+                }
+              }
+              if (String(syn.type_species_id || '').trim() === String(id) && !isTypeSpeciesLevel(newValue)) {
+                this.notifyCuration(this.L('该 TAXid 已被用作模式种，级别必须保持 Species 或 Subspecies', 'This TAXid is used as a type species; its level must remain Species or Subspecies'));
+                return;
+              }
+              if (String(syn.type || '') === 'type species designation' && String(syn.inherited_tax_id || '').trim() === String(id) && !isGenusLevel(newValue)) {
+                this.notifyCuration(this.L('该 TAXid 已被子属级后续指定记录继承，级别必须保持 Genus', 'This TAXid is inherited by a type species designation record; its level must remain Genus'));
                 return;
               }
             }
@@ -1924,7 +2108,10 @@
         (this.curationFields(dataset) || []).forEach((field) => {
           if (field.type === 'boolean') record[field.key] = false;
           else if (field.type === 'select') record[field.key] = field.options && field.options.length ? field.options[0] : '';
-          else if (field.type === 'radio') record[field.key] = field.defaultValue || (field.options && field.options[0]) || '';
+          else if (field.type === 'radio') {
+            if (field.defaultEmpty) record[field.key] = '';
+            else record[field.key] = field.defaultValue || (field.options && field.options[0]) || '';
+          }
           else if (field.type === 'list' || field.type === 'voucher') record[field.key] = [];
           else if (field.type === 'number') record[field.key] = '';
           else record[field.key] = '';
@@ -1965,15 +2152,18 @@
             return this.L('请选择有效的 Type', 'Select a valid Type');
           }
           const isNewSynonym = recType === 'new synonym';
-          if (!isNewSynonym && recType !== 'common record' && !String(rec.name || '').trim()) {
+          const isDesignation = recType === 'type species designation';
+          const isGenusNewTaxon = recType === 'new taxon' && isGenusLevel(rec.level);
+          if (!isNewSynonym && !isDesignation && recType !== 'common record' && !String(rec.name || '').trim()) {
             return this.L('学名不能为空', 'Taxon name is required');
           }
-          if (!isNewSynonym && TAXONOMY_LEVEL_OPTIONS.indexOf(String(rec.level || '')) === -1) {
+          if (!isNewSynonym && !isDesignation && TAXONOMY_LEVEL_OPTIONS.indexOf(String(rec.level || '')) === -1) {
             return this.L('请选择有效的 Level', 'Select a valid Level');
           }
           const litId = String(rec.lit_id || '').trim();
-          if (isNewSynonym && !litId) {
-            return this.L('new synonym 必须填写建立异名关系的文献 LITid', 'new synonym requires the literature LITid establishing the synonymy');
+          if ((isNewSynonym || isDesignation) && !litId) {
+            return this.L(isDesignation ? 'type species designation 必须填写文献 LITid' : 'new synonym 必须填写建立异名关系的文献 LITid',
+              isDesignation ? 'type species designation requires a literature LITid' : 'new synonym requires the literature LITid establishing the synonymy');
           }
           if (litId) {
             const litMap = this._curationEntries && this._curationEntries.literature;
@@ -1983,7 +2173,7 @@
           if (TAXONOMY_INHERIT_REQUIRED_TYPES.indexOf(recType) !== -1 && !inheritedId) {
             return this.L('该 Type 必须继承一个 TAXid', 'This Type must inherit a TAXid');
           }
-          if (inheritedId && !isNewSynonym) {
+          if (inheritedId && !isNewSynonym && !isDesignation) {
             const taxMap = this._curationEntries && this._curationEntries.taxonomy;
             const target = (taxMap && taxMap.get(inheritedId)) || this.curationTaxonById(inheritedId);
             if (inheritedId === id || !target) {
@@ -1997,8 +2187,16 @@
             const synErr = this.taxonomySynonymError(rec, id);
             if (synErr) return synErr;
           }
+          if (isDesignation) {
+            const derr = this.taxonomyDesignationError(rec, id);
+            if (derr) return derr;
+          }
+          if (isGenusNewTaxon) {
+            const gerr = this.taxonomyGenusSpeciesError(rec, id);
+            if (gerr) return gerr;
+          }
           const parentId = String(rec.parent_tax_id || '').trim();
-          if (!isNewSynonym && parentId) {
+          if (!isNewSynonym && !isDesignation && parentId) {
             const taxMap = this._curationEntries && this._curationEntries.taxonomy;
             if (parentId === id || !taxMap || !taxMap.has(parentId)) {
               return this.L('上一级分类 TAXid 必须存在且不能是自己', 'Parent TAXid must exist and cannot be itself');
@@ -2046,10 +2244,11 @@
         const error = this.validateCurationRecord(dataset, rec);
         if (error) return { ok: false, error: error };
         if (dataset === 'taxonomy') {
-          if (String(rec.type || '') === 'new synonym') {
+          const rt = String(rec.type || '');
+          if (rt === 'new synonym' || rt === 'type species designation') {
             this.curationSanitizeTaxonomyRecord(rec);
           } else {
-            if (String(rec.type || '') === 'common record') delete rec.name;
+            if (rt === 'common record') delete rec.name;
             if (!rec.genus && rec.name) {
               if (rec.level === 'Genus') rec.genus = rec.name;
               else if (['Species', 'Subspecies', 'Variety'].indexOf(rec.level) !== -1) rec.genus = String(rec.name).split(/\s+/)[0] || '';
@@ -2058,6 +2257,7 @@
               const parent = this._curationEntries && this._curationEntries.taxonomy && this._curationEntries.taxonomy.get(String(rec.parent_tax_id));
               if (parent && parent.family) rec.family = parent.family;
             }
+            this.curationSanitizeTaxonomyRecord(rec);
           }
         }
         if (rec.authors !== undefined) rec.authors = this.joinAuthorsField(this.parseAuthorsField(rec.authors));
@@ -3870,7 +4070,11 @@
       closeTaxonPicker() { this.taxonPickerOpen = false; this.taxonPickerField = ''; },
       onTaxonBlur() {
         const self = this;
-        setTimeout(function () { self.taxonPickerOpen = false; self.taxonPickerField = ''; self.taxonQuery = ''; }, 150);
+        setTimeout(function () {
+          const active = document.activeElement;
+          if (active && active.closest && active.closest('.curation-taxon-picker')) return;
+          self.taxonPickerOpen = false; self.taxonPickerField = ''; self.taxonQuery = '';
+        }, 150);
       },
       selectFormTaxon(field, taxon) {
         if (!field || !taxon || !taxon.id) return;
@@ -3899,7 +4103,11 @@
       closeLitPicker() { this.litPickerOpen = false; },
       onLitBlur() {
         const self = this;
-        setTimeout(function () { self.litPickerOpen = false; self.litQuery = ''; }, 150);
+        setTimeout(function () {
+          const active = document.activeElement;
+          if (active && active.closest && active.closest('.curation-taxon-picker')) return;
+          self.litPickerOpen = false; self.litQuery = '';
+        }, 150);
       },
       selectFormLit(field, lit) {
         if (!field || !lit || !lit.id) return;
@@ -4075,10 +4283,11 @@
                       <input type="checkbox" v-model="form[field.key]"> {{ $root.L('是', 'Yes') }}
                     </label>
                     <div v-else-if="field.key === 'name' && dataset === 'taxonomy'" class="curation-name-field">
-                      <template v-if="form.type === 'common record' || form.type === 'new synonym'">
-                        <input class="input curation-input" type="text" :value="taxonomyDerivedName" disabled :placeholder="$root.L('从两端 TAXid 自动派生', 'Derived from linked TAXids')">
+                      <template v-if="form.type === 'common record' || form.type === 'new synonym' || form.type === 'type species designation'">
+                        <input class="input curation-input" type="text" :value="taxonomyDerivedName" disabled :placeholder="$root.L('从关联 TAXid 自动派生', 'Derived from linked TAXids')">
                         <p v-if="form.type === 'common record'" class="form-hint">{{ $root.L('common record 不保存名称，展示时直接使用继承 TAXid 的学名。', 'common record does not store a name; its displayed name is read from the inherited TAXid.') }}</p>
-                        <p v-else class="form-hint">{{ $root.L('new synonym 不保存名称与级别，展示为「旧名 = 新名 (syn)」。', 'new synonym stores no name or level; displayed as old = new (syn).') }}</p>
+                        <p v-else-if="form.type === 'new synonym'" class="form-hint">{{ $root.L('new synonym 不保存名称与级别，展示为「旧名 = 新名 (syn)」。', 'new synonym stores no name or level; displayed as old = new (syn).') }}</p>
+                        <p v-else class="form-hint">{{ $root.L('type species designation 不保存名称与级别，展示为「属名 — 模式种：种名（后续指定）」。', 'type species designation stores no name or level; displayed as genus — type species (subsequent designation).') }}</p>
                       </template>
                       <template v-else>
                         <input class="input curation-input" type="text" v-model="form[field.key]" autocomplete="off">
@@ -4134,7 +4343,7 @@
                         @input="onTaxonQueryInput(field)"
                         @keydown.esc="closeTaxonPicker"
                         @blur="onTaxonBlur"
-                        :placeholder="field.key === 'inherited_tax_id' ? (form.type === 'new synonym' ? $root.L('搜索旧名 TAXid（可稍后补）...', 'Search old-name TAXid (can be linked later)...') : $root.L('搜索可继承的 TAXid（new taxon / new combination / new status / new nomen）...', 'Search inheritable TAXid (new taxon / new combination / new status / new nomen)...')) : (field.key === 'valid_tax_id' && form.type === 'new synonym' ? $root.L('搜索指定的新分类 TAXid（不能是 common record / new synonym）...', 'Search designated new taxon TAXid (not common record / new synonym)...') : $root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...'))"
+                        :placeholder="field.key === 'inherited_tax_id' ? (form.type === 'type species designation' ? $root.L('搜索可继承的属级 TAXid（new taxon / new status / new nomen，Genus）...', 'Search inheritable genus-level TAXid (new taxon / new status / new nomen, Genus)...') : (form.type === 'new synonym' ? $root.L('搜索旧名 TAXid（可稍后补）...', 'Search old-name TAXid (can be linked later)...') : $root.L('搜索可继承的 TAXid（new taxon / new combination / new status / new nomen）...', 'Search inheritable TAXid (new taxon / new combination / new status / new nomen)...'))) : (field.key === 'type_species_id' ? $root.L('搜索模式种 TAXid（Species / Subspecies）...', 'Search type species TAXid (Species / Subspecies)...') : (field.key === 'valid_tax_id' && form.type === 'new synonym' ? $root.L('搜索指定的新分类 TAXid（不能是 common record / new synonym）...', 'Search designated new taxon TAXid (not common record / new synonym)...') : $root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')))"
                       >
                       <div v-if="taxonPickerOpen && taxonPickerField === field.key" class="curation-taxon-menu" role="listbox">
                         <button type="button" class="curation-taxon-option" v-for="t in taxonMatches" :key="t.id" @mousedown.prevent="selectFormTaxon(field, t)">
@@ -4154,6 +4363,7 @@
                     <dms-coordinate v-else-if="field.type === 'number' && dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude')" :model-value="form[field.key]" :coordinate="field.key" input-class="input curation-input" :placeholder="field.placeholder || ''" @update:model-value="form[field.key] = $event"></dms-coordinate>
                     <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" v-model="form[field.key]" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, form)">
                     <p v-if="dataset === 'taxonomy' && field.key === 'type' && form.type === 'new synonym'" class="form-hint curation-field-hint">{{ $root.L('new synonym 记录一次异名行为：inherited_tax_id 为旧名 TAXid（可留空待补），valid_tax_id 为指定的新分类 TAXid；旧名 TAXid 补齐前禁止星标为 validated。', 'new synonym records one synonymy act: inherited_tax_id is the old-name TAXid (may be linked later), valid_tax_id is the designated new taxon TAXid; verification is blocked until the old TAXid is linked.') }}</p>
+                    <p v-if="dataset === 'taxonomy' && field.key === 'type' && form.type === 'type species designation'" class="form-hint curation-field-hint">{{ $root.L('type species designation 记录后续模式种指定：继承属级 TAXid（new taxon / new status / new nomen，level 必须为 Genus），填写 type_species_id（Species 或 Subspecies）与文献 LITid；学名、中文名、级别、命名人等禁用。', 'type species designation records a subsequent designation: inherit a genus-level TAXid (new taxon / new status / new nomen, level Genus), provide type_species_id (Species or Subspecies) and lit_id; name, Chinese name, level and authority are disabled.') }}</p>
                     <p v-if="field.hintZh || field.hintEn" class="form-hint curation-field-hint">{{ $root.L(field.hintZh || field.hintEn, field.hintEn || field.hintZh) }}</p>
                   </div>
                 </div>
@@ -4388,6 +4598,8 @@
       onTaxonBlur() {
         const self = this;
         setTimeout(function () {
+          const active = document.activeElement;
+          if (active && active.closest && active.closest('.curation-taxon-picker')) return;
           self.taxonPickerOpen = false;
           self.taxonPickerField = '';
           self.taxonQuery = '';
@@ -4410,6 +4622,8 @@
       onLitBlur() {
         const self = this;
         setTimeout(function () {
+          const active = document.activeElement;
+          if (active && active.closest && active.closest('.curation-taxon-picker')) return;
           self.litPickerOpen = false;
           self.litQuery = '';
         }, 150);
@@ -4493,10 +4707,11 @@
                 <option v-for="opt in field.options" :key="opt" :value="opt">{{ $root.fieldOptionLabel(field, opt) }}</option>
               </select>
               <div v-else-if="field.key === 'name' && dataset === 'taxonomy'" class="curation-name-field">
-                <template v-if="entry.type === 'common record' || entry.type === 'new synonym'">
-                  <input class="input curation-input" type="text" :value="taxonomyDerivedName" disabled :placeholder="$root.L('从两端 TAXid 自动派生', 'Derived from linked TAXids')">
+                <template v-if="entry.type === 'common record' || entry.type === 'new synonym' || entry.type === 'type species designation'">
+                  <input class="input curation-input" type="text" :value="taxonomyDerivedName" disabled :placeholder="$root.L('从关联 TAXid 自动派生', 'Derived from linked TAXids')">
                   <p v-if="entry.type === 'common record'" class="form-hint">{{ $root.L('common record 不保存名称，展示时直接使用继承 TAXid 的学名。', 'common record does not store a name; its displayed name is read from the inherited TAXid.') }}</p>
-                  <p v-else class="form-hint">{{ $root.L('new synonym 不保存名称与级别，展示为「旧名 = 新名 (syn)」。', 'new synonym stores no name or level; displayed as old = new (syn).') }}</p>
+                  <p v-else-if="entry.type === 'new synonym'" class="form-hint">{{ $root.L('new synonym 不保存名称与级别，展示为「旧名 = 新名 (syn)」。', 'new synonym stores no name or level; displayed as old = new (syn).') }}</p>
+                  <p v-else class="form-hint">{{ $root.L('type species designation 不保存名称与级别，展示为「属名 — 模式种：种名（后续指定）」。', 'type species designation stores no name or level; displayed as genus — type species (subsequent designation).') }}</p>
                 </template>
                 <template v-else>
                   <input class="input curation-input" type="text" :value="nameQuery" @input="onNameInput($event)" @change="onFieldChange(field, $event)">
@@ -4552,7 +4767,7 @@
                   @input="onTaxonQueryInput(field)"
                   @keydown.esc="closeTaxonPicker"
                   @blur="onTaxonBlur"
-                  :placeholder="field.key === 'inherited_tax_id' ? (entry.type === 'new synonym' ? $root.L('搜索旧名 TAXid（可稍后补）...', 'Search old-name TAXid (can be linked later)...') : $root.L('搜索可继承的 TAXid（new taxon / new combination / new status / new nomen）...', 'Search inheritable TAXid (new taxon / new combination / new status / new nomen)...')) : (field.key === 'valid_tax_id' && entry.type === 'new synonym' ? $root.L('搜索指定的新分类 TAXid（不能是 common record / new synonym）...', 'Search designated new taxon TAXid (not common record / new synonym)...') : $root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...'))"
+                  :placeholder="field.key === 'inherited_tax_id' ? (entry.type === 'type species designation' ? $root.L('搜索可继承的属级 TAXid（new taxon / new status / new nomen，Genus）...', 'Search inheritable genus-level TAXid (new taxon / new status / new nomen, Genus)...') : (entry.type === 'new synonym' ? $root.L('搜索旧名 TAXid（可稍后补）...', 'Search old-name TAXid (can be linked later)...') : $root.L('搜索可继承的 TAXid（new taxon / new combination / new status / new nomen）...', 'Search inheritable TAXid (new taxon / new combination / new status / new nomen)...'))) : (field.key === 'type_species_id' ? $root.L('搜索模式种 TAXid（Species / Subspecies）...', 'Search type species TAXid (Species / Subspecies)...') : (field.key === 'valid_tax_id' && entry.type === 'new synonym' ? $root.L('搜索指定的新分类 TAXid（不能是 common record / new synonym）...', 'Search designated new taxon TAXid (not common record / new synonym)...') : $root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')))"
                 >
                 <div v-if="taxonPickerOpen && taxonPickerField === field.key" class="curation-taxon-menu" role="listbox">
                   <button
@@ -4588,6 +4803,7 @@
               <dms-coordinate v-else-if="field.type === 'number' && dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude')" :model-value="fieldValue(field)" :coordinate="field.key" input-class="input curation-input" :placeholder="field.placeholder || ''" @update:model-value="onDmsInput(field, $event)"></dms-coordinate>
               <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :value="fieldValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onFieldChange(field, $event)" :placeholder="field.placeholder || ''">
               <p v-if="dataset === 'taxonomy' && field.key === 'type' && entry.type === 'new synonym'" class="form-hint curation-field-hint">{{ $root.L('new synonym 记录一次异名行为：inherited_tax_id 为旧名 TAXid（可留空待补），valid_tax_id 为指定的新分类 TAXid；旧名 TAXid 补齐前禁止星标为 validated。', 'new synonym records one synonymy act: inherited_tax_id is the old-name TAXid (may be linked later), valid_tax_id is the designated new taxon TAXid; verification is blocked until the old TAXid is linked.') }}</p>
+              <p v-if="dataset === 'taxonomy' && field.key === 'type' && entry.type === 'type species designation'" class="form-hint curation-field-hint">{{ $root.L('type species designation 记录后续模式种指定：继承属级 TAXid（new taxon / new status / new nomen，level 必须为 Genus），填写 type_species_id（Species 或 Subspecies）与文献 LITid；学名、中文名、级别、命名人等禁用。', 'type species designation records a subsequent designation: inherit a genus-level TAXid (new taxon / new status / new nomen, level Genus), provide type_species_id (Species or Subspecies) and lit_id; name, Chinese name, level and authority are disabled.') }}</p>
               <p v-if="field.hintZh || field.hintEn" class="form-hint curation-field-hint">{{ $root.L(field.hintZh || field.hintEn, field.hintEn || field.hintZh) }}</p>
             </div>
           </div>
