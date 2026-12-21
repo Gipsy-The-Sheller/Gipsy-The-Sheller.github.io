@@ -1,11 +1,11 @@
 [
   {
     "id": "MOL-d1b74ff7-bb70-44f6-8943-f304ae210d15",
-    "type": "dna_barcode",
+    "type": "genome_assembly",
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "KP398563",
-    "title": "",
+    "title": "Meghimatium bilineatum mitochondrion, complete genome",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -27,7 +27,33 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:59:33.448Z",
+        "fields": [
+          "title"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:59:39.090Z",
+        "fields": [
+          "type"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:59:49.262Z"
+      }
+    ]
   },
   {
     "id": "MOL-35bb628f-24cf-4bdd-adaf-72614fee5450",
@@ -29109,7 +29135,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470430",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbDH9787a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [
       "SMP-181cbe6f-f7ad-4cc6-8ba4-9aaf0e4d2321",
@@ -29160,6 +29186,14 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-21T03:31:29.691Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
       }
     ]
   },
@@ -29169,12 +29203,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470431",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbTH9889a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29191,7 +29225,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-8f89ce61-be6e-407d-a149-ce52199ef2c4",
@@ -29199,7 +29254,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470433",
-    "title": "",
+    "title": "Formosana swinhoei isolate TSMW15630 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -29208,7 +29263,7 @@
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29225,7 +29280,28 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-b826064f-85f3-4d36-a745-e36785e1f5cc",
@@ -29233,12 +29309,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470434",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbSD15707 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29255,7 +29331,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-8653ce93-e346-4b81-8e0f-acf066025168",
@@ -29263,12 +29360,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470435",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbGNM15826 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29285,7 +29382,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-9ca452b1-41b4-40f6-b6f9-87f5e40bb7dd",
@@ -29293,12 +29411,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470436",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbGYS15859b large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29315,7 +29433,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-3c299499-9e57-4e8b-bf65-0c4b3cfd0d3c",
@@ -29323,12 +29462,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470439",
-    "title": "",
+    "title": "Formosana swinhoei isolate JlLG16521 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "ITS2",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29345,7 +29484,28 @@
       "markers": "ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-b2447362-51f8-4eb9-a392-b70acb043ea0",
@@ -29353,12 +29513,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470440",
-    "title": "",
+    "title": "Formosana swinhoei isolate BFY16523 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29375,7 +29535,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-ab6cfcab-9c42-42d6-843c-e2e6cbf01744",
@@ -29383,12 +29564,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470441",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbBH16555 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29405,7 +29586,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-f3f05177-c412-4401-96ea-97feca885ff3",
@@ -29413,12 +29615,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505864",
-    "title": "",
+    "title": "Formosana swinhoei isolate JlLG16521 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29435,7 +29637,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-484783d6-d18e-4814-8d98-59029acccb2b",
@@ -29443,12 +29666,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505865",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbGYS15859b cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29465,7 +29688,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-26aa8c57-296a-4547-b125-fa78a9611bad",
@@ -29473,12 +29717,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505866",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbDH9787a cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29495,7 +29739,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-0bdd3f6e-172f-4f5a-be6a-b74349469bc5",
@@ -29503,12 +29768,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505867",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbGNM15826 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29525,7 +29790,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-1fc76223-2743-4086-970d-37be06823860",
@@ -29533,12 +29819,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505868",
-    "title": "",
+    "title": "Formosana swinhoei isolate BFY16523 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29555,7 +29841,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-a96488ab-699c-4145-a444-2c788557e1fb",
@@ -29563,12 +29870,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505869",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbSD15707 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29585,7 +29892,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-211244f4-2d7a-4b26-a255-ed5da03d68f2",
@@ -29593,12 +29921,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505870",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbBH16555 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29615,7 +29943,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-8af14f83-c167-44c4-b52b-f8bc441d61de",
@@ -29623,12 +29972,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505871",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbTH9889a cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29645,7 +29994,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-01602a33-7611-4171-afa9-cdac4fb93ded",
@@ -29653,7 +30023,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505873",
-    "title": "",
+    "title": "Formosana swinhoei isolate TSMW15630 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -29662,7 +30032,7 @@
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29679,7 +30049,28 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-ec2c8341-c347-42f0-94f8-fc33910c617d",
@@ -29687,12 +30078,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604533",
-    "title": "",
+    "title": "Formosana swinhoei isolate JlLG16521 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29709,7 +30100,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-f8b77cbc-eac3-4773-9d65-64a78f1ca9c4",
@@ -29717,12 +30129,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604534",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbGYS15859b internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29739,7 +30151,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-4dc5df26-2737-4113-9f02-cdc0ea832a7b",
@@ -29747,12 +30180,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604535",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbDH9787a internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29769,7 +30202,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-4eeea506-2ece-479e-beda-af303805349b",
@@ -29777,12 +30231,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604536",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbGNM15826 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29799,7 +30253,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-549b3348-e165-4d75-b7e6-d65ec3ac70ee",
@@ -29807,12 +30282,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604537",
-    "title": "",
+    "title": "Formosana swinhoei isolate BFY16523 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29829,7 +30304,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-988ec3f1-e73b-4477-910a-3d4f87488832",
@@ -29837,12 +30333,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604538",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbSD15707 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29859,7 +30355,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-278a0e2c-ced6-4c79-9116-1c3aa8a69823",
@@ -29867,12 +30384,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604539",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbBH16555 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29889,7 +30406,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-54e2e26d-d41f-42e5-8019-d0d3b5e2439b",
@@ -29897,12 +30435,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604540",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbTH9889a internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29919,7 +30457,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-4f3ad19f-fae0-4738-9db7-c691a4fbfadd",
@@ -29927,7 +30486,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604542",
-    "title": "",
+    "title": "Formosana swinhoei isolate TSMW15630 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -29936,7 +30495,7 @@
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29953,7 +30512,28 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-d3e8e43b-ee97-4ffd-97f6-e0fb3d2fa3c2",
@@ -29961,12 +30541,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604623",
-    "title": "",
+    "title": "Formosana swinhoei isolate JlLG16521 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29983,7 +30563,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-b15aaa01-aea1-46b2-ba87-b69064d90c36",
@@ -29991,12 +30592,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604624",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbGYS15859b internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30013,7 +30614,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-cae82403-0a03-4df7-9197-0d3106124872",
@@ -30021,12 +30643,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604625",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbDH9787a internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30043,7 +30665,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-a039becf-16d1-4d4c-92ff-439ea9bfb8bb",
@@ -30051,12 +30694,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604626",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbGNM15826 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30073,7 +30716,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-4a980854-584e-464b-b21b-8cf33c6578a9",
@@ -30081,12 +30745,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604627",
-    "title": "",
+    "title": "Formosana swinhoei isolate BFY16523 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30103,7 +30767,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-bf5db320-eb5b-4084-b9e4-a589b07299d1",
@@ -30111,12 +30796,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604628",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbSD15707 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30133,7 +30818,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-c881f65b-c40b-4c27-a2f6-7b039f68d085",
@@ -30141,12 +30847,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604629",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbBH16555 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30163,7 +30869,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-86a9beb2-9c25-48ef-9758-9b0e75919bfb",
@@ -30171,12 +30898,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604630",
-    "title": "",
+    "title": "Formosana swinhoei isolate XbTH9889a internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30193,7 +30920,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-19d2e458-692e-4157-b807-1a90a8446a45",
@@ -30201,7 +30949,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604632",
-    "title": "",
+    "title": "Formosana swinhoei isolate TSMW15630 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -30210,7 +30958,7 @@
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30227,7 +30975,28 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-12e6be7e-3353-4805-a0c3-9bd54474c367",
@@ -30235,12 +31004,14 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470369",
-    "title": "",
+    "title": "Formosana sp. HBL6498 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-c5216244-998f-46d2-b4e3-cac24d45710e"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30257,7 +31028,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-003701e0-3274-4359-b2b6-9ac1f299b0bd",
@@ -30265,12 +31065,16 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470370",
-    "title": "",
+    "title": "Formosana sp. IAH12047a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-181cbe6f-f7ad-4cc6-8ba4-9aaf0e4d2321",
+      "SMP-2183bce6-691a-43a5-9c2e-e4f2d600b5a8",
+      "SMP-83330f26-7e24-4adb-a062-1098965f5746"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -30287,7 +31091,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-0ac3ff11-5624-4969-af53-28036dcd7272",
@@ -30295,12 +31128,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470424",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MST6917 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30317,7 +31150,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-4ad5f230-940b-4b72-a618-786c2e0fff6a",
@@ -30325,12 +31179,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470425",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MKH7593 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -30347,7 +31201,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-b9840417-46cd-4999-83f9-b7b6c4726ae1",
@@ -30355,12 +31230,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470426",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate XWZS16585a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -30377,7 +31252,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-fd41bcab-86ec-41bd-a90b-3f2b1653684e",
@@ -30385,12 +31281,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470427",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate XWZS16628a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -30407,7 +31303,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-6433faf4-d87b-4b64-bf89-6b968a6ac540",
@@ -30415,7 +31332,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470428",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MTA16678 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -30424,7 +31341,7 @@
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30441,7 +31358,28 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-a571ec9b-6ec7-4595-aef0-1fe2cccd5af6",
@@ -30449,14 +31387,14 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470432",
-    "title": "",
+    "title": "Formosana swinhoei isolate XST15587 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [
       "GENE-0004"
     ],
-    "markers": "ITS1, ITS2",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30473,7 +31411,28 @@
       "markers": "ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-813151d4-8455-467a-a9ad-30a15b5f1475",
@@ -30481,12 +31440,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470438",
-    "title": "",
+    "title": "Formosana swinhoei isolate ISL16516 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -30503,7 +31462,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-edbd2f8b-93fb-40cf-a799-79c2084ab1d9",
@@ -30511,12 +31491,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470442",
-    "title": "",
+    "title": "Formosana swinhoei isolate XXG16635 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -30533,7 +31513,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-e0b0b6c9-7fe1-4145-8d3e-16c1e8aaa9e4",
@@ -30541,12 +31542,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505874",
-    "title": "",
+    "title": "Formosana swinhoei isolate XST15587 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "ITS2",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30563,7 +31564,28 @@
       "markers": "ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-10aa117d-1480-4a89-bbcd-b6b47dab0ac9",
@@ -30571,12 +31593,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505875",
-    "title": "",
+    "title": "Formosana swinhoei isolate ISL16516 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -30593,7 +31615,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-0ab13380-6cab-422c-a73c-7e4c7feb213e",
@@ -30601,12 +31644,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505876",
-    "title": "",
+    "title": "Formosana swinhoei isolate XXG16635 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -30623,7 +31666,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-7b682e5a-1e0b-4abb-b09d-9d9aef4691c3",
@@ -30631,12 +31695,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505877",
-    "title": "",
+    "title": "Formosana sp. IAH12047a cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -30653,7 +31717,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-b81ec072-ec4c-4c8c-96f7-6e1fd173b3f9",
@@ -30661,12 +31746,14 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505878",
-    "title": "",
+    "title": "Formosana sp. HBL6498 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-c5216244-998f-46d2-b4e3-cac24d45710e"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30683,7 +31770,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-b583d58e-d648-4ea8-8a61-44d6284dbf44",
@@ -30691,12 +31807,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505879",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate XWZS16585a cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -30713,7 +31829,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-09ca1ec6-61f9-4bcf-bafc-67f78294ac27",
@@ -30721,12 +31858,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505880",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate XWZS16628a cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -30743,7 +31880,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-573c6749-4a43-4273-9af1-49f218506d8b",
@@ -30751,12 +31909,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505881",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MKH7593 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -30773,7 +31931,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-c3297a00-8ccb-4650-b015-a79bc694b149",
@@ -30781,12 +31960,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505882",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MST6917 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30803,7 +31982,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-544fdae0-2bdf-427f-87ec-3fcf96a6cbb5",
@@ -30811,7 +32011,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505883",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MTA16678 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -30820,7 +32020,7 @@
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30837,7 +32037,28 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-3ca6e681-70ca-4842-bfa4-71d27edb5b99",
@@ -30845,12 +32066,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604543",
-    "title": "",
+    "title": "Formosana swinhoei isolate XST15587 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30867,7 +32088,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-d1284321-4ae6-4704-8117-7f13408b2afb",
@@ -30875,12 +32117,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604544",
-    "title": "",
+    "title": "Formosana swinhoei isolate ISL16516 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -30897,7 +32139,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-a7809923-fe9d-4776-a14a-60dcde050d50",
@@ -30905,12 +32168,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604545",
-    "title": "",
+    "title": "Formosana swinhoei isolate XXG16635 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -30927,7 +32190,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-1b0a8a0d-257a-4577-aca9-42d1908e6ae9",
@@ -30935,12 +32219,16 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604546",
-    "title": "",
+    "title": "Formosana sp. IAH12047a internal transcribed spacer 2, partial sequence",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-181cbe6f-f7ad-4cc6-8ba4-9aaf0e4d2321",
+      "SMP-2183bce6-691a-43a5-9c2e-e4f2d600b5a8",
+      "SMP-83330f26-7e24-4adb-a062-1098965f5746"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -30957,7 +32245,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-606b8fc9-2d77-4cab-9f2d-5164f7dbdf9f",
@@ -30965,12 +32282,14 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604547",
-    "title": "",
+    "title": "Formosana sp. HBL6498 internal transcribed spacer 2, partial sequence",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-c5216244-998f-46d2-b4e3-cac24d45710e"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -30987,7 +32306,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-b96d8a4c-8a87-4a94-9917-09c36d7cd1f1",
@@ -30995,12 +32343,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604548",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate XWZS16585a internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -31017,7 +32365,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-7a5f6703-8da4-4b31-8bb3-95b8418dfaf4",
@@ -31025,12 +32394,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604549",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MKH7593 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -31047,7 +32416,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-824daea6-079e-4e6e-8c0d-098201dca6be",
@@ -31055,12 +32445,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604550",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MST6917 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31077,7 +32467,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-639a3d6c-eb5f-4e1f-b9eb-1b1ad02f54f4",
@@ -31085,7 +32496,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604551",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MTA16678 internal transcribed spacer 2, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -31094,7 +32505,7 @@
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "ITS2",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31111,7 +32522,28 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-c268295a-a93b-42d5-8b8d-d1476bb369c3",
@@ -31119,12 +32551,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604633",
-    "title": "",
+    "title": "Formosana swinhoei isolate XST15587 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "ITS2",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31141,7 +32573,28 @@
       "markers": "ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-9d996934-b150-45a0-b509-8bd9ba3b78c3",
@@ -31149,12 +32602,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604634",
-    "title": "",
+    "title": "Formosana swinhoei isolate ISL16516 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -31171,7 +32624,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-c0b81d92-0106-4de3-aeed-c5d7a1c07ce9",
@@ -31179,12 +32653,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604635",
-    "title": "",
+    "title": "Formosana swinhoei isolate XXG16635 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -31201,7 +32675,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-55a7911b-4149-4c02-9da2-dc549690193c",
@@ -31209,12 +32704,16 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604636",
-    "title": "",
+    "title": "Formosana sp. IAH12047a internal transcribed spacer 1, partial sequence",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-181cbe6f-f7ad-4cc6-8ba4-9aaf0e4d2321",
+      "SMP-2183bce6-691a-43a5-9c2e-e4f2d600b5a8",
+      "SMP-83330f26-7e24-4adb-a062-1098965f5746"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "NHMUK 20040583",
     "source": "extraction_2019_2024",
@@ -31231,7 +32730,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-b3e0f799-0b81-4e2d-873a-2391ff233f08",
@@ -31239,12 +32767,14 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604637",
-    "title": "",
+    "title": "Formosana sp. HBL6498 internal transcribed spacer 1, partial sequence",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-c5216244-998f-46d2-b4e3-cac24d45710e"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31261,7 +32791,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-93227036-347e-4293-a01a-137f3a409fd2",
@@ -31269,12 +32828,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604638",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate XWZS16585a internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -31291,7 +32850,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-6d22772d-f08f-4b78-9536-36fd06a7a5a0",
@@ -31299,12 +32879,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604639",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MKH7593 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "TMMT 8825",
     "source": "extraction_2019_2024",
@@ -31321,7 +32901,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-8deba2ca-6320-48b8-a4f5-eec8ea614103",
@@ -31329,12 +32930,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604640",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MST6917 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31351,7 +32952,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-b5179d73-e8e0-40d8-bbcc-8571864b332c",
@@ -31359,7 +32981,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL604641",
-    "title": "",
+    "title": "Formosana lingchuanensis isolate MTA16678 internal transcribed spacer 1, partial sequence",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -31368,7 +32990,7 @@
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "ITS1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31385,7 +33007,28 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-09d69690-5035-4621-ac81-bd340d411cf8",
@@ -31393,12 +33036,17 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470384",
-    "title": "",
+    "title": "Formosana sp. NtLHC2627a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-ebc5bca2-80df-4489-9969-414bd44f967a",
+      "SMP-ac903555-f207-4de1-83e6-20ab3286e287",
+      "SMP-85d275c6-020a-4d21-9308-f449bd16c5d2",
+      "SMP-c09e2df1-d0c1-4fa7-bf3c-aeae4dbe342b"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31415,7 +33063,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-8d6de103-00cf-4235-92c6-c2d787b19b7c",
@@ -31423,12 +33100,14 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470387",
-    "title": "",
+    "title": "Formosana sp. CMAL16629 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-b3064d84-94c8-4b46-aad1-671acc22f14d"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31445,7 +33124,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-8addc41e-8d28-461d-944e-dd272ffc0d68",
@@ -31453,12 +33161,15 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470388",
-    "title": "",
+    "title": "Formosana sp. NtHS16699a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-e9ffb66b-1571-478b-ab2f-45ce289bed4b",
+      "SMP-548a085a-a7f5-47cb-a833-73210d067f09"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31475,7 +33186,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-10f29b88-dbb3-415c-b0fa-0c1b6f390017",
@@ -31483,16 +33223,18 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470389",
-    "title": "",
+    "title": "Formosana sp. CDHS16777 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-e070fa14-8338-482b-8e70-f5aec1d524dd"
+    ],
     "features": [],
     "tags": [
       "GENE-0001",
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31509,7 +33251,36 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-7772776d-b93a-467d-bc99-450b7044a19b",
@@ -31517,12 +33288,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470396",
-    "title": "",
+    "title": "Formosana albiapex isolate DCG8620a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31539,7 +33310,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-cbf9237e-0ead-46f5-88c7-6b6ac20a0c28",
@@ -31547,12 +33339,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470397",
-    "title": "",
+    "title": "Formosana albiapex isolate PNW14209a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31569,7 +33361,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-d0bd7ceb-3ae2-4596-8ae5-7fc0a8966382",
@@ -31577,12 +33390,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470399",
-    "title": "",
+    "title": "Formosana albiapex isolate HAT15909 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31599,7 +33412,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-dae28a42-0a49-4774-9192-029317be7bd8",
@@ -31607,12 +33441,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470400",
-    "title": "",
+    "title": "Formosana albiapex isolate HQM15919a large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31629,7 +33463,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-4a3940e0-8cf6-4d94-b63f-465db595dbd7",
@@ -31637,7 +33492,7 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470402",
-    "title": "",
+    "title": "Formosana albiapex isolate PLLS16783 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
@@ -31646,7 +33501,7 @@
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31663,7 +33518,28 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-d83d47ec-703b-46d4-8502-b901427c64ae",
@@ -31671,12 +33547,12 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL470429",
-    "title": "",
+    "title": "Formosana sp. NtRY3085 large subunit ribosomal RNA gene, partial sequence; mitochondrial",
     "notes": "",
     "smp_ids": [],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31693,7 +33569,28 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-12d49ee0-4e40-4c90-a0e0-74ea9d293686",
@@ -31701,16 +33598,18 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505884",
-    "title": "",
+    "title": "Formosana sp. CDHS16777 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-e070fa14-8338-482b-8e70-f5aec1d524dd"
+    ],
     "features": [],
     "tags": [
       "GENE-0001",
       "GENE-0002",
       "GENE-0004"
     ],
-    "markers": "COX1, 16S, ITS1, ITS2",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31727,7 +33626,36 @@
       "markers": "COX1, 16S, ITS1, ITS2",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-565f9692-6cb4-42c8-b672-1375a84c54c9",
@@ -31735,12 +33663,14 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505885",
-    "title": "",
+    "title": "Formosana sp. CMAL16629 cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-b3064d84-94c8-4b46-aad1-671acc22f14d"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31757,7 +33687,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-994209e9-f4d3-4cbc-adbd-c19864bede47",
@@ -31765,12 +33724,15 @@
     "kind": "nucleotide",
     "database": "INSDC/GenBank",
     "accession": "OL505886",
-    "title": "",
+    "title": "Formosana sp. NtHS16699a cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-e9ffb66b-1571-478b-ab2f-45ce289bed4b",
+      "SMP-548a085a-a7f5-47cb-a833-73210d067f09"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "COX1",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -31787,7 +33749,36 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "MOL-73b3a889-cfe2-4f67-8133-902f259a6e82",

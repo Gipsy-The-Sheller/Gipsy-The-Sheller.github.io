@@ -1,116 +1,5 @@
 [
   {
-    "id": "SMP-7b0eb2cf-3859-49f1-b4c3-2fe8182596c9",
-    "tax_id": "TAX-23b2f8ab-42af-45fa-8c6c-24c465290dbe",
-    "collector": "陈德牛; 高家祥",
-    "latitude": 0.0,
-    "longitude": 0.0,
-    "description": "",
-    "bioproject": "",
-    "biosample": "",
-    "country": "China",
-    "contributors": [
-      "C-0001"
-    ],
-    "provenance": [
-      {
-        "contributor_id": "C-0001",
-        "action": "edit",
-        "at": "2026-12-16T12:28:03.667Z",
-        "fields": [
-          "country"
-        ]
-      },
-      {
-        "contributor_id": "C-0001",
-        "action": "edit",
-        "at": "2026-12-16T12:28:09.300Z",
-        "fields": [
-          "voucher"
-        ]
-      },
-      {
-        "contributor_id": "C-0001",
-        "action": "edit",
-        "at": "2026-12-16T12:28:23.445Z",
-        "fields": [
-          "description"
-        ]
-      },
-      {
-        "contributor_id": "C-0001",
-        "action": "edit",
-        "at": "2026-12-16T12:28:23.668Z",
-        "fields": [
-          "type_status"
-        ]
-      },
-      {
-        "contributor_id": "C-0001",
-        "action": "verify",
-        "at": "2026-12-16T12:29:32.344Z"
-      }
-    ],
-    "voucher": [
-      {
-        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
-        "number": ""
-      }
-    ],
-    "type_status": "holotype"
-  },
-  {
-    "id": "SMP-892599f7-234a-4382-b4cf-6634308edfd8",
-    "tax_id": "TAX-23b2f8ab-42af-45fa-8c6c-24c465290dbe",
-    "collector": "陈德牛; 高家祥",
-    "latitude": 0.0,
-    "longitude": 0.0,
-    "description": "",
-    "bioproject": "",
-    "biosample": "",
-    "voucher": [
-      {
-        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
-        "number": ""
-      }
-    ],
-    "contributors": [
-      "C-0001"
-    ],
-    "provenance": [
-      {
-        "contributor_id": "C-0001",
-        "action": "edit",
-        "at": "2026-12-16T12:28:35.491Z",
-        "fields": [
-          "voucher"
-        ]
-      },
-      {
-        "contributor_id": "C-0001",
-        "action": "edit",
-        "at": "2026-12-16T12:28:41.645Z",
-        "fields": [
-          "type_status"
-        ]
-      },
-      {
-        "contributor_id": "C-0001",
-        "action": "edit",
-        "at": "2026-12-16T12:28:47.336Z",
-        "fields": [
-          "description"
-        ]
-      },
-      {
-        "contributor_id": "C-0001",
-        "action": "verify",
-        "at": "2026-12-16T12:28:49.514Z"
-      }
-    ],
-    "type_status": "paratype"
-  },
-  {
     "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
     "country": "China",
     "province": "台湾省",
@@ -193,6 +82,11 @@
         "fields": [
           "latitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:37.675Z"
       }
     ]
   },
@@ -386,6 +280,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:38.045Z"
       }
     ]
   },
@@ -528,6 +427,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:38.212Z"
       }
     ]
   },
@@ -579,6 +483,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:38.380Z"
       }
     ]
   },
@@ -793,6 +702,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:38.537Z"
       }
     ]
   },
@@ -844,6 +758,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:38.676Z"
       }
     ]
   },
@@ -930,6 +849,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:38.837Z"
       }
     ]
   },
@@ -1016,6 +940,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:38.988Z"
       }
     ]
   },
@@ -1067,6 +996,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:39.138Z"
       }
     ]
   },
@@ -1238,6 +1172,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:39.294Z"
       }
     ]
   },
@@ -1289,6 +1228,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:39.450Z"
       }
     ]
   },
@@ -1404,6 +1348,11 @@
         "fields": [
           "type_status"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:39.607Z"
       }
     ]
   },
@@ -1532,6 +1481,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:39.741Z"
       }
     ],
     "verbatim_locality": "Maanliao, Dongshi, Taichung County"
@@ -1584,6 +1538,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:39.904Z"
       }
     ]
   },
@@ -1678,6 +1637,11 @@
         "fields": [
           "type_status"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:40.067Z"
       }
     ]
   },
@@ -1729,6 +1693,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:40.223Z"
       }
     ]
   },
@@ -1780,6 +1749,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:33.403Z"
       }
     ]
   },
@@ -2190,6 +2164,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:33.963Z"
       }
     ]
   },
@@ -2241,6 +2220,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:31.022Z"
       }
     ]
   },
@@ -2292,6 +2276,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:31.634Z"
       }
     ]
   },
@@ -2381,6 +2370,11 @@
         "fields": [
           "longitude"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:48:29.330Z"
       }
     ]
   },
@@ -2792,6 +2786,99 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-21T02:18:46.004Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-299e5a1e-6883-4d55-96ef-76192aba4988",
+    "tax_id": "TAX-e59631eb-7fc4-5564-86ce-57c8a78704ee",
+    "collector": "Chung-Chi Hwang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "台湾省",
+    "latitude": "23.27985",
+    "longitude": "120.90381",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Taiwan: Zhongzhiguang Ancient Trail 2.1 km, Taoyuan, Kaohsiung County",
+    "description": "",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-049"
+      }
+    ],
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T14:21:21.585Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-2e32d825-412c-4c4e-a00d-432e57985d71",
+    "tax_id": "TAX-e59631eb-7fc4-5564-86ce-57c8a78704ee",
+    "collector": "Chung-Chi Hwang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "台湾省",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-050"
+      }
+    ],
+    "latitude": "23.27985",
+    "longitude": "120.90381",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Taiwan: Zhongzhiguang Ancient Trail 2.1 km, Taoyuan, Kaohsiung County",
+    "description": "",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T14:21:21.585Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-95d6048b-b08a-44ab-8124-b71a69cb1dda",
+    "tax_id": "TAX-e59631eb-7fc4-5564-86ce-57c8a78704ee",
+    "collector": "Chung-Chi Hwang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "台湾省",
+    "latitude": "23.27985",
+    "longitude": "120.90381",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Taiwan: Zhongzhiguang Ancient Trail 2.1 km, Taoyuan, Kaohsiung County",
+    "description": "",
+    "voucher": [
+      {
+        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
+        "number": "8469-048"
+      }
+    ],
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T14:21:21.585Z"
       }
     ]
   }

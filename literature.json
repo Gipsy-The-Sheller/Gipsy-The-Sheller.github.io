@@ -6367,15 +6367,15 @@
     "pages": "562-588",
     "doi": "10.1111/zsc.12557",
     "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/zsc.12557",
-    "abstract": "",
+    "abstract": "The morphology-based species delimitation of the land snail genus Formosana (Clausiliidae) was questioned, due to the high intraspecific variability and inter- specific similarity of morphological characters. The systematics of Formosana from Taiwan are revised using molecular, morphological, and anatomical data. Phylogenies were constructed based on four mitochondrial and nuclear mark- ers, by means of maximum likelihood and Bayesian inference analyses. Twelve valid and endemic species and subspecies were recognised from Taiwan, six of which are newly described herein: Formosana nanaoensis sp. n., Formosana hsu- ehshanensis sp. n., Formosana lilongshanensis sp. n., Formosana katipulensis sp. n., Formosana kaluluanensis sp. n., and Formosana tianchihensis sp. n. In addi- tion, three nominal species are maintained as synonyms of earlier described spe- cies. A congener from China is transferred to the genus Formosanella as a new combination, Formosanella friniana com. n. The variability in morphological characteristics, and resulting difficulties for their taxonomic implication are criti- cally discussed. Divergence time estimation and ancestral range reconstructions indicate that the Taiwanese Formosana most likely colonised in eastern Taiwan, approximately 4.7 million years ago in the Early Pliocene, and then differenti- ated into four major clades. The speciation events mainly occurred during the Late Pliocene and the Early Pleistocene. The biogeography and diversification of Formosana in Taiwan are discussed, in light of the concept of palaeoislands.",
     "is_oa": false,
     "source": "molluscabase",
     "molluscabase_source_id": 436930,
-    "reference": "Hwang, C.-C. [Chung-Chi], Ger, M.-J. [Mang-Jye] & Wu, S.-P. [Shu-Ping]. (2022). Within-island diversification in the land snail genus Formosana (Gastropoda, Clausiliidae) in Taiwan. Zoologica Scripta. 51: 562–588.",
+    "reference": "",
     "suffix": "51: 562–588.",
     "link": "https://onlinelibrary.wiley.com/doi/full/10.1111/zsc.12557",
     "fulltext": "",
-    "zoobank": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:6ABD9916-CF6E-4F4E-9736-9B553C754F2C",
     "year_int": 2022,
     "local_files": [
       "BEAST/Hwang et al, 2022 Within‐island diversification in the land snail genus Formosana (Gastropoda, Clausiliidae) in Taiwan.pdf",
@@ -6578,6 +6578,30 @@
         "at": "2026-12-21T03:14:02.790Z",
         "fields": [
           "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "abstract"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "reference"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:21:21.585Z",
+        "fields": [
+          "zoobank"
         ]
       }
     ]

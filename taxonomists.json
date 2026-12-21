@@ -35,7 +35,7 @@
     "full_name": "葛孟杰",
     "aliases": [],
     "orcid": "",
-    "zoobank": "",
+    "zoobank": "urn:lsid:zoobank.org:author:FE442CDC-A795-4E6B-96D2-54A4F7A18E81",
     "notes": "",
     "id": "AUTH-3f4846db-faad-46a1-949c-70498a1c7000",
     "contributors": [
@@ -51,6 +51,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-16T12:12:04.377Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:51:58.528Z",
+        "fields": [
+          "zoobank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:52:23.724Z"
       }
     ]
   },
@@ -59,7 +72,7 @@
     "full_name": "吴书平",
     "aliases": [],
     "orcid": "",
-    "zoobank": "",
+    "zoobank": "urn:lsid:zoobank.org:author:7FEBFAB1-2B7A-48FF-B572-DA96FEFFEB4E",
     "notes": "",
     "id": "AUTH-c5fe8eeb-c732-42dc-b7a3-8504f18886bd",
     "contributors": [
@@ -88,6 +101,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-21T03:14:37.127Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:52:35.428Z",
+        "fields": [
+          "zoobank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:52:37.129Z"
       }
     ]
   },
@@ -120,7 +146,7 @@
     "full_name": "黄重期",
     "aliases": [],
     "orcid": "https://orcid.org/0000-0002-4780-4909",
-    "zoobank": "",
+    "zoobank": "urn:lsid:zoobank.org:author:D1BC3819-15B9-48C6-AC2F-03A8239F409D",
     "notes": "",
     "id": "AUTH-f5969043-87dd-4b88-b49c-08007bca24b8",
     "contributors": [
@@ -136,6 +162,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-16T12:12:03.275Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:51:23.985Z",
+        "fields": [
+          "zoobank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:51:25.657Z"
       }
     ]
   }
