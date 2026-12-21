@@ -413,6 +413,8 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
     record = taxonomy_map.get(str(record_id)) or {}
     current_type = str(record.get("type") or "").strip()
     effective_type = str(value or "").strip() if field == "type" else current_type
+    if field == "status":
+        return "taxonomy status is inferred automatically and cannot be edited"
     if effective_type == "new synonym" and field in TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS:
         return "name, Chinese name, level, authority and related fields of new synonym are derived and cannot be edited"
     if effective_type == "type species designation" and field in TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS:
@@ -1047,6 +1049,7 @@ def preview_creation_with_edits(store: DatasetStore, overlay: dict, dataset: str
                 set_record_field(effective, field, value)
         if dataset == "taxonomy":
             sanitize_taxonomy_record(effective)
+            effective.pop("status", None)
             if str(effective.get("type") or "").strip() != "new synonym":
                 effective.pop("valid_tax_id", None)
         if dataset == "molecular":
@@ -1103,6 +1106,7 @@ def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: d
         rec["id"] = record_id
         if dataset == "taxonomy":
             sanitize_taxonomy_record(rec)
+            rec.pop("status", None)
             if str(rec.get("type") or "").strip() != "new synonym":
                 rec.pop("valid_tax_id", None)
         if dataset == "molecular":

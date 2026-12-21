@@ -125,8 +125,7 @@
       { key: 'url', labelZh: 'URL', labelEn: 'URL', type: 'url' },
       { key: 'zoobank', labelZh: 'ZooBank LSID', labelEn: 'ZooBank LSID', type: 'text', full: true, placeholder: 'urn:lsid:zoobank.org:pub:...' },
       { key: 'is_oa', labelZh: 'Open Access', labelEn: 'Open Access', type: 'boolean' },
-      { key: 'abstract', labelZh: '摘要', labelEn: 'Abstract', type: 'textarea', full: true },
-      { key: 'reference', labelZh: 'MolluscaBase 引用文本', labelEn: 'MolluscaBase reference', type: 'textarea', full: true }
+      { key: 'abstract', labelZh: '摘要', labelEn: 'Abstract', type: 'textarea', full: true }
     ],
     taxonomy: [
       { key: 'name', labelZh: '学名', labelEn: 'Name', type: 'text' },
@@ -137,7 +136,6 @@
       { key: 'type_species_id', labelZh: '模式种 TAXid', labelEn: 'Type species TAXid', type: 'taxon_ref', full: true, hintZh: '属级 new taxon 的原始指定 / 单型 / 同名，以及 type species designation 后续指定均必填；允许 Species 或 Subspecies。', hintEn: 'Required for original designation / monotypy / tautonymy on a genus new taxon and for subsequent type species designation records; Species or Subspecies allowed.' },
       { key: 'rank', labelZh: '阶元', labelEn: 'Rank', type: 'text' },
       { key: 'authority', labelZh: '命名人/年份', labelEn: 'Authority', type: 'text' },
-      { key: 'status', labelZh: '状态', labelEn: 'Status', type: 'text' },
       { key: 'valid_tax_id', labelZh: '指定新分类 TAXid', labelEn: 'Designated new taxon TAXid', type: 'taxon_ref', full: true, hintZh: '仅 new synonym 必填；其他类型不显示此字段。', hintEn: 'Required for new synonym only; hidden for all other types.' },
       { key: 'zoobank', labelZh: 'ZooBank LSID', labelEn: 'ZooBank LSID', type: 'text', full: true, placeholder: 'urn:lsid:zoobank.org:act:...' },
       { key: 'lit_id', labelZh: '母级文献（LITid）', labelEn: 'Mother literature (LITid)', type: 'lit_ref', full: true },
@@ -458,6 +456,7 @@
       },
       isTaxonomyFieldDisabledForType(recType, fieldKey) {
         const t = String(recType || '');
+        if (fieldKey === 'status') return true;
         if (fieldKey === 'valid_tax_id' && isTaxonomyValidTaxIdDisabledType(t)) return true;
         if (t === 'common record' && fieldKey === 'name') return true;
         if (t === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
@@ -1834,6 +1833,10 @@
         return editsEntry && editsEntry.fields ? Object.keys(editsEntry.fields).length : 0;
       },
       setFieldEdit(dataset, id, field, newValue) {
+        if (dataset === 'taxonomy' && field === 'status') {
+          this.notifyCuration(this.L('分类状态由系统自动推理，不能手动修改', 'Taxonomy status is inferred automatically and cannot be edited'));
+          return;
+        }
         if (field === 'authors') {
           newValue = this.joinAuthorsField(this.parseAuthorsField(newValue));
         }
@@ -2236,8 +2239,9 @@
       createCurationEntry(dataset, record) {
         const rec = clone(record || {});
         rec.id = String(rec.id === null || rec.id === undefined ? '' : rec.id).trim();
-        if (dataset === 'taxonomy' && String(rec.type || '').trim() !== 'new synonym') {
-          delete rec.valid_tax_id;
+        if (dataset === 'taxonomy') {
+          delete rec.status;
+          if (String(rec.type || '').trim() !== 'new synonym') delete rec.valid_tax_id;
         }
         const error = this.validateCurationRecord(dataset, rec);
         if (error) return { ok: false, error: error };

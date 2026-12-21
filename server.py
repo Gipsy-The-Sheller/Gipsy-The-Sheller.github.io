@@ -803,6 +803,10 @@ def dctm_admin_save(entity):
                     record['valid_tax_id'] = existing_rec.get('valid_tax_id')
                 else:
                     record.pop('valid_tax_id', None)
+                if existing_rec is not None and 'status' in existing_rec:
+                    record['status'] = existing_rec.get('status')
+                else:
+                    record.pop('status', None)
                 valid_tax_id = str(record.get('valid_tax_id') or '').strip()
             if not is_synonym and not is_designation and valid_tax_id:
                 if valid_tax_id != self_id and valid_tax_id not in taxonomy_map:

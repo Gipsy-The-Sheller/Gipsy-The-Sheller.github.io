@@ -15,7 +15,7 @@
   <script src="../assets/js/dms-coordinate.js?v=20261233"></script>
   <script src="../assets/js/taxon-media.js?v=20261241"></script>
   <script src="../assets/js/dctm-molecular-tools.js?v=20261240"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261239"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261243"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
   <script src="../assets/js/dctm-tree.js?v=20261232"></script>
@@ -1013,7 +1013,10 @@
                 <div class="detail-block">
                   <h3>LITid</h3>
                   <p class="lit-id-code">{{ selectedLiterature.id }}</p>
-                  <p class="lit-id-code" v-if="selectedLiterature.reference">{{ selectedLiterature.reference }}</p>
+                  <div v-if="selectedLiterature.reference" class="detail-item">
+                    <label>{{ L('MolluscaBase 引用文本（已弃用）', 'MolluscaBase reference (deprecated)') }}:</label>
+                    <p class="lit-id-code">{{ selectedLiterature.reference }}</p>
+                  </div>
                 </div>
 
                 <div class="detail-block" v-if="litConnections(selectedLiterature.id).taxa.length">
@@ -1173,7 +1176,7 @@
               <p>{{ modalItem.abstract }}</p>
             </div>
             <div v-if="modalItem.reference" class="detail-item">
-              <label>{{ L('MolluscaBase 引用文本', 'MolluscaBase reference') }}:</label>
+              <label>{{ L('MolluscaBase 引用文本（已弃用）', 'MolluscaBase reference (deprecated)') }}:</label>
               <p class="lit-id-code">{{ modalItem.reference }}</p>
             </div>
           </div>

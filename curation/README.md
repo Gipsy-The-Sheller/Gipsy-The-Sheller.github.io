@@ -125,7 +125,10 @@ The legacy MolluscaBase fields `aphia_id`, `valid_aphia_id`, and
 `molluscabase_url` are no longer present in any editing form (their UI boxes
 are removed from curation, maintenance, and admin forms), but they remain
 allowed in JSON data and are still displayed on TAXid detail views with a
-`（已弃用）/ (deprecated)` label.
+`（已弃用）/ (deprecated)` label. Likewise the literature `reference`
+("MolluscaBase 引用文本 / MolluscaBase reference") field no longer has an
+editing box in any UI form; existing values remain allowed in JSON and are
+displayed on literature detail views with a deprecated label.
 
 Taxonomic treatment chains link through `inherited_tax_id` for `new
 combination`, `new status`, `new nomen`, and `new synonym`. After merging
@@ -136,7 +139,11 @@ status through the chain: the latest treatment by its literature year wins
 records are marked `taxon inquirendum` (待考种) instead of silently choosing
 one, and upstream names are marked `unaccepted`; inheritance cycles are also
 reported. The result is written to `chain_resolution` in the merge report and
-the existing `status` / `valid_tax_id` fields are updated accordingly.
+the existing `status` / `valid_tax_id` fields are updated accordingly. TAXid
+`status` is no longer editable in any form: the status input is removed from
+the curation/maintenance schemas, manual/overlay status edits are rejected,
+and new records are created without a manual status so it is inferred
+automatically by chain resolution.
 
 Genus-level `new taxon` records require a type-species designation mode
 (`type_species_mode`: `monotypy`, `original_designation`, or `tautonymy`) and a

@@ -109,8 +109,7 @@
         { value: 'true', labelZh: '是 true', labelEn: 'Yes true' },
         { value: 'false', labelZh: '否 false', labelEn: 'No false' }
       ] },
-      { key: 'abstract', labelZh: '摘要', labelEn: 'Abstract', type: 'textarea', full: true, rows: 3 },
-      { key: 'reference', labelZh: 'MolluscaBase 引用文本', labelEn: 'MolluscaBase reference', type: 'textarea', full: true, rows: 2 }
+      { key: 'abstract', labelZh: '摘要', labelEn: 'Abstract', type: 'textarea', full: true, rows: 3 }
     ],
     taxonomy: [
       { key: 'name', labelZh: '学名', labelEn: 'Name', type: 'text' },
@@ -127,7 +126,6 @@
         hintEn: 'Required for original designation / monotypy / tautonymy on a genus new taxon and for subsequent type species designation records; Species or Subspecies allowed.' },
       { key: 'rank', labelZh: '阶元', labelEn: 'Rank', type: 'text' },
       { key: 'authority', labelZh: '命名人/年份', labelEn: 'Authority', type: 'text' },
-      { key: 'status', labelZh: '状态', labelEn: 'Status', type: 'text' },
       { key: 'valid_tax_id', labelZh: '指定新分类 TAXid', labelEn: 'Designated new taxon TAXid', type: 'taxon_ref', full: true,
         hintZh: '仅 new synonym 必填；其他类型不显示此字段。',
         hintEn: 'Required for new synonym only; hidden for all other types.' },
@@ -768,7 +766,6 @@
           zoobank: '',
           is_oa: '',
           abstract: '',
-          reference: '',
           source: 'maintenance',
           _isNew: true
         };
@@ -1250,6 +1247,7 @@
       },
       taxonomyFieldDisabledForType(recType, fieldKey) {
         const t = String(recType || '');
+        if (fieldKey === 'status') return true;
         if (fieldKey === 'valid_tax_id' && isTaxonomyValidTaxIdDisabledType(t)) return true;
         if (t === 'common record' && fieldKey === 'name') return true;
         if (t === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
@@ -1655,6 +1653,10 @@
 
       setFieldValue(dataset, entry, field, rawValue) {
         if (!entry || !field) return;
+        if (dataset === 'taxonomy' && field.key === 'status') {
+          this.notify(this.L('分类状态由系统自动推理，不能手动修改', 'Taxonomy status is inferred automatically and cannot be edited'));
+          return;
+        }
         if (this.isFieldDisabled(dataset, entry, field)) return;
         let value = rawValue;
         if (field.key === 'is_oa') {
@@ -1921,7 +1923,6 @@
             type: 'new taxon',
             rank: '',
             authority: '',
-            status: '',
             valid_tax_id: '',
             zoobank: '',
             lit_id: this.currentLitId,
