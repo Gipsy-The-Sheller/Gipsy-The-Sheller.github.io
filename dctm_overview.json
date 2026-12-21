@@ -274,6 +274,14 @@
   },
   "contributors": [
     {
+      "id": "C-0002",
+      "name": "Yutong Ding",
+      "orcid": "0009-0000-5604-2988",
+      "edit": 242,
+      "add": 14,
+      "total": 256
+    },
+    {
       "id": "C-0001",
       "name": "Zhi-Jie Xu",
       "orcid": "0009-0003-3855-0921",
@@ -281,14 +289,6 @@
       "add": 65,
       "total": 195,
       "affiliation": "Donghua University"
-    },
-    {
-      "id": "C-0002",
-      "name": "Yutong Ding",
-      "orcid": "0009-0000-5604-2988",
-      "edit": 165,
-      "add": 14,
-      "total": 179
     }
   ],
   "contributor_overview": {

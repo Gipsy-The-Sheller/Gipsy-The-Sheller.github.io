@@ -24,7 +24,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 153966,
-    "valid_tax_id": "TAX-644b0b16-3aff-5d6f-8820-e1041de60185"
+    "valid_tax_id": "TAX-644b0b16-3aff-5d6f-8820-e1041de60185",
+    "chinese_name": "坚螺科",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:18:25.509Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-fbcbfc5f-8a4d-5ac3-bc03-af53e09f7443",
@@ -55,7 +69,21 @@
       "196048": "original description"
     },
     "parent_aphia_id": 833935,
-    "valid_tax_id": "TAX-fbcbfc5f-8a4d-5ac3-bc03-af53e09f7443"
+    "valid_tax_id": "TAX-fbcbfc5f-8a4d-5ac3-bc03-af53e09f7443",
+    "chinese_name": "烟管螺科",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:17:56.366Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-dcb695fe-d9a0-5fc4-a76e-63f11cdffaf0",
@@ -86,7 +114,21 @@
       "297593": "basis of record"
     },
     "parent_aphia_id": 571595,
-    "valid_tax_id": "TAX-dcb695fe-d9a0-5fc4-a76e-63f11cdffaf0"
+    "valid_tax_id": "TAX-dcb695fe-d9a0-5fc4-a76e-63f11cdffaf0",
+    "chinese_name": "艾纳螺科",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:17:50.369Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-6181ce68-a3db-5070-ac34-32954423ec77",
@@ -113,7 +155,21 @@
       "287860": "basis of record"
     },
     "parent_aphia_id": 762708,
-    "valid_tax_id": "TAX-6181ce68-a3db-5070-ac34-32954423ec77"
+    "valid_tax_id": "TAX-6181ce68-a3db-5070-ac34-32954423ec77",
+    "chinese_name": "巴蜗牛亚科",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:17:43.609Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-6331c483-6f6c-5a01-85fd-5d6ba95aee40",
@@ -140,7 +196,21 @@
       "295165": "original description"
     },
     "parent_aphia_id": 390817,
-    "valid_tax_id": "TAX-6331c483-6f6c-5a01-85fd-5d6ba95aee40"
+    "valid_tax_id": "TAX-6331c483-6f6c-5a01-85fd-5d6ba95aee40",
+    "chinese_name": "拟锥螺亚科",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:17:36.137Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-1f5970eb-be80-5e3f-825b-e0e09a1b7595",
@@ -169,7 +239,21 @@
       "287860": "source of synonymy"
     },
     "parent_aphia_id": 762708,
-    "valid_tax_id": "TAX-1f5970eb-be80-5e3f-825b-e0e09a1b7595"
+    "valid_tax_id": "TAX-1f5970eb-be80-5e3f-825b-e0e09a1b7595",
+    "chinese_name": "坚螺亚科",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:17:19.042Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-7c91632b-71eb-56f0-ae30-c3f3193e7501",
@@ -202,7 +286,21 @@
       "287860": "basis of record"
     },
     "parent_aphia_id": 390817,
-    "valid_tax_id": "TAX-7c91632b-71eb-56f0-ae30-c3f3193e7501"
+    "valid_tax_id": "TAX-7c91632b-71eb-56f0-ae30-c3f3193e7501",
+    "chinese_name": "艾纳螺亚科",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:16:57.914Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-f44f442f-fb1e-547e-9241-0cdc74000654",
@@ -229,7 +327,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 833936,
-    "valid_tax_id": "TAX-f44f442f-fb1e-547e-9241-0cdc74000654"
+    "valid_tax_id": "TAX-f44f442f-fb1e-547e-9241-0cdc74000654",
+    "chinese_name": "大口管螺亚科",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:16:49.009Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-2971eada-fe10-5a86-82e2-fc9bb7548f45",
@@ -258,7 +370,21 @@
       "475930": "status source"
     },
     "parent_aphia_id": 833936,
-    "valid_tax_id": "TAX-2971eada-fe10-5a86-82e2-fc9bb7548f45"
+    "valid_tax_id": "TAX-2971eada-fe10-5a86-82e2-fc9bb7548f45",
+    "chinese_name": "管螺亚科",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:16:15.809Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-c1122e3d-28bd-55e9-a316-ccf6c5ef4647",
@@ -283,7 +409,21 @@
       "287860": "basis of record"
     },
     "parent_aphia_id": 994780,
-    "valid_tax_id": "TAX-c1122e3d-28bd-55e9-a316-ccf6c5ef4647"
+    "valid_tax_id": "TAX-c1122e3d-28bd-55e9-a316-ccf6c5ef4647",
+    "chinese_name": "大脐蜗牛族",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:15:55.439Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-2abf994c-5888-5abb-b367-ec8b50bafdf7",
@@ -312,7 +452,21 @@
       "287860": "basis of record"
     },
     "parent_aphia_id": 994780,
-    "valid_tax_id": "TAX-2abf994c-5888-5abb-b367-ec8b50bafdf7"
+    "valid_tax_id": "TAX-2abf994c-5888-5abb-b367-ec8b50bafdf7",
+    "chinese_name": "巴蜗牛族",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:15:46.695Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-0ef04f90-0489-5cd1-b545-3e97daff0fbd",
@@ -343,7 +497,21 @@
       "297593": "basis of record"
     },
     "parent_aphia_id": 994922,
-    "valid_tax_id": "TAX-0ef04f90-0489-5cd1-b545-3e97daff0fbd"
+    "valid_tax_id": "TAX-0ef04f90-0489-5cd1-b545-3e97daff0fbd",
+    "chinese_name": "艾纳螺族",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:15:41.084Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-e6aa368a-6e1d-5d2a-a1f9-19c50cf46f65",
@@ -368,7 +536,21 @@
       "298527": "original description"
     },
     "parent_aphia_id": 994907,
-    "valid_tax_id": "TAX-e6aa368a-6e1d-5d2a-a1f9-19c50cf46f65"
+    "valid_tax_id": "TAX-e6aa368a-6e1d-5d2a-a1f9-19c50cf46f65",
+    "chinese_name": "管螺族",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:15:33.301Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-3311bacf-32b9-56ab-802b-693d462f1355",
@@ -393,7 +575,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 994890,
-    "valid_tax_id": "TAX-3311bacf-32b9-56ab-802b-693d462f1355"
+    "valid_tax_id": "TAX-3311bacf-32b9-56ab-802b-693d462f1355",
+    "chinese_name": "伞管螺族",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:15:26.334Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-95c2e137-bee9-5731-b63c-33a707183442",
@@ -420,7 +616,21 @@
       "260823": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-95c2e137-bee9-5731-b63c-33a707183442"
+    "valid_tax_id": "TAX-95c2e137-bee9-5731-b63c-33a707183442",
+    "chinese_name": "尖管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:14:55.662Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-8be02133-ab98-5b0f-bd3f-d607e6c27c56",
@@ -445,7 +655,21 @@
       "295768": "original description"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-8be02133-ab98-5b0f-bd3f-d607e6c27c56"
+    "valid_tax_id": "TAX-8be02133-ab98-5b0f-bd3f-d607e6c27c56",
+    "chinese_name": "尖巴蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:14:43.416Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-3e1d4df9-b215-5f8b-a589-75fdb8d9b782",
@@ -472,7 +696,21 @@
       "295768": "original description"
     },
     "parent_aphia_id": 994781,
-    "valid_tax_id": "TAX-3e1d4df9-b215-5f8b-a589-75fdb8d9b782"
+    "valid_tax_id": "TAX-3e1d4df9-b215-5f8b-a589-75fdb8d9b782",
+    "chinese_name": "大脐蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:14:32.975Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-0557e1ab-88d5-5b8b-b67d-ded3c04f0877",
@@ -499,7 +737,21 @@
       "334230": "original description"
     },
     "parent_aphia_id": 994781,
-    "valid_tax_id": "TAX-0557e1ab-88d5-5b8b-b67d-ded3c04f0877"
+    "valid_tax_id": "TAX-0557e1ab-88d5-5b8b-b67d-ded3c04f0877",
+    "chinese_name": "脐厚螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:14:20.977Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-b29d6363-a2b8-5c4d-aec6-a118b0e5f8ec",
@@ -534,7 +786,21 @@
       "222639": "original description"
     },
     "parent_aphia_id": 994788,
-    "valid_tax_id": "TAX-b29d6363-a2b8-5c4d-aec6-a118b0e5f8ec"
+    "valid_tax_id": "TAX-b29d6363-a2b8-5c4d-aec6-a118b0e5f8ec",
+    "chinese_name": "双旋坚螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:14:13.771Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-fbd81da2-0b34-5cae-b758-ee1690849c95",
@@ -561,7 +827,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-fbd81da2-0b34-5cae-b758-ee1690849c95"
+    "valid_tax_id": "TAX-fbd81da2-0b34-5cae-b758-ee1690849c95",
+    "chinese_name": "阿玛螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:13:58.817Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-fb5bdfb2-500d-53c4-b1e7-b245e70de2d8",
@@ -586,7 +866,21 @@
       "414577": "basis of record"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-fb5bdfb2-500d-53c4-b1e7-b245e70de2d8"
+    "valid_tax_id": "TAX-fb5bdfb2-500d-53c4-b1e7-b245e70de2d8",
+    "chinese_name": "箭管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:13:39.251Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-6d9b20cb-d4b7-57f4-8bd7-62084977d59e",
@@ -613,7 +907,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-6d9b20cb-d4b7-57f4-8bd7-62084977d59e"
+    "valid_tax_id": "TAX-6d9b20cb-d4b7-57f4-8bd7-62084977d59e",
+    "chinese_name": "棒管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:13:23.025Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-7229dda4-6575-50c8-978e-27462904d646",
@@ -644,7 +952,21 @@
       "296386": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-7229dda4-6575-50c8-978e-27462904d646"
+    "valid_tax_id": "TAX-7229dda4-6575-50c8-978e-27462904d646",
+    "chinese_name": "深褶螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:09:21.452Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-3f70df2c-96a9-56b9-8be3-21153687acea",
@@ -671,7 +993,21 @@
       "6581": "basis of record"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-3f70df2c-96a9-56b9-8be3-21153687acea"
+    "valid_tax_id": "TAX-3f70df2c-96a9-56b9-8be3-21153687acea",
+    "chinese_name": "巴蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:09:07.142Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-3912a6ae-cd78-58fd-a825-664ff5e1f046",
@@ -700,7 +1036,21 @@
       "222639": "original description"
     },
     "parent_aphia_id": 994921,
-    "valid_tax_id": "TAX-3912a6ae-cd78-58fd-a825-664ff5e1f046"
+    "valid_tax_id": "TAX-3912a6ae-cd78-58fd-a825-664ff5e1f046",
+    "chinese_name": "粒锥螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:09:01.153Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-338dff5d-3c6f-55a6-a5a1-43bc3e19fedd",
@@ -731,7 +1081,21 @@
       "365286": "basis of record"
     },
     "parent_aphia_id": 994788,
-    "valid_tax_id": "TAX-338dff5d-3c6f-55a6-a5a1-43bc3e19fedd"
+    "valid_tax_id": "TAX-338dff5d-3c6f-55a6-a5a1-43bc3e19fedd",
+    "chinese_name": "坚螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:08:21.967Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-09f5b234-0ce9-5be6-9a26-b4db38cd43b5",
@@ -756,7 +1120,21 @@
       "365416": "original description"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-09f5b234-0ce9-5be6-9a26-b4db38cd43b5"
+    "valid_tax_id": "TAX-09f5b234-0ce9-5be6-9a26-b4db38cd43b5",
+    "chinese_name": "华蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:08:14.503Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-5cd78f70-745c-5a08-a0b4-983bd6daee63",
@@ -783,7 +1161,21 @@
       "337578": "original description"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-5cd78f70-745c-5a08-a0b4-983bd6daee63"
+    "valid_tax_id": "TAX-5cd78f70-745c-5a08-a0b4-983bd6daee63",
+    "chinese_name": "粒雕螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:08:07.200Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-cd0d37dd-57d3-5bfb-a60d-919301d426ff",
@@ -810,7 +1202,21 @@
       "296388": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-cd0d37dd-57d3-5bfb-a60d-919301d426ff"
+    "valid_tax_id": "TAX-cd0d37dd-57d3-5bfb-a60d-919301d426ff",
+    "chinese_name": "棘管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:07:59.574Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004",
@@ -837,7 +1243,21 @@
       "285624": "original description"
     },
     "parent_aphia_id": 833936,
-    "valid_tax_id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004"
+    "valid_tax_id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004",
+    "chinese_name": "曲管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:07:04.749Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-29eb0955-7940-512f-8570-046f7627b419",
@@ -862,7 +1282,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 994781,
-    "valid_tax_id": "TAX-29eb0955-7940-512f-8570-046f7627b419"
+    "valid_tax_id": "TAX-29eb0955-7940-512f-8570-046f7627b419",
+    "chinese_name": "狭纳螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:06:56.101Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-867323b2-3193-5f57-abd9-4da8409a3424",
@@ -889,7 +1323,21 @@
       "260053": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-867323b2-3193-5f57-abd9-4da8409a3424"
+    "valid_tax_id": "TAX-867323b2-3193-5f57-abd9-4da8409a3424",
+    "chinese_name": "真管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:06:43.631Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-df6721ca-dba6-5699-bf61-9ffd2b1bf9f9",
@@ -916,7 +1364,21 @@
       "402117": "basis of record"
     },
     "parent_aphia_id": 994907,
-    "valid_tax_id": "TAX-df6721ca-dba6-5699-bf61-9ffd2b1bf9f9"
+    "valid_tax_id": "TAX-df6721ca-dba6-5699-bf61-9ffd2b1bf9f9",
+    "chinese_name": "弃旋螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:06:35.957Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-3cfe5e9f-e724-5727-922d-6987f5d7943a",
@@ -943,7 +1405,21 @@
       "285624": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-3cfe5e9f-e724-5727-922d-6987f5d7943a"
+    "valid_tax_id": "TAX-3cfe5e9f-e724-5727-922d-6987f5d7943a",
+    "chinese_name": "假月管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:06:16.043Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
@@ -974,7 +1450,21 @@
       "296342": "basis of record"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3"
+    "valid_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
+    "chinese_name": "丽管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:06:06.805Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-f81f25ec-802c-57be-ba3c-6494a7ae8a75",
@@ -1001,7 +1491,21 @@
       "296388": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-f81f25ec-802c-57be-ba3c-6494a7ae8a75"
+    "valid_tax_id": "TAX-f81f25ec-802c-57be-ba3c-6494a7ae8a75",
+    "chinese_name": "小丽管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:06:00.048Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-4eadab30-3e2e-59e8-abed-515c5e468d19",
@@ -1032,7 +1536,21 @@
       "297600": "source of synonymy"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-4eadab30-3e2e-59e8-abed-515c5e468d19"
+    "valid_tax_id": "TAX-4eadab30-3e2e-59e8-abed-515c5e468d19",
+    "chinese_name": "水果蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:05:47.941Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-296d0c45-770e-4bb2-8304-5d6e717d36c3",
@@ -1065,7 +1583,21 @@
       "296449": "original description"
     },
     "parent_aphia_id": 994892,
-    "valid_tax_id": "TAX-296d0c45-770e-4bb2-8304-5d6e717d36c3"
+    "valid_tax_id": "TAX-296d0c45-770e-4bb2-8304-5d6e717d36c3",
+    "chinese_name": "斜管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:05:40.564Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-60f5fbd7-56b3-47ee-ae9b-af1e3e8f622b",
@@ -1074,7 +1606,21 @@
     "type": "new combination",
     "lit_id": "LIT-d0047eba-0af0-4069-9b04-ebaabf13206c",
     "parent_tax_id": "TAX-23b2f8ab-42af-45fa-8c6c-24c465290dbe",
-    "description": "Shell medium in size, sinistral, thick, obesely fusiform and yellowish-brown in color. Surface with faint traces of fine striation and dull. Diameter about 2 times height and widest at the penultimate whorl. Body whorl abruptly constricted, tortuous, forming a narrow neck with somewhat irregular axial ribs, wrinkled behind the outer lip of aperture. Whorls 8 1/2 in number, convex, with shallow suture. Protoconch with 2 whorls, smooth, lustrous, pale yellowish and mamillated. Aperture nearly circular in outline and peristome continuous, well expanded, whitish glossy at the edge. Superior, inferior and subcolumellar lamellae visible in front view of the aperture. Superior lamella vertical, thin, rather strong and continuous with the spiral lamella. Inferior lamella developed, conspicuous and greatly spiral within. Subcolumellar lamella weakly emerging, but not reaching the peristome. Principal plica lateral, running from the middle of the right side nearly to the lip, where its inner end closely contiguous to the upper end of the lunella. Lunella dorso-lateral, well developed and strongly arched. Clausilium occupies the whole space between lunella and subcolumellar lamella. Subcolumellar lamella narrow, spindle-shaped, parallel-sided, acute at the distal end and not excised on the columellar side of the filament. Radula was reported by Chen & Gao (1982). Genitalia are unknown."
+    "description": "Shell medium in size, sinistral, thick, obesely fusiform and yellowish-brown in color. Surface with faint traces of fine striation and dull. Diameter about 2 times height and widest at the penultimate whorl. Body whorl abruptly constricted, tortuous, forming a narrow neck with somewhat irregular axial ribs, wrinkled behind the outer lip of aperture. Whorls 8 1/2 in number, convex, with shallow suture. Protoconch with 2 whorls, smooth, lustrous, pale yellowish and mamillated. Aperture nearly circular in outline and peristome continuous, well expanded, whitish glossy at the edge. Superior, inferior and subcolumellar lamellae visible in front view of the aperture. Superior lamella vertical, thin, rather strong and continuous with the spiral lamella. Inferior lamella developed, conspicuous and greatly spiral within. Subcolumellar lamella weakly emerging, but not reaching the peristome. Principal plica lateral, running from the middle of the right side nearly to the lip, where its inner end closely contiguous to the upper end of the lunella. Lunella dorso-lateral, well developed and strongly arched. Clausilium occupies the whole space between lunella and subcolumellar lamella. Subcolumellar lamella narrow, spindle-shaped, parallel-sided, acute at the distal end and not excised on the columellar side of the filament. Radula was reported by Chen & Gao (1982). Genitalia are unknown.",
+    "chinese_name": "奇异斜管螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:05:32.869Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-dccb7aa8-3474-5915-8c06-c1d662864166",
@@ -1103,7 +1649,21 @@
       "296386": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-dccb7aa8-3474-5915-8c06-c1d662864166"
+    "valid_tax_id": "TAX-dccb7aa8-3474-5915-8c06-c1d662864166",
+    "chinese_name": "拟管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:05:19.881Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-9f468541-327f-5d99-aae7-da0d4260a1e4",
@@ -1128,7 +1688,21 @@
       "296386": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-9f468541-327f-5d99-aae7-da0d4260a1e4"
+    "valid_tax_id": "TAX-9f468541-327f-5d99-aae7-da0d4260a1e4",
+    "chinese_name": "似拟管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:05:13.289Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-32b9f2fe-5fc4-575b-bbe7-25478b17b6a3",
@@ -1153,7 +1727,21 @@
       "297593": "basis of record"
     },
     "parent_aphia_id": 994924,
-    "valid_tax_id": "TAX-32b9f2fe-5fc4-575b-bbe7-25478b17b6a3"
+    "valid_tax_id": "TAX-32b9f2fe-5fc4-575b-bbe7-25478b17b6a3",
+    "chinese_name": "沟颈螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:04:53.828Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-e712e305-c706-5e3b-9837-96203f037666",
@@ -1180,7 +1768,21 @@
       "406770": "basis of record"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-e712e305-c706-5e3b-9837-96203f037666"
+    "valid_tax_id": "TAX-e712e305-c706-5e3b-9837-96203f037666",
+    "chinese_name": "库叶蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:04:36.120Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-05cdba00-9142-50b2-a70f-03e5109fc167",
@@ -1209,7 +1811,21 @@
       "279320": "original description"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-05cdba00-9142-50b2-a70f-03e5109fc167"
+    "valid_tax_id": "TAX-05cdba00-9142-50b2-a70f-03e5109fc167",
+    "chinese_name": "射带蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:04:30.731Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-885e5e70-7f64-56d0-b86c-54b6f66896ce",
@@ -1236,7 +1852,21 @@
       "296076": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-885e5e70-7f64-56d0-b86c-54b6f66896ce"
+    "valid_tax_id": "TAX-885e5e70-7f64-56d0-b86c-54b6f66896ce",
+    "chinese_name": "长管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:04:25.510Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-131eebea-19dc-40e2-a011-1b7e675d708d",
@@ -1263,7 +1893,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-131eebea-19dc-40e2-a011-1b7e675d708d"
+    "valid_tax_id": "TAX-131eebea-19dc-40e2-a011-1b7e675d708d",
+    "chinese_name": "小长管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:04:15.097Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-163cb9f6-28bf-5ec9-8e3b-0bcf308e673e",
@@ -1292,7 +1936,21 @@
       "296386": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-163cb9f6-28bf-5ec9-8e3b-0bcf308e673e"
+    "valid_tax_id": "TAX-163cb9f6-28bf-5ec9-8e3b-0bcf308e673e",
+    "chinese_name": "珠管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:04:03.066Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-dfc82094-795d-506c-af10-643261d57a47",
@@ -1319,7 +1977,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 994781,
-    "valid_tax_id": "TAX-dfc82094-795d-506c-af10-643261d57a47"
+    "valid_tax_id": "TAX-dfc82094-795d-506c-af10-643261d57a47",
+    "chinese_name": "鞭巴蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T08:03:38.443Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-5e882227-e6fb-574d-af6a-8e75a572f9c5",
@@ -1344,7 +2016,21 @@
       "296386": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-5e882227-e6fb-574d-af6a-8e75a572f9c5"
+    "valid_tax_id": "TAX-5e882227-e6fb-574d-af6a-8e75a572f9c5",
+    "chinese_name": "衍管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:57:09.656Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-234a594b-b8b3-54c9-9f60-f9ec6b76d2e4",
@@ -1371,7 +2057,21 @@
       "296389": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-234a594b-b8b3-54c9-9f60-f9ec6b76d2e4"
+    "valid_tax_id": "TAX-234a594b-b8b3-54c9-9f60-f9ec6b76d2e4",
+    "chinese_name": "奇管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:53:28.361Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-ff44822e-9174-56a0-a657-6afc72d10758",
@@ -1398,7 +2098,21 @@
       "297593": "basis of record"
     },
     "parent_aphia_id": 994924,
-    "valid_tax_id": "TAX-ff44822e-9174-56a0-a657-6afc72d10758"
+    "valid_tax_id": "TAX-ff44822e-9174-56a0-a657-6afc72d10758",
+    "chinese_name": "奇异螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:53:19.017Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-9246c578-e7a2-59f2-a2bb-12bf7981a843",
@@ -1431,7 +2145,21 @@
       "295639": "original description"
     },
     "parent_aphia_id": 994788,
-    "valid_tax_id": "TAX-9246c578-e7a2-59f2-a2bb-12bf7981a843"
+    "valid_tax_id": "TAX-9246c578-e7a2-59f2-a2bb-12bf7981a843",
+    "chinese_name": "多粒螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:53:10.731Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-1637c0b8-6f3e-5695-9c2a-eff03cdf06d3",
@@ -1458,7 +2186,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 994781,
-    "valid_tax_id": "TAX-1637c0b8-6f3e-5695-9c2a-eff03cdf06d3"
+    "valid_tax_id": "TAX-1637c0b8-6f3e-5695-9c2a-eff03cdf06d3",
+    "chinese_name": "岛蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:52:47.685Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-cdf25b87-dbfc-5ffa-8fd4-294cba3ba3c9",
@@ -1489,7 +2231,21 @@
       "298535": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-cdf25b87-dbfc-5ffa-8fd4-294cba3ba3c9"
+    "valid_tax_id": "TAX-cdf25b87-dbfc-5ffa-8fd4-294cba3ba3c9",
+    "chinese_name": "卵旋螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:52:40.797Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-c131f003-b9c0-54e8-a029-c7b33ba32436",
@@ -1518,7 +2274,21 @@
       "296388": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-c131f003-b9c0-54e8-a029-c7b33ba32436"
+    "valid_tax_id": "TAX-c131f003-b9c0-54e8-a029-c7b33ba32436",
+    "chinese_name": "乳突管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:52:34.302Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-47eae18d-2423-5e8e-a22e-dceb9ae949ec",
@@ -1543,7 +2313,21 @@
       "297593": "basis of record"
     },
     "parent_aphia_id": 994924,
-    "valid_tax_id": "TAX-47eae18d-2423-5e8e-a22e-dceb9ae949ec"
+    "valid_tax_id": "TAX-47eae18d-2423-5e8e-a22e-dceb9ae949ec",
+    "chinese_name": "鸟唇螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:52:16.926Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-44633979-65a6-551e-86fa-e6a75347e1ee",
@@ -1578,7 +2362,21 @@
       "298535": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-44633979-65a6-551e-86fa-e6a75347e1ee"
+    "valid_tax_id": "TAX-44633979-65a6-551e-86fa-e6a75347e1ee",
+    "chinese_name": "管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:52:02.304Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-cc9791c1-ddfb-53d8-879c-20a1f93908f5",
@@ -1609,7 +2407,21 @@
       "337578": "original description"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-cc9791c1-ddfb-53d8-879c-20a1f93908f5"
+    "valid_tax_id": "TAX-cc9791c1-ddfb-53d8-879c-20a1f93908f5",
+    "chinese_name": "平瓣蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:51:55.594Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-22c8c685-73dc-57ea-9910-f5b1c8d2ebd7",
@@ -1638,7 +2450,21 @@
       "297600": "original description"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-22c8c685-73dc-57ea-9910-f5b1c8d2ebd7"
+    "valid_tax_id": "TAX-22c8c685-73dc-57ea-9910-f5b1c8d2ebd7",
+    "chinese_name": "桥齿螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:51:42.838Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-f7ccf1c0-3084-5353-81ed-58539aefba63",
@@ -1663,7 +2489,21 @@
       "402117": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-f7ccf1c0-3084-5353-81ed-58539aefba63"
+    "valid_tax_id": "TAX-f7ccf1c0-3084-5353-81ed-58539aefba63",
+    "chinese_name": "象管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:51:33.241Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-76033e33-e8c4-5a7d-bbce-433835894f85",
@@ -1694,7 +2534,21 @@
       "294634": "original description"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-76033e33-e8c4-5a7d-bbce-433835894f85"
+    "valid_tax_id": "TAX-76033e33-e8c4-5a7d-bbce-433835894f85",
+    "chinese_name": "假拟锥螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:51:20.560Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-2c660a86-7f3e-570f-8ee5-9d90032709e7",
@@ -1727,7 +2581,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 994924,
-    "valid_tax_id": "TAX-2c660a86-7f3e-570f-8ee5-9d90032709e7"
+    "valid_tax_id": "TAX-2c660a86-7f3e-570f-8ee5-9d90032709e7",
+    "chinese_name": "拟蛹螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:49:48.844Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-4d4ff6eb-1e12-5a70-89b4-4284e515d927",
@@ -1802,7 +2670,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "拟盖螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:49:29.446Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-926a8e96-a735-5340-9d6f-3ad2deb98706",
@@ -1827,7 +2709,21 @@
       "297593": "basis of record"
     },
     "parent_aphia_id": 994924,
-    "valid_tax_id": "TAX-926a8e96-a735-5340-9d6f-3ad2deb98706"
+    "valid_tax_id": "TAX-926a8e96-a735-5340-9d6f-3ad2deb98706",
+    "chinese_name": "蛹巢螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:49:17.392Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-6899212a-faaa-5c3f-917c-7cb7ec20a3a9",
@@ -1852,7 +2748,21 @@
       "365063": "original description"
     },
     "parent_aphia_id": 994924,
-    "valid_tax_id": "TAX-6899212a-faaa-5c3f-917c-7cb7ec20a3a9"
+    "valid_tax_id": "TAX-6899212a-faaa-5c3f-917c-7cb7ec20a3a9",
+    "chinese_name": "蛹纳螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:48:53.292Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-227a619e-fc96-5b25-b0e8-fe6dede16717",
@@ -1881,7 +2791,21 @@
       "279968": "basis of record"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-227a619e-fc96-5b25-b0e8-fe6dede16717"
+    "valid_tax_id": "TAX-227a619e-fc96-5b25-b0e8-fe6dede16717",
+    "chinese_name": "复管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:48:35.478Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-f0a8b5ab-6d32-50ac-8ba3-266e2a804ac6",
@@ -1908,7 +2832,21 @@
       "297600": "status source"
     },
     "parent_aphia_id": 994781,
-    "valid_tax_id": "TAX-f0a8b5ab-6d32-50ac-8ba3-266e2a804ac6"
+    "valid_tax_id": "TAX-f0a8b5ab-6d32-50ac-8ba3-266e2a804ac6",
+    "chinese_name": "萨摩蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:48:26.349Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-214c7649-7817-562b-9511-c443e6284d6a",
@@ -1935,7 +2873,21 @@
       "295408": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-214c7649-7817-562b-9511-c443e6284d6a"
+    "valid_tax_id": "TAX-214c7649-7817-562b-9511-c443e6284d6a",
+    "chinese_name": "月管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:48:20.875Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-eddf48da-753f-51c1-8b62-a00606640786",
@@ -1964,7 +2916,21 @@
       "297593": "basis of record"
     },
     "parent_aphia_id": 994924,
-    "valid_tax_id": "TAX-eddf48da-753f-51c1-8b62-a00606640786"
+    "valid_tax_id": "TAX-eddf48da-753f-51c1-8b62-a00606640786",
+    "chinese_name": "金丝雀螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:48:03.376Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-438afaff-d643-5a27-8b87-3aae0747d07c",
@@ -1995,7 +2961,21 @@
       "278151": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-438afaff-d643-5a27-8b87-3aae0747d07c"
+    "valid_tax_id": "TAX-438afaff-d643-5a27-8b87-3aae0747d07c",
+    "chinese_name": "锯管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:47:43.238Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-8a6afd8f-f4a8-51be-8af4-c910c6753181",
@@ -2022,7 +3002,21 @@
       "278821": "basis of record"
     },
     "parent_aphia_id": 994788,
-    "valid_tax_id": "TAX-8a6afd8f-f4a8-51be-8af4-c910c6753181"
+    "valid_tax_id": "TAX-8a6afd8f-f4a8-51be-8af4-c910c6753181",
+    "chinese_name": "狭盖螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:47:29.181Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-da86c7db-1a38-5868-941e-4a29d315ab1c",
@@ -2049,7 +3043,21 @@
       "336568": "basis of record"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-da86c7db-1a38-5868-941e-4a29d315ab1c"
+    "valid_tax_id": "TAX-da86c7db-1a38-5868-941e-4a29d315ab1c",
+    "chinese_name": "亮盘螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:46:53.411Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
@@ -2082,7 +3090,21 @@
       "259926": "basis of record"
     },
     "parent_aphia_id": 994907,
-    "valid_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9"
+    "valid_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "chinese_name": "瘤管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:46:38.275Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-f5afb3d7-2499-5414-bc0b-acd731a93d35",
@@ -2109,7 +3131,21 @@
       "296388": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-f5afb3d7-2499-5414-bc0b-acd731a93d35"
+    "valid_tax_id": "TAX-f5afb3d7-2499-5414-bc0b-acd731a93d35",
+    "chinese_name": "陶管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:46:19.923Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-cd12989a-9928-5ea1-b67d-737193084934",
@@ -2136,7 +3172,21 @@
       "296388": "original description"
     },
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-cd12989a-9928-5ea1-b67d-737193084934"
+    "valid_tax_id": "TAX-cd12989a-9928-5ea1-b67d-737193084934",
+    "chinese_name": "高管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:46:08.015Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-c0151219-4e48-5c90-a452-b5ccc5411543",
@@ -2161,7 +3211,21 @@
       "336663": "original description"
     },
     "parent_aphia_id": 994782,
-    "valid_tax_id": "TAX-c0151219-4e48-5c90-a452-b5ccc5411543"
+    "valid_tax_id": "TAX-c0151219-4e48-5c90-a452-b5ccc5411543",
+    "chinese_name": "毛华蜗牛属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:45:56.539Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-b2c571f9-2329-5a35-af6c-da6f1653d7e0",
@@ -2190,7 +3254,21 @@
       "295408": "original description"
     },
     "parent_aphia_id": 994892,
-    "valid_tax_id": "TAX-b2c571f9-2329-5a35-af6c-da6f1653d7e0"
+    "valid_tax_id": "TAX-b2c571f9-2329-5a35-af6c-da6f1653d7e0",
+    "chinese_name": "伞管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T07:45:47.293Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-6896074a-728b-569b-9108-9013df6ba74a",
