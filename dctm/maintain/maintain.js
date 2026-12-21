@@ -156,6 +156,9 @@
         { value: 'Other', labelZh: '其他国家 Other', labelEn: 'Other' }
       ] },
       { key: 'province', labelZh: '省 / 自治区 / 直辖市', labelEn: 'Province / region', type: 'select', options: CHINA_PROVINCES },
+      { key: 'voucher', labelZh: '凭证标本（机构 + 编号）', labelEn: 'Voucher (institution + number)', type: 'voucher', full: true,
+        hintZh: '选择收藏机构并输入馆藏编号；可添加多个凭证条目。',
+        hintEn: 'Select an institution and enter its catalog number; multiple voucher entries are allowed.' },
       { key: 'latitude', labelZh: '纬度', labelEn: 'Latitude', type: 'text' },
       { key: 'longitude', labelZh: '经度', labelEn: 'Longitude', type: 'text' },
       { key: 'bioproject', labelZh: 'BioProject', labelEn: 'BioProject', type: 'text' },
@@ -222,9 +225,113 @@
 
   /* ---------- Reusable field box component ---------- */
 
+  const MaintVoucherField = {
+    name: 'MaintVoucherField',
+    props: {
+      modelValue: { type: [Array, String], default: function () { return []; } },
+      institutions: { type: Array, default: function () { return []; } },
+      lang: { type: String, default: 'zh' },
+      disabled: { type: Boolean, default: false }
+    },
+    emits: ['update:modelValue'],
+    computed: {
+      entries() {
+        let raw = this.modelValue;
+        if (typeof raw === 'string' && raw.trim()) {
+          try {
+            const parsed = JSON.parse(raw);
+            raw = Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            raw = [];
+          }
+        }
+        if (!Array.isArray(raw)) return [];
+        return raw.filter((x) => x !== null && x !== undefined).map((entry) => {
+          if (entry && typeof entry === 'object') {
+            return {
+              institution: String(entry.institution !== undefined ? entry.institution : (entry.institution_id || '')),
+              number: String(entry.number !== undefined ? entry.number : (entry.voucher_number || entry.code || ''))
+            };
+          }
+          return { institution: '', number: String(entry) };
+        });
+      },
+      institutionOptions() {
+        const list = (Array.isArray(this.institutions) ? this.institutions : []).filter((inst) => inst && inst.id);
+        const seen = {};
+        const out = [];
+        list.forEach((inst) => {
+          const id = String(inst.id);
+          if (seen[id]) return;
+          seen[id] = true;
+          out.push(inst);
+        });
+        this.entries.forEach((entry) => {
+          const id = String(entry.institution || '');
+          if (id && !seen[id]) {
+            seen[id] = true;
+            out.push({ id: id, abbreviation: id, name: '' });
+          }
+        });
+        out.sort((a, b) => String(a.abbreviation || a.name || a.id).localeCompare(String(b.abbreviation || b.name || b.id)));
+        return out;
+      }
+    },
+    methods: {
+      L(zh, en) { return this.lang === 'en' ? (en || zh || '') : (zh || en || ''); },
+      instLabel(inst) {
+        if (!inst) return '';
+        const abbr = String(inst.abbreviation || '').trim();
+        const name = String(inst.name || inst.name_en || '').trim();
+        if (abbr && name) return abbr + ' · ' + name;
+        return abbr || name || String(inst.id || '');
+      },
+      emitEntries(next) {
+        this.$emit('update:modelValue', next.map((entry) => ({
+          institution: String(entry.institution || '').trim(),
+          number: String(entry.number || '').trim()
+        })));
+      },
+      updateEntry(idx, key, value) {
+        if (this.disabled) return;
+        const next = this.entries.map((entry) => ({ institution: entry.institution, number: entry.number }));
+        if (!next[idx]) return;
+        next[idx][key] = value;
+        this.emitEntries(next);
+      },
+      addEntry() {
+        if (this.disabled) return;
+        const next = this.entries.map((entry) => ({ institution: entry.institution, number: entry.number }));
+        next.push({ institution: '', number: '' });
+        this.emitEntries(next);
+      },
+      removeEntry(idx) {
+        if (this.disabled) return;
+        const next = this.entries.filter((_, i) => i !== idx).map((entry) => ({ institution: entry.institution, number: entry.number }));
+        this.emitEntries(next);
+      }
+    },
+    template: `
+      <div class="m-voucher-field">
+        <div v-if="entries.length" class="m-voucher-rows">
+          <div class="m-voucher-row" v-for="(entry, idx) in entries" :key="idx">
+            <select class="m-voucher-inst" :value="entry.institution" :disabled="disabled" :aria-label="L('收藏机构', 'Institution')" @change="updateEntry(idx, 'institution', $event.target.value)">
+              <option value="">{{ L('— 选择机构 —', '— Select institution —') }}</option>
+              <option v-for="inst in institutionOptions" :key="inst.id" :value="inst.id">{{ instLabel(inst) }}</option>
+            </select>
+            <input class="m-voucher-num" type="text" :value="entry.number" :disabled="disabled" :placeholder="L('编号 / 馆藏号', 'Number / catalog no.')" :aria-label="L('凭证编号', 'Voucher number')" @input="updateEntry(idx, 'number', $event.target.value)">
+            <button type="button" class="m-voucher-remove" :disabled="disabled" :title="L('移除凭证', 'Remove voucher')" :aria-label="L('移除凭证', 'Remove voucher')" @click="removeEntry(idx)">×</button>
+          </div>
+        </div>
+        <p v-else class="m-field-hint">{{ L('暂无凭证标本条目；点击下方按钮添加。', 'No voucher entries yet; use the button below to add one.') }}</p>
+        <button type="button" class="m-add-btn m-voucher-add" :disabled="disabled" @click="addEntry">＋ {{ L('添加凭证标本', 'Add voucher') }}</button>
+      </div>
+    `
+  };
+
   const FieldBox = {
     name: 'FieldBox',
-    components: { 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField },
+    components: { 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField, 'maint-voucher-field': MaintVoucherField },
     props: {
       field: { type: Object, required: true },
       entry: { type: Object, required: true },
@@ -244,6 +351,9 @@
       },
       customMolecularControl() {
         return this.dataset === 'molecular' && (this.field.key === 'smp_ids' || this.field.key === 'accession');
+      },
+      isVoucherControl() {
+        return this.dataset === 'sample' && this.field.key === 'voucher';
       },
       shownValue() {
         if (this.usesLocalText && this.localText !== null) return this.localText;
@@ -267,7 +377,7 @@
       isActive() { return this.$root.isActiveTarget(this.dataset, this.entry, this.field); },
       applied() { return this.$root.isJustApplied(this.dataset, this.entry, this.field); },
       showActions() {
-        return !this.disabled && !this.customMolecularControl && this.field.type !== 'select' && this.field.type !== 'radio' && !!this.$root.selectedText;
+        return !this.disabled && !this.customMolecularControl && !this.isVoucherControl && this.field.type !== 'select' && this.field.type !== 'radio' && !!this.$root.selectedText;
       },
       hint() { return this.$root.fieldHint(this.dataset, this.entry, this.field); },
       warning() { return this.$root.fieldWarning(this.dataset, this.entry, this.field); },
@@ -316,6 +426,10 @@
         if (this.disabled) return;
         this.$root.setFieldValue(this.dataset, this.entry, this.field, Array.isArray(ids) ? ids : []);
       },
+      onVoucherChange(entries) {
+        if (this.disabled) return;
+        this.$root.setFieldValue(this.dataset, this.entry, this.field, Array.isArray(entries) ? entries : []);
+      },
       onAccessionChange(value) {
         if (this.disabled) return;
         this.$root.setFieldValue(this.dataset, this.entry, this.field, value);
@@ -363,6 +477,12 @@
                              :lang="$root.lang"
                              :disabled="disabled"
                              @update:model-value="onSampleIdsChange"></sample-ref-picker>
+          <maint-voucher-field v-else-if="dataset === 'sample' && field.key === 'voucher'"
+                               :model-value="Array.isArray(entry.voucher) ? entry.voucher : []"
+                               :institutions="$root.institutionCatalog"
+                               :lang="$root.lang"
+                               :disabled="disabled"
+                               @update:model-value="onVoucherChange"></maint-voucher-field>
           <textarea v-else-if="controlType === 'textarea'"
                     :value="shownValue"
                     :disabled="disabled"
@@ -1663,6 +1783,12 @@
           value = rawValue === '' ? '' : rawValue === 'true';
         } else if (field.type === 'list') {
           value = this.parseListValue(rawValue, field.listSeparator);
+        } else if (field.type === 'voucher') {
+          const arr = Array.isArray(rawValue) ? rawValue : [];
+          value = arr.map((entry) => ({
+            institution: String(entry && entry.institution !== undefined ? entry.institution : '').trim(),
+            number: String(entry && entry.number !== undefined ? entry.number : '').trim()
+          }));
         } else if (dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude')) {
           const s = String(rawValue === null || rawValue === undefined ? '' : rawValue).trim();
           if (!s) value = '';
@@ -1945,6 +2071,7 @@
             type_status: 'non_type',
             country: 'China',
             province: '',
+            voucher: [],
             latitude: '',
             longitude: '',
             bioproject: '',

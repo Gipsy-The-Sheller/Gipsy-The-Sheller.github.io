@@ -1064,6 +1064,70 @@ body.maint-body::before {
   color: #fff;
 }
 
+.m-add-bottom {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Voucher editor inside sample field box */
+.m-voucher-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.m-voucher-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.m-voucher-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.m-voucher-row .m-voucher-inst {
+  flex: 1 1 48%;
+  min-width: 0;
+}
+
+.m-voucher-row .m-voucher-num {
+  flex: 1 1 40%;
+  min-width: 0;
+}
+
+.m-voucher-remove {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(78, 105, 154, 0.22);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink-600);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.m-voucher-remove:hover:not(:disabled) {
+  border-color: var(--seal-600);
+  background: rgba(186, 62, 69, 0.1);
+  color: var(--seal-700);
+}
+
+.m-voucher-add {
+  align-self: flex-start;
+}
+
 .m-section-note {
   font-size: 10.5px;
   color: var(--text-muted);
