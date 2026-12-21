@@ -210,11 +210,11 @@
             } else if (this.resultLevel === 'genus') {
               list = list.filter((e) => e.record.level === 'Genus');
             } else if (this.resultLevel === 'higher') {
-              list = list.filter((e) => !['Species', 'Subspecies', 'Variety', 'Genus'].includes(e.record.level));
+              list = list.filter((e) => !['Species', 'Subspecies', 'Variety', 'Genus', 'Subgenus'].includes(e.record.level));
             }
           }
           if (this.database === 'taxonomy') {
-            const rank = { Species: 0, Subspecies: 1, Variety: 2, Genus: 3, Tribe: 4, Subfamily: 5, Family: 6 };
+            const rank = { Species: 0, Subspecies: 1, Variety: 2, Subgenus: 3, Genus: 4, Tribe: 5, Subfamily: 6, Family: 7 };
             list.sort((a, b) => {
               const ra = rank[a.record.level] === undefined ? 20 : rank[a.record.level];
               const rb = rank[b.record.level] === undefined ? 20 : rank[b.record.level];

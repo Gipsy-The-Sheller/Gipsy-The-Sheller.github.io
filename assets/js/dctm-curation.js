@@ -34,7 +34,7 @@
   };
 
   const TAXONOMY_LEVEL_OPTIONS = [
-    'Species', 'Subspecies', 'Variety', 'Genus', 'Tribe',
+    'Species', 'Subspecies', 'Variety', 'Genus', 'Subgenus', 'Tribe',
     'Subfamily', 'Family', 'Superfamily', 'Order', 'Subclass'
   ];
   const TAXONOMY_TYPE_OPTIONS = [

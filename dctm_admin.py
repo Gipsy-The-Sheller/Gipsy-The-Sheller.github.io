@@ -414,7 +414,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'id', label: 'TAXid', hint: '留空自动生成 TAX-UUID' },
             { key: 'name', label: 'Name *', required: true },
             { key: 'chinese_name', label: '中文名' },
-            { key: 'level', label: 'Level', type: 'select', options: [['Species', 'Species'], ['Subspecies', 'Subspecies'], ['Variety', 'Variety'], ['Genus', 'Genus'], ['Tribe', 'Tribe'], ['Subfamily', 'Subfamily'], ['Family', 'Family'], ['Superfamily', 'Superfamily'], ['Order', 'Order'], ['Subclass', 'Subclass']] },
+            { key: 'level', label: 'Level', type: 'select', options: [['Species', 'Species'], ['Subspecies', 'Subspecies'], ['Variety', 'Variety'], ['Genus', 'Genus'], ['Subgenus', 'Subgenus'], ['Tribe', 'Tribe'], ['Subfamily', 'Subfamily'], ['Family', 'Family'], ['Superfamily', 'Superfamily'], ['Order', 'Order'], ['Subclass', 'Subclass']] },
             { key: 'type', label: 'Type', type: 'select', options: [['new taxon', 'new taxon'], ['new combination', 'new combination'], ['new status', 'new status'], ['new nomen', 'new nomen'], ['new synonym', 'new synonym'], ['type species designation', 'type species designation'], ['common record', 'common record']] },
             { key: 'type_species_mode', label: 'Type species designation mode', type: 'select', options: [['', '—'], ['monotypy', '单型 / Monotypy'], ['original_designation', '原始指定（人工指定）/ Original designation'], ['tautonymy', '属种同名 / Absolute tautonymy']], hint: '仅 Genus + new taxon 时必填。' },
             { key: 'type_species_id', label: 'Type species TAXid', type: 'taxon-ref', hint: '属级 new taxon 与 type species designation 必填；允许 Species 或 Subspecies。' },

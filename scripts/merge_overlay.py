@@ -246,7 +246,7 @@ class CurationStore:
 
 
 TAXONOMY_LEVEL_OPTIONS = {
-    "Species", "Subspecies", "Variety", "Genus", "Tribe",
+    "Species", "Subspecies", "Variety", "Genus", "Subgenus", "Tribe",
     "Subfamily", "Family", "Superfamily", "Order", "Subclass",
 }
 TAXONOMY_TYPE_OPTIONS = {"new taxon", "new combination", "new status", "new nomen", "new synonym", "type species designation", "common record"}

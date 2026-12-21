@@ -703,7 +703,7 @@ def dctm_admin_save(entity):
             if not is_synonym and not is_designation and tax_type != 'common record' and not str(record.get('name') or '').strip():
                 return jsonify({'error': 'name is required'}), 400
             if not is_synonym and not is_designation and tax_type not in ('common record',) and str(record.get('level') or '').strip() not in (
-                'Species', 'Subspecies', 'Variety', 'Genus', 'Tribe',
+                'Species', 'Subspecies', 'Variety', 'Genus', 'Subgenus', 'Tribe',
                 'Subfamily', 'Family', 'Superfamily', 'Order', 'Subclass'
             ):
                 return jsonify({'error': 'level must be one of the allowed taxonomy levels'}), 400
