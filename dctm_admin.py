@@ -420,7 +420,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'type_species_id', label: 'Type species TAXid', type: 'taxon-ref', hint: '属级 new taxon 与 type species designation 必填；允许 Species 或 Subspecies。' },
             { key: 'authority', label: 'Authority' },
             { key: 'zoobank', label: 'ZooBank LSID', placeholder: 'urn:lsid:zoobank.org:act:...' },
-            { key: 'valid_tax_id', label: 'Valid / designated new taxon TAXid', type: 'taxon-ref', hint: 'new synonym 必填：指定的新分类 TAXid（不能是 common record / new synonym / 行为记录）；其他类型可选。' },
+            { key: 'valid_tax_id', label: 'Designated new taxon TAXid', type: 'taxon-ref', hint: '仅 new synonym 必填：指定的新分类 TAXid（不能是 common record / new synonym / 行为记录）；其他类型已隐藏禁用。' },
             { key: 'lit_id', label: 'Mother literature LITid', type: 'lit-ref', hint: '输入题名/作者/年份/LITid 搜索并点选；只有点选有效 LITid 才会保存（new synonym / type species designation 必填）' },
             { key: 'inherited_tax_id', label: 'Inherited / old-name / genus TAXid', type: 'taxon-ref', hint: 'new combination / new status / new nomen / common record 必填；只能继承 new taxon / new combination / new status / new nomen。new synonym 时为旧名 TAXid（可留空，但留空时禁止星标为 validated）；type species designation 时继承属级 new taxon / new status / new nomen TAXid（level 必须为 Genus）。' },
             { key: 'verbatim_old_name', label: 'Verbatim old name (placeholder)', placeholder: '旧名 TAXid 尚未关联时用于占位/搜索' },
@@ -570,7 +570,8 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         if (field.type === 'select') {
           const currentVal = value === null || value === undefined ? '' : String(value);
           const hasCurrent = field.options.some(function (pair) { return String(pair[0]) === currentVal; });
-          const legacy = hasCurrent ? '' : '<option value="' + esc(currentVal) + '" selected>' + esc(currentVal ? currentVal + ' (当前值)' : '请选择...') + '</option>';
+          const legacyLabel = currentVal === 'higher taxon' ? 'higher taxon（已弃用 / deprecated） (当前值)' : (currentVal ? currentVal + ' (当前值)' : '请选择...');
+          const legacy = hasCurrent ? '' : '<option value="' + esc(currentVal) + '" selected>' + esc(legacyLabel) + '</option>';
           const opts = field.options.map(function (pair) {
             return '<option value="' + esc(pair[0]) + '"' + (currentVal === String(pair[0]) ? ' selected' : '') + '>' + esc(pair[1]) + '</option>';
           }).join('');
@@ -695,15 +696,18 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
                 const ctrl = form.querySelector('[data-field="' + key + '"]');
                 if (ctrl) {
                   if (ctrl.type === 'hidden') return;
-                  ctrl.disabled = isDes;
-                  if (isDes && ctrl.tagName !== 'SELECT') ctrl.value = '';
+                  ctrl.disabled = isDes || (key === 'valid_tax_id' && !isSyn);
+                  if ((isDes || (key === 'valid_tax_id' && !isSyn)) && ctrl.tagName !== 'SELECT') ctrl.value = '';
                 }
               });
-              ['chinese_name', 'authority', 'zoobank', 'valid_tax_id'].forEach(function (key) {
+              ['chinese_name', 'authority', 'zoobank'].forEach(function (key) {
                 const ctrl = form.querySelector('[data-field="' + key + '"]');
                 const wrap = ctrl ? ctrl.closest('.field') : null;
                 if (wrap) wrap.style.display = isDes ? 'none' : '';
               });
+              const validTaxCtrl = form.querySelector('[data-field="valid_tax_id"]');
+              const validTaxWrap = validTaxCtrl ? validTaxCtrl.closest('.field') : null;
+              if (validTaxWrap) validTaxWrap.style.display = isSyn ? '' : 'none';
               if (levelSel) {
                 if (isDes) levelSel.value = 'Genus';
                 levelSel.disabled = isSyn || isDes;

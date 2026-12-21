@@ -797,6 +797,13 @@ def dctm_admin_save(entity):
             else:
                 record.pop('type_species_mode', None)
                 record.pop('type_species_id', None)
+            if not is_synonym and not is_designation:
+                existing_rec = next((item for item in records if isinstance(item, dict) and item.get('id') == self_id), None)
+                if existing_rec is not None and 'valid_tax_id' in existing_rec:
+                    record['valid_tax_id'] = existing_rec.get('valid_tax_id')
+                else:
+                    record.pop('valid_tax_id', None)
+                valid_tax_id = str(record.get('valid_tax_id') or '').strip()
             if not is_synonym and not is_designation and valid_tax_id:
                 if valid_tax_id != self_id and valid_tax_id not in taxonomy_map:
                     return jsonify({'error': 'valid_tax_id must be an existing TAXid'}), 400
@@ -845,12 +852,7 @@ def dctm_admin_save(entity):
                 return jsonify({'error': 'type must be dna_barcode, genome_assembly, sra, bioproject or biosample'}), 400
             if not str(record.get('accession') or '').strip():
                 return jsonify({'error': 'accession is required'}), 400
-            mol_tax_id = str(record.get('tax_id') or '').strip()
-            if mol_tax_id:
-                mol_tax_map = {str(x.get('id')): x for x in load_dctm_admin_entity('taxonomy') if isinstance(x, dict) and x.get('id')}
-                mol_tax = mol_tax_map.get(mol_tax_id) or {}
-                if str(mol_tax.get('type') or '').strip() in ('new synonym', 'type species designation'):
-                    return jsonify({'error': 'tax_id cannot reference a new synonym or action record'}), 400
+            record.pop('tax_id', None)
             if 'features' in record and not isinstance(record['features'], list):
                 return jsonify({'error': 'features must be a list'}), 400
             if 'tags' in record and not isinstance(record['tags'], list):

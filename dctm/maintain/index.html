@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%234e699a%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27Segoe UI,Arial%27 font-size=%2732%27 font-weight=%27700%27 fill=%27white%27%3ED%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261231">
   <link rel="stylesheet" href="../../assets/css/base.css?v=20261231">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261234">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261240">
   <link rel="stylesheet" href="maintain.css?v=20261236">
 </head>
 <body class="maint-body">
@@ -300,7 +300,7 @@
                 <input class="m-filter-input" type="search" v-model="sectionFilters.molecular" :placeholder="L('筛选 MOLid / accession / 物种 / markers…', 'Filter MOLid / accession / species / markers…')">
                 <button type="button" class="m-add-btn" @click="addEntry('molecular')">＋ {{ L('新建 MOLid', 'New MOLid') }}</button>
               </div>
-              <p class="m-section-note">{{ L('列出 lit_id 关联本文献的分子资源，以及 tax_id / smp_ids 关联到本文献 TAXid 或 SMPid 的记录。', 'Lists molecular resources linked by lit_id, or by tax_id / smp_ids to this paper’s TAXids or SMPids.') }}</p>
+              <p class="m-section-note">{{ L('列出 lit_id 关联本文献的分子资源，以及 smp_ids 关联到本文献 SMPid 的记录。', 'Lists molecular resources linked by lit_id, or by smp_ids to this paper’s SMPids.') }}</p>
               <div v-if="!filteredMolecular.length" class="m-section-empty">{{ workspace.molecular.length ? L('没有匹配的分子资源条目', 'No matching molecular resources') : L('本文献下暂无分子资源', 'No molecular resources under this paper') }}</div>
               <div v-for="entry in visibleMolecular" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('molecular', entry), 'is-collapsed': !!collapsedEntries[entryKey('molecular', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('molecular', entry)">
                 <div class="m-entry-head" @click="selectEntry('molecular', entry)">
@@ -368,6 +368,7 @@
   <script src="../../assets/js/vendor/vue.global.prod.js?v=20261231"></script>
   <script src="../../assets/js/vendor/pdf.min.js?v=20261231"></script>
   <script src="../../assets/js/dms-coordinate.js?v=20261233"></script>
-  <script src="maintain.js?v=20261236"></script>
+  <script src="../../assets/js/dctm-molecular-tools.js?v=20261240"></script>
+  <script src="maintain.js?v=20261237"></script>
 </body>
 </html>

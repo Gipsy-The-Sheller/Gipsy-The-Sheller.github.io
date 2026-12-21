@@ -17,6 +17,9 @@
   const DmsCoordinate = (window.DmsCoordinate && window.DmsCoordinate.component)
     ? window.DmsCoordinate.component
     : null;
+  const MolecularTools = window.DctmMolecularTools || {};
+  const SampleRefPicker = MolecularTools.SampleRefPicker || null;
+  const InsdcAccessionField = MolecularTools.InsdcAccessionField || null;
 
   const DATASET_LABELS = {
     literature: ['文献', 'Literature'],
@@ -56,6 +59,11 @@
     'valid_tax_id', 'verbatim_old_name'
   ];
   const TAXONOMY_NAME_FORBIDDEN_TYPES = ['common record', 'new synonym', 'type species designation'];
+  const TAXONOMY_HIGHER_TAXON_DEPRECATED_LABEL = ['higher taxon（已弃用）', 'higher taxon (deprecated)'];
+  function isTaxonomyValidTaxIdDisabledType(recType) {
+    // valid_tax_id is only editable for new synonym (designated new taxon).
+    return String(recType === null || recType === undefined ? '' : recType).trim() !== 'new synonym';
+  }
   function isGenusLevel(level) {
     return String(level === null || level === undefined ? '' : level).trim().toLowerCase() === 'genus';
   }
@@ -97,7 +105,6 @@
       tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false }
     },
     molecular: {
-      tax_id: { dataset: 'taxonomy', prefix: 'TAX-', list: false },
       lit_id: { dataset: 'literature', prefix: 'LIT-', list: false },
       smp_ids: { dataset: 'sample', prefix: 'SMP-', list: true }
     }
@@ -125,17 +132,14 @@
       { key: 'name', labelZh: '学名', labelEn: 'Name', type: 'text' },
       { key: 'chinese_name', labelZh: '中文名', labelEn: 'Chinese name', type: 'text' },
       { key: 'level', labelZh: '级别', labelEn: 'Level', type: 'select', options: TAXONOMY_LEVEL_OPTIONS },
-      { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: TAXONOMY_TYPE_OPTIONS },
+      { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: TAXONOMY_TYPE_OPTIONS, optionLabels: { 'higher taxon': TAXONOMY_HIGHER_TAXON_DEPRECATED_LABEL } },
       { key: 'type_species_mode', labelZh: '属模式种指定方式', labelEn: 'Type species designation mode', type: 'radio', defaultEmpty: true, full: true, options: TAXONOMY_TYPE_SPECIES_MODES, optionLabels: { monotypy: ['单型', 'Monotypy'], original_designation: ['原始指定（人工指定）', 'Original designation'], tautonymy: ['属种同名', 'Absolute tautonymy'] }, hintZh: '仅当 level 为 Genus 且 type 为 new taxon 时必填。', hintEn: 'Required when level is Genus and type is new taxon.' },
       { key: 'type_species_id', labelZh: '模式种 TAXid', labelEn: 'Type species TAXid', type: 'taxon_ref', full: true, hintZh: '属级 new taxon 的原始指定 / 单型 / 同名，以及 type species designation 后续指定均必填；允许 Species 或 Subspecies。', hintEn: 'Required for original designation / monotypy / tautonymy on a genus new taxon and for subsequent type species designation records; Species or Subspecies allowed.' },
       { key: 'rank', labelZh: '阶元', labelEn: 'Rank', type: 'text' },
       { key: 'authority', labelZh: '命名人/年份', labelEn: 'Authority', type: 'text' },
       { key: 'status', labelZh: '状态', labelEn: 'Status', type: 'text' },
-      { key: 'aphia_id', labelZh: 'MolluscaBase AphiaID', labelEn: 'MolluscaBase AphiaID', type: 'text' },
-      { key: 'valid_aphia_id', labelZh: '有效 AphiaID', labelEn: 'Valid AphiaID', type: 'text' },
-      { key: 'valid_tax_id', labelZh: '有效名称 / 指定新分类 TAXid', labelEn: 'Valid / designated new taxon TAXid', type: 'taxon_ref', full: true },
+      { key: 'valid_tax_id', labelZh: '指定新分类 TAXid', labelEn: 'Designated new taxon TAXid', type: 'taxon_ref', full: true, hintZh: '仅 new synonym 必填；其他类型不显示此字段。', hintEn: 'Required for new synonym only; hidden for all other types.' },
       { key: 'zoobank', labelZh: 'ZooBank LSID', labelEn: 'ZooBank LSID', type: 'text', full: true, placeholder: 'urn:lsid:zoobank.org:act:...' },
-      { key: 'molluscabase_url', labelZh: 'MolluscaBase URL', labelEn: 'MolluscaBase URL', type: 'url', full: true },
       { key: 'lit_id', labelZh: '母级文献（LITid）', labelEn: 'Mother literature (LITid)', type: 'lit_ref', full: true },
       { key: 'inherited_tax_id', labelZh: '继承 TAXid / 旧名 TAXid', labelEn: 'Inherited TAXid / old-name TAXid', type: 'taxon_ref', full: true, hintZh: 'new combination / new status / new nomen / common record 必须继承一个 TAXid；被继承的 TAXid 类型必须为 new taxon（n. tax.）/ new combination（n. comb.）/ new status（n. stat.）/ new nomen（n. nom.），不能继承 common record。new synonym 的 inherited_tax_id 表示旧名 TAXid，可暂时留空但留空时禁止星标为 validated。common record 不保存名称，UI 展示时从被继承的 TAXid 读取。', hintEn: 'new combination / new status / new nomen / common record must inherit a TAXid whose type is new taxon (n. tax.), new combination (n. comb.), new status (n. stat.), or new nomen (n. nom.); common record cannot be inherited. For new synonym, inherited_tax_id is the old-name TAXid; it may be blank temporarily but the entry cannot be verified until linked. common record does not store a name; its UI name is derived from the inherited TAXid.' },
       { key: 'verbatim_old_name', labelZh: '旧名原文（占位）', labelEn: 'Verbatim old name (placeholder)', type: 'text', showIf: { key: 'type', value: 'new synonym' }, full: true, placeholder: '旧名 TAXid 尚未关联时用于占位/搜索' },
@@ -176,12 +180,11 @@
     ],
     molecular: [
       { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: ['dna_barcode', 'genome_assembly', 'sra', 'bioproject', 'biosample'] },
-      { key: 'accession', labelZh: 'Accession', labelEn: 'Accession', type: 'text' },
+      { key: 'accession', labelZh: 'Accession（INSDC）', labelEn: 'Accession (INSDC)', type: 'text', hintZh: '输入 INSDC 登录号后会自动抓取 Definition（题名）并在下拉中显示，点击即可填入标题。', hintEn: 'Enter an INSDC accession to fetch its Definition (title); click the dropdown suggestion to fill the title.' },
       { key: 'database', labelZh: '数据库', labelEn: 'Database', type: 'text' },
       { key: 'title', labelZh: '题名 / 物种', labelEn: 'Title / species', type: 'text', full: true },
       { key: 'markers', labelZh: 'Markers', labelEn: 'Markers', type: 'text', full: true },
-      { key: 'smp_ids', labelZh: '关联 SMPid（逗号分隔）', labelEn: 'Linked SMPid (comma separated)', type: 'list', full: true },
-      { key: 'tax_id', labelZh: '关联分类（TAXid）', labelEn: 'Linked taxon (TAXid)', type: 'taxon_ref', full: true },
+      { key: 'smp_ids', labelZh: '关联 SMPid（搜索 SMPid 或 机构缩写 编号）', labelEn: 'Linked SMPid (search SMPid or institution abbr + number)', type: 'list', full: true, hintZh: '可按 SMPid 搜索，也可直接输入凭证格式（如 IZ CAS 12345、NMNS 8469-010）查找对应标本；可关联多个。', hintEn: 'Search by SMPid, or type a voucher string such as IZ CAS 12345 / NMNS 8469-010; multiple SMPids can be linked.' },
       { key: 'lit_id', labelZh: '来源文献（LITid）', labelEn: 'Source literature (LITid)', type: 'lit_ref', full: true },
       { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true }
     ]
@@ -430,6 +433,7 @@
         if (!field) return true;
         const rec = record || {};
         const recType = String(rec.type || '');
+        if (field.key === 'valid_tax_id' && isTaxonomyValidTaxIdDisabledType(recType)) return false;
         if (recType === 'new synonym') {
           if (TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(field.key) !== -1) {
             return ['name', 'chinese_name', 'level', 'authority'].indexOf(field.key) !== -1;
@@ -454,6 +458,7 @@
       },
       isTaxonomyFieldDisabledForType(recType, fieldKey) {
         const t = String(recType || '');
+        if (fieldKey === 'valid_tax_id' && isTaxonomyValidTaxIdDisabledType(t)) return true;
         if (t === 'common record' && fieldKey === 'name') return true;
         if (t === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
         if (t === 'type species designation' && TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
@@ -930,6 +935,16 @@
       curationInstitutionList() {
         if (Array.isArray(this.institutions)) return this.institutions;
         const entryMap = this._curationEntries && this._curationEntries.institution;
+        if (entryMap && typeof entryMap.forEach === 'function') {
+          const list = [];
+          entryMap.forEach((value) => list.push(value));
+          return list;
+        }
+        return [];
+      },
+      curationSampleList() {
+        if (Array.isArray(this.samples)) return this.samples;
+        const entryMap = this._curationEntries && this._curationEntries.sample;
         if (entryMap && typeof entryMap.forEach === 'function') {
           const list = [];
           entryMap.forEach((value) => list.push(value));
@@ -1993,18 +2008,7 @@
           }
         }
         if (dataset === 'molecular') {
-          if (field === 'tax_id') {
-            const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
-            if (value) {
-              const entryMap = this._curationEntries && this._curationEntries.taxonomy;
-              if (!entryMap || !entryMap.has(value)) return;
-              const target = entryMap.get(value);
-              if (target && TAXONOMY_ACTION_TYPES.indexOf(String(target.type || '')) !== -1) {
-                this.notifyCuration(this.L('分子资源 tax_id 不能指向 new synonym / 行为记录 TAXid，请指向有效名称 TAXid', 'Molecular tax_id cannot point to a new synonym / action TAXid; use a name-bearing TAXid'));
-                return;
-              }
-            }
-          } else if (field === 'lit_id') {
+          if (field === 'lit_id') {
             const value = String(newValue === null || newValue === undefined ? '' : newValue).trim();
             if (value) {
               const litMap = this._curationEntries && this._curationEntries.literature;
@@ -2220,15 +2224,6 @@
             const litMap = this._curationEntries && this._curationEntries.literature;
             if (!litMap || !litMap.has(litId)) return this.L('来源文献 LITid 必须存在', 'Source literature LITid must exist');
           }
-          const taxId = String(rec.tax_id || '').trim();
-          if (taxId) {
-            const taxMap = this._curationEntries && this._curationEntries.taxonomy;
-            if (!taxMap || !taxMap.has(taxId)) return this.L('关联分类 TAXid 必须存在', 'Linked taxon TAXid must exist');
-            const taxTarget = taxMap.get(taxId);
-            if (taxTarget && TAXONOMY_ACTION_TYPES.indexOf(String(taxTarget.type || '')) !== -1) {
-              return this.L('分子资源 tax_id 不能指向 new synonym / 行为记录 TAXid，请指向有效名称 TAXid', 'Molecular tax_id cannot point to a new synonym / action TAXid; use a name-bearing TAXid');
-            }
-          }
         } else if (dataset === 'taxonomist') {
           if (!String(rec.name || '').trim()) return this.L('分类学家标准姓名不能为空', 'Taxonomist standard name is required');
         } else if (dataset === 'institution') {
@@ -2241,6 +2236,9 @@
       createCurationEntry(dataset, record) {
         const rec = clone(record || {});
         rec.id = String(rec.id === null || rec.id === undefined ? '' : rec.id).trim();
+        if (dataset === 'taxonomy' && String(rec.type || '').trim() !== 'new synonym') {
+          delete rec.valid_tax_id;
+        }
         const error = this.validateCurationRecord(dataset, rec);
         if (error) return { ok: false, error: error };
         if (dataset === 'taxonomy') {
@@ -3793,7 +3791,7 @@
 
   const CreateModal = {
     name: 'CurationCreateModal',
-    components: { 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate },
+    components: { 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField },
     data() {
       return {
         dataset: 'literature',
@@ -3831,6 +3829,14 @@
       litCatalog() {
         const list = this.$root.literature;
         return Array.isArray(list) ? list : [];
+      },
+      sampleCatalog() {
+        if (typeof this.$root.curationSampleList === 'function') return this.$root.curationSampleList();
+        return Array.isArray(this.$root.samples) ? this.$root.samples : [];
+      },
+      institutionCatalog() {
+        if (typeof this.$root.curationInstitutionList === 'function') return this.$root.curationInstitutionList();
+        return Array.isArray(this.$root.institutions) ? this.$root.institutions : [];
       },
       commonRecordDisplayName() {
         if (!this.form || this.form.type !== 'common record') return '';
@@ -3907,6 +3913,8 @@
         if (val === 'common record') this.form.name = '';
         if (val === 'new synonym') {
           TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.forEach((key) => { this.form[key] = ''; });
+        } else if (this.form.valid_tax_id) {
+          this.form.valid_tax_id = '';
         }
       }
     },
@@ -3938,7 +3946,7 @@
         if ((dataset === 'taxonomy' || dataset === 'molecular') && st === 'literature' && si && si.id) {
           this.form.lit_id = String(si.id);
         }
-        if ((dataset === 'sample' || dataset === 'molecular') && st === 'taxonomy' && si && si.id) {
+        if (dataset === 'sample' && st === 'taxonomy' && si && si.id) {
           this.form.tax_id = String(si.id);
         }
         if (dataset === 'molecular' && st === 'sample' && si && si.id) {
@@ -4046,6 +4054,13 @@
       },
       onListInput(field, event) {
         this.form[field.key] = this.$root.splitListFieldValue(field, event.target.value);
+      },
+      onAccessionChange(field, value) {
+        this.form[field.key] = value;
+      },
+      onInsdcTitleApply(title) {
+        if (!title) return;
+        this.form.title = title;
       },
       formTaxonFor(field) {
         const value = String((this.form && this.form[field.key]) || '').trim();
@@ -4278,9 +4293,29 @@
                     <div class="curation-field-label">
                       <label>{{ $root.L(field.labelZh, field.labelEn) }}<span v-if="$root.curationFieldRequired(dataset, field, form)" class="curation-required-mark" :title="$root.L('必填', 'Required')">*</span></label>
                     </div>
-                    <textarea v-if="field.type === 'textarea'" class="input curation-input" rows="2" v-model="form[field.key]" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, form)"></textarea>
+                    <insdc-accession-field
+                      v-if="dataset === 'molecular' && field.key === 'accession'"
+                      :model-value="String(form[field.key] || '')"
+                      :current-title="String(form.title || '')"
+                      :lang="$root.lang"
+                      :disabled="$root.curationFieldDisabled(dataset, field, form)"
+                      input-class="input curation-input"
+                      @update:model-value="form[field.key] = $event"
+                      @apply-title="form.title = $event"
+                    ></insdc-accession-field>
+                    <sample-ref-picker
+                      v-else-if="dataset === 'molecular' && field.key === 'smp_ids'"
+                      :model-value="Array.isArray(form[field.key]) ? form[field.key] : []"
+                      :samples="sampleCatalog"
+                      :institutions="institutionCatalog"
+                      :lang="$root.lang"
+                      :disabled="$root.curationFieldDisabled(dataset, field, form)"
+                      input-class="input curation-input"
+                      @update:model-value="form[field.key] = $event"
+                    ></sample-ref-picker>
+                    <textarea v-else-if="field.type === 'textarea'" class="input curation-input" rows="2" v-model="form[field.key]" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, form)"></textarea>
                     <select v-else-if="field.type === 'select'" class="input curation-input" v-model="form[field.key]" :disabled="$root.curationFieldDisabled(dataset, field, form)">
-                      <option v-if="field.options.indexOf(form[field.key]) === -1" :value="form[field.key]">{{ form[field.key] ? form[field.key] + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
+                      <option v-if="field.options.indexOf(form[field.key]) === -1" :value="form[field.key]">{{ form[field.key] ? $root.fieldOptionLabel(field, form[field.key]) + ' (' + $root.L('当前值', 'current') + ')' : $root.L('请选择...', 'Select...') }}</option>
                       <option v-for="opt in field.options" :key="opt" :value="opt">{{ $root.fieldOptionLabel(field, opt) }}</option>
                     </select>
                     <label v-else-if="field.type === 'boolean'" class="curation-create-check">
@@ -4396,7 +4431,7 @@
 
   const Panel = {
     name: 'CurationPanel',
-    components: { 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate },
+    components: { 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField },
     props: {
       dataset: { type: String, required: true },
       entry: { type: Object, required: true }
@@ -4435,6 +4470,14 @@
         if (typeof this.$root.curationTaxonList === 'function') return this.$root.curationTaxonList();
         const list = this.$root.taxonomy;
         return Array.isArray(list) ? list : [];
+      },
+      sampleCatalog() {
+        if (typeof this.$root.curationSampleList === 'function') return this.$root.curationSampleList();
+        return Array.isArray(this.$root.samples) ? this.$root.samples : [];
+      },
+      institutionCatalog() {
+        if (typeof this.$root.curationInstitutionList === 'function') return this.$root.curationInstitutionList();
+        return Array.isArray(this.$root.institutions) ? this.$root.institutions : [];
       },
       commonRecordDisplayName() {
         if (!this.entry || this.entry.type !== 'common record') return '';
@@ -4572,6 +4615,16 @@
         const arr = this.$root.splitListFieldValue(field, event.target.value);
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, arr);
       },
+      onFieldValueChange(field, value) {
+        this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, value);
+      },
+      onInsdcTitleApply(title) {
+        if (!title) return;
+        this.$root.setFieldEdit(this.dataset, this.entry.id, 'title', title);
+        if (typeof this.$root.notifyCuration === 'function') {
+          this.$root.notifyCuration(this.$root.L('已填入题名', 'Title filled'));
+        }
+      },
       currentTaxonFor(field) {
         const value = String(this.fieldValue(field) || '').trim();
         if (!value) return null;
@@ -4701,7 +4754,27 @@
                 <button v-if="fieldDirty(field)" type="button" class="curation-reset-field" @click.stop="resetField(field)">{{ $root.L('还原', 'Reset') }}</button>
                 <span v-if="fieldDirty(field)" class="curation-dirty-dot" :title="$root.L('本机已修改', 'Edited locally')"></span>
               </div>
-              <textarea v-if="field.type === 'textarea'" class="input curation-input" rows="2" :value="fieldValue(field)" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onFieldChange(field, $event)"></textarea>
+              <insdc-accession-field
+                v-if="dataset === 'molecular' && field.key === 'accession'"
+                :model-value="String(fieldValue(field) || '')"
+                :current-title="entry && entry.title ? String(entry.title) : ''"
+                :lang="$root.lang"
+                :disabled="$root.curationFieldDisabled(dataset, field, entry)"
+                input-class="input curation-input"
+                @update:model-value="onFieldValueChange(field, $event)"
+                @apply-title="onInsdcTitleApply($event)"
+              ></insdc-accession-field>
+              <sample-ref-picker
+                v-else-if="dataset === 'molecular' && field.key === 'smp_ids'"
+                :model-value="Array.isArray(fieldValue(field)) ? fieldValue(field) : []"
+                :samples="sampleCatalog"
+                :institutions="institutionCatalog"
+                :lang="$root.lang"
+                :disabled="$root.curationFieldDisabled(dataset, field, entry)"
+                input-class="input curation-input"
+                @update:model-value="onFieldValueChange(field, $event)"
+              ></sample-ref-picker>
+              <textarea v-else-if="field.type === 'textarea'" class="input curation-input" rows="2" :value="fieldValue(field)" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onFieldChange(field, $event)"></textarea>
               <select v-else-if="field.type === 'boolean'" class="input curation-input" :value="booleanSelectValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onBooleanChange(field, $event)">
                 <option value="true">{{ $root.L('是', 'Yes') }}</option>
                 <option value="false">{{ $root.L('否', 'No') }}</option>
@@ -4876,6 +4949,8 @@
       'curation-star': Star,
       'curation-card-actions': CardActions,
       'curation-panel': Panel,
+      'sample-ref-picker': SampleRefPicker,
+      'insdc-accession-field': InsdcAccessionField,
       'author-field': AuthorField,
       'voucher-field': VoucherField,
       'voucher-display': VoucherDisplay,

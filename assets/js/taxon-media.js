@@ -192,6 +192,8 @@
       window.removeEventListener('resize', this._onResize);
       clearTimeout(this._drawTimer);
       if (this._hideTimer) clearTimeout(this._hideTimer);
+      this._mapSvg = null;
+      this._zoomBehavior = null;
     },
     methods: {
       L(zh, en) { return this.lang === 'en' ? en : zh; },
@@ -250,10 +252,36 @@
         this.hideTooltipNow();
         if (sampleId) this.$emit('select-sample', sampleId);
       },
+      zoomBy(factor) {
+        if (!this._mapSvg || !this._zoomBehavior || typeof d3 === 'undefined') return;
+        this._mapSvg.transition().duration(180).call(this._zoomBehavior.scaleBy, factor);
+      },
+      resetZoom() {
+        if (!this._mapSvg || !this._zoomBehavior || typeof d3 === 'undefined') return;
+        this._mapSvg.transition().duration(220).call(this._zoomBehavior.transform, d3.zoomIdentity);
+      },
+      roundHexAxial(q, r) {
+        const x = q;
+        const z = r;
+        const y = -x - z;
+        let rx = Math.round(x);
+        let ry = Math.round(y);
+        let rz = Math.round(z);
+        const dx = Math.abs(rx - x);
+        const dy = Math.abs(ry - y);
+        const dz = Math.abs(rz - z);
+        if (dx > dy && dx > dz) rx = -ry - rz;
+        else if (dy > dz) ry = -rx - rz;
+        else rz = -rx - ry;
+        return { q: rx, r: rz };
+      },
       draw() {
         const el = this.$refs.canvas;
         if (!el || typeof d3 === 'undefined') return;
         el.innerHTML = '';
+        this._mapSvg = null;
+        this._zoomBehavior = null;
+        this._mapPointerDown = null;
         this.hideTooltipNow();
         if (!this.geo || !Array.isArray(this.geo.features) || !this.geo.features.length) return;
 
@@ -281,6 +309,12 @@
           .attr('role', 'img')
           .attr('aria-label', this.L('SMPid 地理分布地图', 'SMPid locality map'));
 
+        const zoomLayer = svg.append('g').attr('class', 'taxon-map-zoom-layer');
+
+        svg.on('mousedown.taxon-map-click', (event) => {
+          this._mapPointerDown = { x: event.clientX, y: event.clientY };
+        });
+
         const counts = this.provinceCounts;
         const countValues = Object.keys(counts).map((k) => counts[k]);
         const maxCount = countValues.length ? Math.max.apply(null, countValues) : 1;
@@ -292,7 +326,7 @@
           return fillScale(t);
         };
 
-        svg.append('g')
+        zoomLayer.append('g')
           .attr('class', 'taxon-map-provinces')
           .selectAll('path')
           .data(features)
@@ -309,39 +343,61 @@
             return n ? name + ' · SMPid × ' + n : name;
           });
 
-        // Merge nearby specimens into a 0.1° geographic grid cell; average cell coordinates.
-        const grid = {};
+        // Bin specimens into a regular hexagonal grid in projected map space.
+        // Hexagons scale with zoom and are shaded from light to deep red by SMPid count.
+        const hexRadius = Math.max(9, Math.min(13, width / 68));
+        const sqrt3 = Math.sqrt(3);
+        const hexBins = [];
+        const hexSeen = {};
         points.forEach((p) => {
-          const latCell = Math.floor((p.lat + 90) * 10);
-          const lonCell = Math.floor((p.lon + 180) * 10);
-          const key = lonCell + ',' + latCell;
-          if (!grid[key]) grid[key] = { key: key, lat: 0, lon: 0, samples: [] };
-          grid[key].samples.push(p.sample);
-          grid[key].lat += p.lat;
-          grid[key].lon += p.lon;
+          const xy = projection([p.lon, p.lat]);
+          if (!xy || !isFinite(xy[0]) || !isFinite(xy[1])) return;
+          const qf = (sqrt3 / 3 * xy[0] - xy[1] / 3) / hexRadius;
+          const rf = (2 / 3 * xy[1]) / hexRadius;
+          const cell = this.roundHexAxial(qf, rf);
+          const key = cell.q + ',' + cell.r;
+          let bin = hexSeen[key];
+          if (!bin) {
+            bin = { key: key, q: cell.q, r: cell.r, latSum: 0, lonSum: 0, samples: [] };
+            hexSeen[key] = bin;
+            hexBins.push(bin);
+          }
+          bin.samples.push(p.sample);
+          bin.latSum += p.lat;
+          bin.lonSum += p.lon;
         });
-        const clusters = Object.keys(grid).map((key) => {
-          const c = grid[key];
-          const n = c.samples.length || 1;
-          return { key: c.key, lat: c.lat / n, lon: c.lon / n, samples: c.samples };
+        const maxBin = hexBins.reduce((m, b) => Math.max(m, b.samples.length), 1);
+        const hexColor = d3.interpolateRgb('#f3cdd0', '#861520');
+        const hexShade = (n) => {
+          if (maxBin <= 1) return 0.35;
+          return 0.18 + 0.82 * ((Math.max(1, n) - 1) / (maxBin - 1));
+        };
+        hexBins.forEach((bin) => {
+          bin.cx = hexRadius * sqrt3 * (bin.q + bin.r / 2);
+          bin.cy = hexRadius * 1.5 * bin.r;
+          const n = bin.samples.length || 1;
+          bin.lat = bin.latSum / n;
+          bin.lon = bin.lonSum / n;
         });
+        hexBins.sort((a, b) => a.samples.length - b.samples.length);
 
-        if (clusters.length) {
-          const groups = svg.append('g')
-            .attr('class', 'taxon-map-points')
-            .selectAll('g.taxon-map-cluster')
-            .data(clusters)
+        if (hexBins.length) {
+          const hexAngles = d3.range(6).map((i) => Math.PI / 6 + i * Math.PI / 3);
+          const hexPathD = 'M' + hexAngles.map((a) => (Math.cos(a) * hexRadius).toFixed(2) + ',' + (Math.sin(a) * hexRadius).toFixed(2)).join('L') + 'Z';
+          const hexGroups = zoomLayer.append('g')
+            .attr('class', 'taxon-map-hexbins')
+            .selectAll('g.taxon-map-hexbin')
+            .data(hexBins, (d) => d.key)
             .join('g')
-            .attr('class', 'taxon-map-cluster')
-            .attr('transform', (d) => {
-              const xy = projection([d.lon, d.lat]);
-              return xy ? 'translate(' + xy[0] + ',' + xy[1] + ')' : 'translate(-999,-999)';
-            })
+            .attr('class', 'taxon-map-hexbin')
+            .attr('transform', (d) => 'translate(' + d.cx.toFixed(2) + ',' + d.cy.toFixed(2) + ')')
             .style('cursor', 'pointer')
             .on('mouseenter', (event, d) => this.showTooltip(event, d))
             .on('mousemove', (event) => this.moveTooltip(event))
             .on('mouseleave', () => this.scheduleTooltipHide())
             .on('click', (event, d) => {
+              const down = this._mapPointerDown;
+              if (down && (Math.abs(event.clientX - down.x) > 5 || Math.abs(event.clientY - down.y) > 5)) return;
               if (d && d.samples && d.samples.length === 1 && d.samples[0] && d.samples[0].id) {
                 this.hideTooltipNow();
                 this.$emit('select-sample', d.samples[0].id);
@@ -350,22 +406,37 @@
               }
             });
 
-          groups.append('circle')
-            .attr('r', (d) => 4.2 + Math.min(4.6, Math.log2(Math.max(1, d.samples.length)) * 1.7))
-            .attr('fill', '#ba3e45')
+          hexGroups.append('path')
+            .attr('class', 'taxon-map-hex')
+            .attr('d', hexPathD)
+            .attr('fill', (d) => hexColor(hexShade(d.samples.length)))
             .attr('stroke', '#ffffff')
-            .attr('stroke-width', 1.4);
+            .attr('stroke-width', 1.1)
+            .attr('stroke-linejoin', 'round');
 
-          groups.filter((d) => d.samples.length > 1)
+          hexGroups.filter((d) => d.samples.length > 1)
             .append('text')
+            .attr('class', 'taxon-map-hex-count')
             .attr('text-anchor', 'middle')
             .attr('dy', '0.35em')
-            .attr('fill', '#ffffff')
-            .attr('font-size', 8)
+            .attr('fill', (d) => hexShade(d.samples.length) > 0.58 ? '#ffffff' : '#5d1118')
+            .attr('font-size', Math.max(7.5, Math.min(10, hexRadius * 0.72)))
             .attr('font-weight', 700)
             .attr('pointer-events', 'none')
             .text((d) => String(d.samples.length));
         }
+
+        const zoomBehavior = d3.zoom()
+          .scaleExtent([1, 12])
+          .extent([[0, 0], [width, height]])
+          .translateExtent([[0, 0], [width, height]])
+          .on('zoom', (event) => {
+            zoomLayer.attr('transform', event.transform);
+            if (event.sourceEvent) this.hideTooltipNow();
+          });
+        svg.call(zoomBehavior);
+        this._mapSvg = svg;
+        this._zoomBehavior = zoomBehavior;
       }
     },
     template: `
@@ -373,11 +444,19 @@
         <div v-if="!hasAnyGeo" class="state-line">{{ L('暂无可可视化的 SMPid 坐标或省级地理信息', 'No SMPid coordinates or province-level geography to map yet') }}</div>
         <div v-else-if="!hasMapBase" class="state-line">{{ L('地图边界数据未加载', 'Map boundary data not loaded') }}</div>
         <template v-else>
-          <div ref="canvas" class="taxon-map-canvas"></div>
+          <div class="taxon-map-stage">
+            <div ref="canvas" class="taxon-map-canvas"></div>
+            <div class="taxon-map-zoom-controls" role="group" :aria-label="L('地图缩放控制', 'Map zoom controls')">
+              <button type="button" class="taxon-map-zoom-btn" :title="L('放大', 'Zoom in')" :aria-label="L('放大', 'Zoom in')" @click="zoomBy(1.5)">+</button>
+              <button type="button" class="taxon-map-zoom-btn" :title="L('缩小', 'Zoom out')" :aria-label="L('缩小', 'Zoom out')" @click="zoomBy(1 / 1.5)">−</button>
+              <button type="button" class="taxon-map-zoom-btn" :title="L('重置缩放', 'Reset zoom')" :aria-label="L('重置缩放', 'Reset zoom')" @click="resetZoom">⟲</button>
+            </div>
+          </div>
           <div class="taxon-map-legend">
             <span><i class="taxon-map-swatch province"></i>{{ L('省份：按 SMPid 数量着色', 'Provinces: shaded by SMPid count') }}</span>
-            <span v-if="pointCount"><i class="taxon-map-swatch point"></i>{{ L('红点：SMPid 坐标（约 0.1° 网格合并，悬停查看 SMPid）', 'Red dots: SMPid coordinates (merged on a ~0.1° grid; hover for SMPids)') }}</span>
+            <span v-if="pointCount"><i class="taxon-map-swatch hex"></i>{{ L('六边形：SMPid 坐标格（颜色越深数量越多，悬停查看 SMPid）', 'Hexagons: SMPid coordinate bins (darker = more specimens; hover for SMPids)') }}</span>
             <span v-else>{{ L('仅展示省级分布（暂无可用坐标）', 'Province-level distribution only (no valid coordinates yet)') }}</span>
+            <span class="taxon-map-zoom-hint">{{ L('滚轮缩放 · 拖拽平移', 'Scroll to zoom · drag to pan') }}</span>
           </div>
         </template>
         <teleport to="body">

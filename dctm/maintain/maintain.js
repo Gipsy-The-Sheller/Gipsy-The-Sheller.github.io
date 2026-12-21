@@ -11,6 +11,9 @@
   const DmsCoordinate = (window.DmsCoordinate && window.DmsCoordinate.component)
     ? window.DmsCoordinate.component
     : null;
+  const MolecularTools = window.DctmMolecularTools || {};
+  const SampleRefPicker = MolecularTools.SampleRefPicker || null;
+  const InsdcAccessionField = MolecularTools.InsdcAccessionField || null;
 
   const LS_KEY = 'dctm-immersive-maintenance-v1';
   const LANG_KEY = 'dctm-immersive-lang';
@@ -49,6 +52,10 @@
     'valid_tax_id', 'verbatim_old_name'
   ];
   const TAXONOMY_NAME_FORBIDDEN_TYPES = ['common record', 'new synonym', 'type species designation'];
+  const TAXONOMY_HIGHER_TAXON_DEPRECATED_LABEL = ['higher taxon（已弃用）', 'higher taxon (deprecated)'];
+  function isTaxonomyValidTaxIdDisabledType(recType) {
+    return String(recType === null || recType === undefined ? '' : recType).trim() !== 'new synonym';
+  }
   function isGenusLevel(level) {
     return String(level === null || level === undefined ? '' : level).trim().toLowerCase() === 'genus';
   }
@@ -109,7 +116,7 @@
       { key: 'name', labelZh: '学名', labelEn: 'Name', type: 'text' },
       { key: 'chinese_name', labelZh: '中文名', labelEn: 'Chinese name', type: 'text' },
       { key: 'level', labelZh: '级别', labelEn: 'Level', type: 'select', options: TAXONOMY_LEVEL_OPTIONS },
-      { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: TAXONOMY_TYPE_OPTIONS },
+      { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: TAXONOMY_TYPE_OPTIONS, optionLabels: { 'higher taxon': TAXONOMY_HIGHER_TAXON_DEPRECATED_LABEL } },
       { key: 'type_species_mode', labelZh: '属模式种指定方式', labelEn: 'Type species designation mode', type: 'radio', full: true, options: [
         { value: 'monotypy', labelZh: '单型', labelEn: 'Monotypy' },
         { value: 'original_designation', labelZh: '原始指定（人工指定）', labelEn: 'Original designation' },
@@ -121,10 +128,9 @@
       { key: 'rank', labelZh: '阶元', labelEn: 'Rank', type: 'text' },
       { key: 'authority', labelZh: '命名人/年份', labelEn: 'Authority', type: 'text' },
       { key: 'status', labelZh: '状态', labelEn: 'Status', type: 'text' },
-      { key: 'aphia_id', labelZh: 'AphiaID', labelEn: 'AphiaID', type: 'text' },
-      { key: 'valid_tax_id', labelZh: '有效 / 指定新分类 TAXid', labelEn: 'Valid / designated new taxon TAXid', type: 'taxon_ref', full: true,
-        hintZh: 'new synonym 必填：指定的新分类 TAXid；其他类型可选填有效名称 TAXid。',
-        hintEn: 'Required for new synonym: the designated new taxon TAXid; optional valid TAXid for other types.' },
+      { key: 'valid_tax_id', labelZh: '指定新分类 TAXid', labelEn: 'Designated new taxon TAXid', type: 'taxon_ref', full: true,
+        hintZh: '仅 new synonym 必填；其他类型不显示此字段。',
+        hintEn: 'Required for new synonym only; hidden for all other types.' },
       { key: 'zoobank', labelZh: 'ZooBank LSID', labelEn: 'ZooBank LSID', type: 'text', full: true },
       { key: 'lit_id', labelZh: '母级文献（LITid）', labelEn: 'Mother literature (LITid)', type: 'lit_ref', full: true },
       { key: 'inherited_tax_id', labelZh: '继承 / 旧名 TAXid', labelEn: 'Inherited / old-name TAXid', type: 'taxon_ref', full: true,
@@ -133,8 +139,7 @@
       { key: 'verbatim_old_name', labelZh: '旧名原文（占位）', labelEn: 'Verbatim old name (placeholder)', type: 'text', full: true,
         showIf: { key: 'type', value: 'new synonym' }, placeholder: '旧名 TAXid 尚未关联时用于占位/搜索' },
       { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref', full: true },
-      { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true, rows: 3 },
-      { key: 'molluscabase_url', labelZh: 'MolluscaBase URL', labelEn: 'MolluscaBase URL', type: 'url', full: true }
+      { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true, rows: 3 }
     ],
     sample: [
       { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'taxon_ref', full: true,
@@ -168,12 +173,15 @@
       { key: 'type', labelZh: '类型', labelEn: 'Type', type: 'select', options: [
         'dna_barcode', 'genome_assembly', 'sra', 'bioproject', 'biosample'
       ] },
-      { key: 'accession', labelZh: 'Accession', labelEn: 'Accession', type: 'text' },
+      { key: 'accession', labelZh: 'Accession（INSDC）', labelEn: 'Accession (INSDC)', type: 'text',
+        hintZh: '输入 INSDC 登录号后自动抓取 Definition（题名）并下拉显示，点击可填入标题。',
+        hintEn: 'Enter an INSDC accession to fetch its Definition (title) into a dropdown; click to fill the title.' },
       { key: 'database', labelZh: '数据库', labelEn: 'Database', type: 'text' },
       { key: 'title', labelZh: '题名 / 物种', labelEn: 'Title / species', type: 'text', full: true },
       { key: 'markers', labelZh: 'Markers', labelEn: 'Markers', type: 'text', full: true },
-      { key: 'smp_ids', labelZh: '关联 SMPid（逗号分隔）', labelEn: 'Linked SMPid (comma separated)', type: 'list', full: true },
-      { key: 'tax_id', labelZh: '关联分类（TAXid）', labelEn: 'Linked taxon (TAXid)', type: 'taxon_ref', full: true },
+      { key: 'smp_ids', labelZh: '关联 SMPid（搜索 SMPid 或 机构缩写 编号）', labelEn: 'Linked SMPid (search SMPid or institution abbr + number)', type: 'list', full: true,
+        hintZh: '可按 SMPid 搜索，或输入凭证格式（如 IZ CAS 12345、NMNS 8469-010）；可关联多个。',
+        hintEn: 'Search by SMPid or type a voucher string (e.g. IZ CAS 12345, NMNS 8469-010); multiple links allowed.' },
       { key: 'lit_id', labelZh: '来源文献（LITid）', labelEn: 'Source literature (LITid)', type: 'lit_ref', full: true },
       { key: 'notes', labelZh: '备注', labelEn: 'Notes', type: 'textarea', full: true, rows: 2 }
     ]
@@ -218,7 +226,7 @@
 
   const FieldBox = {
     name: 'FieldBox',
-    components: { 'dms-coordinate': DmsCoordinate },
+    components: { 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField },
     props: {
       field: { type: Object, required: true },
       entry: { type: Object, required: true },
@@ -236,17 +244,32 @@
       isCoordinate() {
         return this.dataset === 'sample' && (this.field.key === 'latitude' || this.field.key === 'longitude');
       },
+      customMolecularControl() {
+        return this.dataset === 'molecular' && (this.field.key === 'smp_ids' || this.field.key === 'accession');
+      },
       shownValue() {
         if (this.usesLocalText && this.localText !== null) return this.localText;
         return this.displayValue;
       },
       hasContent() { return this.$root.fieldHasContent(this.dataset, this.entry, this.field); },
-      options() { return this.$root.fieldOptions(this.dataset, this.field); },
+      options() {
+        const opts = this.$root.fieldOptions(this.dataset, this.field).slice();
+        if (this.field.type === 'select') {
+          const cur = String(this.displayValue === null || this.displayValue === undefined ? '' : this.displayValue);
+          if (cur && !opts.some((opt) => String(opt.value) === cur)) {
+            opts.unshift({
+              value: cur,
+              label: this.$root.fieldOptionLabel(this.dataset, this.field, cur) + this.$root.L('（当前值）', ' (current)')
+            });
+          }
+        }
+        return opts;
+      },
       listId() { return this.$root.fieldListId(this.dataset, this.field, this.entry); },
       isActive() { return this.$root.isActiveTarget(this.dataset, this.entry, this.field); },
       applied() { return this.$root.isJustApplied(this.dataset, this.entry, this.field); },
       showActions() {
-        return !this.disabled && this.field.type !== 'select' && this.field.type !== 'radio' && !!this.$root.selectedText;
+        return !this.disabled && !this.customMolecularControl && this.field.type !== 'select' && this.field.type !== 'radio' && !!this.$root.selectedText;
       },
       hint() { return this.$root.fieldHint(this.dataset, this.entry, this.field); },
       warning() { return this.$root.fieldWarning(this.dataset, this.entry, this.field); },
@@ -291,6 +314,20 @@
         if (this.disabled) return;
         this.$root.setFieldValue(this.dataset, this.entry, this.field, value);
       },
+      onSampleIdsChange(ids) {
+        if (this.disabled) return;
+        this.$root.setFieldValue(this.dataset, this.entry, this.field, Array.isArray(ids) ? ids : []);
+      },
+      onAccessionChange(value) {
+        if (this.disabled) return;
+        this.$root.setFieldValue(this.dataset, this.entry, this.field, value);
+      },
+      onInsdcTitleApply(title) {
+        if (this.disabled || !title) return;
+        const titleField = (this.$root.fieldsFor(this.dataset, this.entry) || []).find((f) => f.key === 'title') || { key: 'title', type: 'text' };
+        this.$root.setFieldValue(this.dataset, this.entry, titleField, title);
+        this.$root.notify(this.$root.L('已填入题名', 'Title filled'));
+      },
       onBoxClick() {
         if (this.disabled) return;
         this.activate();
@@ -314,6 +351,20 @@
                           @update:model-value="onCoordinateInput"
                           @focus="onFocus"
                           @blur="onBlur"></dms-coordinate>
+          <insdc-accession-field v-else-if="dataset === 'molecular' && field.key === 'accession'"
+                                 :model-value="displayValue"
+                                 :current-title="entry && entry.title ? String(entry.title) : ''"
+                                 :lang="$root.lang"
+                                 :disabled="disabled"
+                                 @update:model-value="onAccessionChange"
+                                 @apply-title="onInsdcTitleApply"></insdc-accession-field>
+          <sample-ref-picker v-else-if="dataset === 'molecular' && field.key === 'smp_ids'"
+                             :model-value="Array.isArray(entry[field.key]) ? entry[field.key] : []"
+                             :samples="$root.sampleCatalog"
+                             :institutions="$root.institutionCatalog"
+                             :lang="$root.lang"
+                             :disabled="disabled"
+                             @update:model-value="onSampleIdsChange"></sample-ref-picker>
           <textarea v-else-if="controlType === 'textarea'"
                     :value="shownValue"
                     :disabled="disabled"
@@ -366,7 +417,7 @@
   /* ---------- App ---------- */
 
   const app = createApp({
-    components: { 'field-box': FieldBox, 'dms-coordinate': DmsCoordinate },
+    components: { 'field-box': FieldBox, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField },
     data() {
       return {
         lang: 'zh',
@@ -518,6 +569,21 @@
         const q = this.normalizeQuery(this.sectionFilters.molecular);
         return this.workspace.molecular.filter((entry) => this.entryMatchesFilter('molecular', entry, q));
       },
+      institutionCatalog() {
+        return this._base && Array.isArray(this._base.institutions) ? this._base.institutions : [];
+      },
+      sampleCatalog() {
+        if (!this._base) return [];
+        const map = new Map();
+        (this._base.sample || []).forEach((s) => { if (s && s.id) map.set(String(s.id), s); });
+        if (this.workspace) {
+          const deleted = (this.workspace.deleted && Array.isArray(this.workspace.deleted.sample))
+            ? this.workspace.deleted.sample.map((id) => String(id)) : [];
+          deleted.forEach((id) => map.delete(id));
+          (this.workspace.sample || []).forEach((s) => { if (s && s.id) map.set(String(s.id), s); });
+        }
+        return Array.from(map.values());
+      },
       visibleTaxa() { return this.filteredTaxa.slice(0, this.sectionLimits.taxonomy); },
       visibleSamples() { return this.filteredSamples.slice(0, this.sectionLimits.sample); },
       visibleMolecular() { return this.filteredMolecular.slice(0, this.sectionLimits.molecular); },
@@ -623,13 +689,15 @@
             this.fetchJson('../../literature.json'),
             this.fetchJson('../../taxonomy.json'),
             this.fetchJson('../../sample.json'),
-            this.fetchJson('../../molecular_resources.json')
+            this.fetchJson('../../molecular_resources.json'),
+            this.fetchJson('../../institutions.json').catch(() => [])
           ]);
           this._base = {
             literature: Array.isArray(results[0]) ? results[0] : [],
             taxonomy: Array.isArray(results[1]) ? results[1] : [],
             sample: Array.isArray(results[2]) ? results[2] : [],
-            molecular: Array.isArray(results[3]) ? results[3] : []
+            molecular: Array.isArray(results[3]) ? results[3] : [],
+            institutions: Array.isArray(results[4]) ? results[4] : []
           };
           this._baseMaps = {
             literature: {},
@@ -723,7 +791,6 @@
         const molecular = this._base.molecular.filter((m) => {
           if (!m) return false;
           if (m.lit_id === litId) return true;
-          if (m.tax_id && taxIds.has(m.tax_id)) return true;
           return Array.isArray(m.smp_ids) && m.smp_ids.some((id) => sampleIds.has(id));
         }).map(clone);
         return {
@@ -1157,6 +1224,7 @@
         const recLevel = String(rec.level || '');
         return list.filter((field) => {
           if (dataset === 'taxonomy') {
+            if (field.key === 'valid_tax_id' && isTaxonomyValidTaxIdDisabledType(recType)) return false;
             if (recType === 'new synonym') {
               if (TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(field.key) !== -1) {
                 return ['name', 'chinese_name', 'level', 'authority'].indexOf(field.key) !== -1;
@@ -1182,6 +1250,7 @@
       },
       taxonomyFieldDisabledForType(recType, fieldKey) {
         const t = String(recType || '');
+        if (fieldKey === 'valid_tax_id' && isTaxonomyValidTaxIdDisabledType(t)) return true;
         if (t === 'common record' && fieldKey === 'name') return true;
         if (t === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
         if (t === 'type species designation' && TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
@@ -1440,13 +1509,22 @@
         const v = this.fieldDisplayValue(dataset, entry, field);
         return String(v || '').trim() !== '';
       },
+      fieldOptionLabel(dataset, field, opt) {
+        const key = String(opt === null || opt === undefined ? '' : opt);
+        const labels = field && field.optionLabels;
+        if (labels && labels[key]) {
+          const pair = labels[key];
+          return Array.isArray(pair) ? this.L(pair[0], pair[1]) : String(pair);
+        }
+        return key;
+      },
       fieldOptions(dataset, field) {
         if (!field || !field.options) return [];
         const opts = field.options.map((opt) => {
           if (typeof opt === 'object' && opt !== null) {
             return { value: String(opt.value), label: this.L(opt.labelZh, opt.labelEn) };
           }
-          return { value: String(opt), label: String(opt) };
+          return { value: String(opt), label: this.fieldOptionLabel(dataset, field, opt) };
         });
         if (field.type === 'select' && opts.every((opt) => opt.value !== '')) {
           opts.unshift({ value: '', label: '—' });
@@ -1560,7 +1638,7 @@
           if (val === entry.id) return this.L('上一级分类不能是自身', 'Parent cannot be itself');
           if (!this.findTaxon(val)) return this.L('未找到该 TAXid', 'TAXid not found');
         }
-        if ((dataset === 'sample' || dataset === 'molecular') && field.key === 'tax_id' && val) {
+        if (dataset === 'sample' && field.key === 'tax_id' && val) {
           const targetTax = this.findTaxon(val);
           if (!targetTax) return this.L('未找到该 TAXid', 'TAXid not found');
           if (['new synonym', 'type species designation'].indexOf(String(targetTax.type || '')) !== -1) {
@@ -1819,7 +1897,7 @@
           parts.push(entry.tax_id, this.sampleEntryTitle(entry), entry.collector, entry.country, entry.province, entry.verbatim_locality, entry.description);
         }
         if (dataset === 'molecular') {
-          parts.push(entry.accession, entry.database, entry.title, entry.markers, entry.tax_id, entry.notes,
+          parts.push(entry.accession, entry.database, entry.title, entry.markers, entry.notes,
             Array.isArray(entry.smp_ids) ? entry.smp_ids.join(' ') : entry.smp_ids);
         }
         if (dataset === 'literature') parts.push(entry.title, entry.authors, entry.journal, entry.doi);
@@ -1844,7 +1922,6 @@
             rank: '',
             authority: '',
             status: '',
-            aphia_id: '',
             valid_tax_id: '',
             zoobank: '',
             lit_id: this.currentLitId,
@@ -1854,7 +1931,6 @@
             type_species_id: '',
             parent_tax_id: '',
             description: '',
-            molluscabase_url: '',
             _isNew: true
           };
           this.workspace.taxonomy.push(entry);
@@ -1889,7 +1965,6 @@
             title: '',
             markers: '',
             smp_ids: [],
-            tax_id: '',
             lit_id: this.currentLitId,
             notes: '',
             source: 'maintenance',

@@ -989,7 +989,7 @@
         html += '<div class="detail-facts">' +
           '<div><span>' + esc(t('detailType')) + '</span><strong>' + esc(typeLabel(node.type)) + '</strong></div>' +
           '<div><span>' + esc(t('detailAuthor')) + '</span><strong>' + esc(node.authority || '—') + '</strong></div>' +
-          '<div><span>Aphia ID</span><strong>' + (node.aphia_id ? esc(node.aphia_id) : '—') + '</strong></div>' +
+          '<div><span>' + (lang === 'zh' ? 'Aphia ID（已弃用）' : 'Aphia ID (deprecated)') + '</span><strong>' + (node.aphia_id ? esc(node.aphia_id) : '—') + '</strong></div>' +
           '<div><span>' + esc(t('detailLitCount')) + '</span><strong>' + litCount + '</strong></div>' +
           '<div><span>' + esc(t('detailSpeciesCount')) + '</span><strong>' + (node._speciesCount || 0) + '</strong></div>' +
           '<div><span>' + esc(t('detailChildren')) + '</span><strong>' + children.length + '</strong></div>' +

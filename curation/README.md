@@ -60,9 +60,10 @@ in the editing forms). They are lazy-loaded (`loading="lazy"` +
 on its direct parent TAXid and effective `valid_tax_id` TAXid pages. The same
 TAXid detail panels draw a local GeoJSON + D3 map of the linked SMPid
 coordinate points and province-level counts (zero/zero placeholder coordinates
-are ignored). Nearby coordinate points are merged into ~0.1° grid cells; a
-custom hover tooltip lists the specific SMPids in each cluster and allows
-opening their specimen previews.
+are ignored). Coordinate points are binned into a regular hexagonal grid
+(shaded light to deep red by SMPid count); a custom hover tooltip lists the
+specific SMPids in each hex cell and allows opening their specimen previews.
+The map is zoomable/pannable (scroll wheel, drag, and +/−/reset controls).
 Literature records also carry optional `volume`, `issue`, `pages`, and
 `article_number` strings (all kept as text to support values such as
 `Supplement 2`, `1–2`, `123-145`, `e12345`, or `106999`). RIS export emits
@@ -86,6 +87,16 @@ by its literature citation, e.g. `Acusta ravida [CR: Zhang, 2013]`,
 using the first author(s) and year of its `lit_id`. Specimen `tax_id` values may
 point to common record TAXids, and the pickers search by taxon name as well as
 the CR author/year/citation terms.
+Molecular resource editing (main curation forms, create modal, and immersive
+maintenance) includes two helpers from `assets/js/dctm-molecular-tools.js`:
+the `smp_ids` picker can search by SMPid or by voucher format
+`institution abbreviation + space + number` (e.g. `IZ CAS 12345`,
+`NMNS 8469-010`), resolving institution abbreviations/aliases through
+`institutions.json`; and entering an INSDC accession (`accession`) fetches the
+record Definition/title from NCBI E-utilities and shows it in a dropdown
+suggestion that fills the `title` field when clicked. The suggestion also
+shows organism and specimen voucher metadata when available.
+
 Taxonomy TAXid type `new synonym` records a literature-anchored synonymy act
 rather than a new name. It stores no `name`, `chinese_name`, `level`,
 `authority`, `rank`, aphia/status or other name-derived fields (the form marks
@@ -99,7 +110,20 @@ required designated new-taxon TAXid and `lit_id` is required. It renders as
 `Species` ↔ `Subspecies` compatibility; the old-name TAXid's existing
 non-self `valid_tax_id` must agree with the designated target; `new synonym`
 records cannot be inherited by other treatments and cannot be referenced by
-sample/molecular `tax_id` fields.
+sample `tax_id` fields (molecular records no longer carry a linked taxon
+`tax_id` field). `valid_tax_id` is shown and enabled only for `new synonym`
+(designated new taxon); it is hidden/disabled for `new taxon`, `new
+combination`, `new status`, `new nomen`, `higher taxon`, `common record`, and
+`type species designation`, and overlay edits to `valid_tax_id` on those types
+are rejected. Existing canonical `valid_tax_id` values on treatment records
+remain as derived chain-resolution links. `higher taxon` is a deprecated
+legacy type: it is not selectable for new records and existing values are
+labelled `higher taxon（已弃用）/ higher taxon (deprecated)` in edit forms.
+The legacy MolluscaBase fields `aphia_id`, `valid_aphia_id`, and
+`molluscabase_url` are no longer present in any editing form (their UI boxes
+are removed from curation, maintenance, and admin forms), but they remain
+allowed in JSON data and are still displayed on TAXid detail views with a
+`（已弃用）/ (deprecated)` label.
 
 Taxonomic treatment chains link through `inherited_tax_id` for `new
 combination`, `new status`, `new nomen`, and `new synonym`. After merging

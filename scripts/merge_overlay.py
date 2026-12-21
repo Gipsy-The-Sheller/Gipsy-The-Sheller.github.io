@@ -307,6 +307,12 @@ def sanitize_taxonomy_record(record: dict) -> dict:
     return record
 
 
+def sanitize_molecular_record(record: dict) -> dict:
+    if isinstance(record, dict):
+        record.pop("tax_id", None)
+    return record
+
+
 def taxonomy_inherited_chain_contains(taxonomy_map: dict, start_id: str, needle_id: str) -> bool:
     current = str(start_id or "").strip()
     needle = str(needle_id or "").strip()
@@ -411,6 +417,8 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
         return "name, Chinese name, level, authority and related fields of new synonym are derived and cannot be edited"
     if effective_type == "type species designation" and field in TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS:
         return "name, Chinese name, level, authority and related fields of type species designation are derived and cannot be edited"
+    if field == "valid_tax_id" and effective_type != "new synonym":
+        return "valid_tax_id is disabled for %s records; only new synonym can set it" % (effective_type or "unspecified type")
     candidate = copy.deepcopy(record)
     candidate[field] = value
     if field == "name":
@@ -579,13 +587,15 @@ def record_field_edit_error(store: DatasetStore, dataset: str, record_id: str, f
         err = authors_reference_error(store, value)
         if err:
             return err
-    if dataset in ("sample", "molecular") and field == "tax_id":
+    if dataset == "sample" and field == "tax_id":
         tax_id = str(value or "").strip()
         tax_target = store.records.get("taxonomy", {}).get(tax_id)
         if tax_id and not isinstance(tax_target, dict):
             return "tax_id must be an existing TAXid"
         if isinstance(tax_target, dict) and str(tax_target.get("type") or "").strip() in ("new synonym", "type species designation"):
-            return "%s tax_id cannot point to a new synonym or action record TAXid" % dataset
+            return "sample tax_id cannot point to a new synonym or action record TAXid"
+    if dataset == "molecular" and field == "tax_id":
+        return "molecular tax_id field has been removed"
     if dataset == "taxonomist" and field == "name" and not str(value or "").strip():
         return "taxonomist name is required"
     if dataset == "institution" and field in ("abbreviation", "name") and not str(value or "").strip():
@@ -747,6 +757,8 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
 
         if dataset == "taxonomy":
             sanitize_taxonomy_record(record)
+        if dataset == "molecular":
+            sanitize_molecular_record(record)
         store.dirty.add(dataset)
         edited_keys.add(f"{dataset}:{record_id}")
         if cid and cid != "anonymous":
@@ -936,12 +948,6 @@ def creation_reference_error(store: DatasetStore, dataset: str, record: dict, re
         lit_id = str(record.get("lit_id") or "").strip()
         if lit_id and lit_id not in store.records.get("literature", {}):
             return "lit_id must be an existing LITid"
-        tax_id = str(record.get("tax_id") or "").strip()
-        if tax_id and tax_id not in store.records.get("taxonomy", {}):
-            return "tax_id must be an existing TAXid"
-        tax_target = store.records.get("taxonomy", {}).get(tax_id)
-        if isinstance(tax_target, dict) and str(tax_target.get("type") or "").strip() in ("new synonym", "type species designation"):
-            return "molecular tax_id cannot point to a new synonym or action record TAXid"
     return None
 
 
@@ -1041,6 +1047,10 @@ def preview_creation_with_edits(store: DatasetStore, overlay: dict, dataset: str
                 set_record_field(effective, field, value)
         if dataset == "taxonomy":
             sanitize_taxonomy_record(effective)
+            if str(effective.get("type") or "").strip() != "new synonym":
+                effective.pop("valid_tax_id", None)
+        if dataset == "molecular":
+            sanitize_molecular_record(effective)
     return effective
 
 
@@ -1093,6 +1103,10 @@ def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: d
         rec["id"] = record_id
         if dataset == "taxonomy":
             sanitize_taxonomy_record(rec)
+            if str(rec.get("type") or "").strip() != "new synonym":
+                rec.pop("valid_tax_id", None)
+        if dataset == "molecular":
+            sanitize_molecular_record(rec)
         effective = preview_creation_with_edits(store, overlay, dataset, record_id, rec)
         err = creation_structural_error(dataset, effective)
         if err:
