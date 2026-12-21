@@ -114,18 +114,28 @@
       "record_hash": "sha256:3f46f65eba6e9fc1e2b35ae15836dfa8637c069a49cccfca1bd3767a62041b6e"
     },
     "sample:SMP-07ab9cbc-4a04-49f4-9098-0ef5cde1dbb1": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T08:44:29.324Z",
       "basis": "",
-      "record_hash": "sha256:6a8f79a5aa8c41d94a79877996b619bec8b91fbd794d3b445696a85b36003d05"
+      "record_hash": "sha256:6a8f79a5aa8c41d94a79877996b619bec8b91fbd794d3b445696a85b36003d05",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T08:44:29.324Z",
+        "basis": "",
+        "record_hash": "sha256:6a8f79a5aa8c41d94a79877996b619bec8b91fbd794d3b445696a85b36003d05"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-0abb368d-379f-435b-a8e2-dbf030a9113d": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-20T09:52:12.476Z",
+      "at": "2026-12-21T02:13:27.340Z",
       "basis": "",
-      "record_hash": "sha256:ee3f75123743c714c2ccaa8e5fe670704a7dbc27bdf3a8d1688bc13fc176f4f6"
+      "record_hash": "sha256:275d6dd06fe9b96fe8d8734262ed7499b846d234b8f1230431b5bf588fcd4bd0"
     },
     "sample:SMP-181cbe6f-f7ad-4cc6-8ba4-9aaf0e4d2321": {
       "verified": true,
@@ -142,11 +152,21 @@
       "record_hash": "sha256:0b8acc01f851fcca67e5a5b3ebc65d92da29ee4397a5c4623cb71a48a729b277"
     },
     "sample:SMP-2ad4c41c-d914-4360-8dbf-056fa73261bf": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T09:21:48.251Z",
       "basis": "",
-      "record_hash": "sha256:aae70abcb0f47c659157136ba943e63d6a43c60fb892238ea3dfa279ebfdd743"
+      "record_hash": "sha256:aae70abcb0f47c659157136ba943e63d6a43c60fb892238ea3dfa279ebfdd743",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T09:21:48.251Z",
+        "basis": "",
+        "record_hash": "sha256:aae70abcb0f47c659157136ba943e63d6a43c60fb892238ea3dfa279ebfdd743"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-2fca5921-87e8-4b8d-b3f3-34be46dce0b6": {
       "verified": true,
@@ -158,23 +178,43 @@
     "sample:SMP-30d2e488-bddd-4971-b11d-4bab232914a4": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-20T09:24:41.894Z",
+      "at": "2026-12-21T03:08:24.833Z",
       "basis": "",
-      "record_hash": "sha256:a998591a17602f4953fe4a65c0277d49eb9ec2c3cd72ec6ff82bec65bfcbd3e3"
+      "record_hash": "sha256:3f9aa7987809a08557e749ebc22a59718e009f9643c465e958e36c9aed5e2cdc"
     },
     "sample:SMP-39f41c9f-0005-4e32-a622-8ed5c3109ba8": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-18T10:59:48.889Z",
       "basis": "",
-      "record_hash": "sha256:49c196b88a7c7443d1947ae0f65c3f48b532be103e187959f8f38e88f7df1bd0"
+      "record_hash": "sha256:49c196b88a7c7443d1947ae0f65c3f48b532be103e187959f8f38e88f7df1bd0",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-18T10:59:48.889Z",
+        "basis": "",
+        "record_hash": "sha256:49c196b88a7c7443d1947ae0f65c3f48b532be103e187959f8f38e88f7df1bd0"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-3d1fb753-d4a7-415d-8931-bea0cd9b53c1": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T09:22:49.504Z",
       "basis": "",
-      "record_hash": "sha256:450fed17e5f23dbef192b1c06e0c8f5c8836b0546ba775f57fe1fa3d9f495f9a"
+      "record_hash": "sha256:450fed17e5f23dbef192b1c06e0c8f5c8836b0546ba775f57fe1fa3d9f495f9a",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T09:22:49.504Z",
+        "basis": "",
+        "record_hash": "sha256:450fed17e5f23dbef192b1c06e0c8f5c8836b0546ba775f57fe1fa3d9f495f9a"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-548a085a-a7f5-47cb-a833-73210d067f09": {
       "verified": true,
@@ -186,30 +226,50 @@
     "sample:SMP-572fd258-1001-4103-88ac-ae02bb33043b": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-20T08:49:15.892Z",
+      "at": "2026-12-21T03:16:15.612Z",
       "basis": "",
-      "record_hash": "sha256:c56808ed93c5b79579bee8dba40ce826f3344bf921d8c9c9af83578b86f8ddba"
+      "record_hash": "sha256:4beea21db6454dce354e0c5f81096ad85948aa74bc6f029a80cf29ec2fd54fa9"
     },
     "sample:SMP-5b855381-06eb-44be-91b3-71602d98d627": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-20T10:09:08.156Z",
+      "at": "2026-12-21T02:44:13.985Z",
       "basis": "",
-      "record_hash": "sha256:8e9feb52771b471e9a133b139418325467522ed20c674a6a130fa0972faafeab"
+      "record_hash": "sha256:afb891c0b38216193f5195908e4cb82f5f58e888f9d3f54ee8e2bdd2796e1ebd"
     },
     "sample:SMP-5c8d7346-e044-48c4-818e-dabd820806eb": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T09:26:33.694Z",
       "basis": "",
-      "record_hash": "sha256:bac40ab02f7164de1019a2e749236cadd7c56f9c4926b186a8f2abb699a37df1"
+      "record_hash": "sha256:bac40ab02f7164de1019a2e749236cadd7c56f9c4926b186a8f2abb699a37df1",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T09:26:33.694Z",
+        "basis": "",
+        "record_hash": "sha256:bac40ab02f7164de1019a2e749236cadd7c56f9c4926b186a8f2abb699a37df1"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-7189281d-9467-4e42-b35e-66fa4ecbbbb1": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T08:43:51.593Z",
       "basis": "",
-      "record_hash": "sha256:6824d072585edfd85cb9e0ae98d318bfbbc445fa088c397757674d19c6934522"
+      "record_hash": "sha256:6824d072585edfd85cb9e0ae98d318bfbbc445fa088c397757674d19c6934522",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T08:43:51.593Z",
+        "basis": "",
+        "record_hash": "sha256:6824d072585edfd85cb9e0ae98d318bfbbc445fa088c397757674d19c6934522"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-77d58cab-05bd-4835-b0ad-b6d368a2262a": {
       "verified": true,
@@ -226,11 +286,21 @@
       "record_hash": "sha256:121a3fac37a257ad0f2dd117157ac61034c94a284460db19ebd1cf63ae97feca"
     },
     "sample:SMP-7d47ce79-8372-4cfd-b5f9-27116acadbdc": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T09:30:08.553Z",
       "basis": "",
-      "record_hash": "sha256:fdb5229bbf0479fc620110d6b62ccfa6295553d1cd428714894c532fa40b186e"
+      "record_hash": "sha256:fdb5229bbf0479fc620110d6b62ccfa6295553d1cd428714894c532fa40b186e",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T09:30:08.553Z",
+        "basis": "",
+        "record_hash": "sha256:fdb5229bbf0479fc620110d6b62ccfa6295553d1cd428714894c532fa40b186e"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-83330f26-7e24-4adb-a062-1098965f5746": {
       "verified": true,
@@ -240,25 +310,45 @@
       "record_hash": "sha256:99d4e7eefb184f9c190fb31b14ccdf4d16dd0b00e49a5fd44474beef90c6c4bd"
     },
     "sample:SMP-834f8c5a-5cd5-427c-8d59-6f348e5375ea": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T09:38:56.693Z",
       "basis": "",
-      "record_hash": "sha256:0cc063db443cc33ad49623d3d3486198f1333871a04c0b22d6f2b9eee0978018"
+      "record_hash": "sha256:0cc063db443cc33ad49623d3d3486198f1333871a04c0b22d6f2b9eee0978018",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T09:38:56.693Z",
+        "basis": "",
+        "record_hash": "sha256:0cc063db443cc33ad49623d3d3486198f1333871a04c0b22d6f2b9eee0978018"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-847ac256-35e8-427d-94ce-db13525c85a3": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T09:51:24.810Z",
       "basis": "",
-      "record_hash": "sha256:bd50d1824e757bf61b07ab353d2f4d5c26fb6c7b29340ebf11e87fde9ed0fbc3"
+      "record_hash": "sha256:bd50d1824e757bf61b07ab353d2f4d5c26fb6c7b29340ebf11e87fde9ed0fbc3",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T09:51:24.810Z",
+        "basis": "",
+        "record_hash": "sha256:bd50d1824e757bf61b07ab353d2f4d5c26fb6c7b29340ebf11e87fde9ed0fbc3"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-85d275c6-020a-4d21-9308-f449bd16c5d2": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-18T11:27:42.478Z",
+      "at": "2026-12-21T01:44:35.370Z",
       "basis": "",
-      "record_hash": "sha256:b9aa701ca9a1bf8ec6ab84f67b1307964198b72e3183514506ca79d68dd9875f"
+      "record_hash": "sha256:c91fa7f500cc8768580659cc9c64c72f4310c83dc4d3069399dad6ff0e363ee1"
     },
     "sample:SMP-892599f7-234a-4382-b4cf-6634308edfd8": {
       "verified": true,
@@ -270,37 +360,67 @@
     "sample:SMP-8e753943-9e6f-4f7b-b77b-7107425957c2": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-20T08:47:47.697Z",
+      "at": "2026-12-21T03:16:46.903Z",
       "basis": "",
-      "record_hash": "sha256:e9c64e01c12f01c88ff216665b273fd02009540ee8db1b4f2eb565804f689615"
+      "record_hash": "sha256:d7e7677e6e22c1f70e17edabb2ce6422ff3731ce7692d33ead0dacd11255269b"
     },
     "sample:SMP-a27b37f4-fd00-4dd7-9973-159c1337063e": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T08:47:07.765Z",
       "basis": "",
-      "record_hash": "sha256:b092707f2ae487f14729e0fac744d10135ad79e5cd31583818e9f0e8269c780b"
+      "record_hash": "sha256:b092707f2ae487f14729e0fac744d10135ad79e5cd31583818e9f0e8269c780b",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T08:47:07.765Z",
+        "basis": "",
+        "record_hash": "sha256:b092707f2ae487f14729e0fac744d10135ad79e5cd31583818e9f0e8269c780b"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-a2d5ce2d-8f92-4ff2-a62f-ef75580e8cfe": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T09:49:26.936Z",
       "basis": "",
-      "record_hash": "sha256:d71a40f069bffa2ff61bed1a8a9550accbd183ce3d995ff107a895a1c073a792"
+      "record_hash": "sha256:d71a40f069bffa2ff61bed1a8a9550accbd183ce3d995ff107a895a1c073a792",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T09:49:26.936Z",
+        "basis": "",
+        "record_hash": "sha256:d71a40f069bffa2ff61bed1a8a9550accbd183ce3d995ff107a895a1c073a792"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-a415c0c3-2cde-4e6b-ab7f-84a048828924": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-20T09:39:44.001Z",
+      "at": "2026-12-21T03:11:18.669Z",
       "basis": "",
-      "record_hash": "sha256:45d9007c5212bcab79f18c95bccabd77d2c339e7fee3f6ba57d223c222f87c54"
+      "record_hash": "sha256:854f5f7c42ebee8c439659c82e51116c123fa30fbf85323c8ba069c4e81f7f80"
     },
     "sample:SMP-ac903555-f207-4de1-83e6-20ab3286e287": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-18T11:24:14.549Z",
       "basis": "",
-      "record_hash": "sha256:45956b168a39c0f1c2486145dc58f8486a3b89b2faafc278c1e5a81f0d50000b"
+      "record_hash": "sha256:45956b168a39c0f1c2486145dc58f8486a3b89b2faafc278c1e5a81f0d50000b",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-18T11:24:14.549Z",
+        "basis": "",
+        "record_hash": "sha256:45956b168a39c0f1c2486145dc58f8486a3b89b2faafc278c1e5a81f0d50000b"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-ae29a24c-a989-484d-bf23-dd6681a6a544": {
       "verified": true,
@@ -317,18 +437,38 @@
       "record_hash": "sha256:0674942a0091141b51143d71b4a73880dd2cbf39361ff0b324e96ddb18045e0a"
     },
     "sample:SMP-b3064d84-94c8-4b46-aad1-671acc22f14d": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-18T11:07:20.962Z",
       "basis": "",
-      "record_hash": "sha256:f8244eb623f8944cd59419f99e7a2d4b787a46a332883a3268d6b2a8d2b981af"
+      "record_hash": "sha256:f8244eb623f8944cd59419f99e7a2d4b787a46a332883a3268d6b2a8d2b981af",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-18T11:07:20.962Z",
+        "basis": "",
+        "record_hash": "sha256:f8244eb623f8944cd59419f99e7a2d4b787a46a332883a3268d6b2a8d2b981af"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-b68b8293-261c-42fb-b016-6a6f44391755": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T08:46:01.402Z",
       "basis": "",
-      "record_hash": "sha256:ef8110a8e3cef3ebcb15c8d4bbdb1bd979e80b7eadcde9104b2fccbe21442401"
+      "record_hash": "sha256:ef8110a8e3cef3ebcb15c8d4bbdb1bd979e80b7eadcde9104b2fccbe21442401",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T08:46:01.402Z",
+        "basis": "",
+        "record_hash": "sha256:ef8110a8e3cef3ebcb15c8d4bbdb1bd979e80b7eadcde9104b2fccbe21442401"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-bb06a693-a429-41ad-9c8e-1420aaaec582": {
       "verified": true,
@@ -338,25 +478,55 @@
       "record_hash": "sha256:5a48036e7e969fb7e7f9cdaef7c578bafd8fad4012c995b40df18c2161854621"
     },
     "sample:SMP-c09e2df1-d0c1-4fa7-bf3c-aeae4dbe342b": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-18T11:28:47.831Z",
       "basis": "",
-      "record_hash": "sha256:65bb52657fd6657001271c52da92cd6a543daee82cc9ab85736ac96ad5224336"
+      "record_hash": "sha256:65bb52657fd6657001271c52da92cd6a543daee82cc9ab85736ac96ad5224336",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-18T11:28:47.831Z",
+        "basis": "",
+        "record_hash": "sha256:65bb52657fd6657001271c52da92cd6a543daee82cc9ab85736ac96ad5224336"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-c5216244-998f-46d2-b4e3-cac24d45710e": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T08:22:31.954Z",
       "basis": "",
-      "record_hash": "sha256:594e236da37d9a2e6040b649a2c49b6dcb649fa8fa3706bc1aedb405d38b3a9b"
+      "record_hash": "sha256:594e236da37d9a2e6040b649a2c49b6dcb649fa8fa3706bc1aedb405d38b3a9b",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T08:22:31.954Z",
+        "basis": "",
+        "record_hash": "sha256:594e236da37d9a2e6040b649a2c49b6dcb649fa8fa3706bc1aedb405d38b3a9b"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-dd2031cb-edfa-4796-8510-b72217ae185b": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T09:29:14.804Z",
       "basis": "",
-      "record_hash": "sha256:ccf076652d72d90284abad98edb05b7c161ba15168d16cdc44270834d8273991"
+      "record_hash": "sha256:ccf076652d72d90284abad98edb05b7c161ba15168d16cdc44270834d8273991",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T09:29:14.804Z",
+        "basis": "",
+        "record_hash": "sha256:ccf076652d72d90284abad98edb05b7c161ba15168d16cdc44270834d8273991"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-df4b409c-831e-4565-8f72-b0c7678e8748": {
       "verified": true,
@@ -396,44 +566,74 @@
     "sample:SMP-e9ffb66b-1571-478b-ab2f-45ce289bed4b": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-18T11:06:25.353Z",
+      "at": "2026-12-21T01:49:00.816Z",
       "basis": "",
-      "record_hash": "sha256:b8b4471e6f087c65e6063dc4d2ff39c83a553ca9d06983385e236e3f5335466f"
+      "record_hash": "sha256:b7fcdff9c6d2e82aac12e77fd34ab7ad660f8e92ef2037c71f32ee4bbc063043"
     },
     "sample:SMP-ebc5bca2-80df-4489-9969-414bd44f967a": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-18T11:23:27.567Z",
+      "at": "2026-12-21T01:49:40.205Z",
       "basis": "",
-      "record_hash": "sha256:31bad1e239abceec358042995237369d7450cb12962f7b1454bdb04e21593846"
+      "record_hash": "sha256:d65fdd8977e4aa8d5099422703992df7dea4b90a63fb8812150cc261abfb53a9"
     },
     "sample:SMP-ec50b9bb-c79d-4a14-be06-e1f2b57dd515": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-20T10:00:35.240Z",
+      "at": "2026-12-21T02:13:55.285Z",
       "basis": "",
-      "record_hash": "sha256:61461157411c704bff683c4fed447d4a6f2dc6dc421a5a68fd26c90c0bf571fb"
+      "record_hash": "sha256:de2114193bd1c3c55259f17b8bd2b502776f8fbcb39ea33b788c8e3f74d36ba6"
     },
     "sample:SMP-f19ec1d0-08bc-4cab-acf9-d8a18875913c": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T10:10:46.140Z",
       "basis": "",
-      "record_hash": "sha256:d2ace6ccf7d72977c49eacd5ee44db937c846fde9d3f1f979e3a47cbd895a056"
+      "record_hash": "sha256:d2ace6ccf7d72977c49eacd5ee44db937c846fde9d3f1f979e3a47cbd895a056",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T10:10:46.140Z",
+        "basis": "",
+        "record_hash": "sha256:d2ace6ccf7d72977c49eacd5ee44db937c846fde9d3f1f979e3a47cbd895a056"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-f1acdfc2-27bb-4e45-9d52-36edd2074c65": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T10:04:39.139Z",
       "basis": "",
-      "record_hash": "sha256:728ddad9e1ac8bdffbb5dc41fd206aa5646629467c1178c2aaf395ec71a6d668"
+      "record_hash": "sha256:728ddad9e1ac8bdffbb5dc41fd206aa5646629467c1178c2aaf395ec71a6d668",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T10:04:39.139Z",
+        "basis": "",
+        "record_hash": "sha256:728ddad9e1ac8bdffbb5dc41fd206aa5646629467c1178c2aaf395ec71a6d668"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-f5f39e11-8da1-4399-b73d-063a75a9f055": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T10:16:05.995Z",
       "basis": "",
-      "record_hash": "sha256:ec2c383488cef0345a8c0fd9dadc0d54ba2f929854aa255b060b3749010865bd"
+      "record_hash": "sha256:ec2c383488cef0345a8c0fd9dadc0d54ba2f929854aa255b060b3749010865bd",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T10:16:05.995Z",
+        "basis": "",
+        "record_hash": "sha256:ec2c383488cef0345a8c0fd9dadc0d54ba2f929854aa255b060b3749010865bd"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-f94f9f8b-ced0-47cc-9d06-772045af29e1": {
       "verified": false,
@@ -443,18 +643,21 @@
       "basis": ""
     },
     "sample:SMP-fa2f7702-90ca-4fbb-a32e-7cc4bee99c9c": {
-      "verified": true,
+      "verified": false,
       "by": "C-0001",
       "at": "2026-12-20T09:25:56.465Z",
       "basis": "",
-      "record_hash": "sha256:c5260fd67052d47824b5c72f7dea58f656a2a7409dbaf6a8f74a1ca3cbacabde"
-    },
-    "sample:SMP-fb6342f8-c950-4768-ab4f-7d6a5c6f0735": {
-      "verified": true,
-      "by": "C-0001",
-      "at": "2026-12-18T11:26:17.537Z",
-      "basis": "",
-      "record_hash": "sha256:1b09f2ce017098a838d3a59744ceba0374a384220fb7e338771bbdc42c611d8c"
+      "record_hash": "sha256:c5260fd67052d47824b5c72f7dea58f656a2a7409dbaf6a8f74a1ca3cbacabde",
+      "previous": {
+        "verified": true,
+        "by": "C-0001",
+        "at": "2026-12-20T09:25:56.465Z",
+        "basis": "",
+        "record_hash": "sha256:c5260fd67052d47824b5c72f7dea58f656a2a7409dbaf6a8f74a1ca3cbacabde"
+      },
+      "stale": true,
+      "stale_at": "2026-12-21T03:50:42Z",
+      "stale_reason": "content changed after merge (record_hash mismatch)"
     },
     "sample:SMP-fc2a91f6-4003-4716-8a3c-fdfea8ef127f": {
       "verified": true,
@@ -473,9 +676,9 @@
     "taxonomist:AUTH-c5fe8eeb-c732-42dc-b7a3-8504f18886bd": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-16T12:12:33.578Z",
+      "at": "2026-12-21T03:14:37.127Z",
       "basis": "",
-      "record_hash": "sha256:6a5c9e4577f5e9e0a6ad28d4311a7c60facf45402be6b6d6aeaa8010eb4558ea"
+      "record_hash": "sha256:7590666cb4dc62946d77772ae1476c4e12e9e96852f02b0f3d1e771dfc941bdd"
     },
     "taxonomist:AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a": {
       "verified": true,
@@ -494,9 +697,9 @@
     "taxonomy:TAX-24ec7c58-19d9-51dc-ae02-d25513a22194": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-20T09:09:51.979Z",
+      "at": "2026-12-21T00:24:24.785Z",
       "basis": "",
-      "record_hash": "sha256:5be0d3a1e3d95c1ab5e0f2937a6b2ac617d9514af75b30bd992e7a108cb54980"
+      "record_hash": "sha256:ffcc65aa2878699de960cb719bdcaab572e9dbd658f3e6c646c34724062aa701"
     },
     "taxonomy:TAX-34a2a132-8db4-56a2-b624-f0305fcc9f87": {
       "verified": true,
@@ -532,6 +735,90 @@
       "at": "2026-12-20T09:29:45.800Z",
       "basis": "",
       "record_hash": "sha256:a0c3a565b8f41b35f14119e55e424246853c27d82db0dadfa33a8ceff7562ba3"
+    },
+    "molecular:MOL-c93a29f3-a2ba-4790-a117-a15fb545ff1d": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T03:31:29.691Z",
+      "basis": "",
+      "record_hash": "sha256:d527f0cc98236d1b13daee0dfcc8f519b1bd0177f1b191d3696225bde2ac6c14"
+    },
+    "sample:SMP-1690cdb8-8911-4004-9901-edca2f55215d": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:23:02.140Z",
+      "basis": "",
+      "record_hash": "sha256:b779c388855bdbaa11883f1216720b4c41ec9ff5c57cc09665360ec67a370ca5"
+    },
+    "sample:SMP-18c2dfc2-232d-4d4f-ac6b-64ed1f0313d7": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:27:42.225Z",
+      "basis": "",
+      "record_hash": "sha256:35937c6513f8f47ef5ad75285b9a91ad26d1475e7c2a98c27bb9b73bf4af6725"
+    },
+    "sample:SMP-2f5d2cca-0f8d-4a6e-9779-c12108fe102b": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:31:57.545Z",
+      "basis": "",
+      "record_hash": "sha256:c993b40c1bc223260001e4d5e48621f8a843920057bb2da0a2fea11a424016d2"
+    },
+    "sample:SMP-3059de62-e94a-4bd6-85bf-0916dbda59ac": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:28:17.417Z",
+      "basis": "",
+      "record_hash": "sha256:7a1e8ff6fd6bb677e1f8a1e3e55b227c6350dce7ac60b82ef8123504df08f8f7"
+    },
+    "sample:SMP-5d00dfc7-9db8-4064-b891-086b08382c57": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:25:10.399Z",
+      "basis": "",
+      "record_hash": "sha256:5a8d6a3e878cfe5bdb7ce9b9a2c25f0f1bb432917c0af9885b42a1a9106e7232"
+    },
+    "sample:SMP-74aebc82-0a50-4a76-966f-fdf379efde86": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:41:57.341Z",
+      "basis": "",
+      "record_hash": "sha256:77384343d9733f5e725578709ae86ee5b68a8b0426324e01ff0df6a49deea6a4"
+    },
+    "sample:SMP-9444ca14-b51d-491e-8907-42930eb4d58e": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:30:21.610Z",
+      "basis": "",
+      "record_hash": "sha256:70b624647a37f71f39122a4cce1f73f9dc01eee62aa569e7946ae649a4563ed4"
+    },
+    "sample:SMP-a0b646ce-7f97-47ad-95b3-6beb978482b4": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:33:54.039Z",
+      "basis": "",
+      "record_hash": "sha256:8c2d06051d73c1ce007cb83689ffed6308cd9d7e1f34026b99ff8488eb821d13"
+    },
+    "sample:SMP-b1022479-1940-4ead-9c85-7aacec2a1aa1": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:42:55.304Z",
+      "basis": "",
+      "record_hash": "sha256:8d0e68b1d5aa3c97f6e8be95143431064bc04e2fa253968fb3120af522133e0a"
+    },
+    "sample:SMP-b76ea24b-b215-48db-baa5-772c1dc4d828": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-21T02:18:46.004Z",
+      "basis": "",
+      "record_hash": "sha256:32347452ea28fbcfbf0e6af4c460f19485ef736697df75bd2b8b86bde1f471b7"
+    },
+    "taxonomy:TAX-e59631eb-7fc4-5564-86ce-57c8a78704ee": {
+      "verified": false,
+      "stale": true,
+      "by": "C-0001",
+      "at": "2026-12-21T03:40:14.716Z",
+      "basis": ""
     }
   }
 }

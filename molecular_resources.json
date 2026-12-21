@@ -29111,10 +29111,14 @@
     "accession": "OL470430",
     "title": "",
     "notes": "",
-    "smp_ids": [],
+    "smp_ids": [
+      "SMP-181cbe6f-f7ad-4cc6-8ba4-9aaf0e4d2321",
+      "SMP-2183bce6-691a-43a5-9c2e-e4f2d600b5a8",
+      "SMP-83330f26-7e24-4adb-a062-1098965f5746"
+    ],
     "features": [],
     "tags": [],
-    "markers": "",
+    "markers": "16S",
     "candidate_species": "",
     "candidate_voucher": "",
     "source": "extraction_2019_2024",
@@ -29131,7 +29135,33 @@
       "markers": "",
       "notes": "",
       "range_expanded": false
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:31:08.855Z",
+        "fields": [
+          "smp_ids"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:31:29.464Z",
+        "fields": [
+          "markers"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:31:29.691Z"
+      }
+    ]
   },
   {
     "id": "MOL-64ac0866-2579-490b-9ec0-5ca09b6ee805",

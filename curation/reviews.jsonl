@@ -209,3 +209,4 @@
 {"dataset":"taxonomy","id":"TAX-fa07c4aa-ae4f-5f72-a818-1cf1d13c2ea3","decision":"rejected","note":"","contributor_id":"C-0002","reviewer_name":"Yutong Ding","at":"2026-12-20T10:13:53.979Z","merged_at":"2026-12-21T00:22:51Z"}
 {"dataset":"taxonomy","id":"TAX-fa818ec3-290c-5c67-b949-5ea755ef0b26","decision":"rejected","note":"","contributor_id":"C-0002","reviewer_name":"Yutong Ding","at":"2026-12-20T10:15:34.471Z","merged_at":"2026-12-21T00:22:51Z"}
 {"dataset":"taxonomy","id":"TAX-fcec63bc-4cf0-5333-b2af-bd38f3819402","decision":"rejected","note":"","contributor_id":"C-0002","reviewer_name":"Yutong Ding","at":"2026-12-20T10:14:06.342Z","merged_at":"2026-12-21T00:22:51Z"}
+{"dataset":"sample","id":"SMP-fb6342f8-c950-4768-ab4f-7d6a5c6f0735","decision":"rejected","note":"","contributor_id":"C-0001","reviewer_name":"Zhi-Jie Xu","at":"2026-12-21T01:50:00.115Z","merged_at":"2026-12-21T03:50:42Z"}

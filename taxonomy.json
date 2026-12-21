@@ -21814,7 +21814,7 @@
     "description": "贝壳.​ 左旋，由细长至短粗不等。壳顶螺层白色至浅褐色，未断顶。螺层平坦至微凸；上部螺层具细密、规则而密集的条纹，向体螺层逐渐增强。体螺层上的纵肋间距为每毫米 5–8 条，粗强，呈不规则波状，局部具锤纹状凹痕；肋间螺旋纹饰清晰、粗强且不规则。螺层褐色至深褐色；如有缝合线下浅色带，则见于上部 8 个螺层。\n壳口贴生于前一螺层，卵形至四边形，轴唇与壁唇之间呈角状相接；侧视时或直向后倾，或近垂直。口缘连续、单层，增厚并外展。轴唇由垂直平直至弯曲不等。\n诸板.​ 上板斜位，与螺旋板相连，连接处渐降低，稀见凹入。下板显露于口缘，略分叉或单一，陡峭上升，向内延伸的深度超过螺旋板在壳壁上的延伸。下轴板于壳口正面观可见，或显露于口缘边缘，沿壳轴向内一直延伸至壳壁。\n襞褶与闭板.​ 腭褶相互平行、短小，4–8 枚；主襞褶延伸至螺层末四分之一处。闭板狭小。\n\n测量：13个标本，壳高 25.3–32.2 mm，宽 6.5–7.6 mm，高宽比 3.58–4.74，螺层 9.0–11.0。\n\n生殖系统：受精囊卵圆形。受精囊盲管细长，表面微具沟纹。雌道较受精囊盲管为粗。前庭短。阴茎中等长；近前庭端细而光滑，内具 6–8 条光滑阴茎内褶；外表光滑或具沟纹，向阴茎乳突方向内具与之相应的 10–13 条阴茎内褶；阴茎乳突周围变细并缢缩。阴茎乳突低圆锥形。阴茎本体肌肉质，内具 2 条粗强而具皱的阴茎内褶，其间夹有微弱、具皱、不规则的褶。阴茎牵引肌着生于阴茎本体近输精管处，具 2–3 分枝。",
     "aphia_id": null,
     "authority": "Hwang, Ger & Wu, 2022",
-    "status": "extraction candidate",
+    "status": "",
     "valid_aphia_id": null,
     "family": "Clausiliidae",
     "genus": "Formosana",
@@ -21893,6 +21893,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:09:51.979Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T00:20:59.520Z",
+        "fields": [
+          "status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T00:24:24.785Z"
       }
     ],
     "zoobank": "urn:lsid:zoobank.org:act:C7FA477A-E4A4-45F9-9E5F-4F6A3102CD92"
@@ -22474,10 +22487,10 @@
     "type": "new taxon",
     "lit_id": "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1",
     "parent_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
-    "description": "Treatment: Formosana tianchihensis sp. n. (urn:lsid:zoobank. org:act: 99B52FC6-68DB-4E68-9AA4-968EF6A68326; Figures S5–S6, S11E–G, S12C–D; Tables S7–S8). Formosana formosensis formosensis (Adams, 1866; Figures S5–S6, S11H–L, S12E–F; Tables S7–S8). Formosana formosensis hotawana (Pilsbry, 1909; Figures S5–S6, S11M–R, S12G–H; Tables S7–S8). 4.2 | Incongruity between mitochondrial and nuclear markers The incongruity between the reconstructed phylogenetic relationships based on molecular markers from different organelles or loci has been increasingly reported, after the growing use of multilocus molecular data (Choleva et al., 2014; Mallet, 2007). Such incongruity is being recorded with increasing frequency in animals and plants (Dowling & Secor, 1997; Zhou et al., 2017), including several lineages of land snails, e.g. Mandarina, Euhadra, Ainohelix, and Ezohelix of the family Camaenidae (Chiba, 2005; Morii et al., 2015; Shimizu & Ueshima, 2000), Xerocrassa of the family Geomitridae (Sauer & Hausdorf, 2012), and Breviphaedusa, Mesophaedusa, and Montenegrina of the family Clausiliidae (Mason et al., 2020; Motochin et al., 2017). Introgressive hybridisation and incomplete lineage sorting are general",
+    "description": "贝壳。​ 左旋，大型，有光泽。壳顶螺层浅白至淡褐色，断顶。螺层微凸，上部螺层具细密、规则而稠密的条纹，向体螺层渐次增粗；体螺层纵肋平滑弯曲，密集（约每毫米 9.5–12 条），被 10–15 条纤细而间距不匀的螺旋沟切成分段；沟间部分纵肋分裂为 2 条，形成更密的纵肋；肋间螺旋纹缺失。螺层深褐色，无缝合线下色带。壳口贴生于前一螺层，卵圆形，轴唇与壁唇相接处弯曲；侧视向后弯折。口缘连续、单层、增厚、外展。轴唇垂直平直至外展。上板斜走，不与螺旋板相连，或仅以薄胼胝弱相连。下板显于口缘，单一，不分叉，与上板相距较远，陡斜上升，其内段在壁板上的延伸超过螺旋板。下轴板自口缘边缘露出，沿壳轴向内延伸至壁板。腭褶平行、短，6–7 条。主襞褶延伸至体螺层末四分之一或不达。闭板狭窄。\n标本测量。​ n = 4（全部断顶），壳高 >30.7–36.0 mm，壳宽 8.1–9.3 mm，螺层数 >6.5–8.0（图 S5，表 S7）。\n生殖系统。​ 受精囊卵圆形。受精囊盲管细长，微具沟纹，且长于受精囊柄顶段与基段。雌道与阴茎等粗，向前庭方向渐细。前庭中等长。阴茎中等长，具沟纹；近前庭端细，其后渐增粗而肌肉质，内具 8–10 条光滑阴茎内褶；外表具沟纹，向阴茎乳突方向内具与之相应的 9–11 条阴茎内褶；阴茎乳突周围变细并缢缩。阴茎乳突低圆锥形。阴茎本体长，肌肉质，内具 2 条粗强而具皱的阴茎内褶，其间夹有微弱、具皱、不规则的褶。阴茎牵引肌着生于阴茎本体近输精管处，分枝。",
     "aphia_id": null,
-    "authority": "",
-    "status": "extraction candidate",
+    "authority": "Hwang, Ger & Wu, 2022",
+    "status": "",
     "valid_aphia_id": null,
     "family": "Clausiliidae",
     "genus": "Formosana",
@@ -22514,7 +22527,54 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "zoobank": "urn:lsid:zoobank.org:act:99B52FC6-68DB-4E68-9AA4-968EF6A68326",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:34:36.321Z",
+        "fields": [
+          "zoobank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:35:14.360Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:35:16.076Z",
+        "fields": [
+          "status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:36:34.400Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:46:51.591Z",
+        "fields": [
+          "description"
+        ]
+      }
+    ],
+    "chinese_name": "天池丽管螺"
   },
   {
     "id": "TAX-12ca18e2-8bfa-50ac-8809-ae778bd3a783",

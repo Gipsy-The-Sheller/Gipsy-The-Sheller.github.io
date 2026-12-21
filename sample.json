@@ -158,8 +158,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.21232,
+    "longitude": 120.85174,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -177,6 +177,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T08:44:29.324Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:17:33.027Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:17:34.980Z",
+        "fields": [
+          "latitude"
+        ]
       }
     ]
   },
@@ -193,8 +209,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.58832,
+    "longitude": 121.355,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -212,6 +228,27 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:52:12.476Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:12:08.881Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:13:13.855Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:13:27.340Z"
       }
     ]
   },
@@ -314,8 +351,8 @@
     ],
     "type_status": "paratype",
     "collector": "Shu-Ping Wu",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.61545,
+    "longitude": 120.72592,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -333,6 +370,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:21:48.251Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:47:45.976Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:47:58.362Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -384,8 +437,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.76315,
+    "longitude": 121.02079,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -403,6 +456,27 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:24:41.894Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:08:07.894Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:08:19.726Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:08:24.833Z"
       }
     ]
   },
@@ -419,8 +493,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 24.17072,
+    "longitude": 120.83324,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -438,6 +512,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-18T10:59:48.889Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:44:58.179Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:45:08.119Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -454,8 +544,8 @@
     ],
     "type_status": "paratype",
     "collector": "Wei-Hsuan Tsai",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.61545,
+    "longitude": 120.72592,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -473,6 +563,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:22:49.504Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:48:16.596Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:48:18.375Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -540,8 +646,8 @@
     ],
     "type_status": "paratype",
     "collector": "Gao-Shih Hsiang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.33667,
+    "longitude": 120.766601,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -559,6 +665,27 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T08:49:15.892Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:15:53.791Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:16:00.049Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:16:15.612Z"
       }
     ]
   },
@@ -575,8 +702,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.93416,
+    "longitude": 121.5129,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -594,6 +721,27 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T10:09:08.156Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:44:03.926Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:44:09.200Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:44:13.985Z"
       }
     ]
   },
@@ -610,8 +758,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.51255,
+    "longitude": 120.89615,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -629,6 +777,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:26:33.694Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:09:13.569Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:09:22.145Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -645,8 +809,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.21232,
+    "longitude": 120.85174,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -664,6 +828,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T08:43:51.593Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:17:03.496Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:17:14.254Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -715,8 +895,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.51255,
+    "longitude": 120.89615,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -734,6 +914,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:30:08.553Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:10:07.611Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:10:09.590Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -785,8 +981,8 @@
     ],
     "type_status": "paratype",
     "collector": "Wei-Hsuan Tsai",
-    "latitude": -11,
-    "longitude": "",
+    "latitude": 22.40768,
+    "longitude": 120.75648,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -804,6 +1000,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:38:56.693Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:10:33.757Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:10:42.133Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -820,8 +1032,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.58832,
+    "longitude": 121.355,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -839,6 +1051,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:51:24.810Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:14:02.999Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:14:04.900Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -853,10 +1081,10 @@
         "number": "8469-007"
       }
     ],
-    "type_status": "non_type",
+    "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.91856,
+    "longitude": 120.88464,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -874,6 +1102,35 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-18T11:27:42.478Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:43:05.517Z",
+        "fields": [
+          "type_status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:44:11.342Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:44:20.349Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T01:44:35.370Z"
       }
     ]
   },
@@ -890,8 +1147,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.24231,
+    "longitude": 120.76601,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -909,6 +1166,27 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T08:47:47.697Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:16:33.077Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:16:40.248Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:16:46.903Z"
       }
     ]
   },
@@ -925,8 +1203,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.21232,
+    "longitude": 120.85174,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -944,6 +1222,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T08:47:07.765Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:17:54.876Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:17:56.324Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -960,8 +1254,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.85681,
+    "longitude": 121.48064,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -979,6 +1273,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:49:26.936Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:44:34.932Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:44:39.524Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -995,8 +1305,8 @@
     ],
     "type_status": "paratype",
     "collector": "Wei-Hsuan Tsai",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.40768,
+    "longitude": 120.75648,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1014,6 +1324,27 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:39:44.001Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:11:05.278Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:11:11.993Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:11:18.669Z"
       }
     ]
   },
@@ -1028,10 +1359,10 @@
         "number": "8469-006"
       }
     ],
-    "type_status": "non_type",
+    "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.91856,
+    "longitude": 120.88464,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1049,6 +1380,30 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-18T11:24:14.549Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:45:58.678Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:46:01.754Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:46:07.600Z",
+        "fields": [
+          "type_status"
+        ]
       }
     ]
   },
@@ -1134,8 +1489,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 24.17712,
+    "longitude": 120.84925,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1161,6 +1516,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-18T11:07:20.962Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:46:45.062Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:46:53.206Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ],
     "verbatim_locality": "Maanliao, Dongshi, Taichung County"
@@ -1178,8 +1549,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.21232,
+    "longitude": 120.85174,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1197,6 +1568,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T08:46:01.402Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:17:45.863Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:17:47.247Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -1246,10 +1633,10 @@
         "number": "8469-008"
       }
     ],
-    "type_status": "non_type",
+    "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.91856,
+    "longitude": 120.88464,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1267,6 +1654,30 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-18T11:28:47.831Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:48:08.143Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:48:14.458Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:48:25.666Z",
+        "fields": [
+          "type_status"
+        ]
       }
     ]
   },
@@ -1283,8 +1694,8 @@
     ],
     "type_status": "non_type",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 24.17757,
+    "longitude": 121.40429,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1302,6 +1713,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T08:22:31.954Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:20:37.339Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:20:42.503Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -1318,8 +1745,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.51255,
+    "longitude": 120.89615,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1337,6 +1764,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:29:14.804Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:11:54.908Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:11:56.570Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -1544,8 +1987,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 24.08778,
+    "longitude": 121.0343,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1563,6 +2006,27 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-18T11:06:25.353Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:48:44.325Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:48:54.933Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T01:49:00.816Z"
       }
     ]
   },
@@ -1579,8 +2043,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.91856,
+    "longitude": 120.88464,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1598,6 +2062,27 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-18T11:23:27.567Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:49:28.689Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T01:49:35.009Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T01:49:40.205Z"
       }
     ]
   },
@@ -1614,8 +2099,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.58832,
+    "longitude": 121.355,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1633,6 +2118,27 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T10:00:35.240Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:13:44.960Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:13:50.084Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:13:55.285Z"
       }
     ]
   },
@@ -1649,8 +2155,8 @@
     ],
     "type_status": "non_type",
     "collector": "Shu-Ping Wu",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.81282,
+    "longitude": 121.54197,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1668,6 +2174,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T10:10:46.140Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:45:13.055Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:45:18.401Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -1684,8 +2206,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 23.58832,
+    "longitude": 121.355,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1703,6 +2225,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T10:04:39.139Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:14:17.839Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T02:14:19.460Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -1719,8 +2257,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.51255,
+    "longitude": 120.89615,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1738,6 +2276,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T10:16:05.995Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:12:23.479Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:12:25.365Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -1792,8 +2346,8 @@
     ],
     "type_status": "paratype",
     "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
+    "latitude": 22.51255,
+    "longitude": 120.89615,
     "bioproject": "",
     "biosample": "",
     "description": "",
@@ -1811,41 +2365,22 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T09:25:56.465Z"
-      }
-    ]
-  },
-  {
-    "tax_id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
-    "country": "China",
-    "province": "台湾省",
-    "verbatim_locality": "Lianhuachih, Yuchih, Nantou County",
-    "voucher": [
-      {
-        "institution": "INST-c51a531c-eecb-44ed-a6b4-3e1d87a15db1",
-        "number": "8469-005"
-      }
-    ],
-    "type_status": "non_type",
-    "collector": "Chung-Chi Hwang",
-    "latitude": "",
-    "longitude": "",
-    "bioproject": "",
-    "biosample": "",
-    "description": "",
-    "id": "SMP-fb6342f8-c950-4768-ab4f-7d6a5c6f0735",
-    "contributors": [
-      "C-0001"
-    ],
-    "provenance": [
-      {
-        "contributor_id": "C-0001",
-        "action": "create",
-        "at": "2026-12-18T11:26:12.618Z"
       },
       {
         "contributor_id": "C-0001",
-        "action": "verify",
-        "at": "2026-12-18T11:26:17.537Z"
+        "action": "edit",
+        "at": "2026-12-21T03:12:44.371Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:12:47.622Z",
+        "fields": [
+          "longitude"
+        ]
       }
     ]
   },
@@ -1897,6 +2432,366 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-20T10:15:49.999Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Luoshan Waterfall, Fuli, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "16730"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.18184,
+    "longitude": 121.29553,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-1690cdb8-8911-4004-9901-edca2f55215d",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:22:59.367Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:23:02.140Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Fongshan, Shoufeng, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "15931"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.85681,
+    "longitude": 121.48064,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-18c2dfc2-232d-4d4f-ac6b-64ed1f0313d7",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:27:39.843Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:27:42.225Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Yuanlaonaoshan, Shoufeng, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "15981"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.84359,
+    "longitude": 121.44822,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-2f5d2cca-0f8d-4a6e-9779-c12108fe102b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:31:54.652Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:31:57.545Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Fongshan, Shoufeng, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "16207"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.85681,
+    "longitude": 121.48064,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-3059de62-e94a-4bd6-85bf-0916dbda59ac",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:28:14.521Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:28:17.417Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Forest Road, Wanrung, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "11955"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.70942,
+    "longitude": 121.41002,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-5d00dfc7-9db8-4064-b891-086b08382c57",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:25:07.670Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:25:10.399Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Mataian, Guangfu, Hualia",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "5584"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.65912,
+    "longitude": 121.40963,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-74aebc82-0a50-4a76-966f-fdf379efde86",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:41:54.387Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:41:57.341Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Ciakansi, Shoufeng, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "11970"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.84613,
+    "longitude": 121.40722,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-9444ca14-b51d-491e-8907-42930eb4d58e",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:30:18.734Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:30:21.610Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Mt. Yuemeishan, Shoufeng, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "15958"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.81282,
+    "longitude": 121.54197,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-a0b646ce-7f97-47ad-95b3-6beb978482b4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:33:49.622Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:33:54.039Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Mataian, Guangfu,\nHualia",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "16534"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.65912,
+    "longitude": 121.40963,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-b1022479-1940-4ead-9c85-7aacec2a1aa1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:42:53.139Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:42:55.304Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
+    "country": "China",
+    "province": "台湾省",
+    "verbatim_locality": "Forest Recreation Area, Fuyuan, Hualian",
+    "voucher": [
+      {
+        "institution": "INST-0a461363-b053-4a10-9039-2cc2ba0d37c7",
+        "number": "5601"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": 23.58832,
+    "longitude": 121.355,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-b76ea24b-b215-48db-baa5-772c1dc4d828",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T02:18:41.710Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T02:18:46.004Z"
       }
     ]
   }

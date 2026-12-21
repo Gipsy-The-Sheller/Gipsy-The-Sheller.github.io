@@ -56,7 +56,7 @@
   },
   {
     "name": "Shu-Ping Wu",
-    "full_name": "吴舒平",
+    "full_name": "吴书平",
     "aliases": [],
     "orcid": "",
     "zoobank": "",
@@ -75,6 +75,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-16T12:12:33.578Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:14:35.183Z",
+        "fields": [
+          "full_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T03:14:37.127Z"
       }
     ]
   },

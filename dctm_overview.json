@@ -2,9 +2,9 @@
   "counts": {
     "literature": 315,
     "taxa": 571,
-    "samples": 51,
+    "samples": 60,
     "zjxc_specimens": 145,
-    "localities_considered": 49,
+    "localities_considered": 58,
     "localities_unmatched": 0
   },
   "families": [
@@ -163,7 +163,7 @@
     },
     "samples": {
       "1980": 2,
-      "2020": 49
+      "2020": 58
     },
     "new_taxa": {
       "1840": 2,
@@ -277,9 +277,9 @@
       "id": "C-0001",
       "name": "Zhi-Jie Xu",
       "orcid": "0009-0003-3855-0921",
-      "edit": 55,
-      "add": 56,
-      "total": 111,
+      "edit": 130,
+      "add": 65,
+      "total": 195,
       "affiliation": "Donghua University"
     },
     {
@@ -299,7 +299,7 @@
   "provinces": [
     {
       "name": "台湾省",
-      "count": 48
+      "count": 57
     },
     {
       "name": "广西壮族自治区",

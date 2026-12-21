@@ -6359,7 +6359,7 @@
   {
     "id": "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1",
     "title": "Within-island diversification in the land snail genus Formosana (Gastropoda, Clausiliidae) in Taiwan",
-    "authors": "Hwang, C.-C. [Chung-Chi], Ger, M.-J. [Mang-Jye] & Wu, S.-P. [Shu-Ping]",
+    "authors": "AUTH-f5969043-87dd-4b88-b49c-08007bca24b8; AUTH-3f4846db-faad-46a1-949c-70498a1c7000; AUTH-c5fe8eeb-c732-42dc-b7a3-8504f18886bd",
     "journal": "Zoologica Scripta",
     "year": "2022",
     "volume": "51",
@@ -6567,7 +6567,20 @@
           "context": "GURE S7 Shell and clausilial apparatus of Formosana. A–C, Formosana swinhoei. A, lectotype, NHMUK 20040583/1. B, HCC 15859b. C, \"subformosensis\" [nomen nudum], SMF 62069. D–F, Formosana nanaoensis sp. n. D, holotype, NMNS 8469-042. E, paratype, NMNS 8469-044. F, paratype, NMNS 8469-043. G–I, Formosana lingchuanensis. G, HCC 7093. H, HCC 16628. I, HCC 16585a."
         }
       ]
-    }
+    },
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T03:14:02.790Z",
+        "fields": [
+          "authors"
+        ]
+      }
+    ]
   },
   {
     "id": "LIT-2f79e6f8-8849-514a-b9df-4806c9901640",
