@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261231">
   <link rel="stylesheet" href="../../assets/css/base.css?v=20261231">
   <link rel="stylesheet" href="../../assets/css/components.css?v=20261234">
-  <link rel="stylesheet" href="maintain.css?v=20261235">
+  <link rel="stylesheet" href="maintain.css?v=20261236">
 </head>
 <body class="maint-body">
   <div id="app" class="maint-app" v-cloak>
@@ -59,6 +59,15 @@
             </label>
             <input class="maint-url-input" type="url" v-model.trim="pdfUrl" :placeholder="L('PDF URL，如 Pensoft /download/pdf/…', 'PDF URL, e.g. Pensoft /download/pdf/…')" @keydown.enter.prevent="loadPdfUrl">
             <button type="button" class="btn btn-sm btn-primary" :disabled="pdfLoading" @click="loadPdfUrl">{{ pdfLoading ? L('加载中…', 'Loading…') : L('加载 URL', 'Load URL') }}</button>
+            <label class="maint-rotate-control" :title="L('PDF 页面旋转', 'Rotate PDF pages')">
+              <span class="maint-rotate-icon" aria-hidden="true">↻</span>
+              <select class="maint-rotate-select" :value="pdfRotation" :disabled="!pdfLoaded || pdfLoading" :aria-label="L('PDF 旋转角度', 'PDF rotation angle')" @change="onPdfRotationChange">
+                <option :value="0">0°</option>
+                <option :value="90">90°</option>
+                <option :value="180">180°</option>
+                <option :value="270">270°</option>
+              </select>
+            </label>
           </div>
 
           <div v-else class="maint-source-controls">
@@ -125,6 +134,10 @@
               <option v-for="l in literatureOptions" :key="l.id" :value="l.id">{{ l.label }}</option>
             </optgroup>
           </select>
+          <div class="maint-lit-load-row">
+            <input class="maint-lit-id-input" type="text" v-model.trim="litIdInput" :placeholder="L('输入现有 LITid 直接加载', 'Enter existing LITid to load')" :aria-label="L('现有 LITid', 'Existing LITid')" @keydown.enter.prevent="loadExistingLit">
+            <button type="button" class="maint-lit-load-btn" :disabled="!litIdInput" @click="loadExistingLit">{{ L('加载', 'Load') }}</button>
+          </div>
           <div class="maint-lit-sub">
             <span class="lit-id-code">{{ workspace.literature.id }}</span>
             <span class="lit-title-preview">{{ workspace.literature.title || L('（尚无题名）', '(untitled)') }}</span>
@@ -355,6 +368,6 @@
   <script src="../../assets/js/vendor/vue.global.prod.js?v=20261231"></script>
   <script src="../../assets/js/vendor/pdf.min.js?v=20261231"></script>
   <script src="../../assets/js/dms-coordinate.js?v=20261233"></script>
-  <script src="maintain.js?v=20261235"></script>
+  <script src="maintain.js?v=20261236"></script>
 </body>
 </html>

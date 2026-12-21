@@ -384,6 +384,7 @@
         pdfLabel: '',
         pdfPageCount: 0,
         pdfRendered: 0,
+        pdfRotation: 0,
 
         xmlUrl: '',
         xmlLoading: false,
@@ -403,6 +404,7 @@
 
         // workspace
         currentLitId: '',
+        litIdInput: '',
         draftLitIds: [],
         workspace: null,
         saveState: 'saved',
@@ -1081,6 +1083,44 @@
         const value = ev && ev.target ? ev.target.value : '';
         if (!value || value === this.currentLitId) return;
         this.switchLiterature(value);
+      },
+      loadExistingLit() {
+        let raw = String(this.litIdInput || '').trim();
+        if (!raw) {
+          this.notify(this.L('请输入现有 LITid', 'Enter an existing LITid'));
+          return;
+        }
+        if (/[?&]litid=/i.test(raw)) {
+          try {
+            const u = new URL(raw, window.location.href);
+            raw = String(u.searchParams.get('litid') || '').trim() || raw;
+          } catch (e) { /* ignore */ }
+        }
+        if (!/^LIT-/i.test(raw) && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(raw)) {
+          raw = 'LIT-' + raw;
+        }
+        const query = raw.toLowerCase();
+        const ids = [];
+        Object.keys(this._baseLitMap || {}).forEach((id) => ids.push(id));
+        (this.draftLitIds || []).forEach((id) => { if (ids.indexOf(id) === -1) ids.push(id); });
+        if (this._store && this._store.workspaces) {
+          Object.keys(this._store.workspaces).forEach((id) => { if (ids.indexOf(id) === -1) ids.push(id); });
+        }
+        let matched = '';
+        for (let i = 0; i < ids.length; i += 1) {
+          if (String(ids[i]).toLowerCase() === query) { matched = ids[i]; break; }
+        }
+        if (!matched) {
+          this.notify(this.L('未找到现有 LITid：' + raw, 'Existing LITid not found: ' + raw));
+          return;
+        }
+        this.litIdInput = '';
+        if (matched === this.currentLitId) {
+          this.notify(this.L('当前已加载文献 ' + matched, 'Already viewing literature ' + matched));
+          return;
+        }
+        this.switchLiterature(matched);
+        this.notify(this.L('已加载现有文献 ' + matched, 'Loaded existing literature ' + matched));
       },
       createNewLit() {
         this.flushSave();
@@ -1945,6 +1985,7 @@
         this.pdfPageCount = 0;
         this.pdfRendered = 0;
         this.pdfLoaded = false;
+        this.pdfRotation = 0;
       },
       onPdfFile(ev) {
         const input = ev && ev.target;
@@ -2061,7 +2102,14 @@
           return decodeURIComponent(parts[parts.length - 1] || u.hostname);
         } catch (e) { return url; }
       },
-      async renderPdfDocument(doc, label) {
+      async renderPdfDocument(doc, label, options) {
+        const preserveScroll = !!(options && options.preserveScroll);
+        const viewerBefore = this.$refs.viewer;
+        let restoreScrollRatio = 0;
+        if (preserveScroll && viewerBefore && viewerBefore.scrollHeight > viewerBefore.clientHeight) {
+          restoreScrollRatio = viewerBefore.scrollTop / Math.max(1, viewerBefore.scrollHeight - viewerBefore.clientHeight);
+          restoreScrollRatio = Math.max(0, Math.min(1, restoreScrollRatio));
+        }
         this._pdfToken = (this._pdfToken || 0) + 1;
         const token = this._pdfToken;
         if (this._pdfDoc && this._pdfDoc !== doc) {
@@ -2082,19 +2130,21 @@
         const viewer = this.$refs.viewer;
         if (!root) throw new Error('PDF viewer container missing');
         root.innerHTML = '';
-        if (viewer && viewer.scrollTop) viewer.scrollTop = 0;
+        if (viewer && !preserveScroll && viewer.scrollTop) viewer.scrollTop = 0;
         const availableWidth = Math.max((viewer && viewer.clientWidth ? viewer.clientWidth : 820) - 40, 240);
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rotationOffset = ((Number(this.pdfRotation) || 0) % 360 + 360) % 360;
         try {
           for (let n = 1; n <= doc.numPages; n += 1) {
             if (token !== this._pdfToken) return;
             this.pdfStatus = this.L('正在渲染 PDF（第 ', 'Rendering PDF (') + n + ' / ' + doc.numPages + this.L(' 页）…', ' pages)…');
             const page = await doc.getPage(n);
             if (token !== this._pdfToken) return;
-            const vp1 = page.getViewport({ scale: 1 });
+            const totalRotation = (((Number(page.rotate) || 0) + rotationOffset) % 360 + 360) % 360;
+            const vp1 = page.getViewport({ scale: 1, rotation: totalRotation });
             const scale = Math.min(Math.max(availableWidth / vp1.width, 0.45), 1.6);
-            const viewportCss = page.getViewport({ scale: scale });
-            const viewportDpr = page.getViewport({ scale: scale * dpr });
+            const viewportCss = page.getViewport({ scale: scale, rotation: totalRotation });
+            const viewportDpr = page.getViewport({ scale: scale * dpr, rotation: totalRotation });
 
             const wrap = document.createElement('div');
             wrap.className = 'pdf-page-wrap';
@@ -2142,6 +2192,10 @@
             this.pdfRendered = n;
           }
           if (token !== this._pdfToken) return;
+          if (preserveScroll && viewer) {
+            const maxScroll = Math.max(0, viewer.scrollHeight - viewer.clientHeight);
+            viewer.scrollTop = Math.round(restoreScrollRatio * maxScroll);
+          }
           this.pdfLoading = false;
           this.pdfStatus = this.L('PDF 已加载 · ', 'PDF loaded · ') + doc.numPages + this.L(' 页', ' page(s)') + (label ? ' · ' + label : '');
           this.applyPdfMetadata(doc, label);
@@ -2150,6 +2204,13 @@
           this.pdfLoading = false;
           this.pdfError = this.L('PDF 渲染失败：', 'PDF render failed: ') + (e && e.message ? e.message : String(e));
         }
+      },
+      async onPdfRotationChange(ev) {
+        const deg = (((Number(ev && ev.target ? ev.target.value : 0) || 0) % 360) + 360) % 360;
+        if (deg === this.pdfRotation) return;
+        this.pdfRotation = deg;
+        if (!this._pdfDoc) return;
+        await this.renderPdfDocument(this._pdfDoc, this.pdfLabel, { preserveScroll: true });
       },
       async applyPdfMetadata(doc, label) {
         try {

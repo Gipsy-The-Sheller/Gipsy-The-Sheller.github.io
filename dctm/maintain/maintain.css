@@ -326,6 +326,48 @@ body.maint-body::before {
   box-shadow: 0 0 0 3px rgba(78, 105, 154, 0.14);
 }
 
+.maint-rotate-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 4px 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink-700);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.maint-rotate-control:focus-within {
+  border-color: var(--ink-600);
+  box-shadow: 0 0 0 3px rgba(78, 105, 154, 0.14);
+}
+
+.maint-rotate-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.maint-rotate-select {
+  height: 26px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-800);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 0 1px;
+  cursor: pointer;
+  outline: none;
+}
+
+.maint-rotate-select:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .maint-source-bar .btn-sm {
   padding: 5px 11px;
   font-size: 12px;
@@ -475,6 +517,18 @@ body.maint-body::before {
   z-index: 2;
   pointer-events: auto;
   visibility: visible;
+}
+
+.pdf-page .textLayer[data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+
+.pdf-page .textLayer[data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+
+.pdf-page .textLayer[data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
 }
 
 .pdf-page .textLayer :is(span, br) {
@@ -779,6 +833,59 @@ body.maint-body::before {
   outline: none;
   border-color: var(--ink-600);
   box-shadow: 0 0 0 3px rgba(78, 105, 154, 0.14);
+}
+
+.maint-lit-load-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.maint-lit-id-input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.maint-lit-id-input:focus {
+  outline: none;
+  border-color: var(--ink-600);
+  box-shadow: 0 0 0 3px rgba(78, 105, 154, 0.14);
+}
+
+.maint-lit-load-btn {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(78, 105, 154, 0.34);
+  background: rgba(78, 105, 154, 0.08);
+  color: var(--ink-700);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.maint-lit-load-btn:hover:not(:disabled) {
+  background: rgba(78, 105, 154, 0.16);
+  border-color: var(--ink-500);
+  color: var(--ink-950);
+}
+
+.maint-lit-load-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .maint-lit-sub {
