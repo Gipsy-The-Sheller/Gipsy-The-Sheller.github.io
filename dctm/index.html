@@ -6,7 +6,7 @@
   <title>中国陆贝数据库 · DCTM</title>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261237">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261238">
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261231">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
   <script src="../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
@@ -1057,7 +1057,10 @@
     <div v-if="modalItem" class="modal-backdrop" @click.self="closeModal">
       <div class="modal-panel" role="dialog" aria-modal="true">
         <div class="modal-head">
-          <h2>{{ modalTitle }}</h2>
+          <div class="modal-head-left">
+            <button v-if="modalHistory.length" type="button" class="modal-close modal-back" @click="modalBack" :aria-label="L('返回上一条目', 'Back to previous entry')" :title="L('返回上一条目', 'Back to previous entry')">←</button>
+            <h2>{{ modalTitle }}</h2>
+          </div>
           <button type="button" class="modal-close" @click="closeModal" aria-label="Close">×</button>
         </div>
         <div class="modal-body">
@@ -1701,6 +1704,7 @@
           selectedLitId: null,
           modalItem: null,
           modalType: '',
+          modalHistory: [],
           adminAvailable: false,
           decadeChartMode: 'distribution',
           decadeSeriesMenuOpen: false,
@@ -2479,16 +2483,39 @@
           try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
         },
         openModal(item, type) {
+          if (!item) return;
+          const body = document.querySelector('.modal-body');
+          if (this.modalItem && this.modalType) {
+            const sameEntry = this.modalType === type && String(this.modalItem.id || '') === String(item.id || '');
+            if (!sameEntry) {
+              this.modalHistory.push({
+                item: this.modalItem,
+                type: this.modalType,
+                scrollTop: body ? body.scrollTop : 0
+              });
+            }
+          }
           this.modalItem = item;
           this.modalType = type;
           this.$nextTick(() => {
+            const nextBody = document.querySelector('.modal-body');
+            if (nextBody) nextBody.scrollTop = 0;
+          });
+        },
+        modalBack() {
+          if (!this.modalHistory.length) return;
+          const prev = this.modalHistory.pop();
+          this.modalItem = prev.item;
+          this.modalType = prev.type;
+          this.$nextTick(() => {
             const body = document.querySelector('.modal-body');
-            if (body) body.scrollTop = 0;
+            if (body) body.scrollTop = prev.scrollTop || 0;
           });
         },
         closeModal() {
           this.modalItem = null;
           this.modalType = '';
+          this.modalHistory = [];
         },
         openLiteratureById(litId) {
           const lit = this.litById[litId];
@@ -2983,21 +3010,11 @@
         openResource(r) {
           if (!r) return;
           if (r.id) this.selectedResourceId = r.id;
-          this.modalItem = r;
-          this.modalType = 'molecular';
-          this.$nextTick(() => {
-            const body = document.querySelector('.modal-body');
-            if (body) body.scrollTop = 0;
-          });
+          this.openModal(r, 'molecular');
         },
         openGene(g) {
           if (!g) return;
-          this.modalItem = g;
-          this.modalType = 'gene';
-          this.$nextTick(() => {
-            const body = document.querySelector('.modal-body');
-            if (body) body.scrollTop = 0;
-          });
+          this.openModal(g, 'gene');
         },
         openGeneByTag(tag) {
           if (!tag || !tag.known) return;

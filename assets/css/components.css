@@ -2520,11 +2520,24 @@ textarea.input {
   color: #fff;
 }
 
+.modal-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
 .modal-head h2 {
   margin: 0;
   color: #fff;
   font-family: var(--font-body);
   font-size: 1.1rem;
+}
+
+.modal-back {
+  flex: none;
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .modal-close {
