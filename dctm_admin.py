@@ -341,7 +341,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'title', label: 'Title', clip: true }
           ],
           fields: [
-            { key: 'id', label: 'MOLid', hint: '留空自动生成 MOL-0001' },
+            { key: 'id', label: 'MOLid', hint: '留空自动生成 MOL-UUID' },
             { key: 'type', label: 'Type', type: 'select', options: [['dna_barcode', 'DNA barcode'], ['genome_assembly', 'Genome assembly'], ['sra', 'SRA'], ['bioproject', 'BioProject'], ['biosample', 'BioSample']] },
             { key: 'database', label: 'Database', placeholder: 'INSDC / RefSeq / SRA / BOLD' },
             { key: 'accession', label: 'Accession *', required: true },

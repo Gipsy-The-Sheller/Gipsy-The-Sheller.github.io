@@ -684,7 +684,7 @@ def dctm_admin_save(entity):
             elif entity == 'institutions':
                 record_id = 'INST-%s' % uuid.uuid4()
             elif entity == 'molecular':
-                record_id = next_dctm_id(records, 'MOL-')
+                record_id = 'MOL-%s' % uuid.uuid4()
             elif entity == 'orthologs':
                 record_id = next_dctm_id(records, 'GENE-')
             record['id'] = record_id
