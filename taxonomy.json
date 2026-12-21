@@ -19234,7 +19234,21 @@
     "lit_ids": [],
     "source_uses": {},
     "parent_aphia_id": 933054,
-    "valid_tax_id": "TAX-e6f4a0fb-712b-4cd8-950b-fd51719773b9"
+    "valid_tax_id": "TAX-e6f4a0fb-712b-4cd8-950b-fd51719773b9",
+    "chinese_name": "巨丽管螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:39:07.739Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-07f38629-637e-4c5d-bc48-ac326cc86533",
@@ -19310,7 +19324,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "紧缩脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:38:35.136Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-5a58d0c7-9e52-525c-bc1f-8f7cda7148ca",
@@ -19359,7 +19387,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "道氏脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:37:55.147Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-fe9f3b2e-477c-52ad-8a49-ff59fceca065",
@@ -19414,7 +19456,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "高脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:38:14.864Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-dd8598fa-59d6-5724-8bf5-d6d8c8db4881",
@@ -19469,7 +19525,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "嘉禾脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:37:28.539Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-d4bea251-4f26-5210-ada0-c1edc5e05346",
@@ -19535,7 +19605,21 @@
           "context": "stohadra zhangdanae, sp. nov.: (f) holotype NMNS-8338-001 (CNG5); (g) paratype HB-CNG1, (h) paratype NHMUK 20210033. (i–l) Aegistohadra mirifica: (i) lectotype MNHN-IM-2000-2047; (j–l) specimens from Yunnan Province, China: (j) NMNS-8338-009 (CNF3), (k) HB-CNF1, (l) HB-CNF4. www.publish.csiro.au/is Invertebrate Systematics 277 5 mm 3 mm 3 mm 5 mm gd as fl fl"
         }
       ]
-    }
+    },
+    "chinese_name": "奇迹脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:37:22.311Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-02b11b11-358e-5cc0-ad81-e7a8ee693e40",
@@ -19602,7 +19686,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "多变脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:36:45.034Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-c36c5652-0d41-5ee8-9b34-8f9303748bca",
@@ -19657,7 +19755,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "罕脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:36:07.551Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-75dd595d-443f-564f-b1ca-1f2c907bff92",
@@ -19706,7 +19818,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "罗氏脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:37:17.056Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-edb30b60-b5c4-5245-9593-b476642979cc",
@@ -19773,7 +19899,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "炽天使脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:33:54.897Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-acea61f6-1fd8-536b-9bcf-365960639827",
@@ -19822,7 +19962,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "张丹脐厚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:30:35.566Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-cfe69309-bd19-523c-8b75-5a42cd721726",
@@ -19922,7 +20076,21 @@
           "context": "subsequently designated by Martens in Albers (1860: 184) Amphidromus zelosus n. sp. Fig. 1 Amphidromus sp. He & Zhou 2017: 7, fig. 11. Type material. Holotype, HBUMM 10049 (dry shell, shell height 30.25 mm, shell width 21.20 mm), Baise City (百色市), Guangxi Zhuang Autonomous Region (广西壮族自治区), China. Paratype: HBUMM 10050 (one dry shell, shell height 29.90 mm,"
         }
       ]
-    }
+    },
+    "chinese_name": "热情双旋坚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:30:26.477Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-e4459351-9671-589f-9860-46f086de4853",
@@ -20007,7 +20175,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "惠藤尖颈螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:30:05.774Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-1fa056ea-4679-5883-ac2d-c15a5262ac51",
@@ -20080,7 +20262,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "多氏狭柱螺（暂译）",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:29:17.284Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-a3a185b4-2570-5c57-a209-726041c5b278",
@@ -20274,7 +20470,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "火焰狭柱螺（暂译）",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:27:46.179Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-10fdd922-78a5-5a34-84ac-cc6b2693026e",
@@ -20352,7 +20562,21 @@
           "context": "descriptions, d: B. Páll-Gergely. Figs e and f are not to scale. 2020 B. PÁLL-GERGELY AND T. S. WHITE Figure 8. Bensonella lakainguta Hwang, 2014, Japan, Omi, NHMUK 201901108, specimen 1. All photos: B. Páll-Gergely. JOURNAL OF NATURAL HISTORY 2021 Extended diagnosis Shell triangular (pyramidal), slightly ovoid, height somewhat variable; shell colour greyis"
         }
       ]
-    }
+    },
+    "chinese_name": "知本贝喇叭螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:26:19.500Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-19a1ca92-aba7-52c7-a88a-a21b3e7f8736",
@@ -20438,7 +20662,21 @@
           "context": "a hook pointing anteriorly (outside of the shell), with an anteriorly elongated low ridge before the hook. Figure 9. a, b: Bensonella plicidens (Benson, 1849), NHMUK 56.9.15.69A, specimen 1 (same as Figure 4); c,d: Bensonella hooki sp. nov., holotype, NHMUK 20191114 (same as Figure 6); e,f: Bensonella lakainguta Hwang, 2014, HNHM 105323 (same as Figure 7(d))"
         }
       ]
-    }
+    },
+    "chinese_name": "皱褶贝喇叭螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:26:01.407Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-a42284c4-7c8a-5e01-8875-7930e7a170f0",
@@ -20493,7 +20731,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "清凉峰喇叭螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:25:13.046Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-58ee4f4c-ad60-5fd5-b2dc-e3bd8decf47f",
@@ -20559,7 +20811,21 @@
           "context": "& Asami T, 2012-VI “Bradybaena” eris pachychila (Möllendorff, 1899) HBUMM05493, Wenxian, Gansu, coll. Wu M et al., 2006-IX-28 Bradybaena linjun Wu & Chen, 2019 HBUMM08241, types Bradybaena qixiaensis Wu & Asami, 2017 HBUMM06841, paratypes, Qixiashan, Nanjing, China, coll. Wu M, Fang YX & Wang DB, 2012-6-26 Bradybaena similaris (Rang, 1831) HBUMM006861, Matsu"
         }
       ]
-    }
+    },
+    "chinese_name": "廪君巴蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:24:46.052Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-0ffb74f3-0d74-54ce-9e72-d043987cc21e",
@@ -20675,7 +20941,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "费氏坚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:23:31.716Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-6fcfcfd7-d280-5d53-9fba-00384b49f441",
@@ -20724,7 +21004,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "黔南坚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:23:22.541Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-d00e87c5-62a1-5840-b235-f70cdc5e2285",
@@ -20773,7 +21067,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "清华坚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:23:14.679Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-ee610306-b658-5db6-8047-8a53947a2a45",
@@ -20831,7 +21139,21 @@
           "context": "; C, SDNU.Gas.289.01.01. Fig. S5. Type specimens of Cathaica multicostata Zhang sp. nov.: A, SDNU.Gas.194.01.01, paratype; B, SDNU. Gas.193.01.01, holotype; C, SDNU.Gas.194.01.02, paratype. Fig. S6. Genital and soft body of Cathaica fohuiensis Zhang sp. nov. A–B, general view of genitalia, both sides; C, view of mucous glands; D, anterior part of animal, dor"
         }
       ]
-    }
+    },
+    "chinese_name": "佛慧华蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:22:50.891Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-46a77e06-c1fd-5240-bd39-58cdb7d4c8e4",
@@ -20913,7 +21235,21 @@
           "context": "ucous glands; C–D, general view of genitalia, both sides. Fig. S13. Type specimens of Cathaica multicostata Zhang sp. nov.: A, SDNU.Gas.194.01.01, paratype; B, SDNU.Gas.193.01.01, holotype; C, SDNU.Gas.194.01.02, paratype. Fig. S14. Genital and soft body of Cathaica fohuiensis Zhang sp. nov. A–B, general view of genitalia, both sides. Fig. S15. Soft body of"
         }
       ]
-    }
+    },
+    "chinese_name": "多肋华蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:22:44.313Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-fd44ec44-0fd7-55e8-be4c-a6c3c72a5745",
@@ -21007,7 +21343,21 @@
           "context": "1912.6.27.45. B, SMF22861a. Wu & Zhang: Cathaica from eastern China 30 Figure 6. Cathaica zoui Wu, n. sp. A, HBUMM 08288, specimen 1, holotype. B–E, paratypes, HBUMM08288, specimens 2–4, 6. 9.8 mm (9.0 ± 0.6 mm), shell breadth 16.3–18.1 mm (17.2 ± 0.7 mm), aperture height 7.7–8.7 mm (8.4 ± 0.37 mm), aperture width 5.6–6.8 mm (6.1 ± 0.46 mm), diameter of umbi"
         }
       ]
-    }
+    },
+    "chinese_name": "邹氏华蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:22:18.657Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-a85672f4-784a-55d2-9c07-44e193174c54",
@@ -21056,7 +21406,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "软弱朝鲜螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:21:04.743Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-89caa0f4-afad-5dd7-b475-a0f39fea9cd4",
@@ -21327,7 +21691,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "刘氏粒雕螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:16:06.977Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-d1db4b68-4f32-5108-a2bc-507b2df6fed7",
@@ -21447,7 +21825,21 @@
           "context": "unchanged to maintain taxonomic stability. 2704 Z.-Y. CHEN Coptocheilus yangi Z.-Y. Chen, n. sp. 杨氏裂唇螺 (Figure 1) Type material. Holotype HBUMM 10024, paratype HBUMM 10025, Yunnan Province, Hani- Yi Autonomous Prefecture of Honghe (红河哈尼族彝族自治州), the mountainous area in the southwest of Mengzi City (蒙自市, 23°23′N, 103°21′E), collected by local people. 2018. ex."
         }
       ]
-    }
+    },
+    "chinese_name": "杨氏裂唇螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:14:16.054Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-51e0beb6-5226-5015-a7e6-2626e1103f34",
@@ -21559,7 +21951,21 @@
           "context": "il species with a partly detached body whorl. A. Brachypodella frederici , Urocoptidae, holotype (USNM 537775). B. Rhiostoma tomlini , Cyclophoridae, paratype (NHMUK 1949.6.7.1). C. Diaphera lini , Diapheridae, holotype (HBUMM 10014). D. Tortulosa tortuosa , Pupinidae, holotype of Perlisia tweediei (NHMUK 1948.10.2.6). E. Ditropopsis mirabilis , Cyclophorida"
         }
       ]
-    }
+    },
+    "chinese_name": "林氏扭钻螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:13:31.561Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-bcc16c6a-42c5-5a88-8b44-38887aeb51ba",
@@ -21644,7 +22050,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "汶川狭纳螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:12:44.810Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-31c3ed74-3c0b-5945-83f0-240f9f307c6d",
@@ -21705,7 +22125,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "无染始球果螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:12:15.911Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-2ceab792-466b-5225-aaef-d12de5928292",
@@ -21802,7 +22236,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "紫金山始球果螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:12:07.551Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-24ec7c58-19d9-51dc-ae02-d25513a22194",
@@ -21988,7 +22436,21 @@
           "context": "muscle direction. Epiphallus with small papillary structure spread all over the inner layer. Penial Figure 2 Genitalia of Formosana jianyueae n. sp., paratype (HBUMM 10002). A general view of genitalia; B exposed penis. At: atrium; Arrow: transition between penis and epiphallus; B: bursa copulatrix; D: diverticulum; EP: epiphallus; HG: hermaphroditic gland;"
         }
       ]
-    }
+    },
+    "chinese_name": "见玥丽管螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:11:52.582Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-f570d4e6-1cc7-5d3d-9b3d-f1b012470483",
@@ -22478,7 +22940,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "瑞安丽管螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:10:36.941Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-e59631eb-7fc4-5564-86ce-57c8a78704ee",
@@ -22623,7 +23099,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "江氏斜管螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:10:21.365Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-935e6c67-8925-53b7-92ee-4693fddecd98",
@@ -22708,7 +23198,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "多肋沟颈螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:10:06.177Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-4ac9cfcf-7ce6-5002-bcf6-5e7f271bcc9f",
@@ -22757,7 +23261,39 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "胶辽螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:08:42.123Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:09:05.640Z",
+        "fields": [
+          "type_species_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:09:11.180Z",
+        "fields": [
+          "type_species_mode"
+        ]
+      }
+    ],
+    "type_species_id": "TAX-db852c93-a818-5127-a184-d13456efff11",
+    "type_species_mode": "monotypy"
   },
   {
     "id": "TAX-db852c93-a818-5127-a184-d13456efff11",
@@ -22806,7 +23342,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "芝罘胶辽螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:08:24.777Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-a7af10e2-29c1-5dd5-8791-6f2d26aace99",
@@ -22876,7 +23426,21 @@
           "context": "809 HBUMM05131_2 See in the text ON261721/ON261810 HBUMM05131_3 Laeocathaica cheni Wu, sp. nov. ON261727/ON261816 HBUMM08368a See in the text ON261728/ON261817 HBUMM08368a3 ON261729/ON261818 HBUMM08368a4 ON261751/ON261840 HBUMM08428a2 See in the text ON261737/ON261826 HBUMM08428a4 Laeocathaica distinguenda Möllendorff, 1899 ON261717/ON261806 HBUMM05407_3 See"
         }
       ]
-    }
+    },
+    "chinese_name": "陈氏射带蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:08:08.200Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-e9e1fb08-2cda-5c4e-8048-0e901a3140af",
@@ -22937,7 +23501,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "日佐野射带蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:08:00.897Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-dbdb00ca-fa2a-59b1-9f30-c9696e7476d6",
@@ -23039,7 +23617,21 @@
           "context": "ision of Laeocathaica 87 Figure 19. A Laeocathaica leucorhaphe Möllendorff, 1899, SMF 9073, lectotype B, C L. odophora Möllendorff, 1899 B SMF 8954, holotype C HBUMM08430-spec.1 D L. pewzowi Möllendorff, 1899, SMF 9084, lectotype. Laeocathaica minwui Páll-Gergely, 2022 Figs 2A, 11A Laeocathaica minwui Páll-Gergely in Páll-Gergely et al. 2022: 64, fig. 21. Mu"
         }
       ]
-    }
+    },
+    "chinese_name": "吴氏射带蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:07:44.322Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-b54fe6d5-70ed-55a9-8b87-e170740fb51d",
@@ -23100,7 +23692,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "诺氏射带蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:06:29.661Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-03cbc575-d1b0-5e5e-9bb2-63c5dfa26df4",
@@ -23186,7 +23792,21 @@
           "context": "ZooKeys 1154: 49–147 (2023) 96 Figure 25. Laeocathaica parapolytyla Wu, sp. nov. A–E paratypes HBUMM06640-spec.2–6 F holo type, HBUMM06640-spec.1 G–I paratypes HBUMM06640-spec.7–9. Both A, H show four views B–G, I show apical view only. throughout. Vagina between atrium and dart sac not elongated. Vagina between dart sac and insertion of bursa copulatrix duc"
         }
       ]
-    }
+    },
+    "chinese_name": "近多结射带蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:06:20.885Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-12bb1e09-e713-51be-b58d-de166a6378df",
@@ -23272,7 +23892,21 @@
           "context": "833 HBUMM08421a1 See in the text ON261749/ON261838 HBUMM08421a3 ON261748/ON261837 HBUMM08421a4 ON261739/ON261828 HBUMM08423a1 See in the text ON261747/ON261836 HBUMM08423a2 Laeocathaica qiminglii Wu, sp. nov. ON261740/ON261829 HBUMM08422a1 See in the text Laeocathaica stenochone Möllendorff, 1899 ON261743/ON261832 HBUMM08431a1 See in the text ON261738/ON2618"
         }
       ]
-    }
+    },
+    "chinese_name": "启明射带蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:05:56.350Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-9b1b2044-e6a4-5eec-b31e-b07f8b3eff67",
@@ -23333,7 +23967,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "青川射带蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:05:45.185Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-685c2da9-af2b-5cc1-ab4b-8be3bcfed668",
@@ -23411,7 +24059,21 @@
           "context": "a 113 Figure 35. A, B Laeocathaica qishilii Wu, sp. nov. A holotype, HBUMM08298-spec.1 B paratype, HBUMM08298-spec.2 C, D L. qiminglii Wu, sp. nov. C holotype, HBUMM08422-spec.1 D paratype, HBUMM08448-spec.1. Description of shell. Sinistral, depressed, thin but somewhat solid. Shell with 51/2–57/8 fairly flat whorls. Suture impressed. Protoconch 11/2–15/8 wh"
         }
       ]
-    }
+    },
+    "chinese_name": "奇石射带蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:05:34.744Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-f0423687-f6fd-59ff-acc9-03fe98db1930",
@@ -23489,7 +24151,21 @@
           "context": "inate above periphery. Peristome seldom expanded and Figure 37. A Laeocathaica zhengpingliui Wu, sp. nov., HBUMM05553-spec.1, holotype B L. cheni Wu, sp. nov., HBUMM05553b-spec.1, holotype C L. qingchuanensis Wu, sp. nov., HBUMM01179a-spec.1, holotype D L. nordsiecki Wu, sp. nov., HBUMM08446-spec.1, holotype. Revision of Laeocathaica 117 only slightly reflex"
         }
       ]
-    }
+    },
+    "chinese_name": "正平射带蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:05:24.165Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-8d9a1130-4827-552d-b16d-7b48ef4ce167",
@@ -23603,7 +24279,21 @@
           "context": "us Messageria Zootaxa 5067 (1) © 2021 Magnolia Press · 131 FIGURE 1. Species of Messageria (A–M) and Helicomorpha (P–S). A–D. Messageria scalarioides (syntype, MNHN-IM- 2000-32414). E–H. Messageria scalarioides donghiana n. ssp. (holotype, HBUMM 10058) I–O. Messageria sinica n. sp. I–L. (holotype, HBUMM 10021). M. (paratype, HBUMM 10055). N–O. Opercula, oute"
         }
       ]
-    }
+    },
+    "chinese_name": "旋梯重肋螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:04:42.007Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-49cef103-5f91-5721-ba60-c4c69893403b",
@@ -23725,7 +24415,21 @@
           "context": "- 2000-32414). E–H. Messageria scalarioides donghiana n. ssp. (holotype, HBUMM 10058) I–O. Messageria sinica n. sp. I–L. (holotype, HBUMM 10021). M. (paratype, HBUMM 10055). N–O. Opercula, outer side (N) and inner side (O) (holotype, HBUMM 10021) P–S. Helicomorpha turricula (lectotype, SMF 105304). Photos: Barna Páll-Gergely (A–D), Zhe-Yu Chen (E–O) and Sigr"
         }
       ]
-    }
+    },
+    "chinese_name": "中华重肋螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:04:18.279Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-a4426207-06d6-5732-8d9d-1ac91815cff3",
@@ -23810,7 +24514,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "古蔺多粒螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:02:24.391Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-7ddb5588-6149-57d2-988e-d504fa5abe64",
@@ -23859,7 +24577,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "苦瓜多粒螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:02:15.460Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-85aa6591-0cfe-5ab1-84b2-a4d33ce6c799",
@@ -23908,7 +24640,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "清龙多粒螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T04:02:07.592Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-ba82ffd1-e3d5-56d5-bee8-385558b0f739",
@@ -23993,7 +24739,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "吴超多粒螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:58:50.607Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-d8232d7e-9ac3-55fb-959e-baa8b0946fc1",
@@ -24078,7 +24838,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "屹峰小多粒螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:58:39.030Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-d7f099c4-057b-5852-9819-5cba7e72c530",
@@ -24624,7 +25398,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "黎氏鸟唇螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:56:35.255Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-f398d184-0e3d-5498-a04b-3974f227a64b",
@@ -24779,7 +25567,21 @@
           "context": "Vernacular name. 平沟螺属 Pincerna vallis Chen & Wu, sp. nov. http://zoobank.org/63A4E519-86E7-453A-9F90-2EAAFE527185 Figures 1, 4A, B, 5A Type material. Holotype (HBUMM10017-spec. 1, fully mature animal), China, Hubei, Wufeng Tujiazu Autonomous County, Chaibuxi National Forest Park, 30.216N, 110.199E, 1220 m a.s.l., leg. Zhe-Yu Chen and Qiao-Zhen Hu, 27 June 20"
         }
       ]
-    }
+    },
+    "chinese_name": "峡谷平沟螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:56:03.769Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-8931314a-3edb-56a9-94e4-5a98c784dd85",
@@ -24870,7 +25672,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "雅安平沟螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:55:35.213Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-02fe876f-a441-559c-a7de-05946b363d53",
@@ -24925,7 +25741,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "山河拟蛇蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:55:19.223Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-c2b88efe-14d9-51a8-b094-af7c6cdb5756",
@@ -24974,7 +25804,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "东夷假拟锥螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:55:07.151Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-0dd03b74-31b8-584b-8d40-675c6ea620e1",
@@ -25023,7 +25867,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "勐仑小蛹螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:54:56.861Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-d0d77e3e-afd6-5ef8-9f66-d7beff33a40e",
@@ -25121,7 +25979,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "田氏小蛹螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:54:41.897Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-d8be4e94-7e3f-500c-8bd8-9b2ca1eafdc4",
@@ -25170,7 +26042,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "丽纹蛹巢螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:53:50.667Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-80334fa6-ee13-53d6-ab9b-52fb21a037f5",
@@ -25261,7 +26147,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "黄氏蛹纳螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:47:49.166Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-ed59ffc5-bede-5708-9ea7-6a9e645d0df8",
@@ -25333,7 +26233,21 @@
           "context": "UMM04457, Wenxian, Gansu, coll. Chen DN & Zhang GQ, 1998-IV-27 Pseudostegodera qiului Chen, 2021 IZCAS TM206978, holotype Satsuma guandi Zhang, Zhu & Lyu, 2019 HBUMM08239, Wenyuan, Shaoguan, Guangdong, China, coll. Yu D Satsuma uncopila (Heude, 1882) HBUMM03296, Zhongshanling, Nanjing, China, coll. Wu M, 2000-V-1. HBUMM06839, Tangshan, Nanjing, China, coll."
         }
       ]
-    }
+    },
+    "chinese_name": "关帝萨摩蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:46:57.446Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-7f941a16-4406-5820-b3f3-3bd7f57f49d3",
@@ -25382,7 +26296,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "雪山萨摩蜗牛",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:46:46.091Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-ff32a6b0-0fc8-5e68-8eb6-5bfae9bb4374",
@@ -25571,7 +26499,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "西戎金丝雀螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:46:29.230Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-bcf05b73-fd8e-563f-bdc0-551e4d55ac59",
@@ -25671,7 +26613,21 @@
           "context": "Nordsieck, 2001 Type species: Clausilia serrata Deshayes, 1870, by original designation. Serriphaedusa zhengpingi n. sp. (Figs 1, 2A) Type material: Holotype (HBUMM 10032a), Sichuan Province, Ya’an City, Yingjing County, Longcanggou National Forest Park, August 2019, leg. Zheng-Ping Liu & Mian Wei. Paratypes. 2 empty shells (HBUMM 10032b, MYNU unregistered)"
         }
       ]
-    }
+    },
+    "chinese_name": "正平锯管螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:45:57.231Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-2bdacb8d-b96d-505b-92db-995a1567a379",
@@ -25872,7 +26828,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "华阿勇螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:45:33.956Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-473b7514-e749-54ea-afc1-6531f6049243",
@@ -26060,7 +27030,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "费氏华阿勇螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:36:38.023Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-62ffe0f8-a593-5106-8ca7-00b826859400",
@@ -26157,7 +27141,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "茂兰华阿勇螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:34:33.749Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-24240c85-b44f-576b-8552-c213560bf345",
@@ -26254,7 +27252,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "奇异华阿勇螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:34:12.746Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-059e207b-e50e-515d-b594-5e2d0363f2a1",
@@ -26339,7 +27351,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "华坚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:32:43.694Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-34abc45a-b1c8-55e4-b36d-b05165974f49",
@@ -26439,7 +27465,21 @@
           "context": ", DOI: 10.3897/zookeys.1202.118964 Min Wu et al.: New camaenid genus from China Figure 3. Sinocamaena cheni Wu, gen. et sp. nov., general anatomy A–C holotype, HBUMM08381-spec.1 A lobe-like struc ture near the anus+ pneumostome B mantle lobe on the left margin of mantle collar C anterior part of the animal, dorsal view, between ommatophore tentacles, showing"
         }
       ]
-    }
+    },
+    "chinese_name": "陈氏华坚螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:32:36.463Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-7d2435c9-6ea9-5fe7-8f81-dd201a0b6379",
@@ -26488,7 +27528,21 @@
         }
       ],
       "vouchers": []
-    }
+    },
+    "chinese_name": "华砾螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:32:21.503Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-e19c6120-7669-57af-8da6-a5dbc56f62d8",
@@ -26554,7 +27608,21 @@
           "context": ", 2000-V-1. HBUMM06839, Tangshan, Nanjing, China, coll. Xu Q, Wang SY & Hou L, 2012-VI-29 Sinochloritis lii Wu & Chen, 2019 HBUMM08294, types Sinochloritis sp. HBUMM04525, Lushui, Yunnan, coll. Chen DN, 1981-VI-5 “Stilpnodiscus” entochilus Möllendorff, 1899 HBUMM00076, Jiuzhaigou, Sichuan, China, coll. Chen DN & Zhang GQ, 1998-V-18 Traumatophora triscalpta ("
         }
       ]
-    }
+    },
+    "chinese_name": "李氏华砾螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:32:15.728Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-77f0c74c-badf-5c22-85f7-ec26a93753c5",
@@ -26639,8 +27707,17 @@
         "fields": [
           "description"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:31:57.367Z",
+        "fields": [
+          "chinese_name"
+        ]
       }
-    ]
+    ],
+    "chinese_name": "华霜螺"
   },
   {
     "id": "TAX-f8440707-1a33-5e56-9e21-65222578b2d7",
@@ -27594,9 +28671,18 @@
         "fields": [
           "valid_tax_id"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-21T03:31:27.596Z",
+        "fields": [
+          "chinese_name"
+        ]
       }
     ],
-    "valid_tax_id": "TAX-87179e8b-02a7-5664-a853-8ed0840d2551"
+    "valid_tax_id": "TAX-87179e8b-02a7-5664-a853-8ed0840d2551",
+    "chinese_name": "解旋窄圆假拟锥螺"
   },
   {
     "id": "TAX-d6fe2c66-2969-5e40-b279-dd0890d8825e",
