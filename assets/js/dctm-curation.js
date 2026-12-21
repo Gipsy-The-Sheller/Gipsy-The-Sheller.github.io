@@ -2913,6 +2913,9 @@
       curationFilterMatch(dataset, id, entry) {
         const filter = (this.curationFilters && this.curationFilters[dataset]) || 'all';
         if (filter === 'all') return true;
+        if (dataset === 'taxonomy' && filter === 'accepted') {
+          return String((entry && entry.status) || '').trim().toLowerCase() === 'accepted';
+        }
         const decision = this.reviewDecision(dataset, id);
         if (filter === 'approved' || filter === 'unsure' || filter === 'rejected') return decision === filter;
         if (filter === 'unreviewed') return !decision;
@@ -3219,6 +3222,7 @@
     template: `
       <select class="input compact curation-filter-select" :value="value" @change="onChange" :aria-label="$root.L('审核/核验筛选', 'Curation filter')">
         <option value="all">{{ $root.L('全部审核/核验状态', 'All curation states') }}</option>
+        <option v-if="dataset === 'taxonomy'" value="accepted">Accepted</option>
         <option value="unreviewed">{{ $root.L('未审核', 'Unreviewed') }}</option>
         <option value="approved">{{ $root.L('通过', 'Approved') }}</option>
         <option value="unsure">{{ $root.L('存疑', 'Unsure') }}</option>

@@ -1,6 +1,7 @@
 /* Shared specimen media components for DCTM.
  * - SampleGallery: lazy-loaded external image URLs (loading="lazy" + decoding="async").
- * - TaxonSampleMap: local China GeoJSON + D3 map of SMPid coordinates/provinces.
+ * - TaxonSampleMap: local China GeoJSON + D3 map of SMPid coordinates/provinces,
+ *   with nearby points merged into clusters and a custom hover tooltip listing SMPids.
  */
 (function () {
   'use strict';
@@ -76,7 +77,7 @@
         try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; }
       },
       altText(item, idx) {
-        const base = item && item.sampleId ? item.sampleId : this.L('样本图片', 'Specimen image');
+        const base = item && (item.sampleLabel || item.sampleId) ? (item.sampleLabel || item.sampleId) : this.L('样本图片', 'Specimen image');
         return base + ' #' + (idx + 1);
       },
       onImageError(event) {
@@ -102,7 +103,7 @@
                  @error="onImageError">
           </a>
           <figcaption v-if="!compact" class="sample-image-caption">
-            <button v-if="showSampleId && item.sampleId" type="button" class="sample-image-sample-link" @click.stop="$emit('open-sample', item.sampleId)">{{ item.sampleId }}</button>
+            <button v-if="showSampleId && item.sampleId" type="button" class="sample-image-sample-link" :title="item.sampleId" @click.stop="$emit('open-sample', item.sampleId)">{{ item.sampleLabel || L('样本', 'Specimen') }}</button>
             <span v-if="item.meta" class="sample-image-meta">{{ item.meta }}</span>
             <a class="sample-image-source" :href="item.url" target="_blank" rel="noopener noreferrer">{{ host(item.url) }}</a>
           </figcaption>
@@ -120,6 +121,9 @@
       lang: { type: String, default: 'zh' }
     },
     emits: ['select-sample'],
+    data() {
+      return { tooltip: null };
+    },
     computed: {
       validPoints() {
         const out = [];
@@ -176,6 +180,7 @@
     },
     mounted() {
       this._drawTimer = null;
+      this._hideTimer = null;
       this._onResize = () => {
         clearTimeout(this._drawTimer);
         this._drawTimer = setTimeout(() => this.draw(), 120);
@@ -186,6 +191,7 @@
     beforeUnmount() {
       window.removeEventListener('resize', this._onResize);
       clearTimeout(this._drawTimer);
+      if (this._hideTimer) clearTimeout(this._hideTimer);
     },
     methods: {
       L(zh, en) { return this.lang === 'en' ? en : zh; },
@@ -195,10 +201,60 @@
           this._drawTimer = setTimeout(() => this.draw(), 0);
         });
       },
+      cancelTooltipHide() {
+        if (this._hideTimer) {
+          clearTimeout(this._hideTimer);
+          this._hideTimer = null;
+        }
+      },
+      hideTooltipNow() {
+        this.cancelTooltipHide();
+        this.tooltip = null;
+      },
+      scheduleTooltipHide() {
+        this.cancelTooltipHide();
+        this._hideTimer = setTimeout(() => { this.tooltip = null; }, 180);
+      },
+      positionTooltip(clientX, clientY) {
+        if (!this.tooltip) return;
+        const pad = 10;
+        const tw = 300;
+        const th = Math.min(300, 72 + (this.tooltip.samples.length * 34));
+        let left = clientX + 14;
+        let top = clientY + 14;
+        if (typeof window !== 'undefined') {
+          if (left + tw > window.innerWidth - pad) left = Math.max(pad, clientX - tw - 14);
+          if (top + th > window.innerHeight - pad) top = Math.max(pad, clientY - th - 14);
+        }
+        this.tooltip.x = left;
+        this.tooltip.y = top;
+      },
+      showTooltip(event, cluster) {
+        if (!event || !cluster) return;
+        this.cancelTooltipHide();
+        this.tooltip = {
+          x: 0,
+          y: 0,
+          lat: cluster.lat,
+          lon: cluster.lon,
+          samples: cluster.samples.slice(),
+          coords: Number(cluster.lat).toFixed(2) + ', ' + Number(cluster.lon).toFixed(2)
+        };
+        this.positionTooltip(event.clientX, event.clientY);
+      },
+      moveTooltip(event) {
+        if (!this.tooltip || !event) return;
+        this.positionTooltip(event.clientX, event.clientY);
+      },
+      selectSampleFromTooltip(sampleId) {
+        this.hideTooltipNow();
+        if (sampleId) this.$emit('select-sample', sampleId);
+      },
       draw() {
         const el = this.$refs.canvas;
         if (!el || typeof d3 === 'undefined') return;
         el.innerHTML = '';
+        this.hideTooltipNow();
         if (!this.geo || !Array.isArray(this.geo.features) || !this.geo.features.length) return;
 
         const width = Math.max(220, Math.floor(el.clientWidth || 300));
@@ -253,48 +309,62 @@
             return n ? name + ' · SMPid × ' + n : name;
           });
 
-        const projected = [];
-        const jitterSeen = {};
+        // Merge nearby specimens into a 0.1° geographic grid cell; average cell coordinates.
+        const grid = {};
         points.forEach((p) => {
-          const xy = projection([p.lon, p.lat]);
-          if (!xy) return;
-          const key = p.lon.toFixed(4) + ',' + p.lat.toFixed(4);
-          const idx = jitterSeen[key] || 0;
-          jitterSeen[key] = idx + 1;
-          let x = xy[0];
-          let y = xy[1];
-          if (idx > 0) {
-            const angle = idx * 2.399963229728653;
-            const radius = 3.4 * Math.sqrt(idx);
-            x += Math.cos(angle) * radius;
-            y += Math.sin(angle) * radius;
-          }
-          projected.push({ sample: p.sample, lat: p.lat, lon: p.lon, x: x, y: y });
+          const latCell = Math.floor((p.lat + 90) * 10);
+          const lonCell = Math.floor((p.lon + 180) * 10);
+          const key = lonCell + ',' + latCell;
+          if (!grid[key]) grid[key] = { key: key, lat: 0, lon: 0, samples: [] };
+          grid[key].samples.push(p.sample);
+          grid[key].lat += p.lat;
+          grid[key].lon += p.lon;
+        });
+        const clusters = Object.keys(grid).map((key) => {
+          const c = grid[key];
+          const n = c.samples.length || 1;
+          return { key: c.key, lat: c.lat / n, lon: c.lon / n, samples: c.samples };
         });
 
-        if (projected.length) {
-          svg.append('g')
+        if (clusters.length) {
+          const groups = svg.append('g')
             .attr('class', 'taxon-map-points')
-            .selectAll('circle')
-            .data(projected)
-            .join('circle')
-            .attr('cx', (d) => d.x)
-            .attr('cy', (d) => d.y)
-            .attr('r', 4.2)
+            .selectAll('g.taxon-map-cluster')
+            .data(clusters)
+            .join('g')
+            .attr('class', 'taxon-map-cluster')
+            .attr('transform', (d) => {
+              const xy = projection([d.lon, d.lat]);
+              return xy ? 'translate(' + xy[0] + ',' + xy[1] + ')' : 'translate(-999,-999)';
+            })
+            .style('cursor', 'pointer')
+            .on('mouseenter', (event, d) => this.showTooltip(event, d))
+            .on('mousemove', (event) => this.moveTooltip(event))
+            .on('mouseleave', () => this.scheduleTooltipHide())
+            .on('click', (event, d) => {
+              if (d && d.samples && d.samples.length === 1 && d.samples[0] && d.samples[0].id) {
+                this.hideTooltipNow();
+                this.$emit('select-sample', d.samples[0].id);
+              } else if (d) {
+                this.showTooltip(event, d);
+              }
+            });
+
+          groups.append('circle')
+            .attr('r', (d) => 4.2 + Math.min(4.6, Math.log2(Math.max(1, d.samples.length)) * 1.7))
             .attr('fill', '#ba3e45')
             .attr('stroke', '#ffffff')
-            .attr('stroke-width', 1.4)
-            .style('cursor', 'pointer')
-            .on('click', (event, d) => {
-              if (d && d.sample && d.sample.id) this.$emit('select-sample', d.sample.id);
-            })
-            .append('title')
-            .text((d) => {
-              const s = d.sample || {};
-              const parts = [s.id, s.collector, s.province, s.verbatim_locality].filter(Boolean);
-              const coords = Number(d.lat).toFixed(4) + ', ' + Number(d.lon).toFixed(4);
-              return parts.join(' · ') + '\n' + coords + '\n' + this.L('点击查看样本', 'Click to open specimen');
-            });
+            .attr('stroke-width', 1.4);
+
+          groups.filter((d) => d.samples.length > 1)
+            .append('text')
+            .attr('text-anchor', 'middle')
+            .attr('dy', '0.35em')
+            .attr('fill', '#ffffff')
+            .attr('font-size', 8)
+            .attr('font-weight', 700)
+            .attr('pointer-events', 'none')
+            .text((d) => String(d.samples.length));
         }
       }
     },
@@ -306,10 +376,34 @@
           <div ref="canvas" class="taxon-map-canvas"></div>
           <div class="taxon-map-legend">
             <span><i class="taxon-map-swatch province"></i>{{ L('省份：按 SMPid 数量着色', 'Provinces: shaded by SMPid count') }}</span>
-            <span v-if="pointCount"><i class="taxon-map-swatch point"></i>{{ L('红点：SMPid 坐标（可点击）', 'Red dots: SMPid coordinates (clickable)') }}</span>
+            <span v-if="pointCount"><i class="taxon-map-swatch point"></i>{{ L('红点：SMPid 坐标（约 0.1° 网格合并，悬停查看 SMPid）', 'Red dots: SMPid coordinates (merged on a ~0.1° grid; hover for SMPids)') }}</span>
             <span v-else>{{ L('仅展示省级分布（暂无可用坐标）', 'Province-level distribution only (no valid coordinates yet)') }}</span>
           </div>
         </template>
+        <teleport to="body">
+          <div v-if="tooltip"
+               class="taxon-map-tooltip"
+               :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
+               @mouseenter="cancelTooltipHide"
+               @mouseleave="scheduleTooltipHide">
+            <div class="taxon-map-tooltip-head">
+              <strong>{{ L('SMPid ×', 'SMPid ×') }} {{ tooltip.samples.length }}</strong>
+              <span>{{ tooltip.coords }}</span>
+            </div>
+            <div class="taxon-map-tooltip-list">
+              <button v-for="s in tooltip.samples"
+                      :key="s.id"
+                      type="button"
+                      class="taxon-map-tooltip-item"
+                      :title="s.id"
+                      @click="selectSampleFromTooltip(s.id)">
+                <span class="taxon-map-tooltip-id">{{ s.id }}</span>
+                <span v-if="s.collector || s.province" class="taxon-map-tooltip-meta">{{ [s.collector, s.province].filter(Boolean).join(' · ') }}</span>
+              </button>
+            </div>
+            <div class="taxon-map-tooltip-hint">{{ L('点击 SMPid 打开样本预览', 'Click an SMPid to open specimen preview') }}</div>
+          </div>
+        </teleport>
       </div>
     `
   };

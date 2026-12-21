@@ -60,7 +60,9 @@ in the editing forms). They are lazy-loaded (`loading="lazy"` +
 on its direct parent TAXid and effective `valid_tax_id` TAXid pages. The same
 TAXid detail panels draw a local GeoJSON + D3 map of the linked SMPid
 coordinate points and province-level counts (zero/zero placeholder coordinates
-are ignored).
+are ignored). Nearby coordinate points are merged into ~0.1° grid cells; a
+custom hover tooltip lists the specific SMPids in each cluster and allows
+opening their specimen previews.
 Literature records also carry optional `volume`, `issue`, `pages`, and
 `article_number` strings (all kept as text to support values such as
 `Supplement 2`, `1–2`, `123-145`, `e12345`, or `106999`). RIS export emits

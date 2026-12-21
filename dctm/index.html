@@ -6,15 +6,15 @@
   <title>中国陆贝数据库 · DCTM</title>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261234">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261237">
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261231">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
   <script src="../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
   <script src="../assets/js/i18n.js?v=20261217"></script>
   <script src="../assets/js/site.js?v=20261230"></script>
   <script src="../assets/js/dms-coordinate.js?v=20261233"></script>
-  <script src="../assets/js/taxon-media.js?v=20261234"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261236"></script>
+  <script src="../assets/js/taxon-media.js?v=20261237"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261237"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
   <script src="../assets/js/dctm-tree.js?v=20261232"></script>
@@ -108,9 +108,9 @@
         <nav class="dctm-tabs" aria-label="DCTM sections">
           <button :class="{ active: activeTab === 'overview' }" @click="switchTab('overview')">{{ L('概览', 'Overview') }}</button>
           <button :class="{ active: activeTab === 'tree' }" @click="switchTab('tree')">{{ L('生命之树', 'Tree of Life') }}</button>
-          <button :class="{ active: activeTab === 'literature' }" @click="switchTab('literature')">{{ L('文献 (LITid)', 'Literature (LITid)') }}</button>
-          <button :class="{ active: activeTab === 'taxonomy' }" @click="switchTab('taxonomy')">{{ L('分类 (TAXid)', 'Taxa (TAXid)') }}</button>
-          <button :class="{ active: activeTab === 'samples' }" @click="switchTab('samples')">{{ L('样本 (SMPid)', 'Specimens (SMPid)') }}</button>
+          <button :class="{ active: activeTab === 'literature' }" @click="switchTab('literature')">{{ L('文献 (LITid)', 'Literature (LITid)') }}<span class="dctm-tabs-count">{{ literature.length }}</span></button>
+          <button :class="{ active: activeTab === 'taxonomy' }" @click="switchTab('taxonomy')">{{ L('分类 (TAXid)', 'Taxa (TAXid)') }}<span class="dctm-tabs-count">{{ taxonomy.length }}</span></button>
+          <button :class="{ active: activeTab === 'samples' }" @click="switchTab('samples')">{{ L('样本 (SMPid)', 'Specimens (SMPid)') }}<span class="dctm-tabs-count">{{ samples.length }}</span></button>
           <div class="dctm-tabs-more">
             <button
               type="button"
@@ -275,7 +275,7 @@
               >
                 <div class="dctm-card-head">
                   <div class="curation-card-topline">
-                    <span class="id-badge">LITid: {{ lit.id }}</span>
+                    <span class="id-badge copyable" role="button" tabindex="0" :title="L('点击复制 LITid', 'Click to copy LITid')" @click.stop="copyWithToast(lit.id, 'LITid')" @keydown.enter.prevent="copyWithToast(lit.id, 'LITid')" @keydown.space.prevent="copyWithToast(lit.id, 'LITid')">LITid: {{ lit.id }}</span>
                     <curation-star dataset="literature" :id="lit.id" :entry="lit"></curation-star>
                   </div>
                   <h3 class="card-title">
@@ -367,7 +367,7 @@
               >
                 <div class="dctm-card-head">
                   <div class="curation-card-topline">
-                    <span class="id-badge">TAXid: {{ taxon.id }}</span>
+                    <span class="id-badge copyable" role="button" tabindex="0" :title="L('点击复制 TAXid', 'Click to copy TAXid')" @click.stop="copyWithToast(taxon.id, 'TAXid')" @keydown.enter.prevent="copyWithToast(taxon.id, 'TAXid')" @keydown.space.prevent="copyWithToast(taxon.id, 'TAXid')">TAXid: {{ taxon.id }}</span>
                     <curation-star dataset="taxonomy" :id="taxon.id" :entry="taxon"></curation-star>
                   </div>
                   <h3 class="card-title">{{ taxonomyDisplayName(taxon) }}<span v-if="taxon.chinese_name" class="zjxc-zh"> · {{ taxon.chinese_name }}</span></h3>
@@ -432,6 +432,15 @@
               </div>
               <div v-if="samplesByTaxId[selected_item.id] && samplesByTaxId[selected_item.id].length" class="detail-block taxon-specimen-media">
                 <h3>{{ L('样本图片与地理分布', 'Specimen images & locality map') }}</h3>
+                <div class="taxon-sample-links">
+                  <div class="taxon-sample-row" v-for="sample in samplesByTaxId[selected_item.id]" :key="'side-' + sample.id">
+                    <button type="button" class="sample-id-ring" :title="sample.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + sample.id" @click.stop="copyWithToast(sample.id, 'SMPid')">SMP</button>
+                    <button type="button" class="taxon-sample-voucher" :title="L('点击打开样本预览', 'Click to open specimen preview')" @click="openModal(sample, 'sample')">
+                      <span class="sample-voucher-text">{{ sampleVoucherSummary(sample) || sample.collector || L('无凭证标本', 'No voucher') }}</span>
+                      <span v-if="sample.type_status" class="tag sm accent">{{ sampleTypeStatusLabel(sample.type_status) }}</span>
+                    </button>
+                  </div>
+                </div>
                 <sample-gallery v-if="taxonImageItems(selected_item.id).length"
                                 :items="taxonImageItems(selected_item.id)"
                                 :show-sample-id="true"
@@ -500,7 +509,7 @@
               >
                 <div class="dctm-card-head">
                   <div class="curation-card-topline">
-                    <span class="id-badge">SMPid: {{ sample.id }}</span>
+                    <span class="id-badge copyable" role="button" tabindex="0" :title="L('点击复制 SMPid', 'Click to copy SMPid')" @click.stop="copyWithToast(sample.id, 'SMPid')" @keydown.enter.prevent="copyWithToast(sample.id, 'SMPid')" @keydown.space.prevent="copyWithToast(sample.id, 'SMPid')">SMPid: {{ sample.id }}</span>
                     <curation-star dataset="sample" :id="sample.id" :entry="sample"></curation-star>
                   </div>
                 </div>
@@ -584,7 +593,7 @@
               >
                 <div class="dctm-card-head">
                   <div class="curation-card-topline">
-                    <span class="id-badge">INSTid: {{ inst.id }}</span>
+                    <span class="id-badge copyable" role="button" tabindex="0" :title="L('点击复制 INSTid', 'Click to copy INSTid')" @click.stop="copyWithToast(inst.id, 'INSTid')" @keydown.enter.prevent="copyWithToast(inst.id, 'INSTid')" @keydown.space.prevent="copyWithToast(inst.id, 'INSTid')">INSTid: {{ inst.id }}</span>
                     <curation-star dataset="institution" :id="inst.id" :entry="inst"></curation-star>
                   </div>
                   <h3 class="card-title">{{ inst.abbreviation || inst.name || inst.id }}<span v-if="inst.name"> · {{ inst.name }}</span></h3>
@@ -648,7 +657,7 @@
               >
                 <div class="dctm-card-head">
                   <div class="curation-card-topline">
-                    <span class="id-badge">AUTHid: {{ person.id }}</span>
+                    <span class="id-badge copyable" role="button" tabindex="0" :title="L('点击复制 AUTHid', 'Click to copy AUTHid')" @click.stop="copyWithToast(person.id, 'AUTHid')" @keydown.enter.prevent="copyWithToast(person.id, 'AUTHid')" @keydown.space.prevent="copyWithToast(person.id, 'AUTHid')">AUTHid: {{ person.id }}</span>
                     <curation-star dataset="taxonomist" :id="person.id" :entry="person"></curation-star>
                   </div>
                   <h3 class="card-title">{{ person.name }}<span v-if="person.full_name" class="zjxc-zh"> · {{ person.full_name }}</span></h3>
@@ -1252,10 +1261,13 @@
             </div>
             <div v-if="samplesByTaxId[modalItem.id]" class="detail-item taxon-specimen-media">
               <label>{{ L('关联 SMPid（直接上级或有效 TAXid）', 'Linked SMPid (direct parent or valid TAXid)') }}:</label>
-              <div class="link-list">
-                <div class="link-row" v-for="sample in samplesByTaxId[modalItem.id]" :key="sample.id">
-                  <button type="button" class="name-change-link" @click="openModal(sample, 'sample')">{{ sample.id }}</button>
-                  <span> · {{ sample.collector }}</span>
+              <div class="taxon-sample-links">
+                <div class="taxon-sample-row" v-for="sample in samplesByTaxId[modalItem.id]" :key="'modal-' + sample.id">
+                  <button type="button" class="sample-id-ring" :title="sample.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + sample.id" @click.stop="copyWithToast(sample.id, 'SMPid')">SMP</button>
+                  <button type="button" class="taxon-sample-voucher" :title="L('点击打开样本预览', 'Click to open specimen preview')" @click="openModal(sample, 'sample')">
+                    <span class="sample-voucher-text">{{ sampleVoucherSummary(sample) || sample.collector || L('无凭证标本', 'No voucher') }}</span>
+                    <span v-if="sample.type_status" class="tag sm accent">{{ sampleTypeStatusLabel(sample.type_status) }}</span>
+                  </button>
                 </div>
               </div>
               <div v-if="taxonImageItems(modalItem.id).length" class="taxon-modal-media-block">
@@ -2745,11 +2757,13 @@
           for (const sample of samples) {
             const urls = this.sampleImageUrls(sample);
             for (let i = 0; i < urls.length; i++) {
+              const voucherLabel = this.sampleVoucherSummary(sample);
               items.push({
                 key: String(sample.id || 'sample') + '-' + i,
                 url: urls[i],
                 sampleId: sample.id || '',
-                meta: sample.collector || ''
+                sampleLabel: voucherLabel || sample.collector || this.L('样本', 'Specimen'),
+                meta: voucherLabel && sample.collector ? sample.collector : ''
               });
             }
           }
@@ -2774,6 +2788,33 @@
         openSampleById(sampleId) {
           const sample = this.sampleById[String(sampleId === null || sampleId === undefined ? '' : sampleId)];
           if (sample) this.openModal(sample, 'sample');
+        },
+        copyWithToast(text, label) {
+          const value = String(text === null || text === undefined ? '' : text).trim();
+          if (!value) return;
+          const done = (ok) => {
+            this.notifyCuration(ok
+              ? this.L('已复制 ' + label + '：' + value, 'Copied ' + label + ': ' + value)
+              : this.L('复制失败：' + value, 'Copy failed: ' + value));
+          };
+          if (typeof this.copyCurationText === 'function') {
+            this.copyCurationText(value).then(done).catch(() => done(false));
+          } else {
+            done(false);
+          }
+        },
+        sampleVoucherSummary(sample) {
+          const entries = this.sampleVoucherEntries(sample);
+          const parts = [];
+          entries.forEach((entry) => {
+            const info = this.voucherInstitutionInfo(entry);
+            const inst = info && info.known
+              ? String(info.abbreviation || info.id || '').trim()
+              : String((entry && entry.institution) || '').trim();
+            const num = String((entry && entry.number) || '').trim();
+            if (inst || num) parts.push([inst || this.L('未登记机构', 'Unregistered'), num].filter(Boolean).join(' '));
+          });
+          return parts.join('; ');
         },
         rawResourceFor(resource) {
           if (!resource || !resource.id) return resource || null;
