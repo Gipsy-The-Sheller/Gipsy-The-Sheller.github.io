@@ -948,6 +948,13 @@
       "at": "2026-12-22T01:53:46.264Z",
       "basis": "",
       "record_hash": "sha256:dc155662090ed49c9661a6a9e4f6efab5661cebd602b68da182d418546623b07"
+    },
+    "sample:SMP-51b2ddbf-17d1-419f-b71c-e090a1e34292": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-22T02:09:50.691Z",
+      "basis": "",
+      "record_hash": "sha256:aaf890ea45b2ed1de2d57f7a4fe62b56474bc60239bbe6032c8dfdff1d8f8e62"
     }
   }
 }

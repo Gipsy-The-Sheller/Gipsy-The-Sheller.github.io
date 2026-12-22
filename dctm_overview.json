@@ -2,9 +2,9 @@
   "counts": {
     "literature": 316,
     "taxa": 571,
-    "samples": 82,
+    "samples": 83,
     "zjxc_specimens": 145,
-    "localities_considered": 82,
+    "localities_considered": 83,
     "localities_unmatched": 0
   },
   "families": [
@@ -163,7 +163,7 @@
     },
     "samples": {
       "2000": 15,
-      "2010": 6,
+      "2010": 7,
       "2020": 61
     },
     "new_taxa": {
@@ -280,8 +280,8 @@
       "name": "Zhi-Jie Xu",
       "orcid": "0009-0003-3855-0921",
       "edit": 343,
-      "add": 109,
-      "total": 452,
+      "add": 110,
+      "total": 453,
       "affiliation": "Donghua University"
     },
     {
@@ -305,7 +305,7 @@
     },
     {
       "name": "广西壮族自治区",
-      "count": 22
+      "count": 23
     },
     {
       "name": "上海市",

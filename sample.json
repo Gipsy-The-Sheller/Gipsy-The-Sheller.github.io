@@ -3647,5 +3647,41 @@
         "at": "2026-12-22T01:41:23.733Z"
       }
     ]
+  },
+  {
+    "tax_id": "TAX-563daf38-cb46-4342-a9f1-3606b12ff411",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Guangxi, Du'an Xian",
+    "voucher": [
+      {
+        "institution": "INST-e3094747-a016-49c0-9ef5-532bfb5ed963",
+        "number": "327574"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-51b2ddbf-17d1-419f-b71c-e090a1e34292",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T02:08:55.229Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T02:09:50.691Z"
+      }
+    ]
   }
 ]
