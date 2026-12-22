@@ -141,7 +141,15 @@ editing box in any UI form; existing values remain allowed in JSON and are
 displayed on literature detail views with a deprecated label.
 
 Taxonomic treatment chains link through `inherited_tax_id` for `new
-combination`, `new status`, `new nomen`, and `new synonym`. After merging
+combination`, `new status`, `new nomen`, and `new synonym`. The main DCTM
+page's Taxonomic change timeline and literature change records are auto-solved
+from these treatment records (`assets/js/dctm-taxonomy-timeline.js`): connected
+lineages follow `inherited_tax_id` (plus `valid_tax_id` for `new synonym`),
+events use literature years / `lit_id`, and chains render e.g.
+`Oospira (Atractophaedusa) zhaoyifani` [new taxon] → `Oospira
+(Distortiphaedusa) zhaoyifani` [new combination]. Legacy
+`literature_network.json` `name_changes` and `timeline` entries are no longer
+used by the timeline. After merging
 taxonomy changes, `scripts/merge_overlay.py` derives accepted/unaccepted
 status through the chain: the latest treatment by its literature year wins
 (superseded names become `unaccepted`, the terminal valid name becomes

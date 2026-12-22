@@ -17,6 +17,7 @@
   <script src="../assets/js/dctm-molecular-tools.js?v=20261240"></script>
   <script src="../assets/js/dctm-overlay-store.js?v=20261242"></script>
   <script src="../assets/js/dctm-curation.js?v=20261245"></script>
+  <script src="../assets/js/dctm-taxonomy-timeline.js?v=20261245"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
   <script src="../assets/js/dctm-tree.js?v=20261232"></script>
@@ -1956,7 +1957,8 @@
           return this.network ? (this.network.mother_links || []).length : 0;
         },
         nameChanges() {
-          return this.network ? (this.network.name_changes || []) : [];
+          if (!window.DctmTaxonomyTimeline) return [];
+          return window.DctmTaxonomyTimeline.allChanges(this.taxonomy || [], this.litById || {}, this.taxonomyTimelineOptions());
         },
         modalTitle() {
           if (this.modalType === 'literature') return this.L('文献详情', 'Literature details');
@@ -2634,59 +2636,23 @@
             }))
           }));
         },
-        taxonTimeline(taxon) {
-          if (!taxon) return [];
-          const events = [];
-          const byKey = new Map();
-          const addEvent = (year, use, litId, chain, fallbackName) => {
-            const key = [year || '', use || '', litId || ''].join('|');
-            let ev = byKey.get(key);
-            if (!ev) {
-              ev = { year: year, use: use || 'taxonomic change', lit_id: litId || '', chains: [], taxonName: fallbackName || this.taxonomyDisplayName(taxon) };
-              byKey.set(key, ev);
-              events.push(ev);
-            }
-            if (chain && chain.length) {
-              const names = chain.filter(Boolean);
-              if (names.length) {
-                const sig = names.join('|');
-                if (!ev.chains.some((c) => c.join('|') === sig)) ev.chains.push(names);
-              }
-            }
+        taxonomyTimelineOptions() {
+          const self = this;
+          return {
+            displayName: function (rec) { return self.taxonomyDisplayName(rec); }
           };
-          for (const nc of this.nameChanges) {
-            if (nc.taxon_id !== taxon.id) continue;
-            const chain = (nc.chain_names && nc.chain_names.length)
-              ? nc.chain_names
-              : [nc.orig_name, nc.accepted_name].filter(Boolean);
-            addEvent(nc.year, nc.use || 'taxonomic change', nc.lit_id, chain, nc.accepted_name || this.taxonomyDisplayName(taxon));
-          }
-          for (const ev of (this.network && this.network.timeline) || []) {
-            if (ev.taxon_id !== taxon.id) continue;
-            addEvent(ev.year, ev.relation || 'literature link', ev.lit_id, [], ev.taxon_name || this.taxonomyDisplayName(taxon));
-          }
-          if (!events.length && taxon.lit_id) {
-            const lit = this.litById[taxon.lit_id];
-            const lYear = lit ? this.litYearNumber(lit) : 9999;
-            addEvent(lYear === 9999 ? '' : lYear, taxon.type || 'original description', taxon.lit_id, [this.taxonomyDisplayName(taxon)], this.taxonomyDisplayName(taxon));
-          }
-          const useOrder = ['original description', 'new taxon', 'new combination', 'source of synonymy', 'additional source', 'basis of record', 'literature link'];
-          return events.sort((a, b) => {
-            const ya = a.year || 9999;
-            const yb = b.year || 9999;
-            if (ya !== yb) return ya - yb;
-            const ua = useOrder.indexOf(a.use);
-            const ub = useOrder.indexOf(b.use);
-            return (ua === -1 ? 99 : ua) - (ub === -1 ? 99 : ub) || String(a.use).localeCompare(String(b.use));
-          }).map((ev) => Object.assign(ev, {
-            isChange: /original description|source of synonymy|new combination|new taxon|taxonomic change/i.test(ev.use)
-          }));
+        },
+        taxonTimeline(taxon) {
+          if (!taxon || !window.DctmTaxonomyTimeline) return [];
+          return window.DctmTaxonomyTimeline.timelineForTaxon(
+            taxon, this.taxonomy || [], this.litById || {}, this.taxonomyTimelineOptions()
+          );
         },
         nameChangesForLit(litId) {
-          return this.nameChanges
-            .filter((nc) => nc.lit_id === litId)
-            .slice()
-            .sort((a, b) => (a.year || 9999) - (b.year || 9999) || String(a.accepted_name || '').localeCompare(String(b.accepted_name || '')));
+          if (!litId || !window.DctmTaxonomyTimeline) return [];
+          return window.DctmTaxonomyTimeline.changesForLiterature(
+            litId, this.taxonomy || [], this.litById || {}, this.taxonomyTimelineOptions()
+          );
         },
         citationInfo(litId) {
           const refs = {};
