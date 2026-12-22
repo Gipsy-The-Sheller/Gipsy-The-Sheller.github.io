@@ -2817,6 +2817,11 @@
         "contributor_id": "C-0001",
         "action": "create",
         "at": "2026-12-21T14:21:21.585Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:49:39.058Z"
       }
     ]
   },
@@ -2848,6 +2853,11 @@
         "contributor_id": "C-0001",
         "action": "create",
         "at": "2026-12-21T14:21:21.585Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:49:40.240Z"
       }
     ]
   },
@@ -2879,6 +2889,762 @@
         "contributor_id": "C-0001",
         "action": "create",
         "at": "2026-12-21T14:21:21.585Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:49:37.214Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, mountains along the border between Leye and Tiane Counties (Bose and Hechi Prefectures, respectively)",
+    "voucher": [
+      {
+        "institution": "INST-ab024805-3b94-4911-a9b7-2cdee844dc0d",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-04516eae-c746-49ea-bb00-eb1d9185c9cf",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:50:36.896Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:50:41.716Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-55c9dfe3-9842-457f-82d5-924a71671abe",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-078dde1d-c372-435d-bfd7-e65883eb2144",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:40:45.122Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:40:48.432Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-7b882115-dafc-470b-bc5c-f96a98b3d5fb",
+        "number": "110002"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-3341280e-de1a-4f69-819b-a11aa59877c0",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:27:44.073Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": ""
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-361a6eab-82c6-4a3a-b056-45df186b0df9",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:07:19.187Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:07:26.488Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-98decdb5-b5b4-4d72-a7a9-12b33e1c78cf",
+        "number": "20070352"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-378bab75-e558-4dbb-912d-da40e3c1b3b5",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:22:34.398Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:22:41.467Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-41ba66ee-6130-472d-b239-fe24b8165b68",
+        "number": "96850"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-3b8c74ca-436c-45e3-96b7-470a4c14e3a5",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:25:36.899Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:25:50.400Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-fe3281a4-7d13-55a4-a205-1deb21222140",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Guangxi, Hechi Shi, north-west Du'an Xian",
+    "voucher": [
+      {
+        "institution": "INST-e3094747-a016-49c0-9ef5-532bfb5ed963",
+        "number": "338277"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-44599f3c-f8e5-4d61-ab0a-8f139378584f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:45:28.707Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:45:31.664Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-c5dbeb99-3459-4628-b01a-641eef123870",
+        "number": "410896"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-4af52167-55fb-4c96-895a-e1aaf73e5e43",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:23:43.352Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:23:47.049Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-61637e06-8e65-4a85-9997-ac9eb1555f7e",
+        "number": "20391"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-50c08dc7-01fa-43c4-8ae7-e312fe216000",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:26:54.611Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:26:57.859Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, mountains along the border between Leye and Tiane Counties (Bose and Hechi Prefectures, respectively)",
+    "voucher": [
+      {
+        "institution": "INST-41ba66ee-6130-472d-b239-fe24b8165b68",
+        "number": "97325"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-5ec51662-4b8c-42b3-a8c7-03f3d8ed715f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:48:48.174Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:48:50.277Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-6c7050cf-5b3e-40e8-8a68-a286e9982541",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:43:11.542Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:43:12.933Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, mountains along the border between Leye and Tiane Counties (Bose and Hechi Prefectures, respectively)",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-6f7e9283-9198-429c-9270-d43e3c090490",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:51:06.908Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:51:08.808Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-fe3281a4-7d13-55a4-a205-1deb21222140",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Guangxi, Hechi Shi, north-west Du'an Xian",
+    "voucher": [
+      {
+        "institution": "INST-e3094747-a016-49c0-9ef5-532bfb5ed963",
+        "number": "338278"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-7039b5de-bff1-4bec-88b6-6f5ea2db7016",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:46:06.222Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:46:09.286Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-d1ba12dd-38e8-40f0-8baa-acf4093a5146",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-b282a4c8-50e4-4394-b350-c0a824baa7a7",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:43:34.928Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:43:37.048Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-ab024805-3b94-4911-a9b7-2cdee844dc0d",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-c1f242b3-f658-47b6-85fd-7f8b220ac4ee",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:42:16.403Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:42:21.077Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, mountains along the border between Leye and Tiane Counties (Bose and Hechi Prefectures, respectively)",
+    "voucher": [
+      {
+        "institution": "INST-e3094747-a016-49c0-9ef5-532bfb5ed963",
+        "number": "334927"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-c3c6d87b-216c-4703-a02c-460af8e35f82",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:49:23.234Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:49:26.338Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-f7881c52-5a23-48cc-9954-d039338a8df7",
+        "number": "20070725"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-d09e1dfd-5b19-4175-a7ff-fea39dad2677",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:29:35.145Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:29:37.699Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-7cc53365-8876-4806-8ca1-e89e273da9d4",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-d97b323e-b437-4c4c-ae1d-ac7b880b09b5",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:42:48.084Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:43:46.431Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-b0b3d2d4-c4bb-4cf2-842a-a34236a1e514",
+        "number": "312306"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-e4c29805-dd13-492b-b069-5731502acd77",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:24:27.394Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:24:31.372Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-e3094747-a016-49c0-9ef5-532bfb5ed963",
+        "number": "330272"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-ea305790-2759-49c7-a713-2b20d1a20887",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:28:17.802Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:28:22.947Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "China, Guangxi Province, Hechi Prefecture (河池市), Duan Yao Autonomous County\n(都安瑶族自治县), Gaoling District (高岭镇), Dingfu Village (定福村)",
+    "voucher": [
+      {
+        "institution": "INST-82306dd8-1d92-41a5-b36b-d01d54309504",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-ef5bc96d-dcac-4e52-a189-ecebddb2a8d4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:41:16.422Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:41:23.733Z"
       }
     ]
   }

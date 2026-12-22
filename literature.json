@@ -3583,7 +3583,7 @@
   {
     "id": "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
     "title": "New taxa of Asiatic Clausiliidae (Mollusca: Gastropoda)",
-    "authors": "Grego, J. & Szekeres, M.",
+    "authors": "AUTH-0d9f85b3-8362-4e3d-b037-8cfaecca8ede; AUTH-fa2e7334-789e-4103-b0ed-944634931cfd",
     "journal": "Visaya",
     "year": "2011",
     "volume": "3",
@@ -3591,7 +3591,7 @@
     "pages": "4-22",
     "doi": "",
     "url": "",
-    "abstract": "",
+    "abstract": "From China Acanthophaedusa reductans spec. nov., Bacillopheadusa annularis gen. nov., spec. nov., Cirrophaedusa plicilabris gen. nov., spec. nov., Distortiphaedusa imprimata gen. nov., spec. nov., Falsiluna harryleei gen. nov., spec. nov., Phaedusa (Metaphaedusa) matejkoi spec. nov., Selenophaedusa diplochilus griffithsi subspec. nov., Serriphaedusa boisseaui spec. nov., Serriphaedusa violacea spec. nov., and Synprosphyma yanghaoi spec. nov., and Grandinenia maroskoi spec. nov., from Laos Lindholmiella ahuiri spec. nov., Phaedusa pygmaea spec. nov., and Garnieria huleschheliae spec. nov., and from Vietnam Tropidaucheni (Euryauchenia) fischeri phasmoides subspec. nov. are described as new taxa. Leptocochlea nom. nov. is proposed to replace Leptacme Ehrmann, 1927, a junior homonym, and from Vietnam Leptocochlea sykesi letrungthongi subspec. nov. is described. The systematic positions of the new taxa and\nsome zoogeographical contexts of their occurrence data are discussed.",
     "is_oa": false,
     "source": "molluscabase",
     "molluscabase_source_id": 285624,
@@ -3600,7 +3600,33 @@
     "link": "",
     "fulltext": "",
     "zoobank": "",
-    "year_int": 2011
+    "year_int": 2011,
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:48:47.213Z",
+        "fields": [
+          "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:48:52.352Z",
+        "fields": [
+          "abstract"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T14:49:03.083Z"
+      }
+    ]
   },
   {
     "id": "LIT-d41a72e5-b905-5776-b958-3745b78f9d76",
@@ -20505,6 +20531,32 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-20T08:43:34.534Z"
+      }
+    ]
+  },
+  {
+    "title": "Oospira (Atractophaedusa) zhaoyifani spec. nov. (Gastropoda, Pulmonata, Clausiliidae) from Guangxi Province, China",
+    "authors": "AUTH-0d9f85b3-8362-4e3d-b037-8cfaecca8ede; AUTH-fa2e7334-789e-4103-b0ed-944634931cfd",
+    "journal": "BASTERIA",
+    "year": 2008,
+    "volume": "72",
+    "issue": "",
+    "pages": "21-24",
+    "article_number": "",
+    "doi": "",
+    "url": "",
+    "zoobank": "",
+    "is_oa": false,
+    "abstract": "Oospira (Atractophaedusa) zhaoyifani spec. nov., a large clausiliid species, is described from the central Hechi Prefecture of Guangxi Province, China. Its relation to other Oospira (Atractophaedusa) species, and the systematic status and distributional pattern of the subgenus are discussed.",
+    "id": "LIT-df3846a5-7078-4272-83fa-ef2279527023",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T14:34:36.829Z"
       }
     ]
   }

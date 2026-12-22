@@ -177,5 +177,53 @@
         "at": "2026-12-21T03:51:25.657Z"
       }
     ]
+  },
+  {
+    "name": "Jozef Grego",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-0d9f85b3-8362-4e3d-b037-8cfaecca8ede",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T14:30:30.966Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T14:30:34.103Z"
+      }
+    ]
+  },
+  {
+    "name": "Miklós Szekeres",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-fa2e7334-789e-4103-b0ed-944634931cfd",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T14:30:56.119Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T14:30:59.494Z"
+      }
+    ]
   }
 ]

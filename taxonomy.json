@@ -1222,13 +1222,13 @@
     "id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004",
     "name": "Distortiphaedusa",
     "level": "Genus",
-    "type": "higher taxon",
+    "type": "new taxon",
     "lit_id": "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
     "parent_tax_id": "TAX-fbcbfc5f-8a4d-5ac3-bc03-af53e09f7443",
     "description": "",
     "aphia_id": 933102,
     "authority": "Grego & Szekeres, 2011",
-    "status": "accepted",
+    "status": "unaccepted",
     "valid_aphia_id": 933102,
     "family": "Clausiliidae",
     "genus": "Distortiphaedusa",
@@ -1243,9 +1243,10 @@
       "285624": "original description"
     },
     "parent_aphia_id": 833936,
-    "valid_tax_id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004",
+    "valid_tax_id": "TAX-46f95e26-272c-4c88-adc5-ce34c665d94b",
     "chinese_name": "曲管螺属",
     "contributors": [
+      "C-0001",
       "C-0002"
     ],
     "provenance": [
@@ -1256,8 +1257,39 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:58:19.328Z",
+        "fields": [
+          "type"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T15:00:12.866Z",
+        "fields": [
+          "type_species_mode"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T15:00:18.442Z",
+        "fields": [
+          "type_species_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T15:00:29.391Z"
       }
-    ]
+    ],
+    "type_species_mode": "monotypy",
+    "type_species_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1"
   },
   {
     "id": "TAX-29eb0955-7940-512f-8570-046f7627b419",
@@ -8154,7 +8186,7 @@
       "285624": "original description"
     },
     "parent_aphia_id": 933102,
-    "chinese_name": "嵴卵旋螺",
+    "chinese_name": "王印曲管螺",
     "legacy": {
       "post_id": 4973,
       "title": "嵴卵旋螺",
@@ -8182,19 +8214,37 @@
         "valid_name": "Distortiphaedusa imprimata"
       }
     ],
-    "valid_tax_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1"
+    "valid_tax_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:50:28.101Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T14:50:30.444Z"
+      }
+    ]
   },
   {
     "id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
-    "name": "Distortiphaedusa zhaoyifani",
+    "name": "Oospira (Atractophaedusa) zhaoyifani",
     "level": "Species",
-    "type": "higher taxon",
-    "lit_id": "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373",
-    "parent_tax_id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004",
-    "description": "",
+    "type": "new taxon",
+    "lit_id": "LIT-df3846a5-7078-4272-83fa-ef2279527023",
+    "parent_tax_id": "TAX-fb5bdfb2-500d-53c4-b1e7-b245e70de2d8",
+    "description": "贝壳壳顶尖，两侧微凹，不断顶，棕黄色，9 1/4 -10 1/3 几近平整的螺层被一层浅的缝合线分割。颈圆润，与中部螺层雕刻相同。壳口卵圆形，口缘白色，无膨胀或双唇。口缘上唇边突出，不沿螺轴雕刻。上板显著，与螺旋板相连，螺旋板到达腹面。下板与体层等长，在外端增厚并向下雕刻。下轴板在壳口正视角清晰可见，结束于紧挨下板下部处，不到达口缘，在内部终止于螺旋板等深处。主襞始于腹面，终于口缘后方，一长而几乎平行的颚褶终于腹侧面。侧面具5-7根十分短的颚褶，沿一强的月状襞样桥接分布，其中最上与最下的比其他的长；位于基部的几乎与轴线平行。闭板舌延长，边缘水平，末端圆润。壳高27.1-31.2 mm宽8.4-8.9 mm壳口高8.1-8.7 mm壳口宽6.3-7.1 mm。",
     "aphia_id": 1902039,
-    "authority": "(Grego & Szekeres, 2008)",
-    "status": "accepted",
+    "authority": "Grego & Szekeres, 2008",
+    "status": "unaccepted",
     "valid_aphia_id": 1902039,
     "family": "Clausiliidae",
     "genus": "Distortiphaedusa",
@@ -8209,7 +8259,74 @@
       "296342": "basis of record"
     },
     "parent_aphia_id": 933102,
-    "valid_tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237"
+    "valid_tax_id": "TAX-563daf38-cb46-4342-a9f1-3606b12ff411",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:35:09.088Z",
+        "fields": [
+          "lit_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:35:24.313Z",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:35:39.286Z",
+        "fields": [
+          "type"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:35:44.024Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:35:57.482Z",
+        "fields": [
+          "parent_tax_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:36:12.139Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:36:59.083Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T14:36:59.313Z"
+      }
+    ],
+    "chinese_name": "赵氏箭管螺"
   },
   {
     "id": "TAX-35784c50-2132-591e-8b9a-c12cb4ab1239",
@@ -19132,7 +19249,17 @@
         "valid_name": "Distortiphaedusa zhaoyifani sigridae"
       }
     ],
-    "valid_tax_id": "TAX-8fed5435-82c8-58b5-b5c9-2fd347956478"
+    "valid_tax_id": "TAX-8fed5435-82c8-58b5-b5c9-2fd347956478",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:01:38.347Z"
+      }
+    ]
   },
   {
     "id": "TAX-d0b563d2-b0ba-5efc-9191-bc8a810df1ba",
@@ -19497,15 +19624,15 @@
     "level": "Subspecies",
     "type": "new taxon",
     "lit_id": "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373",
-    "parent_tax_id": null,
-    "description": "",
+    "parent_tax_id": "TAX-563daf38-cb46-4342-a9f1-3606b12ff411",
+    "description": "差异诊断：与指名亚种相比，具有以下特征不同：贝壳稍小（高度约为26毫米；指名亚种：高度为27-31毫米），断顶；壳口附着；下腭褶更强壮。",
     "aphia_id": 1355416,
     "authority": "H. Nordsieck, 2012",
     "status": "superseded combination",
     "valid_aphia_id": 1902043,
     "family": "Clausiliidae",
     "genus": "Oospira",
-    "rank": "Subspecies",
+    "rank": "",
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=1355416",
     "lit_ids": [
       "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373"
@@ -19514,7 +19641,50 @@
       "296342": "original description"
     },
     "parent_aphia_id": 1355415,
-    "valid_tax_id": "TAX-8fed5435-82c8-58b5-b5c9-2fd347956478"
+    "valid_tax_id": "TAX-8fed5435-82c8-58b5-b5c9-2fd347956478",
+    "chinese_name": "赵氏曲管螺塞氏亚种",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:02:26.152Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:02:36.933Z",
+        "fields": [
+          "rank"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:02:51.631Z",
+        "fields": [
+          "parent_tax_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:53:18.519Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:53:46.264Z"
+      }
+    ]
   },
   {
     "id": "TAX-1dc14151-3653-5159-844d-cf5e5eda02a9",
@@ -30248,5 +30418,87 @@
         "at": "2026-12-20T09:58:59.866Z"
       }
     ]
+  },
+  {
+    "name": "Oospira (Distortiphaedusa)",
+    "chinese_name": "曲管螺亚属",
+    "level": "Subgenus",
+    "type": "new status",
+    "rank": "",
+    "authority": "Grego & Szekeres, 2011",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-6ccf09f8-0ea4-5d45-b64c-8843d16b6004",
+    "description": "",
+    "id": "TAX-46f95e26-272c-4c88-adc5-ce34c665d94b",
+    "genus": "Oospira (Distortiphaedusa)",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:59:15.251Z",
+        "fields": [
+          "parent_tax_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-21T14:59:45.978Z",
+        "fields": [
+          "level"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T14:53:17.969Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T15:04:14.797Z"
+      }
+    ],
+    "status": "accepted",
+    "valid_tax_id": "TAX-46f95e26-272c-4c88-adc5-ce34c665d94b"
+  },
+  {
+    "name": "Oospira (Distortiphaedusa) zhaoyifani",
+    "chinese_name": "赵氏曲管螺",
+    "level": "Species",
+    "type": "new combination",
+    "rank": "",
+    "authority": "Grego & Szekeres, 2008",
+    "zoobank": "",
+    "lit_id": "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373",
+    "inherited_tax_id": "TAX-2d2c0f37-1dfa-5f03-b6a8-1cd6277c1237",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-46f95e26-272c-4c88-adc5-ce34c665d94b",
+    "description": "",
+    "id": "TAX-563daf38-cb46-4342-a9f1-3606b12ff411",
+    "genus": "Oospira",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-21T15:02:47.208Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-21T15:02:51.139Z"
+      }
+    ],
+    "status": "accepted",
+    "valid_tax_id": "TAX-563daf38-cb46-4342-a9f1-3606b12ff411"
   }
 ]

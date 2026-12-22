@@ -137,5 +137,428 @@
         "at": "2026-12-19T10:25:03.754Z"
       }
     ]
+  },
+  {
+    "abbreviation": "HNHM",
+    "name": "匈牙利自然历史博物馆",
+    "name_en": "Hungarian Natural History Museum",
+    "aliases": [],
+    "kind": "institution",
+    "country": "Hungary",
+    "notes": "",
+    "id": "INST-41ba66ee-6130-472d-b239-fe24b8165b68",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:11:59.186Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:12:02.686Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "ER",
+    "name": "Zoltán Eröss",
+    "name_en": "Zoltán Eröss",
+    "aliases": [],
+    "kind": "personal",
+    "country": "Hungary",
+    "notes": "",
+    "id": "INST-55c9dfe3-9842-457f-82d5-924a71671abe",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:33:13.856Z",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:31:52.474Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:33:15.436Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "MNHN",
+    "name": "法国国家自然历史博物馆",
+    "name_en": "Muséum National d'Histoire Naturelle",
+    "aliases": [],
+    "kind": "institution",
+    "country": "France",
+    "notes": "",
+    "id": "INST-61637e06-8e65-4a85-9997-ac9eb1555f7e",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:13:05.933Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:13:07.780Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "NNM",
+    "name": "荷兰国家自然历史博物馆",
+    "name_en": "Nationaal Natuurhistorisch Museum 'Naturalis'",
+    "aliases": [],
+    "kind": "institution",
+    "country": "Netherlands",
+    "notes": "",
+    "id": "INST-7b882115-dafc-470b-bc5c-f96a98b3d5fb",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:15:53.942Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:15:56.672Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "NE",
+    "name": "László Németh",
+    "name_en": "László Németh",
+    "aliases": [],
+    "kind": "personal",
+    "country": "Hungary",
+    "notes": "",
+    "id": "INST-7cc53365-8876-4806-8ca1-e89e273da9d4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:35:21.040Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:35:26.231Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "ST",
+    "name": "Jozef Šteffek",
+    "name_en": "Jozef Šteffek",
+    "aliases": [],
+    "kind": "personal",
+    "country": "Slovensko",
+    "notes": "",
+    "id": "INST-80413e5f-bca2-47fe-bca3-18f3bada2d38",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:36:43.935Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:36:46.054Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "GE",
+    "name": "Charles J. Geerts",
+    "name_en": "Charles J. Geerts",
+    "aliases": [],
+    "kind": "personal",
+    "country": "Brazil",
+    "notes": "",
+    "id": "INST-82306dd8-1d92-41a5-b36b-d01d54309504",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:32:56.529Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:33:16.788Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "BMNH",
+    "name": "伦敦自然历史博物馆",
+    "name_en": "Natural History Museum, London",
+    "aliases": [],
+    "kind": "institution",
+    "country": "Britain",
+    "notes": "",
+    "id": "INST-98decdb5-b5b4-4d72-a7a9-12b33e1c78cf",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:08:48.473Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:08:53.003Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "GR",
+    "name": "Jozef Grego",
+    "name_en": "Jozef Grego",
+    "aliases": [],
+    "kind": "personal",
+    "country": "Slovensko",
+    "notes": "",
+    "id": "INST-ab024805-3b94-4911-a9b7-2cdee844dc0d",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:34:51.559Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:34:55.175Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "FMNH",
+    "name": "菲尔德博物馆",
+    "name_en": "Field Museum of Natural History",
+    "aliases": [],
+    "kind": "institution",
+    "country": "USA",
+    "notes": "",
+    "id": "INST-b0b3d2d4-c4bb-4cf2-842a-a34236a1e514",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:10:45.369Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:10:59.028Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "FLMNH",
+    "name": "佛罗里达自然历史博物馆",
+    "name_en": "Florida Museum of Natural History",
+    "aliases": [],
+    "kind": "institution",
+    "country": "USA",
+    "notes": "",
+    "id": "INST-c5dbeb99-3459-4628-b01a-641eef123870",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:10:55.944Z",
+        "fields": [
+          "abbreviation"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:09:43.559Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:10:57.901Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "VE",
+    "name": "Marcel A. P. Verhaeghe",
+    "name_en": "Marcel A. P. Verhaeghe",
+    "aliases": [],
+    "kind": "personal",
+    "country": "Brazil",
+    "notes": "",
+    "id": "INST-d1ba12dd-38e8-40f0-8baa-acf4093a5146",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:39:00.873Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:39:04.568Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "SMF",
+    "name": "森根堡自然博物馆",
+    "name_en": "Forschungsinstitut und Naturmuseum Senckenberg, Frankfurt am Main",
+    "aliases": [],
+    "kind": "institution",
+    "country": "Germany",
+    "notes": "",
+    "id": "INST-e3094747-a016-49c0-9ef5-532bfb5ed963",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:16:48.563Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:17:03.130Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "ZSM Mol",
+    "name": "巴伐利亚州立动物学博物馆",
+    "name_en": "Zoologische Staatssammlung, München",
+    "aliases": [],
+    "kind": "institution",
+    "country": "Germany",
+    "notes": "",
+    "id": "INST-f7881c52-5a23-48cc-9954-d039338a8df7",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:30:01.962Z",
+        "fields": [
+          "abbreviation"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:20:16.226Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:30:03.611Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "SZ",
+    "name": "Miklós Szekeres",
+    "name_en": "Miklós Szekeres",
+    "aliases": [],
+    "kind": "personal",
+    "country": "Hungary",
+    "notes": "",
+    "id": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:39:09.954Z",
+        "fields": [
+          "kind"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:40:00.488Z",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T01:40:03.163Z",
+        "fields": [
+          "name_en"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T01:37:33.167Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T01:40:03.380Z"
+      }
+    ]
   }
 ]
