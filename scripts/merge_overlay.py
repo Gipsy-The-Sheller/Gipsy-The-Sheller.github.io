@@ -408,9 +408,9 @@ def taxonomy_type_species_designation_error(taxonomy_map: dict, record: dict, re
     return taxonomy_type_species_id_error(taxonomy_map, rec.get("type_species_id"), record_id)
 
 
-def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value):
+def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value, record_override: dict | None = None):
     taxonomy_map = store.records.get("taxonomy", {})
-    record = taxonomy_map.get(str(record_id)) or {}
+    record = record_override if isinstance(record_override, dict) else (taxonomy_map.get(str(record_id)) or {})
     current_type = str(record.get("type") or "").strip()
     effective_type = str(value or "").strip() if field == "type" else current_type
     if field == "status":
@@ -580,9 +580,9 @@ def authors_reference_error(store: DatasetStore, value) -> str | None:
     return None
 
 
-def record_field_edit_error(store: DatasetStore, dataset: str, record_id: str, field: str, value) -> str | None:
+def record_field_edit_error(store: DatasetStore, dataset: str, record_id: str, field: str, value, record_override: dict | None = None) -> str | None:
     if dataset == "taxonomy":
-        err = taxonomy_edit_error(store, record_id, field, value)
+        err = taxonomy_edit_error(store, record_id, field, value, record_override=record_override)
         if err:
             return err
     if dataset in ("literature", "taxonomy") and field == "authors":
@@ -612,6 +612,91 @@ def normalize_edit_op(op: str) -> str:
     return val
 
 
+def build_taxonomy_edit_projections(store: DatasetStore, overlay: dict) -> dict:
+    """Project the final record state for each taxonomy record with multiple edits.
+
+    Field-by-field validation cannot represent coordinated changes (for example,
+    changing a legacy ``higher taxon`` genus to ``new taxon`` while adding
+    ``type_species_mode`` and ``type_species_id``). Validate each edit against
+    this projected final state, while old_value checks still run sequentially.
+    """
+    edits = overlay.get("edits")
+    if not isinstance(edits, list):
+        return {}
+    edits_sorted = sorted(enumerate(edits), key=lambda pair: (str((pair[1] or {}).get("at") or ""), pair[0]))
+    groups = {}
+    for _, edit in edits_sorted:
+        if not isinstance(edit, dict):
+            continue
+        if str(edit.get("dataset") or "") != "taxonomy":
+            continue
+        rid = str(edit.get("id") or "")
+        if not rid:
+            continue
+        groups.setdefault(rid, []).append(edit)
+    projections = {}
+    taxmap = store.records.get("taxonomy", {})
+    for rid, edit_group in groups.items():
+        if len(edit_group) < 2:
+            continue
+        current_record = taxmap.get(rid)
+        if not isinstance(current_record, dict):
+            continue
+        work = copy.deepcopy(current_record)
+        for edit in edit_group:
+            field = str(edit.get("field") or "").strip()
+            if not field:
+                continue
+            op = normalize_edit_op(edit.get("op"))
+            is_custom = field.startswith("custom_fields.")
+            parts = field.split(".")
+            if is_custom:
+                custom_key = field[len("custom_fields."):]
+                if not CUSTOM_KEY_RE.match(custom_key):
+                    continue
+                custom = work.get("custom_fields") if isinstance(work.get("custom_fields"), dict) else {}
+                exists = custom_key in custom
+                current = custom.get(custom_key)
+            else:
+                if parts[0] in PROTECTED_FIELDS or len(parts) > 2:
+                    continue
+                exists, current = get_record_field(work, field)
+            if op == "remove_field":
+                if field in RESTRICTED_TAXONOMY_FIELDS or not exists:
+                    continue
+                expected_old = edit.get("old_value")
+                if expected_old is not None and norm_value(expected_old) != norm_value(current):
+                    continue
+                if is_custom:
+                    custom = work.get("custom_fields")
+                    if isinstance(custom, dict):
+                        custom.pop(custom_key, None)
+                        if not custom:
+                            work.pop("custom_fields", None)
+                elif len(parts) == 2:
+                    parent = work.get(parts[0])
+                    if isinstance(parent, dict):
+                        parent.pop(parts[1], None)
+                else:
+                    work.pop(field, None)
+                continue
+            expected_old = edit.get("old_value")
+            if expected_old is not None and norm_value(expected_old) != norm_value(current if exists else None):
+                continue
+            value = edit.get("new_value") if edit.get("new_value") is not None else edit.get("value")
+            if is_custom:
+                custom = work.get("custom_fields")
+                if not isinstance(custom, dict):
+                    custom = {}
+                    work["custom_fields"] = custom
+                custom[custom_key] = value
+            else:
+                set_record_field(work, field, value)
+        sanitize_taxonomy_record(work)
+        projections[rid] = work
+    return projections
+
+
 def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
     edits = overlay.get("edits")
     if not isinstance(edits, list):
@@ -622,6 +707,7 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
     edited_keys = set()
     explicitly_verified = set()
     applied = 0
+    taxonomy_projections = build_taxonomy_edit_projections(store, overlay)
     for _, edit in edits_sorted:
         if not isinstance(edit, dict):
             continue
@@ -712,7 +798,8 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                         })
                         continue
                 value = edit.get("new_value") if edit.get("new_value") is not None else edit.get("value")
-                err = record_field_edit_error(store, dataset, record_id, field, value)
+                override = taxonomy_projections.get(record_id) if dataset == "taxonomy" else None
+                err = record_field_edit_error(store, dataset, record_id, field, value, record_override=override)
                 if err:
                     report["conflicts"].append({
                         "type": "edit", "reason": err,
@@ -745,7 +832,8 @@ def apply_edits(store: DatasetStore, overlay: dict, cid: str, report: dict):
                     })
                     continue
                 value = edit.get("value") if edit.get("value") is not None else edit.get("new_value")
-                err = record_field_edit_error(store, dataset, record_id, field, value)
+                override = taxonomy_projections.get(record_id) if dataset == "taxonomy" else None
+                err = record_field_edit_error(store, dataset, record_id, field, value, record_override=override)
                 if err:
                     report["conflicts"].append({
                         "type": "edit", "reason": err,
@@ -1057,10 +1145,10 @@ def preview_creation_with_edits(store: DatasetStore, overlay: dict, dataset: str
     return effective
 
 
-def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: dict):
+def prepare_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: dict):
     creations = overlay.get("creations")
     if not isinstance(creations, list):
-        return set()
+        return [], {}
     prepared = []
     effective_by_key = {}
     seen_ids = set()
@@ -1128,9 +1216,14 @@ def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: d
         seen_ids.add((dataset, record_id))
         prepared.append((dataset, record_id, rec, at))
 
+    return prepared, effective_by_key
+
+
+def finalize_creations(store: DatasetStore, prepared: list, effective_by_key: dict, cid: str, cur, report: dict):
     applied = 0
+    applied_keys = set()
     for dataset, record_id, rec, at in prepared:
-        effective_rec = effective_by_key.get((dataset, record_id), rec)
+        effective_rec = store.find_record(dataset, record_id) or effective_by_key.get((dataset, record_id), rec)
         err = creation_reference_error(store, dataset, effective_rec, record_id)
         if err:
             store.records.get(dataset, {}).pop(record_id, None)
@@ -1147,8 +1240,9 @@ def apply_creations(store: DatasetStore, overlay: dict, cid: str, cur, report: d
             cur.add_contributor_provenance(rec, cid, "create", None, at)
         store.dirty.add(dataset)
         applied += 1
+        applied_keys.add(f"{dataset}:{record_id}")
     report["counts"]["creations_applied"] = applied
-    return {f"{dataset}:{rid}" for dataset, rid, _, _ in prepared}
+    return applied_keys
 
 
 TREATMENT_CHAIN_TYPES = {"new combination", "new status", "new nomen", "new synonym"}
@@ -1521,11 +1615,18 @@ def main():
     report["contributor"] = cid
     report["new_contributor"] = is_new
 
-    # 1) Creations -> append new records before reviews/edits/verifications
+    # 1) Creations -> insert raw new records first (reference checks happen after edits)
     report["_curation"] = cur
-    apply_creations(store, overlay, cid, cur, report)
+    prepared_creations, creation_effective = prepare_creations(store, overlay, cid, cur, report)
 
-    # 2) Reviews -> append-only ledger
+    # 2) Edits -> canonical records (may include coordinated edits and edits targeting new records)
+    edited_keys, _ = apply_edits(store, overlay, cid, report)
+
+    # 2b) Validate creation references against the post-edit state (e.g. a creation
+    # inheriting an existing record whose type is changed by an edit in the same overlay).
+    finalize_creations(store, prepared_creations, creation_effective, cid, cur, report)
+
+    # 2c) Reviews -> append-only ledger
     reviews = overlay.get("reviews")
     if isinstance(reviews, list):
         for rev in reviews:
@@ -1555,9 +1656,6 @@ def main():
             }
             cur.review_events.append(event)
             report["counts"]["reviews"] += 1
-
-    # 3) Edits -> canonical records
-    edited_keys, _ = apply_edits(store, overlay, cid, report)
 
     # 3b) Deletions -> remove records (taxonomy / sample / molecular)
     deleted_keys = apply_deletions(store, overlay, report)
