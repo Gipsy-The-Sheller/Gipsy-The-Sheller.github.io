@@ -207,6 +207,11 @@
   margin-bottom: 14px;
 }
 
+.merge-controls-panel-bottom {
+  margin-top: 18px;
+  margin-bottom: 0;
+}
+
 .merge-summary-sentence {
   margin: 0 0 10px;
   color: var(--ink-700);

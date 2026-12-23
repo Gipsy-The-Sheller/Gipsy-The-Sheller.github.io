@@ -9,7 +9,7 @@ DCTM_MERGE_HTML = r"""<!DOCTYPE html>
   <link rel="stylesheet" href="/assets/css/tokens.css?v=20261247">
   <link rel="stylesheet" href="/assets/css/base.css?v=20261247">
   <link rel="stylesheet" href="/assets/css/components.css?v=20261248">
-  <link rel="stylesheet" href="/assets/css/dctm-merge.css?v=20261249">
+  <link rel="stylesheet" href="/assets/css/dctm-merge.css?v=20261250">
   <script src="/assets/js/vendor/vue.global.prod.js?v=20261217"></script>
   <script src="/assets/js/i18n.js?v=20261217"></script>
   <script src="/assets/js/site.js?v=20261233"></script>
@@ -272,6 +272,67 @@ DCTM_MERGE_HTML = r"""<!DOCTYPE html>
             </article>
           </section>
         </div>
+        <section class="panel acrylic merge-controls-panel merge-controls-panel-bottom">
+          <div class="panel-head">
+            <h2>{{ L('3. 筛选、排序与合并操作', '3. Filter, sort & merge actions') }}</h2>
+            <span class="panel-latin">Controls</span>
+          </div>
+          <div class="merge-toolbar">
+            <input class="input merge-search" type="search" v-model="filters.query" :placeholder="L('搜索 ID、学名、字段、值、标签...', 'Search ID, name, field, value, tag...')">
+            <select class="input merge-select" v-model="filters.dataset" :aria-label="L('按数据集筛选', 'Filter by dataset')">
+              <option value="all">{{ L('全部类别', 'All datasets') }}</option>
+              <option v-for="d in datasetKeys" :key="d" :value="d">{{ datasetLabel(d) }}</option>
+            </select>
+            <select class="input merge-select" v-model="filters.action" :aria-label="L('按变更类型筛选', 'Filter by change type')">
+              <option value="all">{{ L('全部变更类型', 'All change types') }}</option>
+              <option v-for="a in actionKeys" :key="a" :value="a">{{ actionLabel(a) }}</option>
+            </select>
+            <select class="input merge-select" v-model="filters.status" :aria-label="L('按选择状态筛选', 'Filter by selection status')">
+              <option value="all">{{ L('全部状态', 'All statuses') }}</option>
+              <option value="included">{{ L('已纳入 +', 'Included +') }}</option>
+              <option value="excluded">{{ L('已排除 −', 'Excluded −') }}</option>
+              <option value="warnings">{{ L('仅提示 / 冲突', 'Warnings only') }}</option>
+            </select>
+            <select class="input merge-select" v-model="sortBy" :aria-label="L('排序方式', 'Sort by')">
+              <option value="dataset">{{ L('按主要类别排序（数据集）', 'Sort by primary category (dataset)') }}</option>
+              <option value="action">{{ L('按变更类型排序', 'Sort by change type') }}</option>
+            </select>
+            <button type="button" class="btn btn-ghost btn-sm merge-all-plus" :disabled="busy || !items.length" @click="assignAll(true)">+ {{ L('全部纳入', 'Include all') }}</button>
+            <button type="button" class="btn btn-ghost btn-sm merge-all-minus" :disabled="busy || !items.length" @click="assignAll(false)">− {{ L('全部排除', 'Exclude all') }}</button>
+          </div>
+          <div class="merge-action-row">
+            <button type="button" class="btn btn-ghost" :disabled="busy || !overlay" @click="downloadFiltered">{{ L('下载筛选后的 JSON', 'Download filtered JSON') }}</button>
+            <button type="button" class="btn btn-ghost" :disabled="busy || includedCount === 0 || applied" @click="runMerge(true)">{{ L('预检（dry-run）', 'Preflight (dry-run)') }}</button>
+            <button type="button" class="btn btn-primary" :disabled="busy || includedCount === 0 || applied" @click="runMerge(false)">{{ applied ? L('已应用', 'Applied') : L('应用所选并写入正式数据', 'Apply selected & write canonical data') }}</button>
+            <span class="form-hint merge-action-hint" v-if="!applied">{{ L('「+」表示纳入合并，「−」表示排除；写入前建议先预检。', '“+” includes a diff, “−” excludes it. Preflight is recommended before writing.') }}</span>
+            <span class="form-hint merge-action-hint" v-else>{{ L('本次合并已写入，请检查 git diff 后提交。', 'Applied to canonical data; review git diff and commit when ready.') }}</span>
+          </div>
+          <p v-if="reportMessage" class="merge-alert" :class="reportIsError ? 'error' : 'ok'">{{ reportMessage }}</p>
+          <div v-if="report" class="merge-report">
+            <div class="merge-report-head">
+              <strong>{{ reportTitle }}</strong>
+              <span class="merge-report-badges">
+                <span class="merge-tag">{{ L('编辑', 'Edits') }} {{ report.counts.edits_applied }}</span>
+                <span class="merge-tag">{{ L('新增', 'Creations') }} {{ report.counts.creations_applied }}</span>
+                <span class="merge-tag">{{ L('删除', 'Deletions') }} {{ report.counts.deletions_applied }}</span>
+                <span class="merge-tag">{{ L('审核', 'Reviews') }} {{ report.counts.reviews }}</span>
+                <span class="merge-tag">{{ L('核验', 'Verifications') }} {{ report.counts.verifications_applied }}</span>
+                <span class="merge-tag" :class="{ 'tag-danger': report.counts.conflicts > 0 }">{{ L('冲突', 'Conflicts') }} {{ report.counts.conflicts }}</span>
+                <span class="merge-tag">{{ L('失效核验', 'Stale') }} {{ report.counts.stale_marked }}</span>
+              </span>
+            </div>
+            <div v-if="report.conflicts && report.conflicts.length" class="merge-conflict-list">
+              <div class="merge-conflict-row" v-for="(c, i) in report.conflicts" :key="i">
+                <span class="merge-tag tag-danger">{{ c.type || 'conflict' }}</span>
+                <span>{{ c.dataset || '' }}:{{ c.id || '' }}<span v-if="c.field"> · {{ c.field }}</span></span>
+                <span class="form-hint">{{ c.reason }}</span>
+              </div>
+            </div>
+            <p v-if="report.overview_rebuilt" class="form-hint">{{ L('dctm_overview.json 已自动重建。', 'dctm_overview.json rebuilt automatically.') }}</p>
+            <p v-if="report.overview_error" class="merge-alert error">{{ report.overview_error }}</p>
+          </div>
+        </section>
+
       </template>
 
       <section v-else-if="loadingCanonical" class="panel acrylic merge-loading-panel">
