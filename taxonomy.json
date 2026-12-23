@@ -2979,7 +2979,21 @@
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
     "parent_aphia_id": 994908,
-    "valid_tax_id": "TAX-2f199815-ee57-5575-8a11-62a44c3abf2c"
+    "valid_tax_id": "TAX-2f199815-ee57-5575-8a11-62a44c3abf2c",
+    "chinese_name": "褶管螺属",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T07:30:46.963Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-acf63b15-4816-52cf-94f1-82588db790de",
@@ -3598,7 +3612,7 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
     "parent_aphia_id": 874976,
-    "chinese_name": "刘氏环肋螺",
+    "chinese_name": "劳氏环肋螺",
     "legacy": {
       "post_id": 4907,
       "title": "刘氏环肋螺",
@@ -3619,7 +3633,20 @@
         "valid_name": "Aegista laurentii"
       }
     ],
-    "valid_tax_id": "TAX-e3d6d4a0-40b9-502c-9de1-961f9001cef0"
+    "valid_tax_id": "TAX-e3d6d4a0-40b9-502c-9de1-961f9001cef0",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T07:31:11.267Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-b18a240e-e590-586d-ba99-ce766d075b6b",
@@ -3807,7 +3834,7 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
     "parent_aphia_id": 874976,
-    "chinese_name": "伪洞开环肋螺",
+    "chinese_name": "似盘环肋螺",
     "legacy": {
       "post_id": 4915,
       "title": "伪洞开环肋螺",
@@ -3836,7 +3863,20 @@
         "tax_id": "TAX-a391dff8-a329-5dcc-8917-7f546aa8eeb0"
       }
     ],
-    "valid_tax_id": "TAX-783f2006-f024-5309-8f89-864f070c28cd"
+    "valid_tax_id": "TAX-783f2006-f024-5309-8f89-864f070c28cd",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T07:32:55.538Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-39d79c6b-c5d1-5667-887b-f6d08f5b2d89",
@@ -4004,7 +4044,7 @@
       "LIT-a613ef34-0cbb-5ecc-ab21-0a4ce5c700e9"
     ],
     "parent_aphia_id": 995781,
-    "chinese_name": "云龙大脐厚螺",
+    "chinese_name": "云龙脐厚螺",
     "legacy": {
       "post_id": 5846,
       "title": "云龙大脐厚螺",
@@ -4025,7 +4065,20 @@
         "valid_name": "Aegistohadra yunlongensis"
       }
     ],
-    "valid_tax_id": "TAX-c223899d-5706-5e33-a567-6ed7d6133058"
+    "valid_tax_id": "TAX-c223899d-5706-5e33-a567-6ed7d6133058",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T07:33:26.893Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-5320e0f8-eb65-5b91-a1bf-c9261a92861f",
@@ -4261,7 +4314,21 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
     "parent_aphia_id": 933251,
-    "valid_tax_id": "TAX-597ef5dc-3ecc-58ac-815e-de64446b029f"
+    "valid_tax_id": "TAX-597ef5dc-3ecc-58ac-815e-de64446b029f",
+    "chinese_name": "马氏深褶螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T07:33:44.025Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-9f57b2db-38b8-5549-8416-18634edfc853",
@@ -25990,7 +26057,7 @@
     "level": "Genus",
     "type": "new taxon",
     "lit_id": "LIT-1d847dc5-6951-59af-b079-0135ec27993d",
-    "parent_tax_id": null,
+    "parent_tax_id": "TAX-17a009c2-038f-4e17-9bcb-2c0516aed7b7",
     "description": " Shell minute, dextral, thin, translucent, cylindrical. Penultimate whorl strongly constricted. Last whorl strongly ascending, covering part of penultimate whorl. Protoconch oblique. Apical whorls depressed, with strong or weak ribs. Aperture rounded; peristome double, expanded but not reflected. Columellar lamella not visible from aperture but internally present; one parietal lamella and one palatal plica extending inwards from last whorl to penultimate whorl (in type species). Palatal plica visible through semitransparent parietal wall. Constriction absent or very weak where lamellae and plica terminate. Umbilicus closed, forming a chink.",
     "aphia_id": null,
     "authority": "Z.-Y. Chen & M. Wu, 2020",
@@ -26116,6 +26183,14 @@
         "at": "2026-12-23T05:06:24.375Z",
         "fields": [
           "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T07:37:55.189Z",
+        "fields": [
+          "parent_tax_id"
         ]
       }
     ],
