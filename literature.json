@@ -20559,5 +20559,32 @@
         "at": "2026-12-21T14:34:36.829Z"
       }
     ]
+  },
+  {
+    "id": "LIT-7987b634-cbcb-4762-8e87-9ca8823c4caf",
+    "title": "贵州环口螺科一新种记述 （前鳃亚纲,中腹足目,环口螺科）A NEW SPECIES OF CYCLOPHORIDAE FROM GUIZHOU PROVINCE CHINA (PROSOBRANCHIA, MESOGASTROPODA, CYCLOPHORIDAE）",
+    "authors": "黎艳；周卫川；罗泰昌 (LI Yan; ZHOU Wei-Chuan; LUO Tai-Chang)",
+    "journal": "动物分类学报 Acta Zootaxonomica Sinica",
+    "year": "2005",
+    "volume": "30",
+    "issue": "1",
+    "pages": "67－69",
+    "article_number": "Q 959.21",
+    "doi": "",
+    "url": "",
+    "zoobank": "",
+    "is_oa": true,
+    "abstract": "在整理贵州省贵阳地区陆生贝类标本时，经鉴定发现1新种，即奇异阿勇螺 Arinia mirifica sp. nov。隶属于前鳃亚纲、中腹足目、环口螺科、阿勇螺属。对新种形态特征、栖息环境进行了记述，并对其近似种也进行了讨论。\nThis paper deals with a new species of the genus Arinia collected from Guizhou Province. Type specimens are deposited in the Institute of Zoology, Chinese Academy of Sciences, Beijing, China",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-23T02:55:01.452Z"
+      }
+    ]
   }
 ]

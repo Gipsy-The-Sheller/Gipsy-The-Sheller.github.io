@@ -3683,5 +3683,67 @@
         "at": "2026-12-22T02:09:50.691Z"
       }
     ]
+  },
+  {
+    "id": "SMP-89448f14-4843-4c92-958c-e1916edc5a16",
+    "tax_id": "TAX-d9fb6106-1b69-46cf-b244-c58dd84cf0b7",
+    "collector": "",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "贵州省",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": ""
+      }
+    ],
+    "latitude": 26.1,
+    "longitude": 106.1166666667,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "贵州省贵阳市香纸沟 (Xiangzhigou Town, Guiyang)",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-23T03:33:39.375Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-bfea273a-e0bd-4072-bfd1-074d1d9264c1",
+    "tax_id": "TAX-d9fb6106-1b69-46cf-b244-c58dd84cf0b7",
+    "collector": "",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "贵州省",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": ""
+      }
+    ],
+    "latitude": 26.1,
+    "longitude": 106.1166666667,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "贵州省贵阳市香纸沟 (Xiangzhigou Town, Guiyang)",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-23T03:29:50.204Z"
+      }
+    ]
   }
 ]

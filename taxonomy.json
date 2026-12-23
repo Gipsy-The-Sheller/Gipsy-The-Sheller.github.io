@@ -27967,9 +27967,9 @@
     "type": "new taxon",
     "lit_id": "LIT-1d847dc5-6951-59af-b079-0135ec27993d",
     "parent_tax_id": null,
-    "description": "Description: Shell minute, dextral, cylindrical, translucent, with 5½ whorls. Shell suture depressed. Protoconch oblique, with no obvious sculpture. Upper whorls de pressed. Penultimate whorl so strongly constricted that ½ whorl is invisible. Last whorl strongly ascending, dorsally covering part of penultimate whorl. Ribs strong and sharp, concentrated around umbilical region. Aperture rounded. Peristome double, expanded but not reflected. Angular protrusion weakly present near basal columella. Columel\n\nDiagnosis: Shell minute, dextral, thin, translucent, cylindrical. Penultimate whorl strongly constricted. Last whorl strongly ascending, covering part of penultimate whorl. Protoconch oblique. Apical whorls depressed, with strong or weak ribs. Aper ture rounded; peristome double, expanded but not reflected. Columellar lamella not visible from aperture but internally present; one parietal lamella and one palatal plica extending inwards from last whorl to penultimate whorl (in type species). Palatal plica visible through semitransparent parietal wall. Constriction absent or very weak where lamellae and plica terminate. Umbilicus closed, forming a chink\n\nRemarks: The new genus can be distinguished from the sympatric diplommati nid genera (Arinia, Diplommatina Benson, 1849 and Gastroptychia Kobelt & Möllen dorff, 1900) by its constricted penultimate whorl and the ascending last whorl (Kobelt 1902; Zilch 1953; Vermeulen 1996; Vermeulen et al. 2007; Páll-Gergely and Hunyadi 2018). In general, Sinoarinia gen. nov. has a cylindrical shell, depressed apex, and deeply incised lamellae and plica, which differs from the conical shell with an exposed columellar lamella in Diplommatina and Gastroptychia. Arinia usually lacks internal apertural barriers (Kobelt 1902; Vermeulen 1996; Vermeulen et al. 2007), which are well developed in Sinoarinia gen. nov. The constricted structure of the new genus is similar to that found in the non-sympatric diplommatinid genus Diancta E. von Mar tens, 1864, which differs from the new genus by its mostly sinistral coiling and conical Figure 1. Map of sampling sites and type localities 1 type locality of Sinoarinia feii Chen, gen. et sp. nov. and Pincerna vallis Chen & Wu, sp. nov. 2 type locality of Sinoarinia maolanensis (Zhang, Chen & Zhuo, 2013) comb. nov. 3 type locality of Sinoarinia mirifica (Li, Zhuo & Luo, 2005) comb. nov. 4 type locality of Pincerna costulosa (Bavay & Dautzenberg, 1912) and Sinoarinia aesopus (Bavay & Dautzenberg, 1904) comb. nov., Vietnam 5 Sampling site of Pincerna costulosa in Yunnan. Zhe-Yu Chen & Min Wu / ZooKeys 935: 37–46 (2020) 40 whorls as showed in Diancta (s. str.) (Neubert and Bouchet 2015), or by the con stricted penultimate whorl which is not partially covered by the last whorl, as showed in Diancta (Paradiancta) Möllendorff, 1895 (Egorov 2013). Three species, Arinia mirifica Li, Zhuo & Luo, 2005, A. maolanensis Zhang, Chen & Zhuo, 2013, and Diplommatina aesopus Bavay & Dautzenberg, 1904, which some authors currently assign to Arinia (Li et al. 2005; Zhang et al. 2013) and Diplom matina (Bavay & Dautzenberg, 1904), are here transferred to Sinoarinia gen. nov. Included species. Sinoarinia aesopus (Bavay & Dautzenberg, 1904) comb. nov., Sinoarinia feii Chen sp. nov., Sinoarinia maolanensis (Zhang et al., 2013) comb. nov., and Sinoarinia mirifica (Li et al., 2005) comb. nov. Vernacular name. 华阿勇螺属 Sinoarinia feii Chen, gen. et sp. nov. http://zoobank.org/CD2C6088-75C0-430D-92CD-5BEB49BD06E8 Figures 1, 2A, 3, 5B\n\nDistribution: Southern China (Hubei, Guizhou), northern Vietnam. New cyclophoroids from Hubei 39\n\nType material: Holotype (HBUMM 10016-spec. 1), China, Hubei, Wufeng Tujiazu Autonomous County, Chaibuxi National Forest Park, 30.216N, 110.199E, 1220 m a.s.l., leg. Zhe-Yu Chen and Qiao-Zhen Hu, 27 June 2019 (Fig. 5B). Paratypes: 4 ex. (HBUMM 10016-spec. 2–5), same data as holotype\n\nEtymology: Combination of the Latin prefix sino- (= China) with Arinia\n\nMeasurements: Shell width = 1.6–1.7 mm, shell height = 2.4–2.7 mm (n = 4)",
+    "description": " Shell minute, dextral, thin, translucent, cylindrical. Penultimate whorl strongly constricted. Last whorl strongly ascending, covering part of penultimate whorl. Protoconch oblique. Apical whorls depressed, with strong or weak ribs. Aperture rounded; peristome double, expanded but not reflected. Columellar lamella not visible from aperture but internally present; one parietal lamella and one palatal plica extending inwards from last whorl to penultimate whorl (in type species). Palatal plica visible through semitransparent parietal wall. Constriction absent or very weak where lamellae and plica terminate. Umbilicus closed, forming a chink.",
     "aphia_id": null,
-    "authority": "",
+    "authority": "Z.-Y. Chen & M. Wu, 2020",
     "status": "extraction candidate",
     "valid_aphia_id": null,
     "family": "",
@@ -28062,8 +28062,42 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T05:03:49.408Z",
+        "fields": [
+          "type_species_mode"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T05:04:55.973Z",
+        "fields": [
+          "type_species_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T05:05:20.806Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T05:06:24.375Z",
+        "fields": [
+          "description"
+        ]
       }
-    ]
+    ],
+    "type_species_mode": "original_designation",
+    "type_species_id": "TAX-9d290c11-e4db-5161-afa4-b716aedfcc20"
   },
   {
     "id": "TAX-473b7514-e749-54ea-afc1-6531f6049243",
@@ -28274,9 +28308,9 @@
     "type": "new combination",
     "lit_id": "LIT-1d847dc5-6951-59af-b079-0135ec27993d",
     "parent_tax_id": "TAX-d1072688-9505-5572-bda3-ac942d681953",
-    "description": "Description: Shell conical ovoid, orangish when fresh, with 3¼–3½ convex whorls. Suture deep. Protoconch finely granulate, 1–1¾ whorls. R1 ca 2½ whorls, Zhe-Yu Chen & Min Wu / ZooKeys 935: 37–46 (2020) 44 Figure 5. A Habitat of Pincerna vallis Chen & Wu, sp. nov. (HBUMM 10017-spec. 1, holotype) B habi tat of Sinoarinia feii Chen, gen. et sp. nov. Photos: Zhe-Yu Chen. with regularly spaced strong ribs. R2 very short (ca 0.5 mm), consisting of ca 15 light er stripes (= breathing tunnels); constriction between R2 and R3 rather shallow. R3 slightly less than ¼ whorl, smooth near R2 side, with about 5 weak but distinct ribs near aperture. Aperture rounded, nearly vertical, not descending. Peristome expanded but not reflected, internally thickened, protruding; boundary between inner and outer peristomes visible. Umbilicus open, narrow. Operculum (Fig. 4A, arrowed) corneous, translucent, thin, concave\n\nDiagnosis: Shell minute, cylindrical and apically flat. Penultimate whorl strongly constricted. Columellar lamella, one parietal lamella and one palatal plica present\n\nRemarks: Sinoarinia maolanensis (Zhang et al. 2013) is morphologically similar, but differs in having a larger shell with stronger ribs (Fig. 2B). Sinoarinia mirifica (Li New cyclophoroids from Hubei 41 Figure 2. A Sinoarinia feii Chen, gen. et sp. nov. (HBUMM 10016-spec. 1, holotype) (Photos: Zhe-Yu Chen) B Sinoarinia maolanensis (Zhang et al., 2013) comb. nov. (after Zhang et al. 2013) C Sinoarinia mirifica (Li et al., 2005) comb. nov. (after Li et al. 2005) D Sinoarinia aesopus (Bavay & Dautzenberg, 1904) comb. nov. (after Bavay & Dautzenberg, 1904). Scale bar: 1 mm, refers to A and B only. et al. 2005) can be distinguished by its stout shape of shell, sparser ribs, shorter and fewer whorls, and in that the last whorl covers the penultimate whorl dorso-laterally (Fig. 2C) (in S. feii gen. et sp. nov. the last whorl covers penultimate whorl dorsally). Vernacular name. 费氏华阿勇螺 Key to the species of Sinoarinia gen. nov. 1 Shell height greater than 3 mm...................................................................... ................................... S. aesopus (Bavay & Dautzenberg, 1904) (Fig. 2D) – Shell height less than 3 mm.........................................................................2 2 Whorls fewer than 5. Shell width / shell height approximately 0.9................. ............................................................S. mirifica (Li et al. 2005) (Fig. 2C) – Whorls more than 5. Shell width / shell height approximately 0.5–0.7........3 Zhe-Yu Chen & Min Wu / ZooKeys 935: 37–46 (2020) 42 3 Shell height greater than 2 mm. Shell ribs strong........................................... ......................................................................S. feii Chen sp. nov. (Fig. 2A) – Shell height less than 2 mm. Shell ribs weak.................................................. ..............................................S. maolanensis (Zhang et al. 2013) (Fig. 2B) Alycaeidae Blanford, 1864 Pincerna Preston, 1907 Type species. Alycaeus (Pincerna) liratula Preston, 1907, by monotypy (Páll-Gerge ly 2017). Vernacular name. 平沟螺属 Pincerna vallis Chen & Wu, sp. nov. http://zoobank.org/63A4E519-86E7-453A-9F90-2EAAFE527185 Figures 1, 4A, B, 5A\n\nDistribution: This species is known only from the\n\nType material: Holotype (HBUMM10017-spec. 1, fully mature animal), China, Hubei, Wufeng Tujiazu Autonomous County, Chaibuxi National Forest Park, 30.216N, 110.199E, 1220 m a.s.l., leg. Zhe-Yu Chen and Qiao-Zhen Hu, 27 June 2019 (Fig. 5A). Paratype: 1 ex. (HBUMM 10017-spec. 2, an empty shell), same data as holotype\n\nType locality: China, Hubei, Wufeng Tujiazu Autonomous County, Chaibuxi Na tional Forest Park, 30.216N, 110.199E, 1220 m a.s.l\n\nEtymology: This name honors the herpetologist, Prof. Liang Fei, who encouraged the first author to carry out the research work\n\nMeasurements: Shell width = 3.3 mm, shell height = 3.5 mm. Figure 3. Inner structure of Sinoarinia feii Chen, gen. et sp. nov. (HBUMM 10016-spec. 5, paratype) (Photos: Zhe-Yu Chen). Abbreviations: par-parietal lamella, pal-palatal plica, cl-columellar lamella, green dotted line-constriction. New cyclophoroids from Hubei 43 Figure 4. A, B Pincerna vallis Chen & Wu, sp. nov. A HBUMM 10017-spec. 1, holotype, red arrow shows the operculum B HBUMM 10017-spec. 2, paratype C, D Pincerna costulosa (Bavay & Dautzen berg, 1912) C HBUMM10018 D syntype, MNHN-IM-2000-31786. Scale bar: 5 mm. Photos: Zhe-Yu Chen (A–C) and M. Caballer Gutierrez (D)",
+    "description": "Shell small，dextral，thin，translucence，lustrous，cylindrical． Whorls 5 1/2 ， whorls close the apex increasing rapidly． Spire high， cylindrical． Whorls expanded，last whorl slightly constricted in the center，distorted，in most cases narrower than the penultimate whorl． Apex blunt，the protoconch smooth，sutures deep．Shell white，with longitudinal ribs，but ribs on the penultimate whorl weak and indistinct，protoconch ribless． Aperture elliptical， obliqued right side，peristome margin thick， with two lips， somewhat expanded and reflexed. Umbilicus small， chinkshaped. Operculum circular, cutin， sunken in the center，with a nucleus and several concentric circle lines．\n贝壳微小型，右旋，壳质薄，易碎，有光泽，透明，呈圆柱形，有 5 1/2 个螺层，接近壳顶的几个螺层增长迅速，螺旋部高，呈圆柱形。各螺层均膨胀，体螺层中部稍缩小，比倒数第 2 螺层略小，窄，扭曲。壳顶钝、偏斜，缝合线深。壳面呈白色。在体螺层上有 26 ～ 28 条明显的纵肋，倒数第 2 螺层上纵肋浅、不明显，倒数第 3、第 4 螺层纵肋细、密、明显，胚螺层光滑，无肋纹。壳口呈椭圆形，向右偏斜，口缘厚，扩大，形成双唇。脐孔狭小，呈缝隙状。厣圆形，未钙化，其中有同心圆环纹，中央凹陷，有 1 核心。",
     "aphia_id": null,
-    "authority": "",
+    "authority": "(W.-H. Zhang, D.-N. Chen & W.-C. Zhou, 2013)",
     "status": "extraction candidate",
     "valid_aphia_id": null,
     "family": "Sinoarinia",
@@ -28375,6 +28409,22 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T03:00:34.134Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T03:03:50.298Z",
+        "fields": [
+          "authority"
+        ]
       }
     ]
   },
@@ -28385,10 +28435,10 @@
     "type": "new combination",
     "lit_id": "LIT-1d847dc5-6951-59af-b079-0135ec27993d",
     "parent_tax_id": "TAX-d1072688-9505-5572-bda3-ac942d681953",
-    "description": "Description: Shell conical ovoid, orangish when fresh, with 3¼–3½ convex whorls. Suture deep. Protoconch finely granulate, 1–1¾ whorls. R1 ca 2½ whorls, Zhe-Yu Chen & Min Wu / ZooKeys 935: 37–46 (2020) 44 Figure 5. A Habitat of Pincerna vallis Chen & Wu, sp. nov. (HBUMM 10017-spec. 1, holotype) B habi tat of Sinoarinia feii Chen, gen. et sp. nov. Photos: Zhe-Yu Chen. with regularly spaced strong ribs. R2 very short (ca 0.5 mm), consisting of ca 15 light er stripes (= breathing tunnels); constriction between R2 and R3 rather shallow. R3 slightly less than ¼ whorl, smooth near R2 side, with about 5 weak but distinct ribs near aperture. Aperture rounded, nearly vertical, not descending. Peristome expanded but not reflected, internally thickened, protruding; boundary between inner and outer peristomes visible. Umbilicus open, narrow. Operculum (Fig. 4A, arrowed) corneous, translucent, thin, concave\n\nDiagnosis: Shell minute, cylindrical and apically flat. Penultimate whorl strongly constricted. Columellar lamella, one parietal lamella and one palatal plica present\n\nRemarks: Sinoarinia maolanensis (Zhang et al. 2013) is morphologically similar, but differs in having a larger shell with stronger ribs (Fig. 2B). Sinoarinia mirifica (Li New cyclophoroids from Hubei 41 Figure 2. A Sinoarinia feii Chen, gen. et sp. nov. (HBUMM 10016-spec. 1, holotype) (Photos: Zhe-Yu Chen) B Sinoarinia maolanensis (Zhang et al., 2013) comb. nov. (after Zhang et al. 2013) C Sinoarinia mirifica (Li et al., 2005) comb. nov. (after Li et al. 2005) D Sinoarinia aesopus (Bavay & Dautzenberg, 1904) comb. nov. (after Bavay & Dautzenberg, 1904). Scale bar: 1 mm, refers to A and B only. et al. 2005) can be distinguished by its stout shape of shell, sparser ribs, shorter and fewer whorls, and in that the last whorl covers the penultimate whorl dorso-laterally (Fig. 2C) (in S. feii gen. et sp. nov. the last whorl covers penultimate whorl dorsally). Vernacular name. 费氏华阿勇螺 Key to the species of Sinoarinia gen. nov. 1 Shell height greater than 3 mm...................................................................... ................................... S. aesopus (Bavay & Dautzenberg, 1904) (Fig. 2D) – Shell height less than 3 mm.........................................................................2 2 Whorls fewer than 5. Shell width / shell height approximately 0.9................. ............................................................S. mirifica (Li et al. 2005) (Fig. 2C) – Whorls more than 5. Shell width / shell height approximately 0.5–0.7........3 Zhe-Yu Chen & Min Wu / ZooKeys 935: 37–46 (2020) 42 3 Shell height greater than 2 mm. Shell ribs strong........................................... ......................................................................S. feii Chen sp. nov. (Fig. 2A) – Shell height less than 2 mm. Shell ribs weak.................................................. ..............................................S. maolanensis (Zhang et al. 2013) (Fig. 2B) Alycaeidae Blanford, 1864 Pincerna Preston, 1907 Type species. Alycaeus (Pincerna) liratula Preston, 1907, by monotypy (Páll-Gerge ly 2017). Vernacular name. 平沟螺属 Pincerna vallis Chen & Wu, sp. nov. http://zoobank.org/63A4E519-86E7-453A-9F90-2EAAFE527185 Figures 1, 4A, B, 5A\n\nDistribution: This species is known only from the\n\nType material: Holotype (HBUMM10017-spec. 1, fully mature animal), China, Hubei, Wufeng Tujiazu Autonomous County, Chaibuxi National Forest Park, 30.216N, 110.199E, 1220 m a.s.l., leg. Zhe-Yu Chen and Qiao-Zhen Hu, 27 June 2019 (Fig. 5A). Paratype: 1 ex. (HBUMM 10017-spec. 2, an empty shell), same data as holotype\n\nType locality: China, Hubei, Wufeng Tujiazu Autonomous County, Chaibuxi Na tional Forest Park, 30.216N, 110.199E, 1220 m a.s.l\n\nEtymology: This name honors the herpetologist, Prof. Liang Fei, who encouraged the first author to carry out the research work\n\nMeasurements: Shell width = 3.3 mm, shell height = 3.5 mm. Figure 3. Inner structure of Sinoarinia feii Chen, gen. et sp. nov. (HBUMM 10016-spec. 5, paratype) (Photos: Zhe-Yu Chen). Abbreviations: par-parietal lamella, pal-palatal plica, cl-columellar lamella, green dotted line-constriction. New cyclophoroids from Hubei 43 Figure 4. A, B Pincerna vallis Chen & Wu, sp. nov. A HBUMM 10017-spec. 1, holotype, red arrow shows the operculum B HBUMM 10017-spec. 2, paratype C, D Pincerna costulosa (Bavay & Dautzen berg, 1912) C HBUMM10018 D syntype, MNHN-IM-2000-31786. Scale bar: 5 mm. Photos: Zhe-Yu Chen (A–C) and M. Caballer Gutierrez (D)",
+    "description": "Shell small, dextrorotary, thin, translucence, low cylindrical. Whorls 4 1/2 , moderately convex with high spiral part, cylindrical- Body whorl small, slightly constricted in the center, and narrower than penultimate whorl, with 5 rib projection form like banana in dorsal lateral near the left part of the aperture Shell white or light write-yellowish brown in colour, surface very rough and with oblique rib-stria. Apex blunt, suture deep. Aperture circular, thick, with two lips, somewhat expanded and reflexed, the peristome separated from body whorl, and oblique. Umbilicus open, cavity-formed.\n贝壳微小,右旋,壳质薄,半透明,呈圆柱形,有4 1/2个螺层,接近壳顶的几个螺层增长迅速,各螺层均膨胀,螺旋部高,呈圆柱形;体螺层较小,在中部稍压缩,较次体螺层窄,扭曲。在体螺层接近壳口左侧,有5枚纵肋粗大,呈香蕉状突起。壳顶钝,成一帽状平顶,缝合线深。壳面呈白色或淡黄褐色,并有无数较粗成斜行排列的肋状条纹。壳口呈椭圆形,向右偏斜,口缘厚,形成双唇,外折而与体螺层分离,其边缘锋利。脐孔大,呈孔穴状。",
     "aphia_id": null,
     "authority": "",
-    "status": "extraction candidate",
+    "status": "accepted",
     "valid_aphia_id": null,
     "family": "Sinoarinia",
     "genus": "Sinoarinia",
@@ -28486,8 +28536,26 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T04:52:20.546Z",
+        "fields": [
+          "inherited_tax_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-23T05:07:13.925Z",
+        "fields": [
+          "description"
+        ]
       }
-    ]
+    ],
+    "inherited_tax_id": "TAX-d9fb6106-1b69-46cf-b244-c58dd84cf0b7",
+    "valid_tax_id": "TAX-24240c85-b44f-576b-8552-c213560bf345"
   },
   {
     "id": "TAX-059e207b-e50e-515d-b594-5e2d0363f2a1",
@@ -30500,5 +30568,57 @@
     ],
     "status": "accepted",
     "valid_tax_id": "TAX-563daf38-cb46-4342-a9f1-3606b12ff411"
+  },
+  {
+    "name": "Diplommatinidae",
+    "chinese_name": "倍唇螺科",
+    "level": "Family",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "L. Pfeiffer, 1856",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "id": "TAX-17a009c2-038f-4e17-9bcb-2c0516aed7b7",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-23T05:25:04.079Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-d9fb6106-1b69-46cf-b244-c58dd84cf0b7",
+    "name": "Arinia mirifica ",
+    "chinese_name": "奇异阿勇螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Y. Li, W.-C. Zhou & T.-C. Luo, 2005",
+    "zoobank": "",
+    "lit_id": "LIT-7987b634-cbcb-4762-8e87-9ca8823c4caf",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "贝壳微小,右旋,壳质薄,半透明,呈圆柱形,有4 1/2个螺层,接近壳顶的几个螺层增长迅速,各螺层均膨胀,螺旋部高,呈圆柱形;体螺层较小,在中部稍压缩,较次体螺层窄,扭曲。在体螺层接近壳口左侧,有5枚纵肋粗大,呈香蕉状突起。壳顶钝,成一帽状平顶,缝合线深。壳面呈白色或淡黄褐色,并有无数较粗成斜行排列的肋状条纹。壳口呈椭圆形,向右偏斜,口缘厚,形成双唇,外折而与体螺层分离,其边缘锋利。脐孔大,呈孔穴状。\nShell small, dextrorotary, thin, translucence, low cylindrical. Whorls 4 1/2 , moderately convex with high spiral part, cylindrical- Body whorl small, slightly constricted in the center, and narrower than penultimate whorl, with 5 rib projection form like banana in dorsal lateral near the left part of the aperture Shell white or light write-yellowish brown in colour, surface very rough and with oblique rib-stria. Apex blunt, suture deep. Aperture circular, thick, with two lips, somewhat expanded and reflexed, the peristome separated from body whorl, and oblique. Umbilicus open, cavity-formed.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-23T03:26:02.832Z"
+      }
+    ],
+    "status": "unaccepted",
+    "valid_tax_id": "TAX-24240c85-b44f-576b-8552-c213560bf345"
   }
 ]
