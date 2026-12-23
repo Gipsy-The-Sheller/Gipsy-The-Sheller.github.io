@@ -240,7 +240,7 @@
     const lookup = buildInstitutionLookup(institutions);
     const parts = [
       sample.id, sample.tax_id, sample.collector, sample.country,
-      sample.province, sample.verbatim_locality, sample.description
+      sample.province, sample.verbatim_locality, sample.description, sample.altitude
     ];
     voucherEntriesOf(sample).forEach((entry) => {
       const partsOfEntry = voucherEntryParts(entry, lookup);

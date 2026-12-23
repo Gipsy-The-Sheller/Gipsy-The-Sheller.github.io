@@ -4184,3 +4184,299 @@ textarea.input {
   font-size: 0.64rem;
   font-weight: 600;
 }
+
+/* ---------- Accepted TAXid aggregated content ---------- */
+
+.taxon-accepted-content {
+  margin-top: 6px;
+}
+
+.taxon-accepted-content-modal {
+  margin-top: 16px;
+}
+
+.taxon-content-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.taxon-content-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(78, 105, 154, 0.12);
+  color: var(--ink-700);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.taxon-content-hint {
+  margin: 0 0 9px;
+  line-height: 1.45;
+}
+
+.taxon-content-empty {
+  margin-top: 4px;
+  padding: 4px 0;
+}
+
+.taxon-description-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.taxon-description-item {
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.taxon-description-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+  margin-bottom: 6px;
+}
+
+.taxon-description-kind {
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 1px 2px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.45;
+}
+
+.taxon-description-kind.is-original {
+  border-color: var(--ink-700);
+  background: var(--ink-700);
+}
+
+.taxon-description-kind.is-redescription {
+  border-color: var(--seal-600);
+  background: var(--seal-600);
+}
+
+.taxon-citation-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-700);
+  font: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.taxon-citation-link:hover {
+  color: var(--seal-600);
+  text-decoration-style: solid;
+}
+
+.taxon-citation-link:focus-visible {
+  outline: 2px solid var(--seal-500);
+  outline-offset: 2px;
+}
+
+.taxon-description-kind .taxon-citation-link {
+  color: inherit;
+  text-decoration-color: rgba(255, 255, 255, 0.78);
+}
+
+.taxon-description-kind .taxon-citation-link:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+.taxon-citation-separate {
+  font-size: 0.74rem;
+}
+
+.taxon-citation-code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.taxon-description-origin {
+  margin-left: auto;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.taxon-description-text {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.taxon-sample-aggregate-row {
+  align-items: flex-start;
+}
+
+.taxon-sample-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.taxon-sample-row-main .taxon-sample-voucher {
+  width: 100%;
+}
+
+.taxon-type-status-tag {
+  flex: none;
+}
+
+.taxon-sample-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 5px;
+  padding-left: 2px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+.taxon-source-prefix {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.taxon-sample-source .taxon-citation-link {
+  font-size: 0.7rem;
+}
+
+.taxon-source-kind {
+  color: var(--text-muted);
+  font-size: 0.64rem;
+}
+
+.taxon-source-kind::before {
+  content: "· ";
+}
+
+.taxon-source-fallback {
+  color: var(--ink-700);
+  font-weight: 600;
+}
+
+.taxon-geo-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+}
+
+.taxon-geo-summary-label {
+  color: var(--text-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.taxon-geo-chip {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(78, 105, 154, 0.08);
+  color: var(--ink-700);
+  font-size: 0.67rem;
+  line-height: 1.45;
+}
+
+.taxon-act-scope {
+  margin-top: 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: rgba(244, 247, 251, 0.72);
+}
+
+.taxon-act-scope-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  padding: 9px 11px;
+  color: var(--ink-800);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+  list-style: none;
+}
+
+.taxon-act-scope-summary::-webkit-details-marker {
+  display: none;
+}
+
+.taxon-act-scope-summary::before {
+  content: "▸";
+  flex: none;
+  color: var(--ink-600);
+  font-size: 0.78rem;
+  transition: transform 0.16s ease;
+}
+
+.taxon-act-scope[open] > .taxon-act-scope-summary::before {
+  content: "▾";
+}
+
+.taxon-act-scope-summary:hover {
+  color: var(--ink-900);
+}
+
+.taxon-act-scope-summary:focus-visible {
+  outline: 2px solid var(--seal-500);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.taxon-act-scope-meta {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.taxon-act-scope-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 11px 11px;
+  border-top: 1px dashed var(--line);
+}
+
+.taxon-act-scope-body .taxon-sample-links {
+  margin-top: 0;
+}
+
+.taxon-accepted-content-side .taxon-description-origin {
+  margin-left: 0;
+}
+
+.taxon-accepted-content-side .taxon-description-item {
+  padding: 9px 10px;
+}
+
+.taxon-accepted-content-side .taxon-description-text {
+  font-size: 0.82rem;
+}

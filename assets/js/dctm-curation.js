@@ -15,6 +15,8 @@
   const IDB_STORE = 'kv';
   const OverlayStore = window.DctmOverlayStore || null;
   const META_KEYS = ['contributors', 'provenance', 'verification', 'verifications'];
+  // Fields intentionally excluded from verification hashes / audit staleness.
+  const AUDIT_EXCLUDED_FIELDS = ['distribution'];
   const DmsCoordinate = (window.DmsCoordinate && window.DmsCoordinate.component)
     ? window.DmsCoordinate.component
     : null;
@@ -143,7 +145,8 @@
       { key: 'inherited_tax_id', labelZh: '继承 TAXid / 旧名 TAXid', labelEn: 'Inherited TAXid / old-name TAXid', type: 'taxon_ref', full: true, hintZh: 'new combination / new status / new nomen / common record 必须继承一个 TAXid；被继承的 TAXid 类型必须为 new taxon（n. tax.）/ new combination（n. comb.）/ new status（n. stat.）/ new nomen（n. nom.），不能继承 common record。new synonym 的 inherited_tax_id 表示旧名 TAXid，可暂时留空但留空时禁止星标为 validated。common record 不保存名称，UI 展示时从被继承的 TAXid 读取。', hintEn: 'new combination / new status / new nomen / common record must inherit a TAXid whose type is new taxon (n. tax.), new combination (n. comb.), new status (n. stat.), or new nomen (n. nom.); common record cannot be inherited. For new synonym, inherited_tax_id is the old-name TAXid; it may be blank temporarily but the entry cannot be verified until linked. common record does not store a name; its UI name is derived from the inherited TAXid.' },
       { key: 'verbatim_old_name', labelZh: '旧名原文（占位）', labelEn: 'Verbatim old name (placeholder)', type: 'text', showIf: { key: 'type', value: 'new synonym' }, full: true, placeholder: '旧名 TAXid 尚未关联时用于占位/搜索' },
       { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref', full: true },
-      { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true }
+      { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true },
+      { key: 'distribution', labelZh: '分布（仅文字，不纳入审计）', labelEn: 'Distribution (text only, excluded from audit)', type: 'textarea', full: true, placeholder: '自由文字记录分布，例如 广西；贵州南部', hintZh: '可选字段；仅保存文字，不参与核验哈希 / 审计。', hintEn: 'Optional free-text field; stored as text only and excluded from the verification hash / audit.' }
     ],
     taxonomist: [
       { key: 'name', labelZh: '标准姓名（名称 + 姓氏）', labelEn: 'Standard name (given name + surname)', type: 'text', full: true, placeholder: 'e.g. Chung-Chi Hwang' },
@@ -172,6 +175,7 @@
       { key: 'collector', labelZh: '采集者', labelEn: 'Collector', type: 'text' },
       { key: 'latitude', labelZh: '纬度', labelEn: 'Latitude', type: 'number' },
       { key: 'longitude', labelZh: '经度', labelEn: 'Longitude', type: 'number' },
+      { key: 'altitude', labelZh: '海拔', labelEn: 'Altitude', type: 'number', placeholder: '如 1200（米）', hintZh: '可选字段；建议填写海拔高度（米），可填负数表示低于海平面。', hintEn: 'Optional field; elevation (metres recommended). Negative values are allowed.' },
       { key: 'bioproject', labelZh: 'BioProject', labelEn: 'BioProject', type: 'text' },
       { key: 'biosample', labelZh: 'BioSample', labelEn: 'BioSample', type: 'text' },
       { key: 'images', labelZh: '图片链接（每行一个 URL）', labelEn: 'Image URLs (one per line)', type: 'list', listSeparator: '\n', multiline: true, full: true, placeholder: 'https://…/photo1.jpg', hintZh: '外部图片链接；会在 SMPid、直接上级 TAXid 与有效 TAXid 页面展示，图片按需懒加载。', hintEn: 'External image URLs; shown on the SMPid page, its direct parent TAXid and valid TAXid. Images are lazy-loaded.' },
@@ -217,7 +221,8 @@
   function contentStringify(record) {
     const out = {};
     Object.keys(record || {}).forEach((key) => {
-      if (META_KEYS.indexOf(key) === -1) out[key] = record[key];
+      if (META_KEYS.indexOf(key) !== -1 || AUDIT_EXCLUDED_FIELDS.indexOf(key) !== -1) return;
+      out[key] = record[key];
     });
     return stableStringify(out);
   }
@@ -789,7 +794,7 @@
         const parts = [
           this.taxonomyDisplayName(taxon), taxon.name, taxon.chinese_name, taxon.family, taxon.genus,
           taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.valid_tax_id,
-          taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.lit_id, taxon.description, taxon.zoobank
+          taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.lit_id, taxon.description, taxon.distribution, taxon.zoobank
         ];
         if (taxon.type === 'common record') {
           const lit = taxon.lit_id ? this.curationLiteratureById(taxon.lit_id) : null;
@@ -1451,8 +1456,9 @@
         const editsEntry = this.curationOverlay.edits[key];
         const fields = (editsEntry && editsEntry.fields) || {};
         const fieldKeys = Object.keys(fields);
+        const auditedFieldKeys = fieldKeys.filter((fp) => AUDIT_EXCLUDED_FIELDS.indexOf(fp) === -1);
         let lastEditAt = '';
-        fieldKeys.forEach((fp) => {
+        auditedFieldKeys.forEach((fp) => {
           const at = (fields[fp] && fields[fp].updated_at) || '';
           if (at > lastEditAt) lastEditAt = at;
         });
@@ -1478,7 +1484,7 @@
           };
         }
         if (base && base.verified === true) {
-          if (fieldKeys.length) {
+          if (auditedFieldKeys.length) {
             return {
               state: 'stale', verified: false, by: base.by || '', at: base.at || '', basis: base.basis || '',
               source: 'base', staleReason: this.L('条目已在本机修改，需重新核验', 'Record edited locally; re-verification needed')
@@ -4473,7 +4479,7 @@
                     <textarea v-else-if="field.type === 'list' && field.multiline" class="input curation-input" rows="3" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="field.placeholder || $root.L('每行一个值', 'One value per line')" :disabled="$root.curationFieldDisabled(dataset, field, form)"></textarea>
                     <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')" :disabled="$root.curationFieldDisabled(dataset, field, form)">
                     <dms-coordinate v-else-if="field.type === 'number' && dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude')" :model-value="form[field.key]" :coordinate="field.key" input-class="input curation-input" :placeholder="field.placeholder || ''" @update:model-value="form[field.key] = $event"></dms-coordinate>
-                    <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" v-model="form[field.key]" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, form)">
+                    <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :step="field.type === 'number' ? 'any' : null" v-model="form[field.key]" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, form)">
                     <p v-if="dataset === 'taxonomy' && field.key === 'type' && form.type === 'new synonym'" class="form-hint curation-field-hint">{{ $root.L('new synonym 记录一次异名行为：inherited_tax_id 为旧名 TAXid（可留空待补），valid_tax_id 为指定的新分类 TAXid；旧名 TAXid 补齐前禁止星标为 validated。', 'new synonym records one synonymy act: inherited_tax_id is the old-name TAXid (may be linked later), valid_tax_id is the designated new taxon TAXid; verification is blocked until the old TAXid is linked.') }}</p>
                     <p v-if="dataset === 'taxonomy' && field.key === 'type' && form.type === 'type species designation'" class="form-hint curation-field-hint">{{ $root.L('type species designation 记录后续模式种指定：继承属级 TAXid（new taxon / new status / new nomen，level 必须为 Genus），填写 type_species_id（Species 或 Subspecies）与文献 LITid；学名、中文名、级别、命名人等禁用。', 'type species designation records a subsequent designation: inherit a genus-level TAXid (new taxon / new status / new nomen, level Genus), provide type_species_id (Species or Subspecies) and lit_id; name, Chinese name, level and authority are disabled.') }}</p>
                     <p v-if="field.hintZh || field.hintEn" class="form-hint curation-field-hint">{{ $root.L(field.hintZh || field.hintEn, field.hintEn || field.hintZh) }}</p>
@@ -4951,7 +4957,7 @@
               <textarea v-else-if="field.type === 'list' && field.multiline" class="input curation-input" rows="3" :value="listInputValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onListChange(field, $event)" :placeholder="field.placeholder || $root.L('每行一个值', 'One value per line')"></textarea>
               <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onListChange(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')">
               <dms-coordinate v-else-if="field.type === 'number' && dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude')" :model-value="fieldValue(field)" :coordinate="field.key" input-class="input curation-input" :placeholder="field.placeholder || ''" @update:model-value="onDmsInput(field, $event)"></dms-coordinate>
-              <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :value="fieldValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onFieldChange(field, $event)" :placeholder="field.placeholder || ''">
+              <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :step="field.type === 'number' ? 'any' : null" :value="fieldValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onFieldChange(field, $event)" :placeholder="field.placeholder || ''">
               <p v-if="dataset === 'taxonomy' && field.key === 'type' && entry.type === 'new synonym'" class="form-hint curation-field-hint">{{ $root.L('new synonym 记录一次异名行为：inherited_tax_id 为旧名 TAXid（可留空待补），valid_tax_id 为指定的新分类 TAXid；旧名 TAXid 补齐前禁止星标为 validated。', 'new synonym records one synonymy act: inherited_tax_id is the old-name TAXid (may be linked later), valid_tax_id is the designated new taxon TAXid; verification is blocked until the old TAXid is linked.') }}</p>
               <p v-if="dataset === 'taxonomy' && field.key === 'type' && entry.type === 'type species designation'" class="form-hint curation-field-hint">{{ $root.L('type species designation 记录后续模式种指定：继承属级 TAXid（new taxon / new status / new nomen，level 必须为 Genus），填写 type_species_id（Species 或 Subspecies）与文献 LITid；学名、中文名、级别、命名人等禁用。', 'type species designation records a subsequent designation: inherit a genus-level TAXid (new taxon / new status / new nomen, level Genus), provide type_species_id (Species or Subspecies) and lit_id; name, Chinese name, level and authority are disabled.') }}</p>
               <p v-if="field.hintZh || field.hintEn" class="form-hint curation-field-hint">{{ $root.L(field.hintZh || field.hintEn, field.hintEn || field.hintZh) }}</p>
@@ -5015,6 +5021,7 @@
     DATASET_LABELS: DATASET_LABELS,
     stableStringify: stableStringify,
     contentStringify: contentStringify,
+    AUDIT_EXCLUDED_FIELDS: AUDIT_EXCLUDED_FIELDS,
     mixin: mixin,
     components: {
       'curation-mode-bar': ModeBar,

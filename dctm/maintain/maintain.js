@@ -137,7 +137,10 @@
       { key: 'verbatim_old_name', labelZh: '旧名原文（占位）', labelEn: 'Verbatim old name (placeholder)', type: 'text', full: true,
         showIf: { key: 'type', value: 'new synonym' }, placeholder: '旧名 TAXid 尚未关联时用于占位/搜索' },
       { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref', full: true },
-      { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true, rows: 3 }
+      { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true, rows: 3 },
+      { key: 'distribution', labelZh: '分布（仅文字，不纳入审计）', labelEn: 'Distribution (text only, excluded from audit)', type: 'textarea', full: true, rows: 2,
+        hintZh: '可选字段；仅保存文字，不参与核验哈希 / 审计。',
+        hintEn: 'Optional free-text field; excluded from the verification hash / audit.' }
     ],
     sample: [
       { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'taxon_ref', full: true,
@@ -161,6 +164,8 @@
         hintEn: 'Select an institution and enter its catalog number; multiple voucher entries are allowed.' },
       { key: 'latitude', labelZh: '纬度', labelEn: 'Latitude', type: 'text' },
       { key: 'longitude', labelZh: '经度', labelEn: 'Longitude', type: 'text' },
+      { key: 'altitude', labelZh: '海拔', labelEn: 'Altitude', type: 'text', placeholder: '如 1200（米）',
+        hintZh: '可选字段；建议填写海拔高度（米），可填负数。', hintEn: 'Optional; elevation (metres recommended). Negative values allowed.' },
       { key: 'bioproject', labelZh: 'BioProject', labelEn: 'BioProject', type: 'text' },
       { key: 'biosample', labelZh: 'BioSample', labelEn: 'BioSample', type: 'text' },
       { key: 'images', labelZh: '图片链接（每行一个 URL）', labelEn: 'Image URLs (one per line)', type: 'list', listSeparator: '\n', multiline: true, full: true, rows: 2,
@@ -202,7 +207,7 @@
     molecular: 'title'
   };
 
-  const TEXTAREA_APPEND_FIELDS = ['abstract', 'description', 'notes', 'verbatim_locality', 'reference'];
+  const TEXTAREA_APPEND_FIELDS = ['abstract', 'description', 'notes', 'verbatim_locality', 'reference', 'distribution'];
 
   function clone(value) {
     return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
@@ -2020,7 +2025,7 @@
             institution: String(entry && entry.institution !== undefined ? entry.institution : '').trim(),
             number: String(entry && entry.number !== undefined ? entry.number : '').trim()
           }));
-        } else if (dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude')) {
+        } else if (dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude' || field.key === 'altitude')) {
           const s = String(rawValue === null || rawValue === undefined ? '' : rawValue).trim();
           if (!s) value = '';
           else if (Number.isFinite(Number(s))) value = Number(s);
@@ -2254,9 +2259,9 @@
       entryMatchesFilter(dataset, entry, q) {
         if (!q) return true;
         const parts = [entry.id, entry.name, entry.chinese_name, entry.type, entry.level, entry.description, entry.authority];
-        if (dataset === 'taxonomy') parts.push(this.taxonomyDisplayName(entry), entry.inherited_tax_id, entry.valid_tax_id, entry.verbatim_old_name, entry.type_species_id, entry.type_species_mode);
+        if (dataset === 'taxonomy') parts.push(this.taxonomyDisplayName(entry), entry.inherited_tax_id, entry.valid_tax_id, entry.verbatim_old_name, entry.type_species_id, entry.type_species_mode, entry.distribution);
         if (dataset === 'sample') {
-          parts.push(entry.tax_id, this.sampleEntryTitle(entry), entry.collector, entry.country, entry.province, entry.verbatim_locality, entry.description);
+          parts.push(entry.tax_id, this.sampleEntryTitle(entry), entry.collector, entry.country, entry.province, entry.verbatim_locality, entry.description, entry.altitude);
         }
         if (dataset === 'molecular') {
           parts.push(entry.accession, entry.database, entry.title, entry.markers, entry.notes,
@@ -2292,6 +2297,7 @@
             type_species_id: '',
             parent_tax_id: '',
             description: '',
+            distribution: '',
             _isNew: true
           };
           this.workspace.taxonomy.push(entry);
@@ -2308,6 +2314,7 @@
             voucher: [],
             latitude: '',
             longitude: '',
+            altitude: '',
             bioproject: '',
             biosample: '',
             images: [],

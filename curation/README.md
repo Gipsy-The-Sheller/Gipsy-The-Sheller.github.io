@@ -8,8 +8,10 @@ Text-only curation data used by the DCTM main site and `scripts/merge_overlay.py
   ```
   `record_hash` is SHA-256 of the stable JSON serialization of the canonical record
   (sorted keys, compact separators, UTF-8) after excluding `contributors`,
-  `provenance`, `verification` and `verifications`. If the record changes later,
-  the hash no longer matches and the site displays ☆（待复核）.
+  `provenance`, `verification`, `verifications`, and audit-excluded fields
+  (`distribution`). Changes to excluded fields do not invalidate verification or
+  mark the record as stale. If any audited content changes later, the hash no
+  longer matches and the site displays ☆（待复核）.
 - `contributors.json` — public contributor registry (name / ORCID / affiliation only;
   do **not** store private emails or phone numbers here).
 - `reviews.jsonl` — append-only review event log written by `merge_overlay.py`
@@ -63,7 +65,12 @@ SMPid `type_status` radio choices are `holotype` (正模), `paratype` (副模),
 `non_type` (非模式标本), and `lectotype` (选模); `syntype` is intentionally
 excluded because syntypes are treated as holotypes at publication.
 SMPid `verbatim_locality` stores the original locality description (source
-language preferred) for unverified or non-standardized place names.
+language preferred) for unverified or non-standardized place names. Optional
+SMPid `altitude` stores elevation (metres recommended; numeric, negative values
+allowed). Optional TAXid `distribution` is a free-text field only; it is
+displayed on TAXid detail views and indexed by search, and is excluded from
+verification hashes / audit staleness (see `AUDIT_EXCLUDED_FIELDS` in
+`assets/js/dctm-curation.js` and `scripts/merge_overlay.py`).
 SMPid `images` stores an array of external http(s) image URLs (one per line
 in the editing forms). They are lazy-loaded (`loading="lazy"` +
 `decoding="async"`) and displayed on the SMPid card/detail window as well as
@@ -162,6 +169,24 @@ the existing `status` / `valid_tax_id` fields are updated accordingly. TAXid
 the curation/maintenance schemas, manual/overlay status edits are rejected,
 and new records are created without a manual status so it is inferred
 automatically by chain resolution.
+
+On accepted TAXid detail views (side panel and full-detail modal),
+`assets/js/dctm-taxon-content.js` folds the entry's own direct content
+(description, SMPid, provincial distribution/map) into a collapsible
+`仅本次分类学行为 / Only this taxonomic act` block. The main description,
+SMPid and geographic-distribution sections aggregate all inherited TAXids
+following `inherited_tax_id`, the `common record` (CR) entries extending
+those inherited TAXids, and the CR entries extending the current accepted
+TAXid; synonym-linked old-name samples are also collected and deduplicated.
+Descriptions are prefixed as `原始描述 / original description` or
+`重新描述（APA 引证）/ Re-description (APA citation)` with clickable
+literature citations. Holotype/paratype specimens originating from true
+synonym names (linked through `new synonym`) are re-annotated as
+`综模 / Syntype` for display only (stored `type_status` is not changed);
+specimens inherited through a combination change (`new combination` /
+`new status`) keep their original holotype/paratype annotations because
+changing the combination does not synonymize the name. Each aggregated SMPid
+row is labelled `来源于 / from` with an interactive source-literature citation.
 
 Genus-level `new taxon` records require a type-species designation mode
 (`type_species_mode`: `monotypy`, `original_designation`, or `tautonymy`) and a

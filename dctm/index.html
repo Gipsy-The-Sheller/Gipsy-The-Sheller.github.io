@@ -6,7 +6,7 @@
   <title>中国陆贝数据库 · DCTM</title>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261241">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261246">
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261231">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
   <script src="../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
@@ -14,13 +14,14 @@
   <script src="../assets/js/site.js?v=20261230"></script>
   <script src="../assets/js/dms-coordinate.js?v=20261233"></script>
   <script src="../assets/js/taxon-media.js?v=20261241"></script>
-  <script src="../assets/js/dctm-molecular-tools.js?v=20261240"></script>
+  <script src="../assets/js/dctm-molecular-tools.js?v=20261247"></script>
   <script src="../assets/js/dctm-overlay-store.js?v=20261242"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261245"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261247"></script>
   <script src="../assets/js/dctm-taxonomy-timeline.js?v=20261245"></script>
+  <script src="../assets/js/dctm-taxon-content.js?v=20261248"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
-  <script src="../assets/js/dctm-tree.js?v=20261232"></script>
+  <script src="../assets/js/dctm-tree.js?v=20261247"></script>
 </head>
 <body>
   <div id="app" v-cloak>
@@ -441,33 +442,52 @@
                 <label>{{ L('MolluscaBase URL（已弃用）', 'MolluscaBase URL (deprecated)') }}:</label>
                 <span><a :href="selected_item.molluscabase_url" target="_blank" rel="noopener">{{ selected_item.molluscabase_url }}</a></span>
               </div>
-              <div v-if="selected_item.description" class="detail-item">
-                <label>{{ L('描述', 'Description') }}:</label>
-                <p>{{ selected_item.description }}</p>
+              <div v-if="selected_item.distribution" class="detail-item">
+                <label>{{ L('分布（仅文字）', 'Distribution (text only)') }}:</label>
+                <p>{{ selected_item.distribution }}</p>
               </div>
-              <div v-if="samplesByTaxId[selected_item.id] && samplesByTaxId[selected_item.id].length" class="detail-block taxon-specimen-media">
-                <h3>{{ L('样本图片与地理分布', 'Specimen images & locality map') }}</h3>
-                <div class="taxon-sample-links">
-                  <div class="taxon-sample-row" v-for="sample in samplesByTaxId[selected_item.id]" :key="'side-' + sample.id">
-                    <button type="button" class="sample-id-ring" :title="sample.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + sample.id" @click.stop="copyWithToast(sample.id, 'SMPid')">SMP</button>
-                    <button type="button" class="taxon-sample-voucher" :title="L('点击打开样本预览', 'Click to open specimen preview')" @click="openModal(sample, 'sample')">
-                      <span class="sample-voucher-text">{{ sampleVoucherSummary(sample) || sample.collector || L('无凭证标本', 'No voucher') }}</span>
-                      <span v-if="sample.type_status" class="tag sm accent">{{ sampleTypeStatusLabel(sample.type_status) }}</span>
-                    </button>
-                  </div>
+              <taxon-accepted-content
+                v-if="isAcceptedTaxon(selected_item)"
+                :taxon="selected_item"
+                :taxonomy="taxonomy"
+                :samples="samples"
+                :lit-by-id="litById"
+                :geo="chinaGeo"
+                :lang="lang"
+                variant="side"
+                @open-literature="openLiteratureById"
+                @open-sample="openSampleById"
+                @jump-taxon="jumpToTaxon"
+              ></taxon-accepted-content>
+              <template v-else>
+                <div v-if="selected_item.description" class="detail-item">
+                  <label>{{ L('描述', 'Description') }}:</label>
+                  <p>{{ selected_item.description }}</p>
                 </div>
-                <sample-gallery v-if="taxonImageItems(selected_item.id).length"
-                                :items="taxonImageItems(selected_item.id)"
-                                :show-sample-id="true"
-                                :lang="lang"
-                                @open-sample="openSampleById"></sample-gallery>
-                <taxon-sample-map v-if="taxonHasGeo(selected_item.id)"
-                                  :samples="samplesByTaxId[selected_item.id]"
-                                  :geo="chinaGeo"
+                <div v-if="samplesByTaxId[selected_item.id] && samplesByTaxId[selected_item.id].length" class="detail-block taxon-specimen-media">
+                  <h3>{{ L('样本图片与地理分布', 'Specimen images & locality map') }}</h3>
+                  <div class="taxon-sample-links">
+                    <div class="taxon-sample-row" v-for="sample in samplesByTaxId[selected_item.id]" :key="'side-' + sample.id">
+                      <button type="button" class="sample-id-ring" :title="sample.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + sample.id" @click.stop="copyWithToast(sample.id, 'SMPid')">SMP</button>
+                      <button type="button" class="taxon-sample-voucher" :title="L('点击打开样本预览', 'Click to open specimen preview')" @click="openModal(sample, 'sample')">
+                        <span class="sample-voucher-text">{{ sampleVoucherSummary(sample) || sample.collector || L('无凭证标本', 'No voucher') }}</span>
+                        <span v-if="sample.type_status" class="tag sm accent">{{ sampleTypeStatusLabel(sample.type_status) }}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <sample-gallery v-if="taxonImageItems(selected_item.id).length"
+                                  :items="taxonImageItems(selected_item.id)"
+                                  :show-sample-id="true"
                                   :lang="lang"
-                                  @select-sample="openSampleById"></taxon-sample-map>
-                <p v-if="!taxonImageItems(selected_item.id).length && !taxonHasGeo(selected_item.id)" class="form-hint">{{ L('这些样本暂无图片链接、有效坐标或省级地理信息。', 'These specimens have no image URLs, valid coordinates, or province-level geography yet.') }}</p>
-              </div>
+                                  @open-sample="openSampleById"></sample-gallery>
+                  <taxon-sample-map v-if="taxonHasGeo(selected_item.id)"
+                                    :samples="samplesByTaxId[selected_item.id]"
+                                    :geo="chinaGeo"
+                                    :lang="lang"
+                                    @select-sample="openSampleById"></taxon-sample-map>
+                  <p v-if="!taxonImageItems(selected_item.id).length && !taxonHasGeo(selected_item.id)" class="form-hint">{{ L('这些样本暂无图片链接、有效坐标或省级地理信息。', 'These specimens have no image URLs, valid coordinates, or province-level geography yet.') }}</p>
+                </div>
+              </template>
               <button class="btn btn-ghost" @click="openModal(selected_item, 'taxonomy')">{{ L('打开完整详情浮窗', 'Open full detail window') }}</button>
               <curation-panel dataset="taxonomy" :entry="selected_item"></curation-panel>
               <div class="detail-block">
@@ -536,6 +556,7 @@
                 <p class="card-desc"><strong>{{ L('采集者', 'Collector') }}:</strong> {{ sample.collector || '—' }}</p>
                 <p class="card-desc"><strong>{{ L('纬度', 'Latitude') }}:</strong> {{ sample.latitude }}</p>
                 <p class="card-desc"><strong>{{ L('经度', 'Longitude') }}:</strong> {{ sample.longitude }}</p>
+                <p v-if="sample.altitude !== undefined && sample.altitude !== null && sample.altitude !== ''" class="card-desc"><strong>{{ L('海拔', 'Altitude') }}:</strong> {{ sample.altitude }}</p>
                 <p class="card-desc"><strong>BioProject:</strong> <a v-if="sample.bioproject" :href="bioprojectHref(sample.bioproject)" target="_blank" rel="noopener">{{ sample.bioproject }}</a><span v-else>—</span></p>
                 <p class="card-desc"><strong>BioSample:</strong> <a v-if="sample.biosample" :href="biosampleHref(sample.biosample)" target="_blank" rel="noopener">{{ sample.biosample }}</a><span v-else>—</span></p>
                 <sample-gallery v-if="sampleImageUrls(sample).length" :items="sampleImageItems(sample)" :compact="true" :lang="lang"></sample-gallery>
@@ -565,6 +586,7 @@
               <div class="detail-item"><label>{{ L('采集者', 'Collector') }}:</label><span>{{ selected_item.collector || '—' }}</span></div>
               <div class="detail-item"><label>{{ L('纬度', 'Latitude') }}:</label><span>{{ selected_item.latitude }}</span></div>
               <div class="detail-item"><label>{{ L('经度', 'Longitude') }}:</label><span>{{ selected_item.longitude }}</span></div>
+              <div v-if="selected_item.altitude !== undefined && selected_item.altitude !== null && selected_item.altitude !== ''" class="detail-item"><label>{{ L('海拔', 'Altitude') }}:</label><span>{{ selected_item.altitude }}</span></div>
               <div class="detail-item"><label>BioProject:</label><span><a v-if="selected_item.bioproject" :href="bioprojectHref(selected_item.bioproject)" target="_blank" rel="noopener">{{ selected_item.bioproject }}</a><span v-else>—</span></span></div>
               <div class="detail-item"><label>BioSample:</label><span><a v-if="selected_item.biosample" :href="biosampleHref(selected_item.biosample)" target="_blank" rel="noopener">{{ selected_item.biosample }}</a><span v-else>—</span></span></div>
               <div v-if="selected_item.description" class="detail-item">
@@ -1245,6 +1267,10 @@
               <label>{{ L('MolluscaBase URL（已弃用）', 'MolluscaBase URL (deprecated)') }}:</label>
               <span><a :href="modalItem.molluscabase_url" target="_blank" rel="noopener">{{ modalItem.molluscabase_url }}</a></span>
             </div>
+            <div v-if="modalItem.distribution" class="detail-item">
+              <label>{{ L('分布（仅文字）', 'Distribution (text only)') }}:</label>
+              <p>{{ modalItem.distribution }}</p>
+            </div>
             <div class="detail-block">
               <h3>{{ L('分类变更时间线', 'Taxonomic change timeline') }}</h3>
               <div v-if="taxonTimeline(modalItem).length" class="timeline">
@@ -1268,10 +1294,25 @@
               </div>
               <p v-else class="state-line">{{ L('暂无分类变更记录', 'No taxonomic change records') }}</p>
             </div>
-            <div v-if="modalItem.description" class="detail-item">
-              <label>{{ L('描述', 'Description') }}:</label>
-              <p>{{ modalItem.description }}</p>
-            </div>
+            <taxon-accepted-content
+              v-if="isAcceptedTaxon(modalItem)"
+              :taxon="modalItem"
+              :taxonomy="taxonomy"
+              :samples="samples"
+              :lit-by-id="litById"
+              :geo="chinaGeo"
+              :lang="lang"
+              variant="modal"
+              @open-literature="openLiteratureById"
+              @open-sample="openSampleById"
+              @jump-taxon="jumpToTaxon"
+            ></taxon-accepted-content>
+            <template v-else>
+              <div v-if="modalItem.description" class="detail-item">
+                <label>{{ L('描述', 'Description') }}:</label>
+                <p>{{ modalItem.description }}</p>
+              </div>
+            </template>
             <div v-if="modalItem.lit_ids && modalItem.lit_ids.length" class="detail-item">
               <label>{{ L('关联文献', 'Linked literature') }}:</label>
               <div class="link-list">
@@ -1281,7 +1322,7 @@
                 </div>
               </div>
             </div>
-            <div v-if="samplesByTaxId[modalItem.id]" class="detail-item taxon-specimen-media">
+            <div v-if="!isAcceptedTaxon(modalItem) && samplesByTaxId[modalItem.id]" class="detail-item taxon-specimen-media">
               <label>{{ L('关联 SMPid（直接上级或有效 TAXid）', 'Linked SMPid (direct parent or valid TAXid)') }}:</label>
               <div class="taxon-sample-links">
                 <div class="taxon-sample-row" v-for="sample in samplesByTaxId[modalItem.id]" :key="'modal-' + sample.id">
@@ -1368,6 +1409,7 @@
             <div class="detail-item"><label>{{ L('采集者', 'Collector') }}:</label><span>{{ modalItem.collector || '—' }}</span></div>
             <div class="detail-item"><label>{{ L('纬度', 'Latitude') }}:</label><span>{{ modalItem.latitude }}</span></div>
             <div class="detail-item"><label>{{ L('经度', 'Longitude') }}:</label><span>{{ modalItem.longitude }}</span></div>
+            <div v-if="modalItem.altitude !== undefined && modalItem.altitude !== null && modalItem.altitude !== ''" class="detail-item"><label>{{ L('海拔', 'Altitude') }}:</label><span>{{ modalItem.altitude }}</span></div>
             <div class="detail-item"><label>BioProject:</label><span><a v-if="modalItem.bioproject" :href="bioprojectHref(modalItem.bioproject)" target="_blank" rel="noopener">{{ modalItem.bioproject }}</a><span v-else>—</span></span></div>
             <div class="detail-item"><label>BioSample:</label><span><a v-if="modalItem.biosample" :href="biosampleHref(modalItem.biosample)" target="_blank" rel="noopener">{{ modalItem.biosample }}</a><span v-else>—</span></span></div>
             <div v-if="modalItem.description" class="detail-item">
@@ -1672,7 +1714,8 @@
       components: Object.assign({}, window.DctmCuration.components, {
         'dctm-tree-tab': window.DctmTree.component,
         'sample-gallery': window.TaxonMedia.SampleGallery,
-        'taxon-sample-map': window.TaxonMedia.TaxonSampleMap
+        'taxon-sample-map': window.TaxonMedia.TaxonSampleMap,
+        'taxon-accepted-content': window.DctmTaxonContent.component
       }),
       data() {
         return {
@@ -1989,11 +2032,11 @@
         },
         legacyFilteredSamples() {
           const term = (this.sampleSearch || '').trim().toLowerCase();
-          const fields = ['id', 'tax_id', 'type_status', 'country', 'province', 'verbatim_locality', 'collector', 'latitude', 'longitude', 'bioproject', 'biosample', 'description'];
+          const fields = ['id', 'tax_id', 'type_status', 'country', 'province', 'verbatim_locality', 'collector', 'latitude', 'longitude', 'altitude', 'bioproject', 'biosample', 'description'];
           return this.samples.filter((item) => {
             if (!this.curationFilterMatch('sample', item.id, item)) return false;
             if (!term) return true;
-            return fields.some((f) => String(item[f] || '').toLowerCase().includes(term))
+            return fields.some((f) => String(item[f] === null || item[f] === undefined ? '' : item[f]).toLowerCase().includes(term))
               || this.sampleTypeStatusLabel(item.type_status).toLowerCase().includes(term)
               || this.sampleVoucherSearchText(item).includes(term);
           });
@@ -2711,6 +2754,43 @@
         authorDisplay(authors) {
           return this.authorDisplayText(authors, this.taxonomistById);
         },
+        isAcceptedTaxon(taxon) {
+          return !!(window.DctmTaxonContent && window.DctmTaxonContent.isAcceptedTaxon(taxon));
+        },
+        literatureApaCitation(lit) {
+          if (!lit) return '';
+          if (typeof this.literatureShortCitation === 'function') {
+            const short = this.literatureShortCitation(lit);
+            if (short) return short;
+          }
+          const year = String(lit.year || lit.year_int || '').trim();
+          return [String(lit.authors || '').trim(), year].filter(Boolean).join(', ') || String(lit.id || '');
+        },
+        literatureApaReference(lit) {
+          if (!lit) return '';
+          const names = typeof this.authorDisplay === 'function' ? this.authorDisplay(lit.authors) : String(lit.authors || '');
+          const parts = String(names || '').split(/\s*;\s*/).map((s) => s.trim()).filter(Boolean);
+          let authors = '';
+          if (parts.length === 1) authors = parts[0];
+          else if (parts.length === 2) authors = parts[0] + ', & ' + parts[1];
+          else if (parts.length > 2) authors = parts.slice(0, -1).join(', ') + ', & ' + parts[parts.length - 1];
+          const yearRaw = String(lit.year || lit.year_int || '').trim();
+          const yearPart = yearRaw ? ' (' + yearRaw + ').' : '';
+          const titleRaw = String(lit.title || '').trim();
+          const titlePart = titleRaw ? ' ' + titleRaw + (/[.!?。？！]$/.test(titleRaw) ? '' : '.') : '';
+          const journal = String(lit.journal || '').trim();
+          const vol = typeof this.literatureCitation === 'function' ? this.literatureCitation(lit) : '';
+          let sourcePart = '';
+          if (journal) sourcePart += ' ' + journal + (/[.]$/.test(journal) ? '' : '.');
+          if (vol) sourcePart += ' ' + vol + '.';
+          else if (!journal && String(lit.reference || '').trim()) sourcePart += ' ' + String(lit.reference).trim();
+          let doiPart = '';
+          if (lit.doi) {
+            const doi = String(lit.doi).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '');
+            if (doi) doiPart = ' https://doi.org/' + doi;
+          }
+          return (authors + yearPart + titlePart + sourcePart + doiPart).trim();
+        },
         orcidHref(value) {
           const s = String(value || '').trim();
           if (!s) return '';
@@ -2725,6 +2805,7 @@
           const map = {
             holotype: ['正模', 'Holotype'],
             paratype: ['副模', 'Paratype'],
+            syntype: ['综模', 'Syntype'],
             non_type: ['非模式标本', 'Non-type'],
             lectotype: ['选模', 'Lectotype']
           };

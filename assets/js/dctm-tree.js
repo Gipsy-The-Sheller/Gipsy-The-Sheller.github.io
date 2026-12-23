@@ -269,6 +269,7 @@
             lit_id: r.lit_id || '',
             lit_ids: Array.isArray(r.lit_ids) ? r.lit_ids : [],
             description: r.description || '',
+            distribution: r.distribution || '',
             synonyms: Array.isArray(r.synonyms) ? r.synonyms : [],
             parent_tax_id: r.parent_tax_id || '',
             raw: r,
@@ -1020,6 +1021,11 @@
         if (node.description && String(node.description).trim()) {
           html += '<div class="detail-section"><h3>' + esc(t('detailDesc')) + '</h3>' +
             '<p class="detail-desc">' + esc(node.description) + '</p></div>';
+        }
+
+        if (node.distribution && String(node.distribution).trim()) {
+          html += '<div class="detail-section"><h3>' + (lang === 'zh' ? '分布（仅文字）' : 'Distribution (text only)') + '</h3>' +
+            '<p class="detail-desc">' + esc(node.distribution) + '</p></div>';
         }
 
         if (node.synonyms.length) {

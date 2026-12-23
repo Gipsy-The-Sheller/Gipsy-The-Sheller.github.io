@@ -39,6 +39,8 @@ DATASETS = {
     "zjxc": {"file": "zjxc.json", "list_key": "specimens"},
 }
 META_KEYS = {"contributors", "provenance", "verification", "verifications"}
+# Fields excluded from verification hashes / audit staleness checks.
+AUDIT_EXCLUDED_FIELDS = {"distribution"}
 PROTECTED_FIELDS = {"id", "contributors", "provenance", "verification", "verifications"}
 CUSTOM_KEY_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,40}$")
 ORCID_RE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
@@ -65,7 +67,7 @@ def canonical_json(value) -> str:
 
 
 def content_hash(record: dict) -> str:
-    filtered = {k: v for k, v in record.items() if k not in META_KEYS}
+    filtered = {k: v for k, v in record.items() if k not in META_KEYS and k not in AUDIT_EXCLUDED_FIELDS}
     return "sha256:" + hashlib.sha256(canonical_json(filtered).encode("utf-8")).hexdigest()
 
 

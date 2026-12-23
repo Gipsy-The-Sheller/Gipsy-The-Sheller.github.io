@@ -1,0 +1,823 @@
+/* DCTM accepted-taxon content aggregation and rendering.
+ *
+ * For an accepted TAXid:
+ * - its own direct description/SMPid content is folded into a collapsible
+ *   "仅本次分类学行为" (Only this taxonomic act) block;
+ * - the main description, SMPid and geographic distribution sections combine
+ *   all inherited TAXids (following inherited_tax_id), common records ("CR")
+ *   extending those inherited TAXids, and common records extending the current
+ *   accepted TAXid;
+ * - descriptions are tagged as original descriptions or re-descriptions with
+ *   an interactive APA-style literature citation;
+ * - specimens from synonym names that were labelled holotype or paratype are
+ *   re-annotated as Syntype for display (stored data is untouched); specimens
+ *   inherited through a new combination / new status keep their original
+ *   holotype / paratype annotations because a combination change does not
+ *   synonymize the name;
+ * - every SMPid row carries "来源于 / from" plus an interactive source citation.
+ */
+(function () {
+  'use strict';
+
+  // Only true synonym-linked names are re-annotated; inherited combinations
+  // keep their original type status (e.g. holotype stays holotype).
+  const SYNONYM_TYPE_KINDS = {
+    synonym: true,
+    synonym_cr: true
+  };
+
+  function trim(value) {
+    return String(value === null || value === undefined ? '' : value).trim();
+  }
+
+  function lower(value) {
+    return trim(value).toLowerCase();
+  }
+
+  function toTaxonMap(taxonomy) {
+    const map = new Map();
+    if (Array.isArray(taxonomy)) {
+      taxonomy.forEach((rec) => { if (rec && rec.id) map.set(String(rec.id), rec); });
+    } else if (taxonomy && typeof taxonomy === 'object') {
+      Object.keys(taxonomy).forEach((key) => {
+        const rec = taxonomy[key];
+        if (rec && rec.id) map.set(String(rec.id), rec);
+      });
+    }
+    return map;
+  }
+
+  function toLitMap(litById) {
+    const map = new Map();
+    if (litById instanceof Map) {
+      litById.forEach((lit, id) => { if (lit) map.set(String(id), lit); });
+    } else if (litById && typeof litById === 'object') {
+      Object.keys(litById).forEach((id) => { if (litById[id]) map.set(String(id), litById[id]); });
+    }
+    return map;
+  }
+
+  function toSampleList(samples) {
+    if (Array.isArray(samples)) return samples.filter((s) => s && typeof s === 'object');
+    if (samples && typeof samples === 'object') {
+      return Object.keys(samples).map((key) => samples[key]).filter((s) => s && typeof s === 'object');
+    }
+    return [];
+  }
+
+  function parseYear(value) {
+    const raw = trim(value);
+    if (!raw) return null;
+    const m = raw.match(/\b(1[5-9]\d{2}|20\d{2})\b/);
+    if (m) return Number(m[1]);
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 1000 && n < 3000 ? n : null;
+  }
+
+  function recordType(rec) {
+    return lower(rec && rec.type);
+  }
+
+  function isAcceptedTaxon(taxon) {
+    return lower(taxon && taxon.status) === 'accepted';
+  }
+
+  function sourceLitId(rec) {
+    const direct = trim(rec && rec.lit_id);
+    if (direct) return direct;
+    if (rec && Array.isArray(rec.lit_ids)) {
+      for (let i = 0; i < rec.lit_ids.length; i++) {
+        const id = trim(rec.lit_ids[i]);
+        if (id) return id;
+      }
+    }
+    return '';
+  }
+
+  function recordYear(rec, litMap) {
+    const litId = trim(rec && rec.lit_id);
+    if (litId && litMap && litMap.has(litId)) {
+      const lit = litMap.get(litId);
+      const y = parseYear(lit && lit.year_int) || parseYear(lit && lit.year);
+      if (y) return y;
+    }
+    return parseYear(rec && rec.year);
+  }
+
+  function compareYears(a, b) {
+    const ya = a === null || a === undefined ? 9999 : a;
+    const yb = b === null || b === undefined ? 9999 : b;
+    return ya - yb;
+  }
+
+  function descriptionRole(rec) {
+    const type = recordType(rec);
+    if (!type || type === 'new taxon' || type === 'higher taxon') return 'original';
+    return 'redescription';
+  }
+
+  function displayTypeStatus(rawStatus, sourceKind) {
+    const raw = lower(rawStatus);
+    if (!raw) return '';
+    if (SYNONYM_TYPE_KINDS[sourceKind] && (raw === 'holotype' || raw === 'paratype')) {
+      return 'syntype';
+    }
+    return raw;
+  }
+
+  function buildTaxonContent(taxon, taxonomy, samples, options) {
+    const opts = options || {};
+    const taxMap = toTaxonMap(taxonomy);
+    const litMap = toLitMap(opts.litById);
+    const sampleList = toSampleList(samples);
+    const current = taxon && typeof taxon === 'object' ? taxon : null;
+    const currentId = trim(current && current.id);
+
+    if (!current || !currentId || !isAcceptedTaxon(current)) {
+      return {
+        active: false,
+        current: current,
+        inherited: [],
+        inheritedCommonRecords: [],
+        currentCommonRecords: [],
+        direct: { descriptions: [], samples: [] },
+        aggregated: { descriptions: [], samples: [], inherited: [], inheritedCommonRecords: [], currentCommonRecords: [], synonymTaxa: [] }
+      };
+    }
+
+    /* 1) Inherited lineage: all ancestors via inherited_tax_id, oldest -> nearest. */
+    const inheritedNearestFirst = [];
+    const inheritedSeen = new Set([currentId]);
+    let nextId = trim(current.inherited_tax_id);
+    while (nextId && !inheritedSeen.has(nextId)) {
+      const rec = taxMap.get(nextId);
+      if (!rec) break;
+      inheritedSeen.add(nextId);
+      inheritedNearestFirst.push(rec);
+      nextId = trim(rec.inherited_tax_id);
+    }
+    const inherited = inheritedNearestFirst.slice().reverse();
+    const inheritedById = new Map();
+    const inheritedOrder = new Map();
+    inherited.forEach((rec, idx) => {
+      const id = String(rec.id);
+      inheritedById.set(id, rec);
+      inheritedOrder.set(id, idx);
+    });
+
+    /* 2) Common records (CRs) indexed by the TAXid they extend. */
+    const crsByTarget = new Map();
+    taxMap.forEach((rec) => {
+      if (recordType(rec) !== 'common record') return;
+      const targetId = trim(rec.inherited_tax_id);
+      if (!targetId) return;
+      if (!crsByTarget.has(targetId)) crsByTarget.set(targetId, []);
+      crsByTarget.get(targetId).push(rec);
+    });
+    function sortedCrsFor(targetId) {
+      const list = crsByTarget.get(String(targetId)) || [];
+      return list.slice().sort((a, b) => {
+        const byYear = compareYears(recordYear(a, litMap), recordYear(b, litMap));
+        if (byYear) return byYear;
+        return String(a.id || '').localeCompare(String(b.id || ''));
+      });
+    }
+
+    /* 3) Descriptions: inherited records + their CRs + current entry's CRs. */
+    function pushDescription(list, seen, rec, sourceKind, explicitRole) {
+      const text = trim(rec && rec.description);
+      if (!text) return;
+      const recId = trim(rec && rec.id);
+      const role = explicitRole || descriptionRole(rec);
+      const key = (recId || 'record') + '|' + sourceKind;
+      if (seen.has(key)) return;
+      seen.add(key);
+      list.push({
+        key: key,
+        text: text,
+        role: role,
+        sourceKind: sourceKind,
+        sourceTaxonId: recId,
+        sourceRecord: rec,
+        litId: sourceLitId(rec),
+        year: recordYear(rec, litMap)
+      });
+    }
+
+    const aggregatedDescriptions = [];
+    const aggregatedDescriptionSeen = new Set();
+    const inheritedCommonRecords = [];
+    inherited.forEach((ancestor) => {
+      pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, ancestor, 'inherited', descriptionRole(ancestor));
+      sortedCrsFor(ancestor.id).forEach((cr) => {
+        inheritedCommonRecords.push(cr);
+        pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, cr, 'inherited_cr', 'redescription');
+      });
+    });
+    const currentCommonRecords = sortedCrsFor(currentId);
+    currentCommonRecords.forEach((cr) => {
+      pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, cr, 'current_cr', 'redescription');
+    });
+
+    const directDescriptions = [];
+    pushDescription(directDescriptions, new Set(), current, 'direct', descriptionRole(current));
+
+    /* 4) Samples for inherited records / CRs / synonyms. */
+    const crMeta = new Map();
+    inherited.forEach((ancestor, idx) => {
+      sortedCrsFor(ancestor.id).forEach((cr, crIdx) => {
+        crMeta.set(String(cr.id), {
+          kind: 'inherited_cr',
+          sourceTaxonId: String(ancestor.id),
+          order: [0, idx, 1 + crIdx]
+        });
+      });
+    });
+    currentCommonRecords.forEach((cr, crIdx) => {
+      crMeta.set(String(cr.id), {
+        kind: 'current_cr',
+        sourceTaxonId: currentId,
+        order: [2, 0, crIdx]
+      });
+    });
+
+    // Names linked through a new synonym record (old-name TAXid -> current valid name).
+    const synonymOldIds = new Map();
+    const synonymOldOrder = new Map();
+    taxMap.forEach((rec) => {
+      if (recordType(rec) !== 'new synonym') return;
+      const oldId = trim(rec.inherited_tax_id);
+      const newId = trim(rec.valid_tax_id);
+      if (!oldId || oldId === currentId || !newId) return;
+      if (newId === currentId) {
+        if (!synonymOldIds.has(oldId)) synonymOldIds.set(oldId, rec);
+      }
+    });
+    // Add old names whose derived valid_tax_id chain reaches this accepted
+    // name. Combination/status/nomen treatments are deliberately excluded:
+    // changing a combination does not synonymize the name, and their samples
+    // must retain their original holotype/paratype annotations.
+    taxMap.forEach((rec) => {
+      const id = trim(rec.id);
+      if (!id || id === currentId || inheritedById.has(id) || synonymOldIds.has(id)) return;
+      const recType = recordType(rec);
+      if (recType === 'common record' || recType === 'new synonym' || recType === 'type species designation') return;
+      if (recType === 'new combination' || recType === 'new status' || recType === 'new nomen') return;
+      if (effectiveValidId(id) === currentId) synonymOldIds.set(id, rec);
+    });
+    Array.from(synonymOldIds.keys()).sort().forEach((id, idx) => synonymOldOrder.set(id, idx));
+    const synonymIds = Array.from(synonymOldOrder.keys());
+
+    function effectiveValidId(id) {
+      let cur = trim(id);
+      const visited = new Set();
+      let steps = 0;
+      while (cur && steps < 64 && !visited.has(cur)) {
+        visited.add(cur);
+        steps += 1;
+        const rec = taxMap.get(cur);
+        if (!rec) break;
+        const next = trim(rec.valid_tax_id);
+        if (!next || next === cur) break;
+        cur = next;
+      }
+      return cur;
+    }
+
+    // CRs that extend synonym old-name TAXids are included as synonym_cr.
+    const synonymCrsByTarget = new Map();
+    if (synonymIds.length) {
+      synonymIds.forEach((oldId) => {
+        const crs = sortedCrsFor(oldId);
+        if (crs.length) synonymCrsByTarget.set(oldId, crs);
+      });
+    }
+
+    function classifySample(sample) {
+      const taxId = trim(sample && sample.tax_id);
+      if (!taxId) return null;
+      if (taxId === currentId) {
+        return { kind: 'direct', sourceTaxon: current, order: [-1, 0, 0] };
+      }
+      if (inheritedById.has(taxId)) {
+        const ancestor = inheritedById.get(taxId);
+        return {
+          kind: 'inherited',
+          sourceTaxon: ancestor,
+          order: [0, inheritedOrder.get(taxId), 0]
+        };
+      }
+      if (crMeta.has(taxId)) {
+        const meta = crMeta.get(taxId);
+        const cr = taxMap.get(taxId);
+        if (cr) return { kind: meta.kind, sourceTaxon: cr, order: meta.order };
+      }
+      const rec = taxMap.get(taxId);
+      if (rec && recordType(rec) === 'common record') {
+        const targetId = trim(rec.inherited_tax_id);
+        if (targetId === currentId) {
+          return { kind: 'current_cr', sourceTaxon: rec, order: [2, 0, 0] };
+        }
+        if (inheritedById.has(targetId)) {
+          return {
+            kind: 'inherited_cr',
+            sourceTaxon: rec,
+            order: [0, inheritedOrder.get(targetId), 0]
+          };
+        }
+        if (synonymOldIds.has(targetId)) {
+          const crs = synonymCrsByTarget.get(targetId) || [];
+          const crIdx = Math.max(0, crs.findIndex((item) => String(item.id) === taxId));
+          return {
+            kind: 'synonym_cr',
+            sourceTaxon: rec,
+            order: [3, synonymOldOrder.get(targetId), 1 + crIdx]
+          };
+        }
+      }
+      if (synonymOldIds.has(taxId)) {
+        return {
+          kind: 'synonym',
+          sourceTaxon: taxMap.get(taxId) || synonymOldIds.get(taxId),
+          order: [3, synonymOldOrder.get(taxId), 0]
+        };
+      }
+      return null;
+    }
+
+    function makeSampleRow(sample, info, sampleIndex) {
+      const sourceTaxon = info.sourceTaxon;
+      const rawStatus = lower(sample && sample.type_status);
+      const displayStatus = displayTypeStatus(rawStatus, info.kind);
+      return {
+        key: trim(sample && sample.id) + '|' + info.kind + '|' + trim(sourceTaxon && sourceTaxon.id),
+        id: trim(sample && sample.id),
+        sample: sample,
+        sourceKind: info.kind,
+        sourceTaxonId: trim(sourceTaxon && sourceTaxon.id),
+        sourceTaxon: sourceTaxon,
+        sourceLitId: sourceLitId(sourceTaxon),
+        rawTypeStatus: rawStatus,
+        typeStatus: displayStatus,
+        typeStatusAnnotated: !!displayStatus && displayStatus !== rawStatus,
+        order: info.order || [9, 0, 0],
+        sampleIndex: sampleIndex
+      };
+    }
+
+    const directSamples = [];
+    const aggregatedSamples = [];
+    const directSeen = new Set();
+    const aggregatedSeen = new Set();
+    sampleList.forEach((sample, sampleIndex) => {
+      const sampleId = trim(sample && sample.id);
+      if (!sampleId) return;
+      const info = classifySample(sample);
+      if (!info) return;
+      if (info.kind === 'direct') {
+        if (directSeen.has(sampleId)) return;
+        directSeen.add(sampleId);
+        directSamples.push(makeSampleRow(sample, info, sampleIndex));
+        return;
+      }
+      if (aggregatedSeen.has(sampleId)) return;
+      aggregatedSeen.add(sampleId);
+      aggregatedSamples.push(makeSampleRow(sample, info, sampleIndex));
+    });
+
+    function compareOrder(a, b) {
+      const oa = a.order || [];
+      const ob = b.order || [];
+      for (let i = 0; i < 3; i++) {
+        const da = oa[i] === undefined ? 0 : oa[i];
+        const db = ob[i] === undefined ? 0 : ob[i];
+        if (da !== db) return da - db;
+      }
+      return (a.sampleIndex || 0) - (b.sampleIndex || 0);
+    }
+    aggregatedSamples.sort(compareOrder);
+
+    const synonymTaxa = [];
+    const synonymSeen = new Set();
+    aggregatedSamples.forEach((row) => {
+      if (row.sourceKind !== 'synonym' && row.sourceKind !== 'synonym_cr') return;
+      if (row.sourceTaxon && row.sourceTaxon.id && !synonymSeen.has(String(row.sourceTaxon.id))) {
+        synonymSeen.add(String(row.sourceTaxon.id));
+        synonymTaxa.push(row.sourceTaxon);
+      }
+    });
+
+    return {
+      active: true,
+      current: current,
+      inherited: inherited,
+      inheritedCommonRecords: inheritedCommonRecords,
+      currentCommonRecords: currentCommonRecords,
+      synonymTaxa: synonymTaxa,
+      direct: {
+        descriptions: directDescriptions,
+        samples: directSamples
+      },
+      aggregated: {
+        descriptions: aggregatedDescriptions,
+        samples: aggregatedSamples,
+        inherited: inherited,
+        inheritedCommonRecords: inheritedCommonRecords,
+        currentCommonRecords: currentCommonRecords,
+        synonymTaxa: synonymTaxa
+      }
+    };
+  }
+
+  const SampleGallery = (window.TaxonMedia && window.TaxonMedia.SampleGallery) || null;
+  const TaxonSampleMap = (window.TaxonMedia && window.TaxonMedia.TaxonSampleMap) || null;
+
+  const TaxonAcceptedContent = {
+    name: 'TaxonAcceptedContent',
+    components: Object.assign(
+      {},
+      SampleGallery ? { 'sample-gallery': SampleGallery } : {},
+      TaxonSampleMap ? { 'taxon-sample-map': TaxonSampleMap } : {}
+    ),
+    props: {
+      taxon: { type: Object, default: null },
+      taxonomy: { type: Array, default: function () { return []; } },
+      samples: { type: Array, default: function () { return []; } },
+      litById: { type: Object, default: function () { return {}; } },
+      geo: { type: Object, default: null },
+      lang: { type: String, default: 'zh' },
+      variant: { type: String, default: 'side' }
+    },
+    emits: ['open-literature', 'open-sample', 'jump-taxon'],
+    computed: {
+      model() {
+        return buildTaxonContent(this.taxon, this.taxonomy, this.samples, { litById: this.litById });
+      },
+      active() {
+        return !!(this.model && this.model.active);
+      },
+      inherited() {
+        return (this.model && this.model.inherited) || [];
+      },
+      inheritedCommonRecords() {
+        return (this.model && this.model.inheritedCommonRecords) || [];
+      },
+      currentCommonRecords() {
+        return (this.model && this.model.currentCommonRecords) || [];
+      },
+      directDescriptions() {
+        return (this.model && this.model.direct && this.model.direct.descriptions) || [];
+      },
+      directSamples() {
+        return (this.model && this.model.direct && this.model.direct.samples) || [];
+      },
+      aggregatedDescriptions() {
+        return (this.model && this.model.aggregated && this.model.aggregated.descriptions) || [];
+      },
+      aggregatedSamples() {
+        return (this.model && this.model.aggregated && this.model.aggregated.samples) || [];
+      },
+      hasDirectContent() {
+        return !!(this.directDescriptions.length || this.directSamples.length);
+      },
+      hasAggregateSources() {
+        return !!(
+          this.aggregatedDescriptions.length ||
+          this.aggregatedSamples.length ||
+          this.inherited.length ||
+          this.inheritedCommonRecords.length ||
+          this.currentCommonRecords.length
+        );
+      },
+      hasAggregatedVisibleContent() {
+        return !!(this.aggregatedDescriptions.length || this.aggregatedSamples.length);
+      },
+      directOpen() {
+        // When there is no inherited/CR aggregate yet (e.g. an accepted new
+        // taxon), keep the original direct content visible by default. Once an
+        // aggregate exists, the direct-only block starts collapsed.
+        return !this.hasAggregatedVisibleContent;
+      },
+      aggregatedRawSamples() {
+        return this.aggregatedSamples.map((row) => row.sample);
+      },
+      directRawSamples() {
+        return this.directSamples.map((row) => row.sample);
+      },
+      aggregatedImageItems() {
+        return this.buildImageItems(this.aggregatedSamples, 'agg');
+      },
+      directImageItems() {
+        return this.buildImageItems(this.directSamples, 'direct');
+      },
+      aggregatedGeoSummary() {
+        return this.buildGeoSummary(this.aggregatedSamples);
+      },
+      directGeoSummary() {
+        return this.buildGeoSummary(this.directSamples);
+      },
+      aggregatedHasGeo() {
+        return this.aggregatedRawSamples.some((sample) => this.sampleHasGeo(sample));
+      },
+      directHasGeo() {
+        return this.directRawSamples.some((sample) => this.sampleHasGeo(sample));
+      }
+    },
+    methods: {
+      L(zh, en) {
+        return this.lang === 'en' ? en : zh;
+      },
+      litFor(litId) {
+        const id = trim(litId);
+        if (!id) return null;
+        return (this.litById && this.litById[id]) || null;
+      },
+      hasLit(litId) {
+        return !!this.litFor(litId);
+      },
+      citationLabel(litId) {
+        const id = trim(litId);
+        if (!id) return '';
+        const lit = this.litFor(id);
+        if (!lit) return id;
+        if (typeof this.$root.literatureApaCitation === 'function') {
+          const apa = this.$root.literatureApaCitation(lit);
+          if (apa) return apa;
+        }
+        if (typeof this.$root.literatureShortCitation === 'function') {
+          const short = this.$root.literatureShortCitation(lit);
+          if (short) return short;
+        }
+        return [lit.authors, lit.year || lit.year_int].filter(Boolean).join(', ') || id;
+      },
+      citationTitle(litId) {
+        const id = trim(litId);
+        if (!id) return '';
+        const lit = this.litFor(id);
+        if (!lit) return id;
+        if (typeof this.$root.literatureApaReference === 'function') {
+          const ref = this.$root.literatureApaReference(lit);
+          if (ref) return ref;
+        }
+        if (typeof this.$root.litTitle === 'function') return this.$root.litTitle(id);
+        return [lit.authors, lit.year, lit.title, lit.journal].filter(Boolean).join(' ');
+      },
+      openLiterature(litId) {
+        const id = trim(litId);
+        if (!id || !this.hasLit(id)) return;
+        this.$emit('open-literature', id);
+      },
+      openSample(sampleId) {
+        const id = trim(sampleId);
+        if (id) this.$emit('open-sample', id);
+      },
+      openTaxon(taxon) {
+        if (taxon && taxon.id) this.$emit('jump-taxon', taxon);
+      },
+      copySampleId(sampleId) {
+        if (sampleId && typeof this.$root.copyWithToast === 'function') {
+          this.$root.copyWithToast(sampleId, 'SMPid');
+        }
+      },
+      descriptionKindLabel(desc) {
+        if (!desc) return '';
+        if (desc.role === 'original') return this.L('原始描述', 'original description');
+        return this.L('重新描述', 'Re-description');
+      },
+      sourceKindLabel(kind) {
+        if (kind === 'inherited') return this.L('被继承项目', 'inherited');
+        if (kind === 'inherited_cr') return this.L('被继承项目延伸 CR', 'inherited CR');
+        if (kind === 'current_cr') return this.L('本条目延伸 CR', 'extending CR');
+        if (kind === 'synonym') return this.L('异名', 'synonym');
+        if (kind === 'synonym_cr') return this.L('异名延伸 CR', 'synonym CR');
+        return '';
+      },
+      sourceFallbackLabel(row) {
+        const taxon = row && row.sourceTaxon;
+        if (taxon && typeof this.$root.taxonomyDisplayName === 'function') {
+          const name = this.$root.taxonomyDisplayName(taxon);
+          if (name) return name;
+        }
+        return (row && row.sourceTaxonId) || (row && row.sourceLitId) || '—';
+      },
+      typeStatusLabel(status) {
+        if (!status) return '';
+        if (typeof this.$root.sampleTypeStatusLabel === 'function') {
+          return this.$root.sampleTypeStatusLabel(status);
+        }
+        const map = {
+          holotype: ['正模', 'Holotype'],
+          paratype: ['副模', 'Paratype'],
+          syntype: ['综模', 'Syntype'],
+          lectotype: ['选模', 'Lectotype'],
+          non_type: ['非模式标本', 'Non-type']
+        };
+        const pair = map[lower(status)];
+        return pair ? this.L(pair[0], pair[1]) : status;
+      },
+      voucherSummary(sample) {
+        if (!sample) return '';
+        if (typeof this.$root.sampleVoucherSummary === 'function') {
+          return this.$root.sampleVoucherSummary(sample);
+        }
+        return sample.collector || '';
+      },
+      sampleHasGeo(sample) {
+        if (!sample) return false;
+        if (typeof this.$root.sampleHasGeo === 'function') {
+          return this.$root.sampleHasGeo(sample);
+        }
+        const hasProvince = !!sample.province && (!sample.country || sample.country === 'China');
+        if (hasProvince) return true;
+        const latRaw = sample.latitude;
+        const lonRaw = sample.longitude;
+        if (latRaw === null || latRaw === undefined || latRaw === '' || lonRaw === null || lonRaw === undefined || lonRaw === '') return false;
+        const lat = Number(latRaw);
+        const lon = Number(lonRaw);
+        return isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0);
+      },
+      buildImageItems(rows, scope) {
+        const items = [];
+        (rows || []).forEach((row) => {
+          const sample = row && row.sample;
+          if (!sample) return;
+          const urls = typeof this.$root.sampleImageUrls === 'function'
+            ? this.$root.sampleImageUrls(sample)
+            : (window.TaxonMedia ? window.TaxonMedia.normalizeImageUrls(sample.images) : []);
+          const voucherLabel = this.voucherSummary(sample);
+          const sourceText = row.sourceLitId ? this.citationLabel(row.sourceLitId) : '';
+          for (let i = 0; i < urls.length; i++) {
+            items.push({
+              key: scope + '-' + row.id + '-' + i,
+              url: urls[i],
+              sampleId: row.id,
+              sampleLabel: voucherLabel || sample.collector || this.L('样本', 'Specimen'),
+              meta: [sample.collector, sourceText].filter(Boolean).join(' · ')
+            });
+          }
+        });
+        return items;
+      },
+      buildGeoSummary(rows) {
+        const counts = {};
+        (rows || []).forEach((row) => {
+          const sample = row && row.sample;
+          if (!sample || !sample.province) return;
+          if (sample.country && sample.country !== 'China') return;
+          const name = trim(sample.province);
+          if (!name) return;
+          counts[name] = (counts[name] || 0) + 1;
+        });
+        return Object.keys(counts)
+          .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b))
+          .map((name) => ({ name: name, count: counts[name] }));
+      },
+      sampleRowTitle(row) {
+        if (!row) return '';
+        return row.typeStatusAnnotated
+          ? this.L('点击打开样本预览（异名模式标本在此显示为综模 Syntype）', 'Click to open specimen preview (synonym type shown here as Syntype)')
+          : this.L('点击打开样本预览', 'Click to open specimen preview');
+      }
+    },
+    template: `
+      <div v-if="active" class="taxon-accepted-content" :class="'taxon-accepted-content-' + variant">
+        <details v-if="hasDirectContent" class="taxon-act-scope" :open="directOpen">
+          <summary class="taxon-act-scope-summary">
+            <span class="taxon-act-scope-title">{{ L('仅本次分类学行为', 'Only this taxonomic act') }}</span>
+            <span class="taxon-act-scope-meta">
+              <template v-if="directDescriptions.length">{{ directDescriptions.length }} {{ L('条描述', 'description(s)') }}</template>
+              <template v-if="directDescriptions.length && directSamples.length"> · </template>
+              <template v-if="directSamples.length">{{ directSamples.length }} SMPid</template>
+            </span>
+          </summary>
+          <div class="taxon-act-scope-body">
+            <div v-if="directDescriptions.length" class="taxon-description-list">
+              <div class="taxon-description-item" v-for="d in directDescriptions" :key="'direct-' + d.key">
+                <div class="taxon-description-meta">
+                  <span v-if="d.role === 'original'" class="tag sm taxon-description-kind is-original">{{ L('原始描述', 'original description') }}</span>
+                  <span v-else class="tag sm accent taxon-description-kind is-redescription">
+                    <template v-if="d.litId && hasLit(d.litId)">{{ L('重新描述（', 'Re-description (') }}<button type="button" class="taxon-citation-link" :title="citationTitle(d.litId)" @click.stop="openLiterature(d.litId)">{{ citationLabel(d.litId) }}</button>{{ L('）', ')') }}</template>
+                    <template v-else-if="d.litId">{{ L('重新描述（', 'Re-description (') }}<span class="taxon-citation-code">{{ d.litId }}</span>{{ L('）', ')') }}</template>
+                    <template v-else>{{ L('重新描述', 'Re-description') }}</template>
+                  </span>
+                  <template v-if="d.role === 'original'">
+                    <button v-if="d.litId && hasLit(d.litId)" type="button" class="taxon-citation-link taxon-citation-separate" :title="citationTitle(d.litId)" @click.stop="openLiterature(d.litId)">{{ citationLabel(d.litId) }}</button>
+                    <span v-else-if="d.litId" class="lit-id-code">{{ d.litId }}</span>
+                  </template>
+                </div>
+                <p class="taxon-description-text">{{ d.text }}</p>
+              </div>
+            </div>
+            <div v-if="directSamples.length" class="taxon-sample-links">
+              <div class="taxon-sample-row taxon-sample-aggregate-row" v-for="row in directSamples" :key="'direct-' + row.key">
+                <button type="button" class="sample-id-ring" :title="row.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + row.id" @click.stop="copySampleId(row.id)">SMP</button>
+                <div class="taxon-sample-row-main">
+                  <button type="button" class="taxon-sample-voucher" :title="sampleRowTitle(row)" @click="openSample(row.id)">
+                    <span class="sample-voucher-text">{{ voucherSummary(row.sample) || row.sample.collector || L('无凭证标本', 'No voucher') }}</span>
+                    <span v-if="row.typeStatus" class="tag sm accent taxon-type-status-tag">{{ typeStatusLabel(row.typeStatus) }}</span>
+                  </button>
+                  <div class="taxon-sample-source">
+                    <span class="taxon-source-prefix">{{ L('来源于', 'from') }}</span>
+                    <button v-if="row.sourceLitId && hasLit(row.sourceLitId)" type="button" class="taxon-citation-link" :title="citationTitle(row.sourceLitId)" @click.stop="openLiterature(row.sourceLitId)">{{ citationLabel(row.sourceLitId) }}</button>
+                    <span v-else-if="row.sourceLitId" class="lit-id-code">{{ row.sourceLitId }}</span>
+                    <span v-else class="taxon-source-fallback">{{ sourceFallbackLabel(row) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div v-if="directImageItems.length" class="taxon-modal-media-block">
+              <h4>{{ L('样本图片', 'Specimen images') }}</h4>
+              <sample-gallery :items="directImageItems" :show-sample-id="true" :lang="lang" @open-sample="openSample"></sample-gallery>
+            </div>
+            <div v-if="directGeoSummary.length" class="taxon-geo-summary">
+              <span class="taxon-geo-summary-label">{{ L('省级分布', 'Province distribution') }}</span>
+              <span class="taxon-geo-chip" v-for="g in directGeoSummary" :key="'direct-geo-' + g.name">{{ g.name }} ×{{ g.count }}</span>
+            </div>
+            <div v-if="directHasGeo" class="taxon-modal-media-block">
+              <h4>{{ L('样本地理分布', 'Specimen locality map') }}</h4>
+              <taxon-sample-map :samples="directRawSamples" :geo="geo" :lang="lang" @select-sample="openSample"></taxon-sample-map>
+            </div>
+          </div>
+        </details>
+
+        <template v-if="aggregatedDescriptions.length || aggregatedSamples.length">
+          <div v-if="aggregatedDescriptions.length" class="detail-block taxon-content-block taxon-aggregate-description-block">
+            <h3 class="taxon-content-heading">
+              {{ L('描述', 'Description') }}
+              <span v-if="aggregatedDescriptions.length" class="taxon-content-count">{{ aggregatedDescriptions.length }}</span>
+            </h3>
+            <p class="form-hint taxon-content-hint">{{ L('叠加自所有被继承项目、被继承项目的延伸 CR，以及本条目延伸 CR。', 'Aggregated from all inherited entries, their extending CRs, and CRs extending this entry.') }}</p>
+            <div v-if="aggregatedDescriptions.length" class="taxon-description-list">
+              <div class="taxon-description-item" v-for="d in aggregatedDescriptions" :key="d.key">
+                <div class="taxon-description-meta">
+                  <span v-if="d.role === 'original'" class="tag sm taxon-description-kind is-original">{{ L('原始描述', 'original description') }}</span>
+                  <span v-else class="tag sm accent taxon-description-kind is-redescription">
+                    <template v-if="d.litId && hasLit(d.litId)">{{ L('重新描述（', 'Re-description (') }}<button type="button" class="taxon-citation-link" :title="citationTitle(d.litId)" @click.stop="openLiterature(d.litId)">{{ citationLabel(d.litId) }}</button>{{ L('）', ')') }}</template>
+                    <template v-else-if="d.litId">{{ L('重新描述（', 'Re-description (') }}<span class="taxon-citation-code">{{ d.litId }}</span>{{ L('）', ')') }}</template>
+                    <template v-else>{{ L('重新描述', 'Re-description') }}</template>
+                  </span>
+                  <template v-if="d.role === 'original'">
+                    <button v-if="d.litId && hasLit(d.litId)" type="button" class="taxon-citation-link taxon-citation-separate" :title="citationTitle(d.litId)" @click.stop="openLiterature(d.litId)">{{ citationLabel(d.litId) }}</button>
+                    <span v-else-if="d.litId" class="lit-id-code">{{ d.litId }}</span>
+                  </template>
+                  <span v-if="sourceKindLabel(d.sourceKind)" class="form-hint taxon-description-origin">{{ sourceKindLabel(d.sourceKind) }}</span>
+                </div>
+                <p class="taxon-description-text">{{ d.text }}</p>
+              </div>
+            </div>
+            <p v-else class="state-line taxon-content-empty">{{ L('暂无来自被继承项目或延伸 CR 的叠加描述。', 'No aggregated description from inherited entries or extending CRs yet.') }}</p>
+          </div>
+
+          <div v-if="aggregatedSamples.length" class="detail-block taxon-content-block taxon-aggregate-sample-block taxon-specimen-media">
+            <h3 class="taxon-content-heading">
+              {{ L('样本 SMPid 与地理分布', 'SMPid & geographic distribution') }}
+              <span v-if="aggregatedSamples.length" class="taxon-content-count">{{ aggregatedSamples.length }}</span>
+            </h3>
+            <p class="form-hint taxon-content-hint">{{ L('叠加自被继承项目、被继承项目延伸 CR 与本条目延伸 CR 的 SMPid。', 'SMPid combined from inherited entries, CRs extending inherited entries, and CRs extending this entry.') }}</p>
+            <div v-if="aggregatedSamples.length" class="taxon-sample-links">
+              <div class="taxon-sample-row taxon-sample-aggregate-row" v-for="row in aggregatedSamples" :key="row.key">
+                <button type="button" class="sample-id-ring" :title="row.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + row.id" @click.stop="copySampleId(row.id)">SMP</button>
+                <div class="taxon-sample-row-main">
+                  <button type="button" class="taxon-sample-voucher" :title="sampleRowTitle(row)" @click="openSample(row.id)">
+                    <span class="sample-voucher-text">{{ voucherSummary(row.sample) || row.sample.collector || L('无凭证标本', 'No voucher') }}</span>
+                    <span v-if="row.typeStatus" class="tag sm accent taxon-type-status-tag">{{ typeStatusLabel(row.typeStatus) }}</span>
+                  </button>
+                  <div class="taxon-sample-source">
+                    <span class="taxon-source-prefix">{{ L('来源于', 'from') }}</span>
+                    <button v-if="row.sourceLitId && hasLit(row.sourceLitId)" type="button" class="taxon-citation-link" :title="citationTitle(row.sourceLitId)" @click.stop="openLiterature(row.sourceLitId)">{{ citationLabel(row.sourceLitId) }}</button>
+                    <span v-else-if="row.sourceLitId" class="lit-id-code">{{ row.sourceLitId }}</span>
+                    <span v-else class="taxon-source-fallback">{{ sourceFallbackLabel(row) }}</span>
+                    <span v-if="row.sourceKind && row.sourceKind !== 'direct'" class="taxon-source-kind">{{ sourceKindLabel(row.sourceKind) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p v-else class="state-line taxon-content-empty">{{ L('暂无来自被继承项目或延伸 CR 的叠加 SMPid。', 'No aggregated SMPid from inherited entries or extending CRs yet.') }}</p>
+            <div v-if="aggregatedImageItems.length" class="taxon-modal-media-block">
+              <h4>{{ L('样本图片', 'Specimen images') }}</h4>
+              <sample-gallery :items="aggregatedImageItems" :show-sample-id="true" :lang="lang" @open-sample="openSample"></sample-gallery>
+            </div>
+            <div v-if="aggregatedGeoSummary.length" class="taxon-geo-summary">
+              <span class="taxon-geo-summary-label">{{ L('省级分布', 'Province distribution') }}</span>
+              <span class="taxon-geo-chip" v-for="g in aggregatedGeoSummary" :key="'agg-geo-' + g.name">{{ g.name }} ×{{ g.count }}</span>
+            </div>
+            <div v-if="aggregatedHasGeo" class="taxon-modal-media-block">
+              <h4>{{ L('样本地理分布', 'Specimen locality map') }}</h4>
+              <taxon-sample-map :samples="aggregatedRawSamples" :geo="geo" :lang="lang" @select-sample="openSample"></taxon-sample-map>
+            </div>
+            <p v-if="aggregatedSamples.length && !aggregatedImageItems.length && !aggregatedHasGeo" class="form-hint">{{ L('这些样本暂无图片链接、有效坐标或省级地理信息。', 'These specimens have no image URLs, valid coordinates, or province-level geography yet.') }}</p>
+          </div>
+        </template>
+
+
+      </div>
+    `
+  };
+
+  window.DctmTaxonContent = {
+    isAcceptedTaxon: isAcceptedTaxon,
+    buildTaxonContent: buildTaxonContent,
+    displayTypeStatus: displayTypeStatus,
+    component: TaxonAcceptedContent
+  };
+})();

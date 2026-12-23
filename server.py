@@ -284,6 +284,7 @@ def get_samples():
                search_term in item.get('collector', '').lower() or
                search_term in str(item.get('latitude', '')).lower() or
                search_term in str(item.get('longitude', '')).lower() or
+               search_term in str(item.get('altitude', '')).lower() or
                search_term in str(item.get('bioproject') or '').lower() or
                search_term in str(item.get('biosample') or '').lower() or
                search_term in item.get('description', '').lower()

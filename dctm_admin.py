@@ -255,7 +255,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         samples: {
           label: 'SMPid',
           titleField: 'id',
-          searchKeys: ['id', 'tax_id', 'type_status', 'country', 'province', 'verbatim_locality', 'collector', 'bioproject', 'biosample', 'description', 'latitude', 'longitude', 'images'],
+          searchKeys: ['id', 'tax_id', 'type_status', 'country', 'province', 'verbatim_locality', 'collector', 'bioproject', 'biosample', 'description', 'latitude', 'longitude', 'altitude', 'images'],
           columns: [
             { key: 'id', label: 'SMPid' },
             { key: 'tax_id', label: 'TAXid' },
@@ -281,6 +281,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'collector', label: 'Collector' },
             { key: 'latitude', label: 'Latitude', type: 'number' },
             { key: 'longitude', label: 'Longitude', type: 'number' },
+            { key: 'altitude', label: 'Altitude', type: 'number', placeholder: '如 1200（米）', hint: '可选字段；建议填写海拔高度（米），可填负数。' },
             { key: 'description', label: 'Description', type: 'textarea' }
           ]
         },
@@ -401,7 +402,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         taxonomy: {
           label: 'Taxonomy',
           titleField: 'name',
-          searchKeys: ['id', 'name', 'chinese_name', 'level', 'type', 'family', 'genus', 'authority', 'lit_id', 'zoobank', 'description', 'valid_tax_id', 'inherited_tax_id', 'verbatim_old_name', 'type_species_id', 'type_species_mode'],
+          searchKeys: ['id', 'name', 'chinese_name', 'level', 'type', 'family', 'genus', 'authority', 'lit_id', 'zoobank', 'description', 'distribution', 'valid_tax_id', 'inherited_tax_id', 'verbatim_old_name', 'type_species_id', 'type_species_mode'],
           columns: [
             { key: 'id', label: 'TAXid' },
             { key: 'name', label: 'Name' },
@@ -425,7 +426,8 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'inherited_tax_id', label: 'Inherited / old-name / genus TAXid', type: 'taxon-ref', hint: 'new combination / new status / new nomen / common record 必填；只能继承 new taxon / new combination / new status / new nomen。new synonym 时为旧名 TAXid（可留空，但留空时禁止星标为 validated）；type species designation 时继承属级 new taxon / new status / new nomen TAXid（level 必须为 Genus）。' },
             { key: 'verbatim_old_name', label: 'Verbatim old name (placeholder)', placeholder: '旧名 TAXid 尚未关联时用于占位/搜索' },
             { key: 'parent_tax_id', label: 'Parent TAXid', type: 'taxon-ref', hint: '输入学名/中文名/TAXid 搜索并点选；只有点选有效 TAXid 才会保存' },
-            { key: 'description', label: 'Description', type: 'textarea' }
+            { key: 'description', label: 'Description', type: 'textarea' },
+            { key: 'distribution', label: 'Distribution (text only, excluded from audit)', type: 'textarea', hint: '可选字段；仅文字记录，不参与核验哈希 / 审计。' }
           ]
         }
       };

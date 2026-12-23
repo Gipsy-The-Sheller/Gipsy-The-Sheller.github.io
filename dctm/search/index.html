@@ -101,6 +101,7 @@
                   <span class="tag sm" v-for="p in entry.provinces" :key="p">{{ p }}</span>
                   <span v-if="entry.localityText" class="form-hint">{{ truncate(entry.localityText, 110) }}</span>
                 </div>
+                <div class="adv-result-snippet" v-if="entry.record.distribution"><strong>{{ L('分布', 'Distribution') }}:</strong> {{ truncate(entry.record.distribution, 180) }}</div>
                 <div class="adv-result-snippet" v-if="entry.linkedLits.length">
                   <strong>{{ L('文献', 'Literature') }}:</strong> {{ entry.linkedLits[0].title || entry.linkedLits[0].id }}<span v-if="entry.linkedLits[0].year"> ({{ entry.linkedLits[0].year }})</span>
                 </div>
@@ -131,7 +132,7 @@
                   <div class="adv-result-title">SMPid: {{ entry.record.id }}</div>
                   <span class="tag sm accent">{{ entry.linkedTaxon ? taxonomyDisplayName(entry.linkedTaxon) : '—' }}</span>
                 </div>
-                <div class="adv-result-meta">{{ L('分类ID', 'Taxon ID') }}: {{ entry.record.tax_id }} · {{ L('采集者', 'Collector') }}: {{ entry.record.collector || '—' }} · {{ L('纬度', 'Lat') }} {{ entry.record.latitude }}, {{ L('经度', 'Lon') }} {{ entry.record.longitude }}</div>
+                <div class="adv-result-meta">{{ L('分类ID', 'Taxon ID') }}: {{ entry.record.tax_id }} · {{ L('采集者', 'Collector') }}: {{ entry.record.collector || '—' }} · {{ L('纬度', 'Lat') }} {{ entry.record.latitude }}, {{ L('经度', 'Lon') }} {{ entry.record.longitude }}<span v-if="entry.record.altitude !== undefined && entry.record.altitude !== null && entry.record.altitude !== ''"> · {{ L('海拔', 'Alt') }} {{ entry.record.altitude }}</span></div>
                 <div class="adv-result-tags" v-if="entry.voucherText || entry.typeStatusLabel || entry.provinces.length || entry.localityText || entry.record.bioproject || entry.record.biosample">
                   <span v-if="entry.voucherText" class="tag sm accent">{{ L('凭证', 'Voucher') }}: {{ entry.voucherText }}</span>
                   <span v-if="entry.typeStatusLabel" class="tag sm">{{ L('模式状态', 'Type status') }}: {{ entry.typeStatusLabel }}</span>
@@ -240,9 +241,9 @@
             return 'title/ti · author/au · journal/jo · year/py · doi · abstract/ab · litid/id · species/taxon · family · genus · province/locality · taxid';
           }
           if (this.database === 'sample') {
-            return 'smid/id · taxid · collector · country · province · bioproject · biosample · latitude/lat · longitude/lon · locality/province · species/taxon · family · genus · description';
+            return 'smid/id · taxid · collector · country · province · bioproject · biosample · latitude/lat · longitude/lon · altitude/alt/海拔 · locality/province · species/taxon · family · genus · description';
           }
-          return 'family · genus · species/name/taxon · chinese · taxid · litid · province/locality · level/rank · type · authority · aphia · status · year';
+          return 'family · genus · species/name/taxon · chinese · taxid · litid · province/locality · distribution/分布 · level/rank · type · authority · aphia · status · year';
         },
         exampleQueries() {
           if (this.database === 'literature') {
@@ -363,7 +364,7 @@
             const sampleLocs = (samplesByTaxId[t.id] || [])
               .map((s) => [s.locality, s.location, s.loc].filter(Boolean).join(' '))
               .join(' ');
-            const text = [legacy.locality || '', legacy.type_locality || '', sampleLocs].join(' ');
+            const text = [legacy.locality || '', legacy.type_locality || '', t.distribution || '', sampleLocs].join(' ');
             taxonProvinces[t.id] = this.detectProvinces(text);
           }
           const litTaxa = {};
@@ -399,6 +400,7 @@
               taxid: t.id || '',
               litid: [t.lit_id].concat(t.lit_ids || []).filter(Boolean).join(' '),
               locality: localityText,
+              distribution: t.distribution || '',
               level: t.level || '',
               type: t.type || '',
               authority: t.authority || '',
@@ -408,7 +410,7 @@
               lit: linkedLitText
             };
             const allText = [
-              this.taxonomySearchText(t, taxonById, litById), t.name, t.chinese_name, t.family, t.genus, t.level, t.type, t.authority, t.id, t.aphia_id, t.description,
+              this.taxonomySearchText(t, taxonById, litById), t.name, t.chinese_name, t.family, t.genus, t.level, t.type, t.authority, t.id, t.aphia_id, t.description, t.distribution,
               legacy.locality, legacy.type_locality, legacy.original_literature_text, legacy.synonyms_text, legacy.classification_change,
               provincesText, synonymsText, linkedLitText
             ].filter(Boolean).join(' ').toLowerCase();
@@ -474,7 +476,7 @@
               if (!provinces.includes(p)) provinces.push(p);
             }
             const voucherSearch = this.voucherText(s);
-            const typeStatusLabels = { holotype: ['正模', 'Holotype'], paratype: ['副模', 'Paratype'], non_type: ['非模式标本', 'Non-type'], lectotype: ['选模', 'Lectotype'] };
+            const typeStatusLabels = { holotype: ['正模', 'Holotype'], paratype: ['副模', 'Paratype'], syntype: ['综模', 'Syntype'], non_type: ['非模式标本', 'Non-type'], lectotype: ['选模', 'Lectotype'] };
             const typeStatusKey = String(s.type_status || '').trim();
             const typeStatusLabel = typeStatusLabels[typeStatusKey] ? this.L(typeStatusLabels[typeStatusKey][0], typeStatusLabels[typeStatusKey][1]) : '';
             const fields = {
@@ -490,6 +492,7 @@
               biosample: s.biosample || '',
               latitude: s.latitude !== undefined && s.latitude !== null ? String(s.latitude) : '',
               longitude: s.longitude !== undefined && s.longitude !== null ? String(s.longitude) : '',
+              altitude: s.altitude !== undefined && s.altitude !== null ? String(s.altitude) : '',
               locality: localityText,
               province: provinces.join(' '),
               species: t ? this.taxonomyDisplayName(t, taxonById) || '' : '',
@@ -500,7 +503,8 @@
               year: ''
             };
             const allText = [
-              s.id, s.tax_id, typeStatusKey, typeStatusLabel, s.country, s.province, s.verbatim_locality, s.collector, voucherSearch, s.bioproject, s.biosample, s.latitude, s.longitude, s.description, localityText,
+              s.id, s.tax_id, typeStatusKey, typeStatusLabel, s.country, s.province, s.verbatim_locality, s.collector, voucherSearch, s.bioproject, s.biosample, s.latitude, s.longitude,
+              s.altitude !== undefined && s.altitude !== null ? String(s.altitude) : '', s.description, localityText,
               t ? this.taxonomyDisplayName(t, taxonById) : '', t ? t.name : '', t ? t.chinese_name : '', t ? t.family : '', t ? t.genus : '', provinces.join(' ')
             ].filter(Boolean).join(' ').toLowerCase();
             return { db: 'sample', record: s, fields: fields, provinces: provinces, linkedTaxon: t, allText: allText, localityText: localityText, voucherText: voucherSearch, typeStatusLabel: typeStatusLabel };
@@ -598,7 +602,7 @@
           const parts = [
             this.taxonomyDisplayName(taxon, map, litMap), taxon.name, taxon.chinese_name, taxon.family, taxon.genus,
             taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.valid_tax_id,
-            taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.description,
+            taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.description, taxon.distribution,
             cite, cite ? cite.replace(/,/g, ' ') : '', cite ? ('CR ' + cite) : '',
             lit ? lit.id : '', lit ? lit.title : '', lit ? lit.journal : '', lit ? lit.authors : '', lit ? lit.year : '', lit ? lit.year_int : ''
           ];
@@ -665,6 +669,8 @@
             biosample: 'biosample', '生物样本': 'biosample',
             latitude: 'latitude', lat: 'latitude', '纬度': 'latitude',
             longitude: 'longitude', lon: 'longitude', lng: 'longitude', '经度': 'longitude',
+            altitude: 'altitude', alt: 'altitude', elev: 'altitude', elevation: 'altitude', '海拔': 'altitude',
+            distribution: 'distribution', dist: 'distribution', '分布': 'distribution',
             description: 'description', desc: 'description', '描述': 'description',
             reference: 'reference', ref: 'reference'
           };
