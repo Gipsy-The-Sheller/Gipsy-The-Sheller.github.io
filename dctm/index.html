@@ -43,6 +43,7 @@
             <span class="placeholder-chip">LITid · TAXid · SMPid</span>
             <a class="btn btn-ghost" href="maintain/">{{ L('沉浸式维护（实验）', 'Immersive maintenance (experimental)') }}</a>
             <a class="btn btn-ghost" href="preview/">{{ L('2019–2024 审核预览', '2019–2024 Review Preview') }}</a>
+            <a v-if="adminAvailable" class="btn btn-ghost" href="/dctm/merge">{{ L('合并 Overlay', 'Merge overlay') }}</a>
             <a v-if="adminAvailable" class="btn btn-primary" href="/dctm/admin">{{ L('管理后台', 'Admin') }}</a>
             <div class="dctm-license-wrap">
               <button

@@ -10,6 +10,9 @@ from datetime import datetime, timedelta
 import json
 import os
 import re
+import subprocess
+import sys
+import tempfile
 import threading
 import uuid
 
@@ -32,6 +35,7 @@ MOLECULAR_FILE = os.path.join(BASE_DIR, 'molecular_resources.json')
 ZJXC_FILE = os.path.join(BASE_DIR, 'zjxc.json')
 ZJXC_LOCK = threading.Lock()
 DCTM_ADMIN_LOCK = threading.Lock()
+DCTM_MERGE_LOCK = threading.Lock()
 
 
 def load_json_data(file_path):
@@ -246,7 +250,9 @@ def get_taxonomy():
 def add_taxonomy():
     """添加新的分类"""
     data = request.get_json()
-    
+    if isinstance(data, dict):
+        data.pop('source_uses', None)
+
     # 如果没有提供ID，则生成一个新的UUID
     if not data.get('id'):
         data['id'] = f"TAX-{str(uuid.uuid4())}"
@@ -694,6 +700,7 @@ def dctm_admin_save(entity):
             if not str(record.get('title') or '').strip():
                 return jsonify({'error': 'title is required'}), 400
         elif entity == 'taxonomy':
+            record.pop('source_uses', None)
             tax_type = str(record.get('type') or '').strip()
             allowed_types = ('new taxon', 'new combination', 'new status', 'new nomen', 'new synonym', 'type species designation', 'common record')
             if tax_type not in allowed_types:
@@ -907,6 +914,96 @@ def dctm_admin_page():
         return 'DCTM admin is only available from localhost', 403
     from dctm_admin import DCTM_ADMIN_HTML
     return DCTM_ADMIN_HTML
+
+
+@app.route('/dctm/merge', strict_slashes=False)
+def dctm_merge_page():
+    """DCTM Overlay Web Merge（仅本机 127.0.0.1 可访问）"""
+    if not is_local_request():
+        return 'DCTM merge is only available from localhost', 403
+    from dctm_merge import DCTM_MERGE_HTML
+    return DCTM_MERGE_HTML
+
+
+@app.route('/api/dctm/merge/apply', methods=['POST'])
+@local_only
+def dctm_merge_apply():
+    """Run scripts/merge_overlay.py on a browser-filtered overlay (local only)."""
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({'error': 'JSON object required'}), 400
+    overlay = payload.get('overlay')
+    if not isinstance(overlay, dict):
+        return jsonify({'error': 'overlay object required'}), 400
+    dry_run = bool(payload.get('dry_run'))
+    report = None
+    with DCTM_MERGE_LOCK:
+        with tempfile.TemporaryDirectory(prefix='dctm_merge_web_') as tmpdir:
+            overlay_path = os.path.join(tmpdir, 'overlay.json')
+            report_path = os.path.join(tmpdir, 'report.json')
+            with open(overlay_path, 'w', encoding='utf-8') as fh:
+                json.dump(overlay, fh, ensure_ascii=False, indent=2)
+            cmd = [
+                sys.executable,
+                os.path.join(BASE_DIR, 'scripts', 'merge_overlay.py'),
+                '--overlay', overlay_path,
+                '--repo', BASE_DIR,
+                '--report', report_path,
+            ]
+            if dry_run:
+                cmd.append('--dry-run')
+            try:
+                proc = subprocess.run(
+                    cmd, cwd=BASE_DIR, capture_output=True, text=True,
+                    encoding='utf-8', errors='replace', timeout=180
+                )
+            except subprocess.TimeoutExpired:
+                return jsonify({'error': 'merge_overlay.py timed out after 180s'}), 504
+            except Exception as exc:
+                return jsonify({'error': 'failed to run merge_overlay.py: %s' % exc}), 500
+            if os.path.exists(report_path):
+                try:
+                    with open(report_path, 'r', encoding='utf-8') as fh:
+                        report = json.load(fh)
+                except Exception:
+                    report = None
+            if proc.returncode != 0:
+                message = (proc.stderr or proc.stdout or ('merge_overlay.py exited with %s' % proc.returncode))
+                return jsonify({'error': message[-4000:], 'report': report}), 500
+            overview_rebuilt = False
+            overview_error = ''
+            if not dry_run:
+                try:
+                    ov = subprocess.run(
+                        [sys.executable, os.path.join(BASE_DIR, 'scripts', 'dctm', 'build_overview.py')],
+                        cwd=BASE_DIR, capture_output=True, text=True,
+                        encoding='utf-8', errors='replace', timeout=120
+                    )
+                    if ov.returncode == 0:
+                        overview_rebuilt = True
+                    else:
+                        overview_error = (ov.stderr or ov.stdout or 'build_overview.py failed')[-2000:]
+                except Exception as exc:
+                    overview_error = 'build_overview.py failed: %s' % exc
+            counts = {
+                'literature': len(load_json_data(LITERATURE_FILE)),
+                'taxonomy': len(load_json_data(TAXONOMY_FILE)),
+                'sample': len(load_json_data(SAMPLE_FILE)),
+                'molecular': len(load_json_data(MOLECULAR_FILE)),
+            }
+            if isinstance(report, dict):
+                report['overview_rebuilt'] = overview_rebuilt
+                report['overview_error'] = overview_error
+                report['canonical_counts'] = counts
+            return jsonify({
+                'ok': True,
+                'dry_run': dry_run,
+                'report': report,
+                'overview_rebuilt': overview_rebuilt,
+                'overview_error': overview_error,
+                'canonical_counts': counts,
+                'stderr': (proc.stderr or '')[-2000:]
+            })
 
 
 ADMIN_HTML = r"""<!DOCTYPE html>
@@ -1635,5 +1732,6 @@ if __name__ == '__main__':
     print("服务器启动在 http://localhost:8000")
     print("ZJXC Admin: http://localhost:8000/zjxc/admin")
     print("DCTM Admin: http://localhost:8000/dctm/admin")
+    print("DCTM Merge: http://localhost:8000/dctm/merge")
     print("按 Ctrl+C 停止服务器")
     app.run(host='0.0.0.0', port=8000, debug=True)

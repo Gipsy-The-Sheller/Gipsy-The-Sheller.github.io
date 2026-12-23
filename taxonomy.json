@@ -19,10 +19,6 @@
       "LIT-06c5ae33-7ecd-5972-823e-a79f42389133",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "337578": "original description",
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 153966,
     "valid_tax_id": "TAX-644b0b16-3aff-5d6f-8820-e1041de60185",
     "chinese_name": "坚螺科",
@@ -62,12 +58,6 @@
       "LIT-feac5f22-c661-58f2-8398-77089b3f692e",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "297595": "additional source",
-      "260823": "additional source",
-      "6852": "basis of record",
-      "196048": "original description"
-    },
     "parent_aphia_id": 833935,
     "valid_tax_id": "TAX-fbcbfc5f-8a4d-5ac3-bc03-af53e09f7443",
     "chinese_name": "烟管螺科",
@@ -107,12 +97,6 @@
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145",
       "LIT-2daa5fb8-9e05-575f-86f1-5d69becc04d2"
     ],
-    "source_uses": {
-      "509806": "additional source",
-      "390124": "original description",
-      "287860": "basis of record",
-      "297593": "basis of record"
-    },
     "parent_aphia_id": 571595,
     "valid_tax_id": "TAX-dcb695fe-d9a0-5fc4-a76e-63f11cdffaf0",
     "chinese_name": "艾纳螺科",
@@ -150,10 +134,6 @@
       "LIT-9ccd0e40-c769-53e0-9a02-628f0ad0dc75",
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "294396": "original description",
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 762708,
     "valid_tax_id": "TAX-6181ce68-a3db-5070-ac34-32954423ec77",
     "chinese_name": "巴蜗牛亚科",
@@ -191,10 +171,6 @@
       "LIT-666de032-4801-5d61-a4db-f5332d66e408",
       "LIT-872fbe5e-c45a-598e-8982-d3297bbda24d"
     ],
-    "source_uses": {
-      "297593": "additional source",
-      "295165": "original description"
-    },
     "parent_aphia_id": 390817,
     "valid_tax_id": "TAX-6331c483-6f6c-5a01-85fd-5d6ba95aee40",
     "chinese_name": "拟锥螺亚科",
@@ -233,11 +209,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "337578": "original description",
-      "278821": "basis of record",
-      "287860": "source of synonymy"
-    },
     "parent_aphia_id": 762708,
     "valid_tax_id": "TAX-1f5970eb-be80-5e3f-825b-e0e09a1b7595",
     "chinese_name": "坚螺亚科",
@@ -278,13 +249,6 @@
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145",
       "LIT-2daa5fb8-9e05-575f-86f1-5d69becc04d2"
     ],
-    "source_uses": {
-      "289866": "additional source",
-      "297593": "additional source",
-      "509806": "additional source",
-      "390124": "original description",
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 390817,
     "valid_tax_id": "TAX-7c91632b-71eb-56f0-ae30-c3f3193e7501",
     "chinese_name": "艾纳螺亚科",
@@ -322,10 +286,6 @@
       "LIT-36287657-a70c-5101-a6bc-a5a5179a1d8d",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "292233": "original description",
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 833936,
     "valid_tax_id": "TAX-f44f442f-fb1e-547e-9241-0cdc74000654",
     "chinese_name": "大口管螺亚科",
@@ -364,11 +324,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-99419202-2db8-5bf8-9c2d-d32264194f39"
     ],
-    "source_uses": {
-      "298527": "original description",
-      "278821": "basis of record",
-      "475930": "status source"
-    },
     "parent_aphia_id": 833936,
     "valid_tax_id": "TAX-2971eada-fe10-5a86-82e2-fc9bb7548f45",
     "chinese_name": "管螺亚科",
@@ -405,9 +360,6 @@
     "lit_ids": [
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 994780,
     "valid_tax_id": "TAX-c1122e3d-28bd-55e9-a316-ccf6c5ef4647",
     "chinese_name": "大脐蜗牛族",
@@ -446,11 +398,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "278821": "basis of record",
-      "294396": "original description",
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 994780,
     "valid_tax_id": "TAX-2abf994c-5888-5abb-b367-ec8b50bafdf7",
     "chinese_name": "巴蜗牛族",
@@ -490,12 +437,6 @@
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145",
       "LIT-2daa5fb8-9e05-575f-86f1-5d69becc04d2"
     ],
-    "source_uses": {
-      "287860": "basis of record",
-      "509806": "additional source",
-      "390124": "original description",
-      "297593": "basis of record"
-    },
     "parent_aphia_id": 994922,
     "valid_tax_id": "TAX-0ef04f90-0489-5cd1-b545-3e97daff0fbd",
     "chinese_name": "艾纳螺族",
@@ -532,9 +473,6 @@
     "lit_ids": [
       "LIT-deca45fc-c950-5390-bda8-11321f7558fd"
     ],
-    "source_uses": {
-      "298527": "original description"
-    },
     "parent_aphia_id": 994907,
     "valid_tax_id": "TAX-e6aa368a-6e1d-5d2a-a1f9-19c50cf46f65",
     "chinese_name": "管螺族",
@@ -571,9 +509,6 @@
     "lit_ids": [
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 994890,
     "valid_tax_id": "TAX-3311bacf-32b9-56ab-802b-693d462f1355",
     "chinese_name": "伞管螺族",
@@ -611,10 +546,6 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "260823": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-95c2e137-bee9-5731-b63c-33a707183442",
     "chinese_name": "尖管螺属",
@@ -651,9 +582,6 @@
     "lit_ids": [
       "LIT-98daed32-eb6e-5c20-a756-dd5c51073bb3"
     ],
-    "source_uses": {
-      "295768": "original description"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-8be02133-ab98-5b0f-bd3f-d607e6c27c56",
     "chinese_name": "尖巴蜗牛属",
@@ -691,10 +619,6 @@
       "LIT-142dc6f4-4040-54c8-8d88-3dfba11644a2",
       "LIT-98daed32-eb6e-5c20-a756-dd5c51073bb3"
     ],
-    "source_uses": {
-      "222639": "original description",
-      "295768": "original description"
-    },
     "parent_aphia_id": 994781,
     "valid_tax_id": "TAX-3e1d4df9-b215-5f8b-a589-75fdb8d9b782",
     "chinese_name": "大脐蜗牛属",
@@ -732,10 +656,6 @@
       "LIT-78084325-5572-5338-b08f-c2d62aaeec2f",
       "LIT-a0a29362-1029-5d80-9c51-ee56e40b1cfd"
     ],
-    "source_uses": {
-      "501701": "additional source",
-      "334230": "original description"
-    },
     "parent_aphia_id": 994781,
     "valid_tax_id": "TAX-0557e1ab-88d5-5b8b-b67d-ded3c04f0877",
     "chinese_name": "脐厚螺属",
@@ -777,14 +697,6 @@
       "LIT-9768770e-704d-573a-a8b4-6d71758fc673",
       "LIT-b7219ad0-4e2e-591f-a9c3-2b8856b6b2c0"
     ],
-    "source_uses": {
-      "341135": "additional source",
-      "281732": "additional source",
-      "365286": "additional source",
-      "295768": "subsequent type designation",
-      "343645": "basis of record",
-      "222639": "original description"
-    },
     "parent_aphia_id": 994788,
     "valid_tax_id": "TAX-b29d6363-a2b8-5c4d-aec6-a118b0e5f8ec",
     "chinese_name": "双旋坚螺属",
@@ -822,10 +734,6 @@
       "LIT-fd9f64fd-ad34-50d1-ba72-f22b7e064616",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "291729": "original description",
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-fbd81da2-0b34-5cae-b758-ee1690849c95",
     "chinese_name": "阿玛螺属",
@@ -862,9 +770,6 @@
     "lit_ids": [
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-fb5bdfb2-500d-53c4-b1e7-b245e70de2d8",
     "chinese_name": "箭管螺属",
@@ -902,10 +807,6 @@
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "285624": "original description",
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-6d9b20cb-d4b7-57f4-8bd7-62084977d59e",
     "chinese_name": "棒管螺属",
@@ -945,12 +846,6 @@
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "297595": "basis of record",
-      "259926": "basis of record",
-      "296386": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-7229dda4-6575-50c8-978e-27462904d646",
     "chinese_name": "深褶螺属",
@@ -988,10 +883,6 @@
       "LIT-84a71ad7-3fdb-5fab-88ae-142a9bbd3902",
       "LIT-ed924fc2-478b-57c9-93bf-6ef0ab75cd0f"
     ],
-    "source_uses": {
-      "134961": "original description",
-      "6581": "basis of record"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-3f70df2c-96a9-56b9-8be3-21153687acea",
     "chinese_name": "巴蜗牛属",
@@ -1030,11 +921,6 @@
       "LIT-142dc6f4-4040-54c8-8d88-3dfba11644a2",
       "LIT-872fbe5e-c45a-598e-8982-d3297bbda24d"
     ],
-    "source_uses": {
-      "134961": "original description",
-      "297593": "basis of record",
-      "222639": "original description"
-    },
     "parent_aphia_id": 994921,
     "valid_tax_id": "TAX-3912a6ae-cd78-58fd-a825-664ff5e1f046",
     "chinese_name": "粒锥螺属",
@@ -1074,12 +960,6 @@
       "LIT-9768770e-704d-573a-a8b4-6d71758fc673",
       "LIT-2d00ce6c-0f0f-560b-b8b0-5e0ebefff0c1"
     ],
-    "source_uses": {
-      "295768": "subsequent type designation",
-      "390927": "status source",
-      "222639": "original description",
-      "365286": "basis of record"
-    },
     "parent_aphia_id": 994788,
     "valid_tax_id": "TAX-338dff5d-3c6f-55a6-a5a1-43bc3e19fedd",
     "chinese_name": "坚螺属",
@@ -1116,9 +996,6 @@
     "lit_ids": [
       "LIT-0f0f4515-d12f-5c76-bdb0-8bc479a63499"
     ],
-    "source_uses": {
-      "365416": "original description"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-09f5b234-0ce9-5be6-9a26-b4db38cd43b5",
     "chinese_name": "华蜗牛属",
@@ -1156,10 +1033,6 @@
       "LIT-06c5ae33-7ecd-5972-823e-a79f42389133",
       "LIT-30f1565c-59dc-5573-8ca5-7c26dfb0b0c4"
     ],
-    "source_uses": {
-      "364876": "additional source",
-      "337578": "original description"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-5cd78f70-745c-5a08-a0b4-983bd6daee63",
     "chinese_name": "粒雕螺属",
@@ -1197,10 +1070,6 @@
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "296388": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-cd0d37dd-57d3-5bfb-a60d-919301d426ff",
     "chinese_name": "棘管螺属",
@@ -1238,10 +1107,6 @@
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "285624": "original description"
-    },
     "parent_aphia_id": 833936,
     "valid_tax_id": "TAX-46f95e26-272c-4c88-adc5-ce34c665d94b",
     "chinese_name": "曲管螺属",
@@ -1310,9 +1175,6 @@
     "lit_ids": [
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 994781,
     "valid_tax_id": "TAX-29eb0955-7940-512f-8570-046f7627b419",
     "chinese_name": "狭纳螺属",
@@ -1350,10 +1212,6 @@
       "LIT-31ddf611-a0a7-5a93-9ec2-751978a8e395",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "260053": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-867323b2-3193-5f57-abd9-4da8409a3424",
     "chinese_name": "真管螺属",
@@ -1391,10 +1249,6 @@
       "LIT-e245b0d5-bd95-5478-a9e7-6f41d9421d9c",
       "LIT-34080891-7490-57de-a6ee-8aac36337b1f"
     ],
-    "source_uses": {
-      "297595": "basis of record",
-      "402117": "basis of record"
-    },
     "parent_aphia_id": 994907,
     "valid_tax_id": "TAX-df6721ca-dba6-5699-bf61-9ffd2b1bf9f9",
     "chinese_name": "弃旋螺属",
@@ -1432,10 +1286,6 @@
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
       "LIT-993c3b5c-c7cd-583d-be76-b9720b1f1ae3"
     ],
-    "source_uses": {
-      "515731": "additional source",
-      "285624": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-3cfe5e9f-e724-5727-922d-6987f5d7943a",
     "chinese_name": "假月管螺属",
@@ -1475,12 +1325,6 @@
       "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "260053": "original description",
-      "292424": "original description",
-      "296342": "basis of record"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
     "chinese_name": "丽管螺属",
@@ -1518,10 +1362,6 @@
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "296388": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-f81f25ec-802c-57be-ba3c-6494a7ae8a75",
     "chinese_name": "小丽管螺属",
@@ -1561,12 +1401,6 @@
       "LIT-9bb1c63c-e8dd-5ac3-a29d-c3ce831ead8e",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "294546": "original description",
-      "278821": "basis of record",
-      "289866": "status source",
-      "297600": "source of synonymy"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-4eadab30-3e2e-59e8-abed-515c5e468d19",
     "chinese_name": "水果蜗牛属",
@@ -1607,13 +1441,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-5415a01b-d775-52f5-a334-f4b713de175a"
     ],
-    "source_uses": {
-      "488096": "additional source",
-      "353361": "original description",
-      "278821": "basis of record",
-      "259926": "additional source",
-      "296449": "original description"
-    },
     "parent_aphia_id": 994892,
     "valid_tax_id": "TAX-296d0c45-770e-4bb2-8304-5d6e717d36c3",
     "chinese_name": "斜管螺属",
@@ -1652,11 +1479,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "260053": "original description",
-      "296386": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-dccb7aa8-3474-5915-8c06-c1d662864166",
     "chinese_name": "拟管螺属",
@@ -1693,9 +1515,6 @@
     "lit_ids": [
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "296386": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-9f468541-327f-5d99-aae7-da0d4260a1e4",
     "chinese_name": "似拟管螺属",
@@ -1732,9 +1551,6 @@
     "lit_ids": [
       "LIT-872fbe5e-c45a-598e-8982-d3297bbda24d"
     ],
-    "source_uses": {
-      "297593": "basis of record"
-    },
     "parent_aphia_id": 994924,
     "valid_tax_id": "TAX-32b9f2fe-5fc4-575b-bbe7-25478b17b6a3",
     "chinese_name": "沟颈螺属",
@@ -1772,10 +1588,6 @@
       "LIT-8b81b6a8-2cf5-596b-aa02-4307d3fb65cb",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "278821": "basis of record",
-      "406770": "basis of record"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-e712e305-c706-5e3b-9837-96203f037666",
     "chinese_name": "库叶蜗牛属",
@@ -1814,11 +1626,6 @@
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "423666": "additional source",
-      "448022": "additional source",
-      "279320": "original description"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-05cdba00-9142-50b2-a70f-03e5109fc167",
     "chinese_name": "射带蜗牛属",
@@ -1856,10 +1663,6 @@
       "LIT-03905622-418c-59aa-990e-439dcaba1b87",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "296076": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-885e5e70-7f64-56d0-b86c-54b6f66896ce",
     "chinese_name": "长管螺属",
@@ -1897,10 +1700,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "296386": "original description",
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-131eebea-19dc-40e2-a011-1b7e675d708d",
     "chinese_name": "小长管螺属",
@@ -1939,11 +1738,6 @@
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "259926": "basis of record",
-      "296386": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-163cb9f6-28bf-5ec9-8e3b-0bcf308e673e",
     "chinese_name": "珠管螺属",
@@ -1981,10 +1775,6 @@
       "LIT-06c5ae33-7ecd-5972-823e-a79f42389133",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "337578": "original description",
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 994781,
     "valid_tax_id": "TAX-dfc82094-795d-506c-af10-643261d57a47",
     "chinese_name": "鞭巴蜗牛属",
@@ -2021,9 +1811,6 @@
     "lit_ids": [
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "296386": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-5e882227-e6fb-574d-af6a-8e75a572f9c5",
     "chinese_name": "衍管螺属",
@@ -2061,10 +1848,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-993c3b5c-c7cd-583d-be76-b9720b1f1ae3"
     ],
-    "source_uses": {
-      "515731": "additional source",
-      "296389": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-234a594b-b8b3-54c9-9f60-f9ec6b76d2e4",
     "chinese_name": "奇管螺属",
@@ -2102,10 +1885,6 @@
       "LIT-142dc6f4-4040-54c8-8d88-3dfba11644a2",
       "LIT-872fbe5e-c45a-598e-8982-d3297bbda24d"
     ],
-    "source_uses": {
-      "222639": "original description",
-      "297593": "basis of record"
-    },
     "parent_aphia_id": 994924,
     "valid_tax_id": "TAX-ff44822e-9174-56a0-a657-6afc72d10758",
     "chinese_name": "奇异螺属",
@@ -2146,13 +1925,6 @@
       "LIT-3eed3213-cd89-544b-b4c9-1fa6194b62a8",
       "LIT-80038f32-5179-5123-9246-dec4a22f92e8"
     ],
-    "source_uses": {
-      "393841": "additional source",
-      "383381": "additional source",
-      "291600": "original description",
-      "337578": "subsequent type designation",
-      "295639": "original description"
-    },
     "parent_aphia_id": 994788,
     "valid_tax_id": "TAX-9246c578-e7a2-59f2-a2bb-12bf7981a843",
     "chinese_name": "多粒螺属",
@@ -2190,10 +1962,6 @@
       "LIT-e1448689-f306-56ff-9fc7-b4807fc3a9ef",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "353501": "original description",
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 994781,
     "valid_tax_id": "TAX-1637c0b8-6f3e-5695-9c2a-eff03cdf06d3",
     "chinese_name": "岛蜗牛属",
@@ -2233,12 +2001,6 @@
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "285624": "original description",
-      "259926": "basis of record",
-      "260053": "original description",
-      "298535": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-cdf25b87-dbfc-5ffa-8fd4-294cba3ba3c9",
     "chinese_name": "卵旋螺属",
@@ -2277,11 +2039,6 @@
       "LIT-1914f312-a7f0-594d-b281-6bf1733f80bc",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "364649": "basis of record",
-      "296388": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-c131f003-b9c0-54e8-a029-c7b33ba32436",
     "chinese_name": "乳突管螺属",
@@ -2318,9 +2075,6 @@
     "lit_ids": [
       "LIT-872fbe5e-c45a-598e-8982-d3297bbda24d"
     ],
-    "source_uses": {
-      "297593": "basis of record"
-    },
     "parent_aphia_id": 994924,
     "valid_tax_id": "TAX-47eae18d-2423-5e8e-a22e-dceb9ae949ec",
     "chinese_name": "鸟唇螺属",
@@ -2362,14 +2116,6 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "259926": "basis of record",
-      "295408": "original description",
-      "297595": "basis of record",
-      "298527": "basis of record",
-      "298535": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-44633979-65a6-551e-86fa-e6a75347e1ee",
     "chinese_name": "管螺属",
@@ -2409,12 +2155,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-f9f8e84f-d9f6-5089-a5b8-6979ecde3b75"
     ],
-    "source_uses": {
-      "278821": "basis of record",
-      "483024": "status source",
-      "294396": "basis of record",
-      "337578": "original description"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-cc9791c1-ddfb-53d8-879c-20a1f93908f5",
     "chinese_name": "平瓣蜗牛属",
@@ -2453,11 +2193,6 @@
       "LIT-c0949413-ed9a-502b-a943-ff6c1ab53c1f",
       "LIT-9bb1c63c-e8dd-5ac3-a29d-c3ce831ead8e"
     ],
-    "source_uses": {
-      "289866": "additional source",
-      "436225": "original description",
-      "297600": "original description"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-22c8c685-73dc-57ea-9910-f5b1c8d2ebd7",
     "chinese_name": "桥齿螺属",
@@ -2494,9 +2229,6 @@
     "lit_ids": [
       "LIT-34080891-7490-57de-a6ee-8aac36337b1f"
     ],
-    "source_uses": {
-      "402117": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-f7ccf1c0-3084-5353-81ed-58539aefba63",
     "chinese_name": "象管螺属",
@@ -2536,12 +2268,6 @@
       "LIT-c0949413-ed9a-502b-a943-ff6c1ab53c1f",
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400"
     ],
-    "source_uses": {
-      "297600": "additional source",
-      "354799": "original description",
-      "278821": "basis of record",
-      "294634": "original description"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-76033e33-e8c4-5a7d-bbce-433835894f85",
     "chinese_name": "假拟锥螺属",
@@ -2582,13 +2308,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-0404b25f-9a13-50d7-a924-0d104bb8e61a"
     ],
-    "source_uses": {
-      "566881": "additional source",
-      "297593": "additional source",
-      "298216": "additional source",
-      "289866": "identification resource",
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 994924,
     "valid_tax_id": "TAX-2c660a86-7f3e-570f-8ee5-9d90032709e7",
     "chinese_name": "拟蛹螺属",
@@ -2625,9 +2344,6 @@
     "lit_ids": [
       "LIT-2a726959-2ea2-564f-9c12-e8fd43dd278e"
     ],
-    "source_uses": {
-      "412465": "original description"
-    },
     "parent_aphia_id": 994788,
     "valid_tax_id": "TAX-4d4ff6eb-1e12-5a70-89b4-4284e515d927",
     "extraction_2019_2024": {
@@ -2714,9 +2430,6 @@
     "lit_ids": [
       "LIT-872fbe5e-c45a-598e-8982-d3297bbda24d"
     ],
-    "source_uses": {
-      "297593": "basis of record"
-    },
     "parent_aphia_id": 994924,
     "valid_tax_id": "TAX-926a8e96-a735-5340-9d6f-3ad2deb98706",
     "chinese_name": "蛹巢螺属",
@@ -2753,9 +2466,6 @@
     "lit_ids": [
       "LIT-099b31cc-ebe9-5f23-b281-f3a9ff6e8288"
     ],
-    "source_uses": {
-      "365063": "original description"
-    },
     "parent_aphia_id": 994924,
     "valid_tax_id": "TAX-6899212a-faaa-5c3f-917c-7cb7ec20a3a9",
     "chinese_name": "蛹纳螺属",
@@ -2794,11 +2504,6 @@
       "LIT-6dcdf2b2-ba3b-5489-a859-7c716bd0abb4",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "289400": "original description",
-      "279968": "basis of record"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-227a619e-fc96-5b25-b0e8-fe6dede16717",
     "chinese_name": "复管螺属",
@@ -2836,10 +2541,6 @@
       "LIT-9768770e-704d-573a-a8b4-6d71758fc673",
       "LIT-c0949413-ed9a-502b-a943-ff6c1ab53c1f"
     ],
-    "source_uses": {
-      "365286": "additional source",
-      "297600": "status source"
-    },
     "parent_aphia_id": 994781,
     "valid_tax_id": "TAX-f0a8b5ab-6d32-50ac-8ba3-266e2a804ac6",
     "chinese_name": "萨摩蜗牛属",
@@ -2877,10 +2578,6 @@
       "LIT-4a67c7b1-20fe-586e-b666-cdbcfbdfc59a",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "295408": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-214c7649-7817-562b-9511-c443e6284d6a",
     "chinese_name": "月管螺属",
@@ -2919,11 +2616,6 @@
       "LIT-a438aa98-1bb2-5b3c-be56-7214ccf7d491",
       "LIT-872fbe5e-c45a-598e-8982-d3297bbda24d"
     ],
-    "source_uses": {
-      "365063": "additional source",
-      "365104": "original description",
-      "297593": "basis of record"
-    },
     "parent_aphia_id": 994924,
     "valid_tax_id": "TAX-eddf48da-753f-51c1-8b62-a00606640786",
     "chinese_name": "金丝雀螺属",
@@ -2963,12 +2655,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "296386": "original description",
-      "278821": "basis of record",
-      "278151": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-438afaff-d643-5a27-8b87-3aae0747d07c",
     "chinese_name": "锯管螺属",
@@ -3006,10 +2692,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-2a726959-2ea2-564f-9c12-e8fd43dd278e"
     ],
-    "source_uses": {
-      "412465": "additional source",
-      "278821": "basis of record"
-    },
     "parent_aphia_id": 994788,
     "valid_tax_id": "TAX-8a6afd8f-f4a8-51be-8af4-c910c6753181",
     "chinese_name": "狭盖螺属",
@@ -3047,10 +2729,6 @@
       "LIT-fe3f978a-9f01-53a6-a70c-5a47fcfbad9b",
       "LIT-d9f5bd01-5447-5b92-9489-5a88d3409bb7"
     ],
-    "source_uses": {
-      "279320": "original description",
-      "336568": "basis of record"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-da86c7db-1a38-5868-941e-4a29d315ab1c",
     "chinese_name": "亮盘螺属",
@@ -3091,13 +2769,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-99419202-2db8-5bf8-9c2d-d32264194f39"
     ],
-    "source_uses": {
-      "298535": "original description",
-      "278821": "basis of record",
-      "475930": "status source",
-      "295408": "subsequent type designation",
-      "259926": "basis of record"
-    },
     "parent_aphia_id": 994907,
     "valid_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
     "chinese_name": "瘤管螺属",
@@ -3135,10 +2806,6 @@
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba",
       "LIT-6dcdf2b2-ba3b-5489-a859-7c716bd0abb4"
     ],
-    "source_uses": {
-      "279968": "basis of record",
-      "296388": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-f5afb3d7-2499-5414-bc0b-acd731a93d35",
     "chinese_name": "陶管螺属",
@@ -3176,10 +2843,6 @@
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "296388": "original description"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-cd12989a-9928-5ea1-b67d-737193084934",
     "chinese_name": "高管螺属",
@@ -3216,9 +2879,6 @@
     "lit_ids": [
       "LIT-db88f706-e8a5-5858-90f7-334cf5adbc7b"
     ],
-    "source_uses": {
-      "336663": "original description"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-c0151219-4e48-5c90-a452-b5ccc5411543",
     "chinese_name": "毛华蜗牛属",
@@ -3257,11 +2917,6 @@
       "LIT-e245b0d5-bd95-5478-a9e7-6f41d9421d9c",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "additional source",
-      "297595": "basis of record",
-      "295408": "original description"
-    },
     "parent_aphia_id": 994892,
     "valid_tax_id": "TAX-b2c571f9-2329-5a35-af6c-da6f1653d7e0",
     "chinese_name": "伞管螺属",
@@ -3299,10 +2954,6 @@
       "LIT-a4501095-234b-556f-b0d2-acd0e34b9400",
       "LIT-d30b4029-eb20-5b73-b8e5-21bc615ac7b9"
     ],
-    "source_uses": {
-      "278821": "basis of record",
-      "410596": "status source"
-    },
     "parent_aphia_id": 994782,
     "valid_tax_id": "TAX-6896074a-728b-569b-9108-9013df6ba74a"
   },
@@ -3327,11 +2978,6 @@
       "LIT-6dcdf2b2-ba3b-5489-a859-7c716bd0abb4",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "279968": "basis of record",
-      "297595": "additional source"
-    },
     "parent_aphia_id": 994908,
     "valid_tax_id": "TAX-2f199815-ee57-5575-8a11-62a44c3abf2c"
   },
@@ -3354,9 +3000,6 @@
     "lit_ids": [
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb"
     ],
-    "source_uses": {
-      "285624": "original description"
-    },
     "parent_aphia_id": 996154,
     "chinese_name": "缺褶棘管螺",
     "legacy": {
@@ -3394,12 +3037,6 @@
       "LIT-3e2c10b6-a4b7-5bd9-a081-48ab6c7bd23b",
       "LIT-d30b4029-eb20-5b73-b8e5-21bc615ac7b9"
     ],
-    "source_uses": {
-      "410596": "additional source",
-      "353739": "additional source",
-      "299494": "basis of record",
-      "287887": "original description"
-    },
     "parent_aphia_id": 995803,
     "chinese_name": "似尖巴蜗牛",
     "legacy": {
@@ -3450,16 +3087,6 @@
       "LIT-db0eb3f8-585b-5e0e-8766-92d342a5e195",
       "LIT-d30b4029-eb20-5b73-b8e5-21bc615ac7b9"
     ],
-    "source_uses": {
-      "410596": "additional source",
-      "298216": "additional source",
-      "39208": "original description",
-      "294634": "basis of record",
-      "279320": "basis of record",
-      "296203": "original description",
-      "298832": "basis of record",
-      "365416": "original description"
-    },
     "parent_aphia_id": 995803,
     "chinese_name": "灰尖巴蜗牛",
     "legacy": {
@@ -3548,12 +3175,6 @@
       "LIT-d30b4029-eb20-5b73-b8e5-21bc615ac7b9",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "448022": "additional source",
-      "410596": "status source",
-      "365416": "original description",
-      "298832": "basis of record"
-    },
     "parent_aphia_id": 995803,
     "chinese_name": "红粉缘尖巴蜗牛",
     "legacy": {
@@ -3605,10 +3226,6 @@
       "LIT-0f0f4515-d12f-5c76-bdb0-8bc479a63499",
       "LIT-b65e8558-5e8a-54a6-a0a1-c36aee5da8db"
     ],
-    "source_uses": {
-      "365416": "additional source",
-      "388107": "original description"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "扁平环肋螺",
     "legacy": {
@@ -3668,11 +3285,6 @@
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d",
       "LIT-8a352240-2022-534d-9e53-a4b14b3aa139"
     ],
-    "source_uses": {
-      "331616": "original description",
-      "294634": "basis of record",
-      "393377": "additional source"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "短须环肋螺",
     "legacy": {
@@ -3739,11 +3351,6 @@
       "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb",
       "LIT-3e2c10b6-a4b7-5bd9-a081-48ab6c7bd23b"
     ],
-    "source_uses": {
-      "299494": "basis of record",
-      "287887": "original description",
-      "353739": "basis of record"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "高腰大脐蜗牛",
     "legacy": {
@@ -3809,10 +3416,6 @@
       "LIT-84055f9d-b325-5977-86e2-26d1ec9c5332",
       "LIT-9debe76e-2cee-59e2-8205-4d74c96588c6"
     ],
-    "source_uses": {
-      "295727": "additional source",
-      "138334": "original description"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "格氏环肋螺",
     "legacy": {
@@ -3878,10 +3481,6 @@
       "LIT-48184750-e9a0-530e-a1ea-101706f815d2",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "354799": "original description"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "湖北大脐蜗牛",
     "legacy": {
@@ -3926,10 +3525,6 @@
       "LIT-69875106-731c-55b2-85c8-3fb702c90094",
       "LIT-004fcf77-60cf-5e30-a6a0-344e37ad6615"
     ],
-    "source_uses": {
-      "294167": "original description",
-      "294631": "original description"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "湖北环肋螺",
     "legacy": {
@@ -4002,10 +3597,6 @@
       "LIT-0ebfa351-a7d7-5b48-b153-644ab6e255dd",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "341504": "original description"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "刘氏环肋螺",
     "legacy": {
@@ -4049,9 +3640,6 @@
     "lit_ids": [
       "LIT-270dee5b-4a20-561b-8cc3-1d76605ac921"
     ],
-    "source_uses": {
-      "364892": "original description"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "石头环肋螺",
     "legacy": {
@@ -4109,9 +3697,6 @@
     "lit_ids": [
       "LIT-e400b6c1-dd8c-5a50-b9cb-a461d9fc4364"
     ],
-    "source_uses": {
-      "388796": "original description"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "罗浮山环肋螺",
     "legacy": {
@@ -4169,9 +3754,6 @@
     "lit_ids": [
       "LIT-9ccd0e40-c769-53e0-9a02-628f0ad0dc75"
     ],
-    "source_uses": {
-      "294396": "original description"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "微小环肋螺",
     "legacy": {
@@ -4224,10 +3806,6 @@
       "LIT-fe3f978a-9f01-53a6-a70c-5a47fcfbad9b",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "additional source",
-      "279320": "original description"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "伪洞开环肋螺",
     "legacy": {
@@ -4280,10 +3858,6 @@
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "294634": "original description",
-      "448022": "additional source"
-    },
     "parent_aphia_id": 874976,
     "chinese_name": "贫瘠环肋螺",
     "legacy": {
@@ -4341,9 +3915,6 @@
     "lit_ids": [
       "LIT-a613ef34-0cbb-5ecc-ab21-0a4ce5c700e9"
     ],
-    "source_uses": {
-      "448623": "original description"
-    },
     "parent_aphia_id": 995781,
     "chinese_name": "白氏大脐厚螺",
     "legacy": {
@@ -4432,10 +4003,6 @@
       "LIT-35affe92-ecb4-5a4d-97fe-1fec08e7e584",
       "LIT-a613ef34-0cbb-5ecc-ab21-0a4ce5c700e9"
     ],
-    "source_uses": {
-      "448623": "new combination reference",
-      "507704": "original description"
-    },
     "parent_aphia_id": 995781,
     "chinese_name": "云龙大脐厚螺",
     "legacy": {
@@ -4480,10 +4047,6 @@
       "LIT-60a1ec70-1c38-5f5b-ac30-0bb5ede42bb5",
       "LIT-b0bcd9f5-f3e1-5b95-bfa6-3d4c3bfc8f71"
     ],
-    "source_uses": {
-      "402123": "additional source",
-      "289399": "original description"
-    },
     "parent_aphia_id": 818112,
     "chinese_name": "海南双旋蜗牛",
     "legacy": {
@@ -4528,10 +4091,6 @@
       "LIT-2f67066a-1bf1-5b1e-b372-d402c489f399",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "295730": "original description"
-    },
     "parent_aphia_id": 995806,
     "chinese_name": "萨氏阿玛螺",
     "legacy": {
@@ -4576,10 +4135,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296389": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 1320000,
     "chinese_name": "大久保箭管螺",
     "legacy": {
@@ -4626,11 +4181,6 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "296389": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 1320000,
     "chinese_name": "高木箭管螺",
     "legacy": {
@@ -4675,9 +4225,6 @@
     "lit_ids": [
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb"
     ],
-    "source_uses": {
-      "285624": "original description"
-    },
     "parent_aphia_id": 996155,
     "chinese_name": "环状棒管螺",
     "legacy": {
@@ -4713,10 +4260,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296386": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 933251,
     "valid_tax_id": "TAX-597ef5dc-3ecc-58ac-815e-de64446b029f"
   },
@@ -4739,9 +4282,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 933251,
     "valid_tax_id": "TAX-dc112f88-d801-5217-9017-31ac1e2a9eb5"
   },
@@ -4766,11 +4306,6 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "296386": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 933072,
     "chinese_name": "马氏深褶螺",
     "legacy": {
@@ -4815,9 +4350,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 933072,
     "chinese_name": "北深褶螺",
     "legacy": {
@@ -4862,9 +4394,6 @@
     "lit_ids": [
       "LIT-8a5293be-91c2-5b12-b152-8c9fece73be5"
     ],
-    "source_uses": {
-      "428724": "original description"
-    },
     "parent_aphia_id": 933072,
     "chinese_name": "神农深褶螺",
     "legacy": {
@@ -4900,10 +4429,6 @@
       "LIT-b88652e6-099f-5d02-9caf-6b7b869dce8e",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "297724": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 933072,
     "chinese_name": "缩唇深褶螺",
     "legacy": {
@@ -4963,10 +4488,6 @@
       "LIT-9ccd0e40-c769-53e0-9a02-628f0ad0dc75",
       "LIT-41ac9744-8b76-5bb1-8f45-d0adb7855918"
     ],
-    "source_uses": {
-      "336760": "additional source",
-      "294396": "original description"
-    },
     "parent_aphia_id": 1317315,
     "valid_tax_id": "TAX-3c1f9f1a-ea2e-57a2-a792-7cab818c2dfa"
   },
@@ -4991,11 +4512,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "448022": "additional source",
-      "298832": "basis of record",
-      "291627": "original description"
-    },
     "parent_aphia_id": 818138,
     "chinese_name": "短旋巴蜗牛",
     "legacy": {
@@ -5041,11 +4557,6 @@
       "LIT-9ccd0e40-c769-53e0-9a02-628f0ad0dc75",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "294396": "additional source",
-      "298832": "basis of record",
-      "279320": "original description"
-    },
     "parent_aphia_id": 818138,
     "chinese_name": "谷皮巴蜗牛",
     "legacy": {
@@ -5091,10 +4602,6 @@
       "LIT-66a02c9e-0822-53fa-928c-7e63ce6d14e1",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "294170": "original description"
-    },
     "parent_aphia_id": 818138,
     "chinese_name": "福氏巴蜗牛",
     "legacy": {
@@ -5140,11 +4647,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-7903f94f-4e9e-50c7-ab39-32661eb612d3"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "296203": "original description",
-      "453862": "identification resource"
-    },
     "parent_aphia_id": 818138,
     "chinese_name": "格氏巴蜗牛",
     "legacy": {
@@ -5190,11 +4692,6 @@
       "LIT-2c8a509e-1413-56f2-98b2-6817193a73da",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "296070": "additional source",
-      "296069": "original description"
-    },
     "parent_aphia_id": 818138,
     "chinese_name": "宽巴蜗牛",
     "legacy": {
@@ -5242,13 +4739,6 @@
       "LIT-b7219ad0-4e2e-591f-a9c3-2b8856b6b2c0",
       "LIT-4a85b93f-0e2d-5ee1-80c3-7edb1d6bf2b6"
     ],
-    "source_uses": {
-      "343645": "additional source",
-      "298832": "additional source",
-      "511679": "additional source",
-      "289678": "new combination reference",
-      "289692": "original description"
-    },
     "parent_aphia_id": 818138,
     "chinese_name": "根居巴蜗牛",
     "legacy": {
@@ -5292,9 +4782,6 @@
     "lit_ids": [
       "LIT-e5290534-e014-51a3-91bc-19dda4612919"
     ],
-    "source_uses": {
-      "434607": "original description"
-    },
     "parent_aphia_id": 818138,
     "valid_tax_id": "TAX-e877988c-df59-5c7f-97f9-dcbb8517c293"
   },
@@ -5317,9 +4804,6 @@
     "lit_ids": [
       "LIT-615ccde8-1684-5f63-9f38-d5104e122305"
     ],
-    "source_uses": {
-      "291761": "original description"
-    },
     "parent_aphia_id": 1377677,
     "valid_tax_id": "TAX-aa7fc952-7d7c-5543-8e93-b10a829e9d66"
   },
@@ -5342,9 +4826,6 @@
     "lit_ids": [
       "LIT-495accc5-7077-55fa-a25c-5621903ece4e"
     ],
-    "source_uses": {
-      "418262": "original description"
-    },
     "parent_aphia_id": 1039027,
     "valid_tax_id": "TAX-601422f3-3e89-5385-9010-38230d4b668b"
   },
@@ -5368,10 +4849,6 @@
       "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
       "LIT-f258e3f6-6858-5052-8d24-c61e34cac34a"
     ],
-    "source_uses": {
-      "298794": "additional source",
-      "442301": "original description"
-    },
     "parent_aphia_id": 1039027,
     "valid_tax_id": null
   },
@@ -5395,10 +4872,6 @@
       "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
       "LIT-f258e3f6-6858-5052-8d24-c61e34cac34a"
     ],
-    "source_uses": {
-      "298794": "additional source",
-      "442301": "original description"
-    },
     "parent_aphia_id": 1039027,
     "valid_tax_id": "TAX-bcd786bf-132c-5bff-9513-342759d6d865"
   },
@@ -5421,9 +4894,6 @@
     "lit_ids": [
       "LIT-615ccde8-1684-5f63-9f38-d5104e122305"
     ],
-    "source_uses": {
-      "291761": "original description"
-    },
     "parent_aphia_id": 1375291,
     "valid_tax_id": "TAX-5be2c1c5-30be-56fc-86fe-e64d4901eedd"
   },
@@ -5446,9 +4916,6 @@
     "lit_ids": [
       "LIT-615ccde8-1684-5f63-9f38-d5104e122305"
     ],
-    "source_uses": {
-      "291761": "original description"
-    },
     "parent_aphia_id": 1377176,
     "valid_tax_id": "TAX-cb1f745d-d89d-5823-93fc-d5250fe907b5"
   },
@@ -5471,9 +4938,6 @@
     "lit_ids": [
       "LIT-615ccde8-1684-5f63-9f38-d5104e122305"
     ],
-    "source_uses": {
-      "291761": "original description"
-    },
     "parent_aphia_id": 1035878,
     "valid_tax_id": "TAX-96f01ec5-2429-5364-9cba-5b265e5558fb"
   },
@@ -5497,10 +4961,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "chinese_name": "Buliminus amphidoxus Sturany, 1899",
     "legacy": {
@@ -5536,10 +4996,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-0a6dfd53-93df-56fc-8716-3e5f14b2dffc"
   },
@@ -5563,10 +5019,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-190d8d73-eaf0-5869-8462-542ce385b25d"
   },
@@ -5589,9 +5041,6 @@
     "lit_ids": [
       "LIT-495accc5-7077-55fa-a25c-5621903ece4e"
     ],
-    "source_uses": {
-      "418262": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-335a2b26-ce93-5f4d-baac-1bca5f6f4360"
   },
@@ -5615,10 +5064,6 @@
       "LIT-21e841a2-681d-54c6-8b5c-f42fa9d8fbee",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "298165": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-637a48ee-be91-5b6a-891d-fbd748ea3db0"
   },
@@ -5642,10 +5087,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-cca9ec5f-4601-5d3c-a774-774e2542bff3"
   },
@@ -5668,9 +5109,6 @@
     "lit_ids": [
       "LIT-7b392a7e-144e-59ee-a39a-abd0feccf2bc"
     ],
-    "source_uses": {
-      "291596": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-2215803c-5103-5ef7-9032-2de228634841"
   },
@@ -5694,10 +5132,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-7eceda99-3c51-544c-a7dc-46a39c8ee3d7"
   },
@@ -5721,10 +5155,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-5ec40e5f-b817-5b1d-b524-fddeaa31123a"
   },
@@ -5748,10 +5178,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-e23740ef-069a-5976-86f6-3f3655f08735"
   },
@@ -5775,10 +5201,6 @@
       "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "442301": "original description",
-      "355620": "basis of record"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-19eee315-85c1-517c-8037-e71aabdc27c5"
   },
@@ -5802,10 +5224,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-f9bdb23d-28f4-5538-88b3-eb1f163f1150"
   },
@@ -5829,10 +5247,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-cc5a27b0-df64-53fa-8f60-615fd1c27a24"
   },
@@ -5855,9 +5269,6 @@
     "lit_ids": [
       "LIT-7b392a7e-144e-59ee-a39a-abd0feccf2bc"
     ],
-    "source_uses": {
-      "291596": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-f09c3bd3-e83a-5818-8032-86756858c024"
   },
@@ -5881,10 +5292,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 884405,
     "valid_tax_id": "TAX-8fd6c5fe-6633-50a7-ac7b-411acd4e354f"
   },
@@ -5914,16 +5321,6 @@
       "LIT-e21bb2c1-0438-54a8-8f6d-08af72023554",
       "LIT-4df3090a-0a85-5bc1-8238-77e412455f57"
     ],
-    "source_uses": {
-      "298832": "additional source",
-      "259904": "additional source",
-      "240094": "basis of record",
-      "475197": "additional source",
-      "341809": "additional source",
-      "294634": "additional source",
-      "268028": "original description",
-      "293568": "basis of record"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "皱疤坚螺",
     "legacy": {
@@ -5976,11 +5373,6 @@
       "LIT-578912c1-c5a8-51b1-aba3-dc4b5410974e",
       "LIT-e21bb2c1-0438-54a8-8f6d-08af72023554"
     ],
-    "source_uses": {
-      "259904": "additional source",
-      "162813": "original description",
-      "289740": "basis of record"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "接合坚螺",
     "legacy": {
@@ -6032,9 +5424,6 @@
     "lit_ids": [
       "LIT-e21bb2c1-0438-54a8-8f6d-08af72023554"
     ],
-    "source_uses": {
-      "259904": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "德天坚螺",
     "legacy": {
@@ -6069,9 +5458,6 @@
     "lit_ids": [
       "LIT-2d00ce6c-0f0f-560b-b8b0-5e0ebefff0c1"
     ],
-    "source_uses": {
-      "390927": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "富宁坚螺",
     "legacy": {
@@ -6106,9 +5492,6 @@
     "lit_ids": [
       "LIT-2d00ce6c-0f0f-560b-b8b0-5e0ebefff0c1"
     ],
-    "source_uses": {
-      "390927": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "高龙坚螺",
     "legacy": {
@@ -6148,14 +5531,6 @@
       "LIT-67f46739-ab29-5cce-83e8-9099c26976a3",
       "LIT-4df3090a-0a85-5bc1-8238-77e412455f57"
     ],
-    "source_uses": {
-      "298832": "additional source",
-      "345262": "additional source",
-      "289740": "basis of record",
-      "475197": "additional source",
-      "41075": "original description",
-      "341809": "basis of record"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "海南坚螺",
     "legacy": {
@@ -6214,10 +5589,6 @@
       "LIT-d8999983-c2e6-5148-a360-2232bdefab15",
       "LIT-e21bb2c1-0438-54a8-8f6d-08af72023554"
     ],
-    "source_uses": {
-      "259904": "additional source",
-      "296081": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "膨胀坚螺",
     "legacy": {
@@ -6263,11 +5634,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-4df3090a-0a85-5bc1-8238-77e412455f57"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "475197": "additional source",
-      "388796": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "林氏坚螺",
     "legacy": {
@@ -6312,9 +5678,6 @@
     "lit_ids": [
       "LIT-e21bb2c1-0438-54a8-8f6d-08af72023554"
     ],
-    "source_uses": {
-      "259904": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "凌云坚螺",
     "legacy": {
@@ -6349,9 +5712,6 @@
     "lit_ids": [
       "LIT-2d00ce6c-0f0f-560b-b8b0-5e0ebefff0c1"
     ],
-    "source_uses": {
-      "390927": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "马关坚螺",
     "legacy": {
@@ -6386,9 +5746,6 @@
     "lit_ids": [
       "LIT-db815cfe-e4bf-5acd-8543-76bcb3cd43f3"
     ],
-    "source_uses": {
-      "430785": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "勐仑坚螺",
     "legacy": {
@@ -6425,11 +5782,6 @@
       "LIT-0fc94d63-2d3a-5de5-98d7-7b1cc93c7664",
       "LIT-e21bb2c1-0438-54a8-8f6d-08af72023554"
     ],
-    "source_uses": {
-      "259904": "additional source",
-      "230818": "basis of record",
-      "293568": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "盖脐坚螺",
     "legacy": {
@@ -6475,11 +5827,6 @@
       "LIT-578912c1-c5a8-51b1-aba3-dc4b5410974e",
       "LIT-4df3090a-0a85-5bc1-8238-77e412455f57"
     ],
-    "source_uses": {
-      "475197": "additional source",
-      "289846": "original description",
-      "289740": "basis of record"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "平齿坚螺",
     "legacy": {
@@ -6545,10 +5892,6 @@
       "LIT-0fc94d63-2d3a-5de5-98d7-7b1cc93c7664",
       "LIT-e21bb2c1-0438-54a8-8f6d-08af72023554"
     ],
-    "source_uses": {
-      "259904": "additional source",
-      "230818": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "坡月坚螺",
     "legacy": {
@@ -6585,11 +5928,6 @@
       "LIT-578912c1-c5a8-51b1-aba3-dc4b5410974e",
       "LIT-4df3090a-0a85-5bc1-8238-77e412455f57"
     ],
-    "source_uses": {
-      "475197": "additional source",
-      "289740": "basis of record",
-      "290243": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "瓦望坚螺",
     "legacy": {
@@ -6633,9 +5971,6 @@
     "lit_ids": [
       "LIT-2d00ce6c-0f0f-560b-b8b0-5e0ebefff0c1"
     ],
-    "source_uses": {
-      "390927": "original description"
-    },
     "parent_aphia_id": 835673,
     "chinese_name": "玉林坚螺",
     "legacy": {
@@ -6671,10 +6006,6 @@
       "LIT-d4e618f4-9a82-5072-a07c-87ca94373523",
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3"
     ],
-    "source_uses": {
-      "423666": "additional source",
-      "382392": "original description"
-    },
     "parent_aphia_id": 997576,
     "valid_tax_id": "TAX-a1c8c33a-9968-55b0-971e-3246db461096"
   },
@@ -6697,9 +6028,6 @@
     "lit_ids": [
       "LIT-db88f706-e8a5-5858-90f7-334cf5adbc7b"
     ],
-    "source_uses": {
-      "336663": "original description"
-    },
     "parent_aphia_id": 1316897,
     "valid_tax_id": "TAX-676ea4ad-aae8-53c6-b4fe-754bde14f048"
   },
@@ -6723,10 +6051,6 @@
       "LIT-d4e618f4-9a82-5072-a07c-87ca94373523",
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3"
     ],
-    "source_uses": {
-      "423666": "additional source",
-      "382392": "original description"
-    },
     "parent_aphia_id": 995808,
     "chinese_name": "双带华蜗牛",
     "legacy": {
@@ -6771,9 +6095,6 @@
     "lit_ids": [
       "LIT-b88652e6-099f-5d02-9caf-6b7b869dce8e"
     ],
-    "source_uses": {
-      "297724": "original description"
-    },
     "parent_aphia_id": 1319937,
     "valid_tax_id": "TAX-0b082289-811e-5d9c-b31c-c3360244c83d"
   },
@@ -6796,9 +6117,6 @@
     "lit_ids": [
       "LIT-dcc040fa-e085-5d85-a916-59487eda5bf1"
     ],
-    "source_uses": {
-      "296074": "original description"
-    },
     "parent_aphia_id": 1319937,
     "valid_tax_id": "TAX-880a15ea-b64d-5eb1-b432-636de411311d"
   },
@@ -6822,10 +6140,6 @@
       "LIT-9218c5a5-dd4b-52b1-b939-cd96ff532b06",
       "LIT-4dcede21-ad9d-5a99-ab70-ba4b7436b72d"
     ],
-    "source_uses": {
-      "294166": "additional source",
-      "294182": "original description"
-    },
     "parent_aphia_id": 1321035,
     "valid_tax_id": "TAX-ee08d739-6bcf-5c39-b7c4-dbbb00d011d1"
   },
@@ -6848,9 +6162,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1317904,
     "valid_tax_id": "TAX-1e702e8e-57b8-5fd9-b306-94aa0e6be9b9"
   },
@@ -6873,9 +6184,6 @@
     "lit_ids": [
       "LIT-0ebfa351-a7d7-5b48-b153-644ab6e255dd"
     ],
-    "source_uses": {
-      "341504": "original description"
-    },
     "parent_aphia_id": 1317904,
     "valid_tax_id": "TAX-fcd520ae-2f1c-56cc-9602-ddf46b2929fb"
   },
@@ -6898,9 +6206,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1317904,
     "valid_tax_id": "TAX-7ac909b7-86ae-5fbf-80c2-37fc3b3256a0"
   },
@@ -6923,9 +6228,6 @@
     "lit_ids": [
       "LIT-cf265b35-8e99-54de-bb7b-0ba1f1c16425"
     ],
-    "source_uses": {
-      "276368": "original description"
-    },
     "parent_aphia_id": 1317904,
     "valid_tax_id": "TAX-9de23ea2-6360-5144-9009-f0c85cbfcda2"
   },
@@ -6948,9 +6250,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1317904,
     "valid_tax_id": "TAX-bd16fdaa-837a-544e-a4a7-407bd74d3e4c"
   },
@@ -6973,9 +6272,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1317904,
     "valid_tax_id": "TAX-aa3be009-806b-5c36-80b9-db8cc4e86ce0"
   },
@@ -6998,9 +6294,6 @@
     "lit_ids": [
       "LIT-93a47287-d7f2-5483-9c76-cba568676289"
     ],
-    "source_uses": {
-      "294172": "original description"
-    },
     "parent_aphia_id": 1317904,
     "valid_tax_id": "TAX-e1a7dafb-e2d3-5b29-b53f-e99782cf945c"
   },
@@ -7023,9 +6316,6 @@
     "lit_ids": [
       "LIT-b88652e6-099f-5d02-9caf-6b7b869dce8e"
     ],
-    "source_uses": {
-      "297724": "original description"
-    },
     "parent_aphia_id": 1317904,
     "valid_tax_id": "TAX-6d0e2fc4-52f8-5da8-906f-5a3ba4e04bad"
   },
@@ -7048,9 +6338,6 @@
     "lit_ids": [
       "LIT-b88652e6-099f-5d02-9caf-6b7b869dce8e"
     ],
-    "source_uses": {
-      "297724": "original description"
-    },
     "parent_aphia_id": 1317904,
     "valid_tax_id": "TAX-62eeeeac-1226-5090-a9c4-13eb61c0ee21"
   },
@@ -7073,9 +6360,6 @@
     "lit_ids": [
       "LIT-dce28e1d-881d-5283-b021-24fb4c879838"
     ],
-    "source_uses": {
-      "287887": "original description"
-    },
     "parent_aphia_id": 1250869,
     "valid_tax_id": "TAX-11c80f41-307f-581b-8ab1-78f184fd4b6c"
   },
@@ -7098,9 +6382,6 @@
     "lit_ids": [
       "LIT-61419eaa-fe4f-505e-951d-f80c1645c3b9"
     ],
-    "source_uses": {
-      "292338": "original description"
-    },
     "parent_aphia_id": 1250874,
     "valid_tax_id": "TAX-e171d1c5-1feb-5c9c-9a04-1564418cc131"
   },
@@ -7123,9 +6404,6 @@
     "lit_ids": [
       "LIT-dce28e1d-881d-5283-b021-24fb4c879838"
     ],
-    "source_uses": {
-      "287887": "original description"
-    },
     "parent_aphia_id": 1250874,
     "valid_tax_id": "TAX-c86f15d5-2e99-55ea-94f4-0ab88149fc0d"
   },
@@ -7148,9 +6426,6 @@
     "lit_ids": [
       "LIT-fa0fc88a-8e0d-53c7-9b41-9502d4166154"
     ],
-    "source_uses": {
-      "292410": "original description"
-    },
     "parent_aphia_id": 1250874,
     "valid_tax_id": "TAX-34d32cae-6f06-5f05-ad3d-7d845a6c5c7d"
   },
@@ -7173,9 +6448,6 @@
     "lit_ids": [
       "LIT-b3216a41-b833-5292-a63d-760d9ea0c738"
     ],
-    "source_uses": {
-      "294183": "original description"
-    },
     "parent_aphia_id": 1250874,
     "valid_tax_id": "TAX-5e93d369-5802-53ce-98f2-79208172015f"
   },
@@ -7198,9 +6470,6 @@
     "lit_ids": [
       "LIT-fa0fc88a-8e0d-53c7-9b41-9502d4166154"
     ],
-    "source_uses": {
-      "292410": "original description"
-    },
     "parent_aphia_id": 1250874,
     "valid_tax_id": "TAX-20471538-c293-553a-be11-18661bc19344"
   },
@@ -7223,9 +6492,6 @@
     "lit_ids": [
       "LIT-6603215d-34cb-5b58-a7ad-71dd2e03794c"
     ],
-    "source_uses": {
-      "298211": "original description"
-    },
     "parent_aphia_id": 1321056,
     "valid_tax_id": "TAX-b0d74e3e-c48d-5bed-9425-f28f786ab45c"
   },
@@ -7248,9 +6514,6 @@
     "lit_ids": [
       "LIT-0ebfa351-a7d7-5b48-b153-644ab6e255dd"
     ],
-    "source_uses": {
-      "341504": "original description"
-    },
     "parent_aphia_id": 1321056,
     "valid_tax_id": "TAX-2f19fa71-7871-5045-abe4-800213a4e244"
   },
@@ -7273,9 +6536,6 @@
     "lit_ids": [
       "LIT-a92bee58-3afe-5790-ad08-e63ebb98dccb"
     ],
-    "source_uses": {
-      "296084": "original description"
-    },
     "parent_aphia_id": 1321056,
     "valid_tax_id": "TAX-e532f77f-00a8-5387-9f3d-f71647256986"
   },
@@ -7298,9 +6558,6 @@
     "lit_ids": [
       "LIT-ec196af9-f054-50f1-b7c0-daa770f8db20"
     ],
-    "source_uses": {
-      "292296": "original description"
-    },
     "parent_aphia_id": 1023136,
     "valid_tax_id": "TAX-aacbd787-8f1f-5634-bf50-41f49a8176f7"
   },
@@ -7323,9 +6580,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-1ddc2426-7967-5b43-889c-381acd9e8cb4"
   },
@@ -7348,9 +6602,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-5781ad60-4426-5c3d-bdb4-af9fb291219e"
   },
@@ -7373,9 +6624,6 @@
     "lit_ids": [
       "LIT-860817b6-28d3-5134-90b8-921950a4a88c"
     ],
-    "source_uses": {
-      "288899": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-12a9eb83-eb25-5fba-a1b5-4acb0509e83b"
   },
@@ -7398,9 +6646,6 @@
     "lit_ids": [
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d"
     ],
-    "source_uses": {
-      "294634": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-581b67f9-495f-5aaf-95c1-53a3e8c98b98"
   },
@@ -7423,9 +6668,6 @@
     "lit_ids": [
       "LIT-7a0cceca-0ee6-554a-b7cd-f5a44e5e3a28"
     ],
-    "source_uses": {
-      "296072": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-34445e24-1aee-5a5d-b0da-8624fe71ff4e"
   },
@@ -7448,9 +6690,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-1c8fc1e2-1b3c-52a3-b7ea-febd2bc8a84b"
   },
@@ -7473,9 +6712,6 @@
     "lit_ids": [
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d"
     ],
-    "source_uses": {
-      "294634": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-2dd8caa3-258d-5d4c-827e-057c842efa31"
   },
@@ -7498,9 +6734,6 @@
     "lit_ids": [
       "LIT-56f20b70-b1cb-5b27-9d8b-305b63ae2350"
     ],
-    "source_uses": {
-      "298212": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-cf45f595-ff19-5f45-bfd9-e4acc7e328cf"
   },
@@ -7523,9 +6756,6 @@
     "lit_ids": [
       "LIT-5397361f-a4d2-5571-b644-916bb7ce1303"
     ],
-    "source_uses": {
-      "162813": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-1be53ce7-058e-58d4-96c8-1d2b2d142b16"
   },
@@ -7548,9 +6778,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-33455c90-8b3a-5430-9608-ff17850eefbc"
   },
@@ -7573,9 +6800,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-6235d1c6-8ab0-56e5-bce8-842b5f6a453a"
   },
@@ -7598,9 +6822,6 @@
     "lit_ids": [
       "LIT-b6ddd682-cc45-5cb3-b248-debd9a13eca8"
     ],
-    "source_uses": {
-      "299256": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-ac1eb928-9b62-56b2-9959-6581b38b2718"
   },
@@ -7623,9 +6844,6 @@
     "lit_ids": [
       "LIT-f67474ec-39be-5ced-bfbd-491c2995c93f"
     ],
-    "source_uses": {
-      "295639": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-86404919-b183-516a-8b66-303e85c2581a"
   },
@@ -7648,9 +6866,6 @@
     "lit_ids": [
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d"
     ],
-    "source_uses": {
-      "294634": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-ba558eb2-9f43-5884-a24f-78b7b660e57a"
   },
@@ -7673,9 +6888,6 @@
     "lit_ids": [
       "LIT-bf91aad6-128e-51f7-9b34-81cd06014092"
     ],
-    "source_uses": {
-      "293202": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-25d44068-2275-5a11-93f0-887a392e671b"
   },
@@ -7698,9 +6910,6 @@
     "lit_ids": [
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d"
     ],
-    "source_uses": {
-      "294634": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-681b64ae-6b11-50e8-9bbc-21cddf4dde02"
   },
@@ -7724,10 +6933,6 @@
       "LIT-65040672-5f4a-5e7c-8401-75923089b656",
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d"
     ],
-    "source_uses": {
-      "39208": "original description",
-      "294634": "basis of record"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-f45077eb-99f6-555e-b89f-8b7d75519105"
   },
@@ -7750,9 +6955,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-b6fffadc-f6ac-5277-b4dc-bb61f06160dd"
   },
@@ -7775,9 +6977,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-1fcbf4c9-9e0c-5a5c-8f72-45818e4608b4"
   },
@@ -7800,9 +6999,6 @@
     "lit_ids": [
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d"
     ],
-    "source_uses": {
-      "294634": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-05f7aa60-e007-5707-b908-c9dc79f1a110"
   },
@@ -7825,9 +7021,6 @@
     "lit_ids": [
       "LIT-d52714f8-2639-5f5e-bcf9-44906506a622"
     ],
-    "source_uses": {
-      "291969": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-c61a849d-884b-59d4-b779-100370595064"
   },
@@ -7852,11 +7045,6 @@
       "LIT-855e62d0-5194-5e2d-ab78-4c17c6c3c4eb",
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d"
     ],
-    "source_uses": {
-      "260053": "additional source",
-      "292310": "original description",
-      "294634": "basis of record"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-cdb8d8c0-2367-5ad3-9b22-f22f4e5a6d3b"
   },
@@ -7879,9 +7067,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-31f65ef7-62bb-5540-b327-5cc6679e2232"
   },
@@ -7904,9 +7089,6 @@
     "lit_ids": [
       "LIT-564b74ce-30df-59c1-a5d8-582a1047564d"
     ],
-    "source_uses": {
-      "291966": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-ea06dde1-cd58-5ae6-9baf-8cc72623c1a5"
   },
@@ -7929,9 +7111,6 @@
     "lit_ids": [
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d"
     ],
-    "source_uses": {
-      "294634": "original description"
-    },
     "parent_aphia_id": 866744,
     "valid_tax_id": "TAX-8fe674d0-4ba6-59ae-b460-928793cd28ae"
   },
@@ -7954,9 +7133,6 @@
     "lit_ids": [
       "LIT-2f79e6f8-8849-514a-b9df-4806c9901640"
     ],
-    "source_uses": {
-      "465609": "original description"
-    },
     "parent_aphia_id": 995810,
     "chinese_name": "黎氏粒雕螺",
     "legacy": {
@@ -8020,12 +7196,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-30f1565c-59dc-5573-8ca5-7c26dfb0b0c4"
     ],
-    "source_uses": {
-      "364876": "additional source",
-      "298832": "basis of record",
-      "294631": "original description",
-      "294634": "basis of record"
-    },
     "parent_aphia_id": 995810,
     "chinese_name": "薄壳粒雕螺",
     "legacy": {
@@ -8073,13 +7243,6 @@
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "294634": "original description",
-      "292777": "original description",
-      "296386": "source of synonymy",
-      "296388": "source of synonymy"
-    },
     "parent_aphia_id": 1902081,
     "chinese_name": "江氏真管螺",
     "legacy": {
@@ -8181,10 +7344,6 @@
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
       "LIT-0c1f5302-760b-5bd3-8f0d-62182797f685"
     ],
-    "source_uses": {
-      "259917": "additional source",
-      "285624": "original description"
-    },
     "parent_aphia_id": 933102,
     "chinese_name": "王印曲管螺",
     "legacy": {
@@ -8254,10 +7413,6 @@
       "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "296342": "basis of record"
-    },
     "parent_aphia_id": 933102,
     "valid_tax_id": "TAX-563daf38-cb46-4342-a9f1-3606b12ff411",
     "contributors": [
@@ -8350,12 +7505,6 @@
       "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb",
       "LIT-3e2c10b6-a4b7-5bd9-a081-48ab6c7bd23b"
     ],
-    "source_uses": {
-      "347431": "additional source",
-      "353739": "additional source",
-      "299494": "basis of record",
-      "287887": "original description"
-    },
     "parent_aphia_id": 995783,
     "chinese_name": "台湾长蜗牛",
     "legacy": {
@@ -8406,9 +7555,6 @@
     "lit_ids": [
       "LIT-fe3f978a-9f01-53a6-a70c-5a47fcfbad9b"
     ],
-    "source_uses": {
-      "279320": "original description"
-    },
     "parent_aphia_id": 995784,
     "valid_tax_id": "TAX-98f4d145-482c-59b9-a5bd-3473773b5a03"
   },
@@ -8431,9 +7577,6 @@
     "lit_ids": [
       "LIT-fe3f978a-9f01-53a6-a70c-5a47fcfbad9b"
     ],
-    "source_uses": {
-      "279320": "original description"
-    },
     "parent_aphia_id": 995784,
     "valid_tax_id": "TAX-8336b46c-f1bf-5f8f-8bfc-ed5a3d5ae6a8"
   },
@@ -8456,9 +7599,6 @@
     "lit_ids": [
       "LIT-d7fbb807-d0a7-5ed2-b4f8-a61b06c079ab"
     ],
-    "source_uses": {
-      "295277": "original description"
-    },
     "parent_aphia_id": 995784,
     "valid_tax_id": "TAX-fd2e743b-cd83-5d75-8f35-76111ddbf62e"
   },
@@ -8483,11 +7623,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "292338": "original description",
-      "296386": "source of synonymy"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "安氏真管螺",
     "legacy": {
@@ -8554,10 +7689,6 @@
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "292424": "original description"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "标枪真管螺",
     "legacy": {
@@ -8609,9 +7740,6 @@
     "lit_ids": [
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "296386": "original description"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "深刻真管螺",
     "legacy": {
@@ -8655,9 +7783,6 @@
     "lit_ids": [
       "LIT-55958908-3edc-55f2-b9ae-87aa901392d8"
     ],
-    "source_uses": {
-      "436923": "original description"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "大叠水真管螺",
     "legacy": {
@@ -8692,9 +7817,6 @@
     "lit_ids": [
       "LIT-31735852-fc23-5144-b230-0aaeb736490d"
     ],
-    "source_uses": {
-      "292777": "original description"
-    },
     "parent_aphia_id": 933087,
     "valid_tax_id": "TAX-6d5fcea8-da18-5c86-b250-44fd3f28caf9"
   },
@@ -8717,9 +7839,6 @@
     "lit_ids": [
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "296386": "original description"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "克氏真管螺",
     "legacy": {
@@ -8763,9 +7882,6 @@
     "lit_ids": [
       "LIT-c9cc8709-49b4-5e2c-8d13-11fd46c2cceb"
     ],
-    "source_uses": {
-      "436920": "original description"
-    },
     "parent_aphia_id": 933087,
     "valid_tax_id": "TAX-64a97056-a3d5-5465-80be-4078decef1c0"
   },
@@ -8789,10 +7905,6 @@
       "LIT-fa0fc88a-8e0d-53c7-9b41-9502d4166154",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "292410": "original description"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "洛氏真管螺",
     "legacy": {
@@ -8859,10 +7971,6 @@
       "LIT-31735852-fc23-5144-b230-0aaeb736490d",
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba"
     ],
-    "source_uses": {
-      "296388": "new combination reference",
-      "292777": "original description"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "路南真管螺",
     "legacy": {
@@ -8914,9 +8022,6 @@
     "lit_ids": [
       "LIT-d1d22cc1-8259-5b10-8b87-a08d78bf88e1"
     ],
-    "source_uses": {
-      "436921": "original description"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "微小真管螺",
     "legacy": {
@@ -8952,10 +8057,6 @@
       "LIT-b88652e6-099f-5d02-9caf-6b7b869dce8e",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "297724": "original description"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "墙草真管螺",
     "legacy": {
@@ -9011,13 +8112,6 @@
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba",
       "LIT-541d969a-5344-55df-b0a3-c05bd598f6e3"
     ],
-    "source_uses": {
-      "406835": "additional source",
-      "298832": "basis of record",
-      "294634": "original description",
-      "292777": "original description",
-      "296388": "source of synonymy"
-    },
     "parent_aphia_id": 933087,
     "chinese_name": "平纹真管螺",
     "legacy": {
@@ -9078,11 +8172,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "294634": "original description",
-      "296386": "source of synonymy"
-    },
     "parent_aphia_id": 1319989,
     "chinese_name": "切短扩环螺",
     "legacy": {
@@ -9148,9 +8237,6 @@
     "lit_ids": [
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "296386": "original description"
-    },
     "parent_aphia_id": 1319989,
     "chinese_name": "假反扩环螺",
     "legacy": {
@@ -9203,10 +8289,6 @@
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
       "LIT-993c3b5c-c7cd-583d-be76-b9720b1f1ae3"
     ],
-    "source_uses": {
-      "515731": "additional source",
-      "285624": "original description"
-    },
     "parent_aphia_id": 1355543,
     "chinese_name": "哈氏奇管螺",
     "legacy": {
@@ -9262,14 +8344,6 @@
       "LIT-50fa324b-8ae5-5a17-aea4-986413150c13",
       "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1"
     ],
-    "source_uses": {
-      "436930": "additional source",
-      "442860": "additional source",
-      "353739": "basis of record",
-      "416567": "biology source",
-      "287887": "original description",
-      "299494": "basis of record"
-    },
     "parent_aphia_id": 933054,
     "chinese_name": "台湾丽管螺",
     "legacy": {
@@ -9335,9 +8409,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 933054,
     "chinese_name": "二褶卵旋螺",
     "legacy": {
@@ -9389,9 +8460,6 @@
     "lit_ids": [
       "LIT-c9cc8709-49b4-5e2c-8d13-11fd46c2cceb"
     ],
-    "source_uses": {
-      "436920": "original description"
-    },
     "parent_aphia_id": 933054,
     "valid_tax_id": "TAX-64a97056-a3d5-5465-80be-4078decef1c0"
   },
@@ -9414,9 +8482,6 @@
     "lit_ids": [
       "LIT-31735852-fc23-5144-b230-0aaeb736490d"
     ],
-    "source_uses": {
-      "292777": "original description"
-    },
     "parent_aphia_id": 933054,
     "valid_tax_id": "TAX-24960310-ec5b-5397-8ecf-d7b45092b966"
   },
@@ -9441,11 +8506,6 @@
       "LIT-31735852-fc23-5144-b230-0aaeb736490d",
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba"
     ],
-    "source_uses": {
-      "294634": "original description",
-      "292777": "original description",
-      "296388": "source of synonymy"
-    },
     "parent_aphia_id": 933054,
     "chinese_name": "大青丽管螺",
     "legacy": {
@@ -9504,9 +8564,6 @@
     "lit_ids": [
       "LIT-1914f312-a7f0-594d-b281-6bf1733f80bc"
     ],
-    "source_uses": {
-      "364649": "original description"
-    },
     "parent_aphia_id": 933054,
     "chinese_name": "志刚丽管螺",
     "legacy": {
@@ -9543,11 +8600,6 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "260823": "additional source",
-      "296389": "original description",
-      "259926": "basis of record"
-    },
     "parent_aphia_id": 933054,
     "chinese_name": "壮丽丽管螺",
     "legacy": {
@@ -9600,10 +8652,6 @@
       "LIT-7c1ab779-ac04-571e-b465-80409e7c672f",
       "LIT-fa658d88-835c-5492-8c47-43a09350443d"
     ],
-    "source_uses": {
-      "483837": "new combination reference",
-      "434011": "original description"
-    },
     "parent_aphia_id": 933054,
     "chinese_name": "新星丽管螺Formosana xinxingae",
     "legacy": {
@@ -9686,9 +8734,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1600066,
     "chinese_name": "缩小卵旋螺",
     "legacy": {
@@ -9756,11 +8801,6 @@
       "LIT-db0eb3f8-585b-5e0e-8766-92d342a5e195",
       "LIT-9bb1c63c-e8dd-5ac3-a29d-c3ce831ead8e"
     ],
-    "source_uses": {
-      "298216": "additional source",
-      "289866": "additional source",
-      "434607": "original description"
-    },
     "parent_aphia_id": 934358,
     "chinese_name": "齐氏灌木蜗牛",
     "legacy": {
@@ -9812,9 +8852,6 @@
     "lit_ids": [
       "LIT-f4a35b0e-eccb-5909-b7bf-1d586f260ae2"
     ],
-    "source_uses": {
-      "296799": "original description"
-    },
     "parent_aphia_id": 956177,
     "valid_tax_id": "TAX-daec7707-2139-5032-9e62-d0c91b958379"
   },
@@ -9837,9 +8874,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 933037,
     "chinese_name": "厚唇斜管螺",
     "legacy": {
@@ -9877,12 +8911,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "294166": "additional source",
-      "294182": "original description",
-      "296389": "basis of record"
-    },
     "parent_aphia_id": 933037,
     "valid_tax_id": "TAX-ee08d739-6bcf-5c39-b7c4-dbbb00d011d1"
   },
@@ -9907,11 +8935,6 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
       "LIT-a02723dd-be8e-53d4-8d5a-2d866d96890c"
     ],
-    "source_uses": {
-      "568769": "additional source",
-      "260823": "basis of record",
-      "296389": "original description"
-    },
     "parent_aphia_id": 933037,
     "chinese_name": "涨肚斜管螺",
     "legacy": {
@@ -9957,10 +8980,6 @@
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
       "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373"
     ],
-    "source_uses": {
-      "285624": "original description",
-      "296342": "basis of record"
-    },
     "parent_aphia_id": 933037,
     "chinese_name": "马氏斜管螺",
     "legacy": {
@@ -9999,13 +9018,6 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
       "LIT-5415a01b-d775-52f5-a334-f4b713de175a"
     ],
-    "source_uses": {
-      "488096": "additional source",
-      "260823": "basis of record",
-      "353361": "additional source",
-      "483912": "original description",
-      "296389": "basis of record"
-    },
     "parent_aphia_id": 933037,
     "chinese_name": "奇异斜管螺",
     "legacy": {
@@ -10058,10 +9070,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "296389": "original description"
-    },
     "parent_aphia_id": 933037,
     "chinese_name": "大久保斜管螺",
     "legacy": {
@@ -10107,10 +9115,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373"
     ],
-    "source_uses": {
-      "296342": "basis of record",
-      "296389": "original description"
-    },
     "parent_aphia_id": 933037,
     "chinese_name": "伪大口斜管螺",
     "legacy": {
@@ -10155,9 +9159,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 933037,
     "chinese_name": "微红斜管螺",
     "legacy": {
@@ -10193,10 +9194,6 @@
       "LIT-935de594-5eae-5d50-92ff-b12bdad7b5da",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "292761": "original description"
-    },
     "parent_aphia_id": 933037,
     "chinese_name": "暗昏斜管螺",
     "legacy": {
@@ -10241,9 +9238,6 @@
     "lit_ids": [
       "LIT-e400b6c1-dd8c-5a50-b9cb-a461d9fc4364"
     ],
-    "source_uses": {
-      "388796": "original description"
-    },
     "parent_aphia_id": 818301,
     "valid_tax_id": "TAX-037a83ee-f9a2-58a7-b85e-6db580ab1026"
   },
@@ -10267,10 +9261,6 @@
       "LIT-e400b6c1-dd8c-5a50-b9cb-a461d9fc4364",
       "LIT-4df3090a-0a85-5bc1-8238-77e412455f57"
     ],
-    "source_uses": {
-      "475197": "additional source",
-      "388796": "original description"
-    },
     "parent_aphia_id": 818301,
     "valid_tax_id": "TAX-aa17a27f-827f-509f-97e3-ba085207ec49"
   },
@@ -10293,9 +9283,6 @@
     "lit_ids": [
       "LIT-e400b6c1-dd8c-5a50-b9cb-a461d9fc4364"
     ],
-    "source_uses": {
-      "388796": "original description"
-    },
     "parent_aphia_id": 818301,
     "valid_tax_id": "TAX-c002a309-a904-5155-8b02-ecdf3a26e5c4"
   },
@@ -10319,10 +9306,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296389": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 997265,
     "valid_tax_id": "TAX-9e82d617-15bd-5c41-b9f2-ad6bc77a3fe1"
   },
@@ -10345,9 +9328,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 933255,
     "valid_tax_id": "TAX-dace2052-10b7-5691-8fe4-aedac20a3bb8"
   },
@@ -10370,9 +9350,6 @@
     "lit_ids": [
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56"
     ],
-    "source_uses": {
-      "296389": "original description"
-    },
     "parent_aphia_id": 997270,
     "valid_tax_id": "TAX-67f13c0b-5745-5665-9dde-3daf7d1a1629"
   },
@@ -10395,9 +9372,6 @@
     "lit_ids": [
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "296386": "original description"
-    },
     "parent_aphia_id": 1371069,
     "valid_tax_id": "TAX-caed8564-7064-5c1b-84c9-4539748ca952"
   },
@@ -10420,9 +9394,6 @@
     "lit_ids": [
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "296386": "original description"
-    },
     "parent_aphia_id": 1371069,
     "valid_tax_id": "TAX-cf668271-91cf-565b-a9a3-ec68b9d417cd"
   },
@@ -10445,9 +9416,6 @@
     "lit_ids": [
       "LIT-56f20b70-b1cb-5b27-9d8b-305b63ae2350"
     ],
-    "source_uses": {
-      "298212": "original description"
-    },
     "parent_aphia_id": 886721,
     "chinese_name": "迷路拟管螺",
     "legacy": {
@@ -10499,9 +9467,6 @@
     "lit_ids": [
       "LIT-447a71a9-0ce4-5241-a1cf-126cd7cfcf8b"
     ],
-    "source_uses": {
-      "456325": "original description"
-    },
     "parent_aphia_id": 886721,
     "chinese_name": "南江拟管螺",
     "legacy": {
@@ -10539,12 +9504,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "298832": "basis of record",
-      "39208": "original description",
-      "294634": "basis of record"
-    },
     "parent_aphia_id": 886721,
     "valid_tax_id": "TAX-f45077eb-99f6-555e-b89f-8b7d75519105"
   },
@@ -10567,9 +9526,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 886721,
     "chinese_name": "取代拟管螺",
     "legacy": {
@@ -10614,9 +9570,6 @@
     "lit_ids": [
       "LIT-7fd14668-01aa-523c-b4b1-1ee2ee4177be"
     ],
-    "source_uses": {
-      "296418": "original description"
-    },
     "parent_aphia_id": 886721,
     "valid_tax_id": "TAX-a6672f0c-eb78-5f56-a746-a8564d1d984f"
   },
@@ -10640,10 +9593,6 @@
       "LIT-37f190b1-0b84-5cdd-979a-2e04e366c38f",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "292148": "original description"
-    },
     "parent_aphia_id": 886721,
     "chinese_name": "汶川拟管螺",
     "legacy": {
@@ -10690,11 +9639,6 @@
       "LIT-31735852-fc23-5144-b230-0aaeb736490d",
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba"
     ],
-    "source_uses": {
-      "292777": "additional source",
-      "430788": "original description",
-      "296388": "new combination reference"
-    },
     "parent_aphia_id": 886721,
     "valid_tax_id": "TAX-a61051f4-0d77-5e62-8981-6bf9baba0ef8"
   },
@@ -10717,9 +9661,6 @@
     "lit_ids": [
       "LIT-b88652e6-099f-5d02-9caf-6b7b869dce8e"
     ],
-    "source_uses": {
-      "297724": "original description"
-    },
     "parent_aphia_id": 1902053,
     "chinese_name": "张口拟管螺",
     "legacy": {
@@ -10779,10 +9720,6 @@
       "LIT-495accc5-7077-55fa-a25c-5621903ece4e",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "basis of record",
-      "418262": "original description"
-    },
     "parent_aphia_id": 996251,
     "chinese_name": "左沟颈螺",
     "legacy": {
@@ -10828,10 +9765,6 @@
       "LIT-615ccde8-1684-5f63-9f38-d5104e122305",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "basis of record",
-      "291761": "original description"
-    },
     "parent_aphia_id": 996251,
     "chinese_name": "格氏沟颈螺",
     "legacy": {
@@ -10880,13 +9813,6 @@
       "LIT-8b81b6a8-2cf5-596b-aa02-4307d3fb65cb",
       "LIT-2b207fe6-73b4-5a62-a059-d37632390a9d"
     ],
-    "source_uses": {
-      "442260": "additional source",
-      "406770": "basis of record",
-      "290228": "original description",
-      "298832": "basis of record",
-      "446304": "basis of record"
-    },
     "parent_aphia_id": 995813,
     "chinese_name": "马氏库页蜗牛",
     "legacy": {
@@ -10984,14 +9910,6 @@
       "LIT-2b207fe6-73b4-5a62-a059-d37632390a9d",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "448022": "additional source",
-      "406770": "additional source",
-      "442260": "additional source",
-      "298216": "basis of record",
-      "290228": "original description",
-      "298832": "basis of record"
-    },
     "parent_aphia_id": 995813,
     "chinese_name": "米氏库页蜗牛",
     "legacy": {
@@ -11052,12 +9970,6 @@
       "LIT-8b81b6a8-2cf5-596b-aa02-4307d3fb65cb",
       "LIT-2b207fe6-73b4-5a62-a059-d37632390a9d"
     ],
-    "source_uses": {
-      "442260": "additional source",
-      "406770": "basis of record",
-      "290228": "original description",
-      "298832": "basis of record"
-    },
     "parent_aphia_id": 995813,
     "chinese_name": "赛氏库页蜗牛",
     "legacy": {
@@ -11118,12 +10030,6 @@
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "423666": "additional source",
-      "448022": "additional source",
-      "298832": "additional source",
-      "279320": "original description"
-    },
     "parent_aphia_id": 995814,
     "chinese_name": "安多射带蜗牛",
     "legacy": {
@@ -11160,11 +10066,6 @@
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "423666": "additional source",
-      "448022": "additional source",
-      "382392": "original description"
-    },
     "parent_aphia_id": 995814,
     "chinese_name": "棱脊射带蜗牛",
     "legacy": {
@@ -11201,11 +10102,6 @@
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "448022": "basis of record",
-      "291627": "original description",
-      "423666": "source of synonymy"
-    },
     "parent_aphia_id": 995814,
     "chinese_name": "龙骨射带蜗牛",
     "legacy": {
@@ -11274,13 +10170,6 @@
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "423666": "additional source",
-      "448022": "additional source",
-      "279320": "basis of record",
-      "291627": "original description",
-      "418262": "basis of record"
-    },
     "parent_aphia_id": 995814,
     "chinese_name": "涂抹射带蜗牛",
     "legacy": {
@@ -11348,12 +10237,6 @@
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "298832": "additional source",
-      "423666": "additional source",
-      "448022": "additional source",
-      "279320": "original description"
-    },
     "parent_aphia_id": 995814,
     "chinese_name": "双结射带蜗牛",
     "legacy": {
@@ -11445,12 +10328,6 @@
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "448022": "additional source",
-      "298832": "additional source",
-      "279320": "original description",
-      "423666": "source of synonymy"
-    },
     "parent_aphia_id": 995814,
     "chinese_name": "窄射带蜗牛",
     "legacy": {
@@ -11559,12 +10436,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "288899": "original description",
-      "294634": "basis of record",
-      "296386": "source of synonymy"
-    },
     "parent_aphia_id": 996164,
     "chinese_name": "斯氏长管螺",
     "legacy": {
@@ -11646,10 +10517,6 @@
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "292424": "original description"
-    },
     "parent_aphia_id": 996164,
     "chinese_name": "福克长管螺",
     "legacy": {
@@ -11695,10 +10562,6 @@
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "294634": "original description"
-    },
     "parent_aphia_id": 996164,
     "chinese_name": "飞镖长管螺",
     "legacy": {
@@ -11744,10 +10607,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296386": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 996165,
     "chinese_name": "耶稣小长管螺",
     "legacy": {
@@ -11782,9 +10641,6 @@
     "lit_ids": [
       "LIT-93a47287-d7f2-5483-9c76-cba568676289"
     ],
-    "source_uses": {
-      "294172": "original description"
-    },
     "parent_aphia_id": 993710,
     "chinese_name": "陈旧珠管螺",
     "legacy": {
@@ -11843,9 +10699,6 @@
     "lit_ids": [
       "LIT-7fd14668-01aa-523c-b4b1-1ee2ee4177be"
     ],
-    "source_uses": {
-      "296418": "original description"
-    },
     "parent_aphia_id": 993710,
     "valid_tax_id": "TAX-a6672f0c-eb78-5f56-a746-a8564d1d984f"
   },
@@ -11870,11 +10723,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-5b31e3af-c068-5e90-bd8b-9caba6ca37db"
     ],
-    "source_uses": {
-      "432187": "basis of record",
-      "345291": "original description",
-      "298832": "basis of record"
-    },
     "parent_aphia_id": 995789,
     "chinese_name": "江西鞭巴蜗牛",
     "legacy": {
@@ -11934,11 +10782,6 @@
       "LIT-0ebfa351-a7d7-5b48-b153-644ab6e255dd",
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "292410": "original description",
-      "296386": "source of synonymy",
-      "341504": "original description"
-    },
     "parent_aphia_id": 1902063,
     "chinese_name": "希氏管螺",
     "legacy": {
@@ -12005,10 +10848,6 @@
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
       "LIT-0c1f5302-760b-5bd3-8f0d-62182797f685"
     ],
-    "source_uses": {
-      "285624": "original description",
-      "259917": "status source"
-    },
     "parent_aphia_id": 1902063,
     "chinese_name": "马氏管螺",
     "legacy": {
@@ -12061,10 +10900,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296386": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 1902063,
     "chinese_name": "假尖管螺",
     "legacy": {
@@ -12119,12 +10954,6 @@
       "LIT-31735852-fc23-5144-b230-0aaeb736490d",
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba"
     ],
-    "source_uses": {
-      "292424": "original description",
-      "292777": "original description",
-      "294396": "additional source",
-      "296388": "source of synonymy"
-    },
     "parent_aphia_id": 1902063,
     "chinese_name": "假白氏管螺",
     "legacy": {
@@ -12198,10 +11027,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296389": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 933058,
     "chinese_name": "高木奇管螺",
     "legacy": {
@@ -12237,10 +11062,6 @@
       "LIT-495accc5-7077-55fa-a25c-5621903ece4e",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "418262": "original description"
-    },
     "parent_aphia_id": 996262,
     "chinese_name": "白缘奇异螺",
     "legacy": {
@@ -12295,12 +11116,6 @@
       "LIT-7f96afce-7d6b-55ad-bd35-7f94fc39ddd7",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "additional source",
-      "341939": "basis of record",
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 996262,
     "chinese_name": "美名奇异螺",
     "legacy": {
@@ -12346,10 +11161,6 @@
       "LIT-7b392a7e-144e-59ee-a39a-abd0feccf2bc",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "291596": "original description",
-      "355620": "additional source"
-    },
     "parent_aphia_id": 996262,
     "chinese_name": "哈氏奇异螺",
     "legacy": {
@@ -12403,11 +11214,6 @@
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "basis of record",
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 996262,
     "chinese_name": "间盖奇异螺",
     "legacy": {
@@ -12454,11 +11260,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-f258e3f6-6858-5052-8d24-c61e34cac34a"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "298794": "additional source",
-      "442301": "original description"
-    },
     "parent_aphia_id": 996262,
     "chinese_name": "前颀奇异螺",
     "legacy": {
@@ -12505,11 +11306,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "additional source",
-      "298832": "basis of record",
-      "291596": "original description"
-    },
     "parent_aphia_id": 996262,
     "chinese_name": "透奇异螺",
     "legacy": {
@@ -12555,10 +11351,6 @@
       "LIT-1a7825b1-d8cf-53bf-8da6-230ab9ec4642",
       "LIT-80038f32-5179-5123-9246-dec4a22f92e8"
     ],
-    "source_uses": {
-      "383381": "additional source",
-      "343399": "original description"
-    },
     "parent_aphia_id": 995893,
     "chinese_name": "邓氏多粒螺",
     "legacy": {
@@ -12601,17 +11393,6 @@
       "LIT-80038f32-5179-5123-9246-dec4a22f92e8",
       "LIT-96e66cb3-4eb6-5d48-a682-7112d7950e6e"
     ],
-    "source_uses": {
-      "393841": "additional source",
-      "298832": "additional source",
-      "380773": "additional source",
-      "568945": "additional source",
-      "383381": "additional source",
-      "289740": "basis of record",
-      "296074": "original description",
-      "291966": "original description",
-      "393377": "basis of record"
-    },
     "parent_aphia_id": 995893,
     "chinese_name": "伊氏多粒螺",
     "legacy": {
@@ -12680,13 +11461,6 @@
       "LIT-8a352240-2022-534d-9e53-a4b14b3aa139",
       "LIT-80038f32-5179-5123-9246-dec4a22f92e8"
     ],
-    "source_uses": {
-      "393841": "additional source",
-      "383381": "additional source",
-      "298832": "basis of record",
-      "365055": "original description",
-      "393377": "basis of record"
-    },
     "parent_aphia_id": 995893,
     "chinese_name": "衡山多粒螺",
     "legacy": {
@@ -12741,13 +11515,6 @@
       "LIT-8a352240-2022-534d-9e53-a4b14b3aa139",
       "LIT-80038f32-5179-5123-9246-dec4a22f92e8"
     ],
-    "source_uses": {
-      "393841": "additional source",
-      "383381": "additional source",
-      "298832": "basis of record",
-      "295730": "original description",
-      "393377": "basis of record"
-    },
     "parent_aphia_id": 995893,
     "valid_tax_id": "TAX-afaa1599-bd1f-5d58-9ca4-7030d49b5fd5"
   },
@@ -12772,11 +11539,6 @@
       "LIT-b65e8558-5e8a-54a6-a0a1-c36aee5da8db",
       "LIT-2e1d5ab5-b1d9-5823-9446-605b62e6176d"
     ],
-    "source_uses": {
-      "391680": "new combination reference",
-      "365416": "additional source",
-      "388107": "original description"
-    },
     "parent_aphia_id": 956185,
     "chinese_name": "卡氏真厚螺",
     "legacy": {
@@ -12828,10 +11590,6 @@
       "LIT-cc10e4f3-1542-59a6-832f-3b5cae4cb4ae",
       "LIT-2e1d5ab5-b1d9-5823-9446-605b62e6176d"
     ],
-    "source_uses": {
-      "391680": "new combination reference",
-      "507952": "original description"
-    },
     "parent_aphia_id": 956185,
     "chinese_name": "锡氏真厚螺",
     "legacy": {
@@ -12883,10 +11641,6 @@
       "LIT-e400b6c1-dd8c-5a50-b9cb-a461d9fc4364",
       "LIT-2e1d5ab5-b1d9-5823-9446-605b62e6176d"
     ],
-    "source_uses": {
-      "391680": "new combination reference",
-      "388796": "original description"
-    },
     "parent_aphia_id": 956185,
     "chinese_name": "小谷粒真厚螺",
     "legacy": {
@@ -12946,10 +11700,6 @@
       "LIT-d7fbb807-d0a7-5ed2-b4f8-a61b06c079ab",
       "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb"
     ],
-    "source_uses": {
-      "353739": "basis of record",
-      "295277": "original description"
-    },
     "parent_aphia_id": 956185,
     "chinese_name": "鹿野岛蜗牛",
     "legacy": {
@@ -12996,11 +11746,6 @@
       "LIT-b21006cd-f9ca-57b8-8c29-5cd1b32c4eee",
       "LIT-5cf7b371-68ab-5a97-b321-273d4c85583f"
     ],
-    "source_uses": {
-      "288135": "basis of record",
-      "446304": "new combination reference",
-      "294634": "original description"
-    },
     "parent_aphia_id": 956185,
     "chinese_name": "广德岛蜗牛",
     "legacy": {
@@ -13052,10 +11797,6 @@
       "LIT-e400b6c1-dd8c-5a50-b9cb-a461d9fc4364",
       "LIT-2e1d5ab5-b1d9-5823-9446-605b62e6176d"
     ],
-    "source_uses": {
-      "391680": "new combination reference",
-      "388796": "original description"
-    },
     "parent_aphia_id": 956185,
     "chinese_name": "斯氏真厚螺",
     "legacy": {
@@ -13111,13 +11852,6 @@
       "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb",
       "LIT-3e2c10b6-a4b7-5bd9-a081-48ab6c7bd23b"
     ],
-    "source_uses": {
-      "353739": "additional source",
-      "347431": "additional source",
-      "299494": "basis of record",
-      "393063": "additional source",
-      "349098": "original description"
-    },
     "parent_aphia_id": 956185,
     "chinese_name": "郇和岛蜗牛",
     "legacy": {
@@ -13169,10 +11903,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296389": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 997258,
     "valid_tax_id": "TAX-a45c163b-808b-5bc2-b653-f4cd5d6216f5"
   },
@@ -13196,10 +11926,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296389": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 997258,
     "valid_tax_id": "TAX-b998ee68-265c-507e-ab69-e6eeb9b819a4"
   },
@@ -13222,9 +11948,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 933099,
     "valid_tax_id": "TAX-0bebfacd-ae75-567a-88a0-6eaffa0ee4e4"
   },
@@ -13249,11 +11972,6 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "260823": "additional source",
-      "296389": "original description",
-      "259926": "basis of record"
-    },
     "parent_aphia_id": 933099,
     "valid_tax_id": "TAX-d90c4b3c-8283-538f-b7ff-a107bd152373"
   },
@@ -13278,11 +11996,6 @@
       "LIT-578912c1-c5a8-51b1-aba3-dc4b5410974e",
       "LIT-fec0f890-7b67-5c0f-88cc-f95a17463b62"
     ],
-    "source_uses": {
-      "506578": "additional source",
-      "289740": "basis of record",
-      "291966": "original description"
-    },
     "parent_aphia_id": 886716,
     "chinese_name": "温布埃卵旋螺",
     "legacy": {
@@ -13334,9 +12047,6 @@
     "lit_ids": [
       "LIT-7c1ab779-ac04-571e-b465-80409e7c672f"
     ],
-    "source_uses": {
-      "434011": "original description"
-    },
     "parent_aphia_id": 886716,
     "valid_tax_id": "TAX-43b7700d-2ab4-5f2f-bda3-de326474c76e",
     "extraction_2019_2024": {
@@ -13415,9 +12125,6 @@
     "lit_ids": [
       "LIT-b6ddd682-cc45-5cb3-b248-debd9a13eca8"
     ],
-    "source_uses": {
-      "299256": "original description"
-    },
     "parent_aphia_id": 1393066,
     "chinese_name": "罗氏乳突管螺",
     "legacy": {
@@ -13480,13 +12187,6 @@
       "LIT-0c1f5302-760b-5bd3-8f0d-62182797f685",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "296074": "original description",
-      "259917": "source of synonymy",
-      "296342": "original description",
-      "296389": "additional source"
-    },
     "parent_aphia_id": 1393066,
     "chinese_name": "红棕色乳突管螺",
     "legacy": {
@@ -13554,11 +12254,6 @@
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "basis of record",
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 1375290,
     "chinese_name": "谐鸟唇螺",
     "legacy": {
@@ -13605,11 +12300,6 @@
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9",
       "LIT-88cf40b1-40c1-5096-aa5e-0d9e7d2f4bb6"
     ],
-    "source_uses": {
-      "500668": "additional source",
-      "355620": "basis of record",
-      "414329": "original description"
-    },
     "parent_aphia_id": 1375290,
     "chinese_name": "德氏鸟唇螺",
     "legacy": {
@@ -13656,12 +12346,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "additional source",
-      "298832": "basis of record",
-      "336542": "additional source",
-      "298165": "original description"
-    },
     "parent_aphia_id": 1375290,
     "chinese_name": "念珠鸟唇螺",
     "legacy": {
@@ -13707,10 +12391,6 @@
       "LIT-99bd8650-96b2-56d8-8f5b-63ac1028e436",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "basis of record",
-      "414329": "original description"
-    },
     "parent_aphia_id": 1375290,
     "chinese_name": "皮氏鸟唇螺",
     "legacy": {
@@ -13754,9 +12434,6 @@
     "lit_ids": [
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "basis of record"
-    },
     "parent_aphia_id": 1375290,
     "chinese_name": "罗氏鸟唇螺",
     "legacy": {
@@ -13802,11 +12479,6 @@
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "basis of record",
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 1375290,
     "chinese_name": "圆鸟唇螺",
     "legacy": {
@@ -13853,11 +12525,6 @@
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 1375290,
     "chinese_name": "枯藤鸟唇螺",
     "legacy": {
@@ -13902,9 +12569,6 @@
     "lit_ids": [
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb"
     ],
-    "source_uses": {
-      "285624": "original description"
-    },
     "parent_aphia_id": 997274,
     "valid_tax_id": "TAX-9e1a2805-c456-5762-8752-cd1a550bdfb0"
   },
@@ -13928,10 +12592,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296386": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 997274,
     "valid_tax_id": "TAX-5fc09980-9904-52bb-b4ed-ffd1ea15cb2d"
   },
@@ -13955,10 +12615,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296386": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 933258,
     "valid_tax_id": "TAX-4e397e0b-9f68-5ce0-a484-9ad94dd544a9"
   },
@@ -13981,9 +12637,6 @@
     "lit_ids": [
       "LIT-37f190b1-0b84-5cdd-979a-2e04e366c38f"
     ],
-    "source_uses": {
-      "292148": "original description"
-    },
     "parent_aphia_id": 1375473,
     "valid_tax_id": "TAX-d974fcd4-54ec-577e-aaf7-6af581e1eaea"
   },
@@ -14006,9 +12659,6 @@
     "lit_ids": [
       "LIT-55975ee2-a37b-5046-9840-4610f08462a7"
     ],
-    "source_uses": {
-      "292149": "original description"
-    },
     "parent_aphia_id": 1375473,
     "valid_tax_id": "TAX-944b5f91-f3ae-5982-bd2c-0c603116a0d1"
   },
@@ -14031,9 +12681,6 @@
     "lit_ids": [
       "LIT-37f190b1-0b84-5cdd-979a-2e04e366c38f"
     ],
-    "source_uses": {
-      "292148": "original description"
-    },
     "parent_aphia_id": 1375473,
     "valid_tax_id": "TAX-4fdd1bb2-9b0a-5292-b00b-fc8c6cad4efa"
   },
@@ -14059,12 +12706,6 @@
       "LIT-10f9c0b2-0433-55ac-8204-ee4e5b9785c7",
       "LIT-6d77fd9c-a148-5118-8c28-b4c68337c454"
     ],
-    "source_uses": {
-      "452376": "additional source",
-      "407718": "additional source",
-      "298832": "basis of record",
-      "298211": "original description"
-    },
     "parent_aphia_id": 888234,
     "valid_tax_id": "TAX-b0d74e3e-c48d-5bed-9425-f28f786ab45c"
   },
@@ -14088,10 +12729,6 @@
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "296386": "original description",
-      "260823": "basis of record"
-    },
     "parent_aphia_id": 888234,
     "chinese_name": "贝氏管螺",
     "legacy": {
@@ -14138,11 +12775,6 @@
       "LIT-0ebfa351-a7d7-5b48-b153-644ab6e255dd",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "341504": "original description",
-      "294634": "basis of record"
-    },
     "parent_aphia_id": 888234,
     "chinese_name": "布谷管螺",
     "legacy": {
@@ -14209,10 +12841,6 @@
       "LIT-7a0cceca-0ee6-554a-b7cd-f5a44e5e3a28",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "296072": "original description"
-    },
     "parent_aphia_id": 888234,
     "valid_tax_id": "TAX-34445e24-1aee-5a5d-b0da-8624fe71ff4e"
   },
@@ -14236,10 +12864,6 @@
       "LIT-a92bee58-3afe-5790-ad08-e63ebb98dccb",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "296084": "original description"
-    },
     "parent_aphia_id": 888234,
     "chinese_name": "海南管螺",
     "legacy": {
@@ -14292,10 +12916,6 @@
       "LIT-50fa3c1e-2a70-5c3d-9426-fdf4fb2ce671",
       "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb"
     ],
-    "source_uses": {
-      "417171": "original description",
-      "353739": "basis of record"
-    },
     "parent_aphia_id": 888234,
     "valid_tax_id": "TAX-21b22e82-971c-5dfc-8008-54cc2af3b399"
   },
@@ -14328,19 +12948,6 @@
       "LIT-6d77fd9c-a148-5118-8c28-b4c68337c454",
       "LIT-fec0f890-7b67-5c0f-88cc-f95a17463b62"
     ],
-    "source_uses": {
-      "404009": "additional source",
-      "414154": "additional source",
-      "506578": "additional source",
-      "414577": "additional source",
-      "289740": "basis of record",
-      "295639": "original description",
-      "292777": "original description",
-      "293568": "original description",
-      "296342": "basis of record",
-      "296388": "source of synonymy",
-      "452376": "source of synonymy"
-    },
     "parent_aphia_id": 888234,
     "valid_tax_id": "TAX-86404919-b183-516a-8b66-303e85c2581a",
     "extraction_2019_2024": {
@@ -14395,9 +13002,6 @@
     "lit_ids": [
       "LIT-d41a72e5-b905-5776-b958-3745b78f9d76"
     ],
-    "source_uses": {
-      "465620": "original description"
-    },
     "parent_aphia_id": 888234,
     "chinese_name": "文县管螺",
     "legacy": {
@@ -14436,13 +13040,6 @@
       "LIT-f9f8e84f-d9f6-5089-a5b8-6979ecde3b75",
       "LIT-3fd0e279-30c2-5291-b5c3-bc2bc9241d54"
     ],
-    "source_uses": {
-      "298832": "additional source",
-      "556718": "additional source",
-      "279320": "basis of record",
-      "483024": "status source",
-      "291627": "original description"
-    },
     "parent_aphia_id": 995819,
     "chinese_name": "马氏拟蛇蜗牛",
     "legacy": {
@@ -14521,9 +13118,6 @@
     "lit_ids": [
       "LIT-9ccd0e40-c769-53e0-9a02-628f0ad0dc75"
     ],
-    "source_uses": {
-      "294396": "original description"
-    },
     "parent_aphia_id": 995796,
     "valid_tax_id": "TAX-6ef5424c-5f92-53f0-bbd1-7d848e7bf0e9"
   },
@@ -14547,10 +13141,6 @@
       "LIT-fe3f978a-9f01-53a6-a70c-5a47fcfbad9b",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "additional source",
-      "279320": "original description"
-    },
     "parent_aphia_id": 995796,
     "valid_tax_id": "TAX-783f2006-f024-5309-8f89-864f070c28cd"
   },
@@ -14573,9 +13163,6 @@
     "lit_ids": [
       "LIT-0740d98c-ad30-5e1e-bee8-940c41b208a8"
     ],
-    "source_uses": {
-      "299873": "original description"
-    },
     "parent_aphia_id": 997581,
     "valid_tax_id": "TAX-9fe7f40f-8998-5b1d-8dc9-12be7ace2f99"
   },
@@ -14603,14 +13190,6 @@
       "LIT-db0eb3f8-585b-5e0e-8766-92d342a5e195",
       "LIT-d30b4029-eb20-5b73-b8e5-21bc615ac7b9"
     ],
-    "source_uses": {
-      "298216": "additional source",
-      "299873": "basis of record",
-      "407975": "original description",
-      "410596": "additional source",
-      "298832": "basis of record",
-      "436225": "additional source"
-    },
     "parent_aphia_id": 995820,
     "chinese_name": "双线中亚桥齿螺",
     "legacy": {
@@ -14720,12 +13299,6 @@
       "LIT-0740d98c-ad30-5e1e-bee8-940c41b208a8",
       "LIT-9bb1c63c-e8dd-5ac3-a29d-c3ce831ead8e"
     ],
-    "source_uses": {
-      "290315": "original description",
-      "279320": "basis of record",
-      "289866": "source of synonymy",
-      "299873": "source of synonymy"
-    },
     "parent_aphia_id": 995820,
     "chinese_name": "斯氏桥齿螺",
     "legacy": {
@@ -14832,9 +13405,6 @@
     "lit_ids": [
       "LIT-0740d98c-ad30-5e1e-bee8-940c41b208a8"
     ],
-    "source_uses": {
-      "299873": "original description"
-    },
     "parent_aphia_id": 995820,
     "chinese_name": "中甸桥齿螺",
     "legacy": {
@@ -14879,9 +13449,6 @@
     "lit_ids": [
       "LIT-34080891-7490-57de-a6ee-8aac36337b1f"
     ],
-    "source_uses": {
-      "402117": "original description"
-    },
     "parent_aphia_id": 1493051,
     "chinese_name": "沐林象管螺",
     "legacy": {
@@ -14984,12 +13551,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "442301": "original description",
-      "355620": "basis of record",
-      "279320": "basis of record",
-      "298832": "basis of record"
-    },
     "parent_aphia_id": 995822,
     "chinese_name": "宽体假拟锥螺Pseudobuliminus pinguis (Ancey, 1882)",
     "legacy": {
@@ -15050,11 +13611,6 @@
       "LIT-21e841a2-681d-54c6-8b5c-f42fa9d8fbee",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description",
-      "298165": "original description"
-    },
     "parent_aphia_id": 996269,
     "chinese_name": "暖拟蛹螺",
     "legacy": {
@@ -15128,10 +13684,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 996269,
     "chinese_name": "奥托拟蛹螺",
     "legacy": {
@@ -15184,10 +13736,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 996269,
     "chinese_name": "石盘拟蛹螺",
     "legacy": {
@@ -15239,9 +13787,6 @@
     "lit_ids": [
       "LIT-615ccde8-1684-5f63-9f38-d5104e122305"
     ],
-    "source_uses": {
-      "291761": "original description"
-    },
     "parent_aphia_id": 996269,
     "chinese_name": "虎拟蛹螺",
     "legacy": {
@@ -15293,9 +13838,6 @@
     "lit_ids": [
       "LIT-2a726959-2ea2-564f-9c12-e8fd43dd278e"
     ],
-    "source_uses": {
-      "412465": "original description"
-    },
     "parent_aphia_id": 1537980,
     "chinese_name": "邱鹭拟盖螺",
     "legacy": {
@@ -15415,11 +13957,6 @@
       "LIT-166216b5-8af6-5961-8afc-c05a43927b5b",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "377651": "additional source",
-      "355620": "basis of record",
-      "291761": "original description"
-    },
     "parent_aphia_id": 996270,
     "chinese_name": "金蛹巢螺",
     "legacy": {
@@ -15466,11 +14003,6 @@
       "LIT-166216b5-8af6-5961-8afc-c05a43927b5b",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "377651": "additional source",
-      "355620": "basis of record",
-      "291761": "original description"
-    },
     "parent_aphia_id": 996270,
     "chinese_name": "阔唇蛹巢螺",
     "legacy": {
@@ -15518,12 +14050,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-166216b5-8af6-5961-8afc-c05a43927b5b"
     ],
-    "source_uses": {
-      "377651": "additional source",
-      "298832": "basis of record",
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 996270,
     "chinese_name": "奥蛹巢螺",
     "legacy": {
@@ -15571,12 +14097,6 @@
       "LIT-e1c45d62-acfd-55e1-9f3d-72f946bf3211",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "additional source",
-      "377628": "additional source",
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 996271,
     "chinese_name": "双蛹纳螺",
     "legacy": {
@@ -15612,10 +14132,6 @@
       "LIT-5f7ce21f-199d-541f-ab45-75a43e55f93e",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 996271,
     "valid_tax_id": "TAX-afc81610-d98f-5f9d-ac7e-0177459d0c4a"
   },
@@ -15640,11 +14156,6 @@
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765",
       "LIT-e1c45d62-acfd-55e1-9f3d-72f946bf3211"
     ],
-    "source_uses": {
-      "377628": "basis of record",
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 996271,
     "chinese_name": "边蛹纳螺",
     "legacy": {
@@ -15692,12 +14203,6 @@
       "LIT-e1c45d62-acfd-55e1-9f3d-72f946bf3211",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "355620": "additional source",
-      "377628": "additional source",
-      "336542": "additional source",
-      "355392": "original description"
-    },
     "parent_aphia_id": 996271,
     "chinese_name": "多扭蛹纳螺",
     "legacy": {
@@ -15734,11 +14239,6 @@
       "LIT-be4c02f8-c5cb-5a6d-81f9-9b173d2811cb",
       "LIT-6dcdf2b2-ba3b-5489-a859-7c716bd0abb4"
     ],
-    "source_uses": {
-      "279968": "basis of record",
-      "417171": "original description",
-      "353739": "basis of record"
-    },
     "parent_aphia_id": 996173,
     "chinese_name": "林氏管螺",
     "legacy": {
@@ -15791,10 +14291,6 @@
       "LIT-bd37b64a-2fb5-5c5c-9aad-ce4796cdac09",
       "LIT-8b981a10-8d00-5fe7-a7eb-fddd42a8c070"
     ],
-    "source_uses": {
-      "299414": "basis of record",
-      "291627": "original description"
-    },
     "parent_aphia_id": 818543,
     "chinese_name": "白萨摩蜗牛",
     "legacy": {
@@ -15847,11 +14343,6 @@
       "LIT-c98e6788-279e-5d7a-9f52-6c11aa9b7e00",
       "LIT-3e2c10b6-a4b7-5bd9-a081-48ab6c7bd23b"
     ],
-    "source_uses": {
-      "435051": "additional source",
-      "299494": "basis of record",
-      "287887": "original description"
-    },
     "parent_aphia_id": 818543,
     "chinese_name": "贝氏萨摩蜗牛",
     "legacy": {
@@ -15896,10 +14387,6 @@
       "LIT-010621b8-68e4-5aab-bb03-e66b949831e8",
       "LIT-09503aad-e984-5c2a-8929-7191d8ec94c9"
     ],
-    "source_uses": {
-      "240343": "additional source",
-      "240344": "original description"
-    },
     "parent_aphia_id": 818543,
     "chinese_name": "红左旋萨摩蜗牛",
     "legacy": {
@@ -15936,11 +14423,6 @@
       "LIT-8a352240-2022-534d-9e53-a4b14b3aa139",
       "LIT-3e2c10b6-a4b7-5bd9-a081-48ab6c7bd23b"
     ],
-    "source_uses": {
-      "299494": "basis of record",
-      "287887": "original description",
-      "393377": "basis of record"
-    },
     "parent_aphia_id": 818543,
     "chinese_name": "束带萨摩蜗牛",
     "legacy": {
@@ -16007,11 +14489,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-9c77062f-c170-5235-b54c-3f53f01873a8"
     ],
-    "source_uses": {
-      "336572": "new combination reference",
-      "294634": "original description",
-      "298832": "basis of record"
-    },
     "parent_aphia_id": 818543,
     "chinese_name": "钩毛萨摩蜗牛",
     "legacy": {
@@ -16062,9 +14539,6 @@
     "lit_ids": [
       "LIT-5397361f-a4d2-5571-b644-916bb7ce1303"
     ],
-    "source_uses": {
-      "162813": "original description"
-    },
     "parent_aphia_id": 933082,
     "chinese_name": "赖氏月管螺",
     "legacy": {
@@ -16116,9 +14590,6 @@
     "lit_ids": [
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56"
     ],
-    "source_uses": {
-      "296389": "original description"
-    },
     "parent_aphia_id": 933082,
     "chinese_name": "小多唇月管螺",
     "legacy": {
@@ -16172,11 +14643,6 @@
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591",
       "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373"
     ],
-    "source_uses": {
-      "296389": "original description",
-      "260823": "basis of record",
-      "296342": "basis of record"
-    },
     "parent_aphia_id": 933082,
     "chinese_name": "棘刺月管螺",
     "legacy": {
@@ -16238,12 +14704,6 @@
       "LIT-1385dbb6-079a-510d-a8b0-c93adf270c37",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "377650": "additional source",
-      "355620": "basis of record",
-      "336542": "additional source",
-      "298165": "original description"
-    },
     "parent_aphia_id": 996273,
     "chinese_name": "戒金丝雀螺",
     "legacy": {
@@ -16298,12 +14758,6 @@
       "LIT-1385dbb6-079a-510d-a8b0-c93adf270c37",
       "LIT-a2e69440-0b5e-5596-ad4b-6837b59641a9"
     ],
-    "source_uses": {
-      "377650": "additional source",
-      "355620": "additional source",
-      "298832": "basis of record",
-      "414329": "original description"
-    },
     "parent_aphia_id": 996273,
     "chinese_name": "前口金丝雀螺",
     "legacy": {
@@ -16361,9 +14815,6 @@
     "lit_ids": [
       "LIT-1914f312-a7f0-594d-b281-6bf1733f80bc"
     ],
-    "source_uses": {
-      "364649": "original description"
-    },
     "parent_aphia_id": 993693,
     "valid_tax_id": "TAX-d0eaaaa2-e4b6-5cd9-b637-90e5b1a57e9e"
   },
@@ -16387,10 +14838,6 @@
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb",
       "LIT-148ece5e-3bb5-5d49-83cd-f137ca72dc2d"
     ],
-    "source_uses": {
-      "408306": "additional source",
-      "285624": "original description"
-    },
     "parent_aphia_id": 933060,
     "chinese_name": "波氏锯管螺",
     "legacy": {
@@ -16426,10 +14873,6 @@
       "LIT-37f190b1-0b84-5cdd-979a-2e04e366c38f",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "292148": "original description"
-    },
     "parent_aphia_id": 933060,
     "chinese_name": "德氏锯管螺",
     "legacy": {
@@ -16482,10 +14925,6 @@
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "292424": "original description"
-    },
     "parent_aphia_id": 933060,
     "chinese_name": "紫菀锯管螺",
     "legacy": {
@@ -16537,9 +14976,6 @@
     "lit_ids": [
       "LIT-1914f312-a7f0-594d-b281-6bf1733f80bc"
     ],
-    "source_uses": {
-      "364649": "original description"
-    },
     "parent_aphia_id": 933060,
     "chinese_name": "正平锯管螺",
     "legacy": {
@@ -16585,10 +15021,6 @@
       "LIT-31735852-fc23-5144-b230-0aaeb736490d",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "292777": "original description"
-    },
     "parent_aphia_id": 933060,
     "chinese_name": "康定锯管螺",
     "legacy": {
@@ -16634,10 +15066,6 @@
       "LIT-bf91aad6-128e-51f7-9b34-81cd06014092",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "293202": "original description"
-    },
     "parent_aphia_id": 933060,
     "chinese_name": "马氏锯管螺",
     "legacy": {
@@ -16683,10 +15111,6 @@
       "LIT-2b5a7750-a83c-5437-9b27-d5b1616f7435",
       "LIT-8187b7b2-287f-56e8-a85c-90cf3f9ac049"
     ],
-    "source_uses": {
-      "353361": "additional source",
-      "483912": "original description"
-    },
     "parent_aphia_id": 1358522,
     "valid_tax_id": "TAX-9c1eb708-9020-5268-abb8-0afad203cb4c"
   },
@@ -16714,14 +15138,6 @@
       "LIT-8a352240-2022-534d-9e53-a4b14b3aa139",
       "LIT-2a726959-2ea2-564f-9c12-e8fd43dd278e"
     ],
-    "source_uses": {
-      "412465": "additional source",
-      "393377": "additional source",
-      "393841": "basis of record",
-      "365663": "additional source",
-      "345291": "original description",
-      "294634": "basis of record"
-    },
     "parent_aphia_id": 995907,
     "chinese_name": "狭缘盖螺",
     "legacy": {
@@ -16767,11 +15183,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "448022": "additional source",
-      "298832": "additional source",
-      "279320": "original description"
-    },
     "parent_aphia_id": 995827,
     "chinese_name": "内唇亮盘螺",
     "legacy": {
@@ -16807,10 +15218,6 @@
       "LIT-d9f5bd01-5447-5b92-9489-5a88d3409bb7",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "448022": "additional source",
-      "336568": "original description"
-    },
     "parent_aphia_id": 995827,
     "chinese_name": "穆氏亮盘螺",
     "legacy": {
@@ -16847,11 +15254,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-d9f5bd01-5447-5b92-9489-5a88d3409bb7"
     ],
-    "source_uses": {
-      "298832": "additional source",
-      "336568": "additional source",
-      "279320": "original description"
-    },
     "parent_aphia_id": 995827,
     "chinese_name": "龙安亮盘螺",
     "legacy": {
@@ -16888,11 +15290,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {
-      "448022": "additional source",
-      "298832": "additional source",
-      "279320": "original description"
-    },
     "parent_aphia_id": 995827,
     "chinese_name": "漆亮盘螺",
     "legacy": {
@@ -16927,9 +15324,6 @@
     "lit_ids": [
       "LIT-d9f5bd01-5447-5b92-9489-5a88d3409bb7"
     ],
-    "source_uses": {
-      "336568": "original description"
-    },
     "parent_aphia_id": 995827,
     "chinese_name": "阎氏亮盘螺",
     "legacy": {
@@ -16964,9 +15358,6 @@
     "lit_ids": [
       "LIT-0c1f5302-760b-5bd3-8f0d-62182797f685"
     ],
-    "source_uses": {
-      "259917": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "瘤管螺属Synprosphyma A. J. Wagner, 1920目录",
     "legacy": {
@@ -17001,9 +15392,6 @@
     "lit_ids": [
       "LIT-6946d7da-8dc8-517a-8a2a-f7e7b4271bb9"
     ],
-    "source_uses": {
-      "278151": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "疑瘤管螺",
     "legacy": {
@@ -17038,9 +15426,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "基生瘤管螺",
     "legacy": {
@@ -17100,10 +15485,6 @@
       "LIT-0ebfa351-a7d7-5b48-b153-644ab6e255dd",
       "LIT-0c1f5302-760b-5bd3-8f0d-62182797f685"
     ],
-    "source_uses": {
-      "259917": "additional source",
-      "341504": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "穴居瘤管螺",
     "legacy": {
@@ -17155,9 +15536,6 @@
     "lit_ids": [
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "296386": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "赫氏瘤管螺",
     "legacy": {
@@ -17216,16 +15594,6 @@
       "LIT-0c1f5302-760b-5bd3-8f0d-62182797f685",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "additional source",
-      "259917": "additional source",
-      "276368": "original description",
-      "294634": "additional source",
-      "292777": "original description",
-      "294631": "original description",
-      "296386": "additional source",
-      "296388": "source of synonymy"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "巴东瘤管螺",
     "legacy": {
@@ -17310,7 +15678,6 @@
     "rank": "Species",
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=933190",
     "lit_ids": [],
-    "source_uses": {},
     "parent_aphia_id": 933041,
     "valid_tax_id": "TAX-18f61b71-f6db-50a3-b4fd-8f1af0dfc080"
   },
@@ -17334,10 +15701,6 @@
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33",
       "LIT-17c14e93-a63d-559f-b055-75dd541b8962"
     ],
-    "source_uses": {
-      "560609": "basis of record",
-      "292424": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "克氏瘤管螺",
     "legacy": {
@@ -17417,9 +15780,6 @@
     "lit_ids": [
       "LIT-6946d7da-8dc8-517a-8a2a-f7e7b4271bb9"
     ],
-    "source_uses": {
-      "278151": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "塞氏瘤管螺",
     "legacy": {
@@ -17455,10 +15815,6 @@
       "LIT-d52714f8-2639-5f5e-bcf9-44906506a622",
       "LIT-17c14e93-a63d-559f-b055-75dd541b8962"
     ],
-    "source_uses": {
-      "560609": "basis of record",
-      "291969": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "烟管螺科",
     "legacy": {
@@ -17524,9 +15880,6 @@
     "lit_ids": [
       "LIT-448f589f-1d0c-5ff6-9171-314b04451a90"
     ],
-    "source_uses": {
-      "345217": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "石氏瘤管螺",
     "legacy": {
@@ -17561,9 +15914,6 @@
     "lit_ids": [
       "LIT-55975ee2-a37b-5046-9840-4610f08462a7"
     ],
-    "source_uses": {
-      "292149": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "万县瘤管螺",
     "legacy": {
@@ -17631,11 +15981,6 @@
       "LIT-31735852-fc23-5144-b230-0aaeb736490d",
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba"
     ],
-    "source_uses": {
-      "292777": "additional source",
-      "430788": "original description",
-      "296388": "new combination reference"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "西昌瘤管螺",
     "legacy": {
@@ -17687,9 +16032,6 @@
     "lit_ids": [
       "LIT-7684b2fa-04bb-582a-8954-bc8cdb34f7bb"
     ],
-    "source_uses": {
-      "285624": "original description"
-    },
     "parent_aphia_id": 933041,
     "chinese_name": "杨浩瘤管螺",
     "legacy": {
@@ -17724,9 +16066,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1023184,
     "chinese_name": "布氏陶管螺",
     "legacy": {
@@ -17785,9 +16124,6 @@
     "lit_ids": [
       "LIT-ec196af9-f054-50f1-b7c0-daa770f8db20"
     ],
-    "source_uses": {
-      "292296": "original description"
-    },
     "parent_aphia_id": 1023184,
     "chinese_name": "庞氏陶管螺",
     "legacy": {
@@ -17852,15 +16188,6 @@
       "LIT-31735852-fc23-5144-b230-0aaeb736490d",
       "LIT-f02fccff-d01a-4f6d-8822-37464c9451dd"
     ],
-    "source_uses": {
-      "376741": "additional source",
-      "260053": "additional source",
-      "292310": "original description",
-      "294634": "basis of record",
-      "292777": "additional source",
-      "296386": "source of synonymy",
-      "296076": "original description"
-    },
     "parent_aphia_id": 1023184,
     "chinese_name": "陶管螺",
     "legacy": {
@@ -17968,9 +16295,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1902087,
     "chinese_name": "法氏真管螺",
     "legacy": {
@@ -18033,13 +16357,6 @@
       "LIT-a8362db8-dd15-5621-b6a4-3b3de8d80dba",
       "LIT-3ef3fb0b-bfe8-55ca-828e-780f6b4a9975"
     ],
-    "source_uses": {
-      "414577": "basis of record",
-      "294634": "original description",
-      "292777": "original description",
-      "296388": "source of synonymy",
-      "341504": "original description"
-    },
     "parent_aphia_id": 1902087,
     "chinese_name": "似真管螺",
     "legacy": {
@@ -18119,9 +16436,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1902087,
     "chinese_name": "宽月真管螺",
     "legacy": {
@@ -18180,9 +16494,6 @@
     "lit_ids": [
       "LIT-b3216a41-b833-5292-a63d-760d9ea0c738"
     ],
-    "source_uses": {
-      "294183": "original description"
-    },
     "parent_aphia_id": 1902087,
     "chinese_name": "草地真管螺",
     "legacy": {
@@ -18241,9 +16552,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1902087,
     "chinese_name": "长真管螺",
     "legacy": {
@@ -18302,9 +16610,6 @@
     "lit_ids": [
       "LIT-7d8364fa-74da-5a02-9632-89e57e3ead33"
     ],
-    "source_uses": {
-      "292424": "original description"
-    },
     "parent_aphia_id": 1902087,
     "chinese_name": "梯氏真管螺",
     "legacy": {
@@ -18364,10 +16669,6 @@
       "LIT-fe3f978a-9f01-53a6-a70c-5a47fcfbad9b",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "279320": "original description"
-    },
     "parent_aphia_id": 995829,
     "chinese_name": "双旋毛华蜗牛",
     "legacy": {
@@ -18413,10 +16714,6 @@
       "LIT-c75783f8-33d7-5c9a-b970-cfe5df751a58",
       "LIT-41ac9744-8b76-5bb1-8f45-d0adb7855918"
     ],
-    "source_uses": {
-      "336760": "additional source",
-      "336762": "original description"
-    },
     "parent_aphia_id": 995829,
     "chinese_name": "叶鳞毛华蜗牛",
     "legacy": {
@@ -18453,11 +16750,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-41ac9744-8b76-5bb1-8f45-d0adb7855918"
     ],
-    "source_uses": {
-      "336760": "additional source",
-      "444624": "original description",
-      "298832": "basis of record"
-    },
     "parent_aphia_id": 995829,
     "chinese_name": "葛氏毛华蜗牛",
     "legacy": {
@@ -18493,10 +16785,6 @@
       "LIT-db88f706-e8a5-5858-90f7-334cf5adbc7b",
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "336663": "original description"
-    },
     "parent_aphia_id": 995829,
     "chinese_name": "里氏毛华蜗牛",
     "legacy": {
@@ -18556,10 +16844,6 @@
       "LIT-9ccd0e40-c769-53e0-9a02-628f0ad0dc75",
       "LIT-41ac9744-8b76-5bb1-8f45-d0adb7855918"
     ],
-    "source_uses": {
-      "336760": "additional source",
-      "294396": "original description"
-    },
     "parent_aphia_id": 995829,
     "chinese_name": "皱纹毛华蜗牛",
     "legacy": {
@@ -18604,9 +16888,6 @@
     "lit_ids": [
       "LIT-e0bc531f-1d33-56fd-8328-6faaf1d86ad3"
     ],
-    "source_uses": {
-      "296449": "original description"
-    },
     "parent_aphia_id": 1360644,
     "valid_tax_id": "TAX-9c541941-203f-5f9a-9679-c57e7f7c4d4e"
   },
@@ -18629,9 +16910,6 @@
     "lit_ids": [
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56"
     ],
-    "source_uses": {
-      "296389": "original description"
-    },
     "parent_aphia_id": 1360644,
     "valid_tax_id": "TAX-0a9421b3-4807-5f4a-9a92-ec21224b9ff8"
   },
@@ -18654,9 +16932,6 @@
     "lit_ids": [
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56"
     ],
-    "source_uses": {
-      "296389": "original description"
-    },
     "parent_aphia_id": 1360644,
     "valid_tax_id": "TAX-1b9b9ca6-cbe6-50e3-b3b2-d75c302035ae"
   },
@@ -18679,9 +16954,6 @@
     "lit_ids": [
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56"
     ],
-    "source_uses": {
-      "296389": "original description"
-    },
     "parent_aphia_id": 1360644,
     "valid_tax_id": "TAX-716e8a62-3104-53d9-9152-1ab08ecabb09"
   },
@@ -18704,9 +16976,6 @@
     "lit_ids": [
       "LIT-935de594-5eae-5d50-92ff-b12bdad7b5da"
     ],
-    "source_uses": {
-      "292761": "original description"
-    },
     "parent_aphia_id": 1360644,
     "valid_tax_id": "TAX-9b2514d0-1a9b-5d38-a23c-854c222d9720"
   },
@@ -18729,9 +16998,6 @@
     "lit_ids": [
       "LIT-f464e74c-521f-5ee8-a59e-3d21266c3650"
     ],
-    "source_uses": {
-      "414310": "original description"
-    },
     "parent_aphia_id": 993680,
     "chinese_name": "蛋卷伞管螺",
     "legacy": {
@@ -18840,9 +17106,6 @@
     "lit_ids": [
       "LIT-b2eb829f-92e3-5ba8-bb1c-fc0a22d644a4"
     ],
-    "source_uses": {
-      "290204": "original description"
-    },
     "parent_aphia_id": 993680,
     "chinese_name": "东方伞管螺",
     "legacy": {
@@ -18900,9 +17163,6 @@
     "lit_ids": [
       "LIT-f464e74c-521f-5ee8-a59e-3d21266c3650"
     ],
-    "source_uses": {
-      "414310": "original description"
-    },
     "parent_aphia_id": 993680,
     "chinese_name": "似沟颈伞管螺",
     "legacy": {
@@ -19006,10 +17266,6 @@
       "LIT-6946d7da-8dc8-517a-8a2a-f7e7b4271bb9",
       "LIT-f464e74c-521f-5ee8-a59e-3d21266c3650"
     ],
-    "source_uses": {
-      "414310": "additional source",
-      "278151": "original description"
-    },
     "parent_aphia_id": 993680,
     "chinese_name": "沟颈伞管螺",
     "legacy": {
@@ -19047,12 +17303,6 @@
       "LIT-48282ac0-c844-5f8d-a986-1881bd0c13e3",
       "LIT-d30b4029-eb20-5b73-b8e5-21bc615ac7b9"
     ],
-    "source_uses": {
-      "354863": "basis of record",
-      "410596": "status source",
-      "296799": "original description",
-      "336572": "basis of record"
-    },
     "parent_aphia_id": 999530,
     "chinese_name": "枝室女螺",
     "legacy": {
@@ -19147,10 +17397,6 @@
       "LIT-dce28e1d-881d-5283-b021-24fb4c879838",
       "LIT-3e2c10b6-a4b7-5bd9-a081-48ab6c7bd23b"
     ],
-    "source_uses": {
-      "287887": "original description",
-      "299494": "basis of record"
-    },
     "parent_aphia_id": 996182,
     "chinese_name": "淡水褶管螺",
     "legacy": {
@@ -19216,9 +17462,6 @@
     "lit_ids": [
       "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373"
     ],
-    "source_uses": {
-      "296342": "original description"
-    },
     "parent_aphia_id": 1902039,
     "chinese_name": "赵氏曲管螺",
     "legacy": {
@@ -19280,9 +17523,6 @@
     "lit_ids": [
       "LIT-c9cc8709-49b4-5e2c-8d13-11fd46c2cceb"
     ],
-    "source_uses": {
-      "436920": "original description"
-    },
     "parent_aphia_id": 933096,
     "chinese_name": "荔波丽管螺",
     "legacy": {
@@ -19318,10 +17558,6 @@
       "LIT-e0bc531f-1d33-56fd-8328-6faaf1d86ad3",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "296449": "original description"
-    },
     "parent_aphia_id": 1288472,
     "chinese_name": "大口斜管螺",
     "legacy": {
@@ -19370,13 +17606,6 @@
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56",
       "LIT-03271366-6f3a-5aea-9ef6-c6c5f898e591"
     ],
-    "source_uses": {
-      "260823": "basis of record",
-      "294166": "additional source",
-      "294182": "original description",
-      "296389": "basis of record",
-      "296449": "source of synonymy"
-    },
     "parent_aphia_id": 1288472,
     "chinese_name": "大口斜管螺及其亚种Grandinenia fuchsi ssp.(6 ssp.)",
     "legacy": {
@@ -19427,9 +17656,6 @@
     "lit_ids": [
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56"
     ],
-    "source_uses": {
-      "296389": "original description"
-    },
     "parent_aphia_id": 1358207,
     "valid_tax_id": "TAX-52c91a22-9f12-5731-8182-52658b1efabc"
   },
@@ -19453,10 +17679,6 @@
       "LIT-65040672-5f4a-5e7c-8401-75923089b656",
       "LIT-be82b16d-b5af-5f5f-9c10-5b9752b98d1d"
     ],
-    "source_uses": {
-      "39208": "original description",
-      "294634": "basis of record"
-    },
     "parent_aphia_id": 1357169,
     "chinese_name": "雨拟管螺",
     "legacy": {
@@ -19500,9 +17722,6 @@
     "lit_ids": [
       "LIT-7fd14668-01aa-523c-b4b1-1ee2ee4177be"
     ],
-    "source_uses": {
-      "296418": "original description"
-    },
     "parent_aphia_id": 1358178,
     "chinese_name": "亚种展示试验1-乡居珠管螺Margaritiphaedusa rusticana ssp.(2 ssp.)",
     "legacy": {
@@ -19547,10 +17766,6 @@
       "LIT-68e6ddf8-616d-5c27-b0cd-5cc164e3ef84",
       "LIT-f258e3f6-6858-5052-8d24-c61e34cac34a"
     ],
-    "source_uses": {
-      "298794": "additional source",
-      "442301": "original description"
-    },
     "parent_aphia_id": 1378077,
     "chinese_name": "阿氏奇异螺",
     "legacy": {
@@ -19588,12 +17803,6 @@
       "LIT-8c3a25e8-7802-5f2d-8cd5-6b3616e44395",
       "LIT-8a352240-2022-534d-9e53-a4b14b3aa139"
     ],
-    "source_uses": {
-      "298832": "basis of record",
-      "393841": "additional source",
-      "295730": "original description",
-      "393377": "basis of record"
-    },
     "parent_aphia_id": 1251035,
     "chinese_name": "三凹多粒螺",
     "legacy": {
@@ -19637,9 +17846,6 @@
     "lit_ids": [
       "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373"
     ],
-    "source_uses": {
-      "296342": "original description"
-    },
     "parent_aphia_id": 1355415,
     "valid_tax_id": "TAX-8fed5435-82c8-58b5-b5c9-2fd347956478",
     "chinese_name": "赵氏曲管螺塞氏亚种",
@@ -19705,9 +17911,6 @@
     "lit_ids": [
       "LIT-6603215d-34cb-5b58-a7ad-71dd2e03794c"
     ],
-    "source_uses": {
-      "298211": "original description"
-    },
     "parent_aphia_id": 1364026,
     "chinese_name": "博氏管螺（含1亚种）",
     "legacy": {
@@ -19751,9 +17954,6 @@
     "lit_ids": [
       "LIT-7a0cceca-0ee6-554a-b7cd-f5a44e5e3a28"
     ],
-    "source_uses": {
-      "296072": "original description"
-    },
     "parent_aphia_id": 1364187,
     "chinese_name": "伊丽莎白管螺（碎管螺）",
     "legacy": {
@@ -19797,9 +17997,6 @@
     "lit_ids": [
       "LIT-f67474ec-39be-5ced-bfbd-491c2995c93f"
     ],
-    "source_uses": {
-      "295639": "original description"
-    },
     "parent_aphia_id": 1321017,
     "chinese_name": "清贫管螺(3亚种)",
     "legacy": {
@@ -19843,9 +18040,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 933191,
     "valid_tax_id": "TAX-3473c2d3-a79f-58ad-8a27-7c1ee20d4f9c"
   },
@@ -19868,9 +18062,6 @@
     "lit_ids": [
       "LIT-b443e53f-9364-50ee-a037-e06750eb8e12"
     ],
-    "source_uses": {
-      "259926": "original description"
-    },
     "parent_aphia_id": 933190,
     "chinese_name": "凸缘瘤管螺",
     "legacy": {
@@ -19915,9 +18106,6 @@
     "lit_ids": [
       "LIT-4fbf5552-ca3c-5a71-9847-8ba6e80bea56"
     ],
-    "source_uses": {
-      "296389": "original description"
-    },
     "parent_aphia_id": 1334414,
     "chinese_name": "赫曼褶管螺及其亚种Zaptyx hemmeni ssp.(1 ssp.)",
     "legacy": {
@@ -19969,9 +18157,6 @@
     "lit_ids": [
       "LIT-5397361f-a4d2-5571-b644-916bb7ce1303"
     ],
-    "source_uses": {
-      "162813": "original description"
-    },
     "parent_aphia_id": 884213,
     "valid_tax_id": "TAX-284ae432-4a2f-52c7-b8ce-cdd880a4ec11"
   },
@@ -19995,10 +18180,6 @@
       "LIT-1546748f-745f-5dfc-b140-568cbd8b2f19",
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "196048": "original description",
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 1057257,
     "valid_tax_id": "TAX-ac1aa891-ffbe-59b1-932a-19c66c05a6f2"
   },
@@ -20021,9 +18202,6 @@
     "lit_ids": [
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 994701,
     "valid_tax_id": "TAX-a1994b1f-3040-516e-af0e-bbf0d4202fc0"
   },
@@ -20047,10 +18225,6 @@
       "LIT-ce45f575-4f2e-500a-bb13-ecde93c34113",
       "LIT-feac5f22-c661-58f2-8398-77089b3f692e"
     ],
-    "source_uses": {
-      "567717": "original description",
-      "6852": "basis of record"
-    },
     "parent_aphia_id": 1057250,
     "valid_tax_id": "TAX-19fadbb9-c9de-5faf-aace-3b7f26e94ef4"
   },
@@ -20074,10 +18248,6 @@
       "LIT-6fddb278-a50f-5d68-b78f-125b18ed053a",
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "487444": "original description",
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 14712,
     "valid_tax_id": "TAX-7cbdb761-4772-55d2-903b-51e3989bd6be"
   },
@@ -20104,13 +18274,6 @@
       "LIT-3fb49df2-01de-5a9b-a83f-3a0f75a6277a",
       "LIT-23937113-02d3-5290-97ee-80cc0c6307cf"
     ],
-    "source_uses": {
-      "127085": "additional source",
-      "277852": "additional source",
-      "176243": "additional source",
-      "66736": "original description",
-      "6852": "basis of record"
-    },
     "parent_aphia_id": 51,
     "valid_tax_id": "TAX-ee30482a-dbb2-5031-881e-96e9b53e5d43"
   },
@@ -20134,10 +18297,6 @@
       "LIT-12306e70-655c-5101-a583-ce0634ab347a",
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "297607": "original description",
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 447,
     "valid_tax_id": "TAX-e1f9f5d5-07dd-58f3-88af-7d65b4bec74f"
   },
@@ -20162,11 +18321,6 @@
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145",
       "LIT-e5013056-d3cf-562f-8a19-a202f132dc17"
     ],
-    "source_uses": {
-      "287860": "basis of record",
-      "278658": "taxonomy source",
-      "467367": "context source (MSBIAS)"
-    },
     "parent_aphia_id": 1057261,
     "valid_tax_id": "TAX-379b5a72-8763-502e-8cb5-7e72718b7396"
   },
@@ -20189,9 +18343,6 @@
     "lit_ids": [
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 994701,
     "valid_tax_id": "TAX-012c22ea-9b3c-5eab-b85e-bc673563a454"
   },
@@ -20215,10 +18366,6 @@
       "LIT-ca9b80e8-6c9f-5ace-bc62-ec852e15cb67",
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "287860": "additional source",
-      "157436": "original description"
-    },
     "parent_aphia_id": 101,
     "valid_tax_id": "TAX-883ad372-206b-5a93-ab79-040579ed8486"
   },
@@ -20244,12 +18391,6 @@
       "LIT-af6ce181-622e-50c6-b242-34276f26523a",
       "LIT-74e2d2ee-7432-5505-90b8-4cd2fbbe4dde"
     ],
-    "source_uses": {
-      "434513": "additional source",
-      "384743": "additional source",
-      "142452": "additional source",
-      "3": "basis of record"
-    },
     "parent_aphia_id": 2,
     "valid_tax_id": "TAX-a056e4eb-243f-541d-9999-2e26dd6c66f3"
   },
@@ -20275,12 +18416,6 @@
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145",
       "LIT-c9161980-cad4-5e10-936d-0d8d52943263"
     ],
-    "source_uses": {
-      "287860": "basis of record",
-      "287349": "basis of record",
-      "392910": "status source",
-      "390124": "original description"
-    },
     "parent_aphia_id": 1057256,
     "valid_tax_id": "TAX-f8ac75df-429d-5606-8ef6-6ce2c359d67b"
   },
@@ -20304,10 +18439,6 @@
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145",
       "LIT-c9161980-cad4-5e10-936d-0d8d52943263"
     ],
-    "source_uses": {
-      "287860": "basis of record",
-      "392910": "status source"
-    },
     "parent_aphia_id": 994701,
     "valid_tax_id": "TAX-309eef08-0d02-5f0e-931d-d6684ca3c1db"
   },
@@ -20331,10 +18462,6 @@
       "LIT-21e841a2-681d-54c6-8b5c-f42fa9d8fbee",
       "LIT-6c9b3b21-61d9-5907-aec9-d42467bba765"
     ],
-    "source_uses": {
-      "336542": "additional source",
-      "298165": "original description"
-    },
     "parent_aphia_id": 1375318,
     "valid_tax_id": "TAX-22ef2217-16cd-5eab-af1b-881cef19d328"
   },
@@ -20358,10 +18485,6 @@
       "LIT-8cd30b03-182a-5699-bf14-fdc7c43db5aa",
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "297738": "original description",
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 412657,
     "valid_tax_id": "TAX-86a08729-83a1-5df3-a940-e759a7bc4dda"
   },
@@ -20384,9 +18507,6 @@
     "lit_ids": [
       "LIT-02d9b448-eb57-5337-89d0-cda83c8b9145"
     ],
-    "source_uses": {
-      "287860": "basis of record"
-    },
     "parent_aphia_id": 1057247,
     "valid_tax_id": "TAX-ec1dd776-6f66-59ab-af16-4d7426d3f1a5"
   },
@@ -20407,7 +18527,6 @@
     "rank": "Species",
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=1889292",
     "lit_ids": [],
-    "source_uses": {},
     "parent_aphia_id": 996164,
     "valid_tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f"
   },
@@ -20428,7 +18547,6 @@
     "rank": "Species",
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=1356113",
     "lit_ids": [],
-    "source_uses": {},
     "parent_aphia_id": 886716
   },
   {
@@ -20448,7 +18566,6 @@
     "rank": "Species",
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=1375604",
     "lit_ids": [],
-    "source_uses": {},
     "parent_aphia_id": 933054,
     "valid_tax_id": "TAX-e6f4a0fb-712b-4cd8-950b-fd51719773b9",
     "chinese_name": "巨丽管螺",
@@ -20483,7 +18600,6 @@
     "rank": "Species",
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=1356078",
     "lit_ids": [],
-    "source_uses": {},
     "parent_aphia_id": 933054,
     "valid_tax_id": "TAX-07f38629-637e-4c5d-bc48-ac326cc86533"
   },
@@ -20506,7 +18622,6 @@
     "lit_ids": [
       "LIT-4c16d3c4-0f6b-59d0-846c-a91a7ea99352"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -20575,7 +18690,6 @@
     "lit_ids": [
       "LIT-f6635142-1976-512d-96ca-65b126ddb7e8"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -20638,7 +18752,6 @@
     "lit_ids": [
       "LIT-4c16d3c4-0f6b-59d0-846c-a91a7ea99352"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -20707,7 +18820,6 @@
     "lit_ids": [
       "LIT-4c16d3c4-0f6b-59d0-846c-a91a7ea99352"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -20776,7 +18888,6 @@
     "lit_ids": [
       "LIT-f6635142-1976-512d-96ca-65b126ddb7e8"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -20856,7 +18967,6 @@
     "lit_ids": [
       "LIT-94d2f295-fab4-5ebd-a04a-3d89a751e1cc"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -20937,7 +19047,6 @@
     "lit_ids": [
       "LIT-4c16d3c4-0f6b-59d0-846c-a91a7ea99352"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21006,7 +19115,6 @@
     "lit_ids": [
       "LIT-f6635142-1976-512d-96ca-65b126ddb7e8"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21069,7 +19177,6 @@
     "lit_ids": [
       "LIT-a613ef34-0cbb-5ecc-ab21-0a4ce5c700e9"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21150,7 +19257,6 @@
     "lit_ids": [
       "LIT-f6635142-1976-512d-96ca-65b126ddb7e8"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21213,7 +19319,6 @@
     "lit_ids": [
       "LIT-b0bcd9f5-f3e1-5b95-bfa6-3d4c3bfc8f71"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21327,7 +19432,6 @@
     "lit_ids": [
       "LIT-419d4e7a-2961-5527-88ab-abd4784129db"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21426,7 +19530,6 @@
     "lit_ids": [
       "LIT-5b79afaa-d023-50de-843e-0bf18753c460"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21513,7 +19616,6 @@
     "lit_ids": [
       "LIT-5b79afaa-d023-50de-843e-0bf18753c460"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21610,7 +19712,6 @@
     "lit_ids": [
       "LIT-5b79afaa-d023-50de-843e-0bf18753c460"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21721,7 +19822,6 @@
     "lit_ids": [
       "LIT-8526093a-4c32-51ba-931e-b8cf15677b12"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21813,7 +19913,6 @@
     "lit_ids": [
       "LIT-8526093a-4c32-51ba-931e-b8cf15677b12"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21913,7 +20012,6 @@
     "lit_ids": [
       "LIT-8526093a-4c32-51ba-931e-b8cf15677b12"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -21982,7 +20080,6 @@
     "lit_ids": [
       "LIT-abbf6045-2d6d-590f-87de-067e083d2b62"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22062,7 +20159,6 @@
     "lit_ids": [
       "LIT-36639789-082f-5276-bc44-eb3740f0d061"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22129,7 +20225,6 @@
     "lit_ids": [
       "LIT-a9a2f9dd-ef56-5122-ba6b-105ec82e8158"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22192,7 +20287,6 @@
     "lit_ids": [
       "LIT-a9a2f9dd-ef56-5122-ba6b-105ec82e8158"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22255,7 +20349,6 @@
     "lit_ids": [
       "LIT-a9a2f9dd-ef56-5122-ba6b-105ec82e8158"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22318,7 +20411,6 @@
     "lit_ids": [
       "LIT-d66e0043-04a6-57bc-9bbe-1a816c0ced15"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22390,7 +20482,6 @@
     "lit_ids": [
       "LIT-d66e0043-04a6-57bc-9bbe-1a816c0ced15"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22486,7 +20577,6 @@
     "lit_ids": [
       "LIT-d9466793-5efd-555f-a78c-5a1d51cd7fce"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22594,7 +20684,6 @@
     "lit_ids": [
       "LIT-8401a5b5-1dcd-58eb-8b5d-381797d8222b"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22657,7 +20746,6 @@
     "lit_ids": [
       "LIT-30f1565c-59dc-5573-8ca5-7c26dfb0b0c4"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22727,7 +20815,6 @@
     "lit_ids": [
       "LIT-30f1565c-59dc-5573-8ca5-7c26dfb0b0c4"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22800,7 +20887,6 @@
     "lit_ids": [
       "LIT-30f1565c-59dc-5573-8ca5-7c26dfb0b0c4"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22873,7 +20959,6 @@
     "lit_ids": [
       "LIT-30f1565c-59dc-5573-8ca5-7c26dfb0b0c4"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -22942,7 +21027,6 @@
     "lit_ids": [
       "LIT-6e712d61-758a-55d9-a40a-7a2eac9e526c"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23076,7 +21160,6 @@
     "lit_ids": [
       "LIT-d85571e0-3b27-55b3-baa0-dd0ddadf2ae1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23118,7 +21201,6 @@
     "lit_ids": [
       "LIT-6799ac09-5973-5789-bce2-7d1179d49d31"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23202,7 +21284,6 @@
     "lit_ids": [
       "LIT-ce467e29-288a-5c7a-b7bb-3289b7c86d35"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23301,7 +21382,6 @@
     "lit_ids": [
       "LIT-a03659bd-147e-5e45-8616-75ee37bfc58b"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23376,7 +21456,6 @@
     "lit_ids": [
       "LIT-6ca7fb69-8208-5865-ab34-2cecc1136254"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23487,7 +21566,6 @@
     "lit_ids": [
       "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23593,7 +21671,6 @@
     "lit_ids": [
       "LIT-b02f80f7-6f03-5f5b-9efc-5353971d1473"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23687,7 +21764,6 @@
     "lit_ids": [
       "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23796,7 +21872,6 @@
     "lit_ids": [
       "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -23905,7 +21980,6 @@
     "lit_ids": [
       "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24006,7 +22080,6 @@
     "lit_ids": [
       "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24116,7 +22189,6 @@
     "lit_ids": [
       "LIT-fa658d88-835c-5492-8c47-43a09350443d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24191,7 +22263,6 @@
     "lit_ids": [
       "LIT-db1d993c-6b70-55f1-bd0a-a2cf7a702ec1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24292,7 +22363,6 @@
     "lit_ids": [
       "LIT-5415a01b-d775-52f5-a334-f4b713de175a"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24355,7 +22425,6 @@
     "lit_ids": [
       "LIT-ce467e29-288a-5c7a-b7bb-3289b7c86d35"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24454,7 +22523,6 @@
     "lit_ids": [
       "LIT-8401a5b5-1dcd-58eb-8b5d-381797d8222b"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24535,7 +22603,6 @@
     "lit_ids": [
       "LIT-8401a5b5-1dcd-58eb-8b5d-381797d8222b"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24598,7 +22665,6 @@
     "lit_ids": [
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24682,7 +22748,6 @@
     "lit_ids": [
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24757,7 +22822,6 @@
     "lit_ids": [
       "LIT-59b4edef-23c5-5a3f-91b8-01ea3dfcb5c3"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24873,7 +22937,6 @@
     "lit_ids": [
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -24948,7 +23011,6 @@
     "lit_ids": [
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25048,7 +23110,6 @@
     "lit_ids": [
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25148,7 +23209,6 @@
     "lit_ids": [
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25223,7 +23283,6 @@
     "lit_ids": [
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25315,7 +23374,6 @@
     "lit_ids": [
       "LIT-3803e6b0-a8e9-5c0f-8b5c-18def95e5649"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25407,7 +23465,6 @@
     "lit_ids": [
       "LIT-06bdd489-5845-5e94-9bb7-f155c42c4f66"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25535,7 +23592,6 @@
     "lit_ids": [
       "LIT-06bdd489-5845-5e94-9bb7-f155c42c4f66"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25671,7 +23727,6 @@
     "lit_ids": [
       "LIT-3f65b2ea-b7b4-5dba-a8b3-dcd94de6e15d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25770,7 +23825,6 @@
     "lit_ids": [
       "LIT-733835a6-0da8-58b3-b2b1-a5654e981b2b"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25833,7 +23887,6 @@
     "lit_ids": [
       "LIT-733835a6-0da8-58b3-b2b1-a5654e981b2b"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25896,7 +23949,6 @@
     "lit_ids": [
       "LIT-3f65b2ea-b7b4-5dba-a8b3-dcd94de6e15d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -25995,7 +24047,6 @@
     "lit_ids": [
       "LIT-3f65b2ea-b7b4-5dba-a8b3-dcd94de6e15d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26094,7 +24145,6 @@
     "lit_ids": [
       "LIT-d85571e0-3b27-55b3-baa0-dd0ddadf2ae1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26158,7 +24208,6 @@
     "lit_ids": [
       "LIT-d85571e0-3b27-55b3-baa0-dd0ddadf2ae1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26213,7 +24262,6 @@
     "lit_ids": [
       "LIT-d85571e0-3b27-55b3-baa0-dd0ddadf2ae1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26274,7 +24322,6 @@
     "lit_ids": [
       "LIT-d85571e0-3b27-55b3-baa0-dd0ddadf2ae1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26329,7 +24376,6 @@
     "lit_ids": [
       "LIT-d85571e0-3b27-55b3-baa0-dd0ddadf2ae1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26384,7 +24430,6 @@
     "lit_ids": [
       "LIT-d85571e0-3b27-55b3-baa0-dd0ddadf2ae1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26439,7 +24484,6 @@
     "lit_ids": [
       "LIT-d85571e0-3b27-55b3-baa0-dd0ddadf2ae1"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26503,7 +24547,6 @@
     "lit_ids": [
       "LIT-2b0fe466-a7f4-5198-9341-68997ccf6b0f"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26561,7 +24604,6 @@
     "lit_ids": [
       "LIT-1580394a-5230-57cf-bcae-5b6bf0f519b9"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26654,7 +24696,6 @@
     "lit_ids": [
       "LIT-b15911b8-72a2-524a-9565-3c776d98ed1f"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26709,7 +24750,6 @@
     "lit_ids": [
       "LIT-1d847dc5-6951-59af-b079-0135ec27993d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26823,7 +24863,6 @@
     "lit_ids": [
       "LIT-b636b123-c55f-5633-a99e-5b3d74cb4828"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26928,7 +24967,6 @@
     "lit_ids": [
       "LIT-f9f8e84f-d9f6-5089-a5b8-6979ecde3b75"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -26997,7 +25035,6 @@
     "lit_ids": [
       "LIT-8401a5b5-1dcd-58eb-8b5d-381797d8222b"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27060,7 +25097,6 @@
     "lit_ids": [
       "LIT-5464775a-454c-5532-8efe-47bfc06aa188"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27123,7 +25159,6 @@
     "lit_ids": [
       "LIT-5464775a-454c-5532-8efe-47bfc06aa188"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27172,7 +25207,6 @@
     "lit_ids": [
       "LIT-5464775a-454c-5532-8efe-47bfc06aa188"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27235,7 +25269,6 @@
     "lit_ids": [
       "LIT-570dde2d-c046-5920-8078-608c658f5e85"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27298,7 +25331,6 @@
     "lit_ids": [
       "LIT-879cad8a-e5e0-5d37-93a0-ffba17c5f9e3"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27403,7 +25435,6 @@
     "lit_ids": [
       "LIT-a8dded64-10cd-59dc-aabe-089470c97d3f"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27489,7 +25520,6 @@
     "lit_ids": [
       "LIT-d4f92ec8-5090-5f30-b917-2c8b2e9626c4"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27552,7 +25582,6 @@
     "lit_ids": [
       "LIT-d4f92ec8-5090-5f30-b917-2c8b2e9626c4"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27601,7 +25630,6 @@
     "lit_ids": [
       "LIT-d4f92ec8-5090-5f30-b917-2c8b2e9626c4"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27650,7 +25678,6 @@
     "lit_ids": [
       "LIT-75e0b642-a10f-50d7-9e31-2430ce9e5b3d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27755,7 +25782,6 @@
     "lit_ids": [
       "LIT-148ece5e-3bb5-5d49-83cd-f137ca72dc2d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27869,7 +25895,6 @@
     "lit_ids": [
       "LIT-13917c23-15be-5710-bb5c-b6364073a6a6"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27924,7 +25949,6 @@
     "lit_ids": [
       "LIT-13917c23-15be-5710-bb5c-b6364073a6a6"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -27979,7 +26003,6 @@
     "lit_ids": [
       "LIT-1d847dc5-6951-59af-b079-0135ec27993d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -28118,7 +26141,6 @@
     "lit_ids": [
       "LIT-1d847dc5-6951-59af-b079-0135ec27993d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -28215,7 +26237,6 @@
     "lit_ids": [
       "LIT-1d847dc5-6951-59af-b079-0135ec27993d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -28320,7 +26341,6 @@
     "lit_ids": [
       "LIT-1d847dc5-6951-59af-b079-0135ec27993d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -28447,7 +26467,6 @@
     "lit_ids": [
       "LIT-1d847dc5-6951-59af-b079-0135ec27993d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -28576,7 +26595,6 @@
     "lit_ids": [
       "LIT-1df5a67a-7fec-5c2c-830b-b95a20f42d24"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -28675,7 +26693,6 @@
     "lit_ids": [
       "LIT-1df5a67a-7fec-5c2c-830b-b95a20f42d24"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -28789,7 +26806,6 @@
     "lit_ids": [
       "LIT-abbf6045-2d6d-590f-87de-067e083d2b62"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -28852,7 +26868,6 @@
     "lit_ids": [
       "LIT-abbf6045-2d6d-590f-87de-067e083d2b62"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -28932,7 +26947,6 @@
     "lit_ids": [
       "LIT-36639789-082f-5276-bc44-eb3740f0d061"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -29027,7 +27041,6 @@
     "lit_ids": [
       "LIT-36639789-082f-5276-bc44-eb3740f0d061"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -29143,7 +27156,6 @@
     "lit_ids": [
       "LIT-36639789-082f-5276-bc44-eb3740f0d061"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -29245,7 +27257,6 @@
     "lit_ids": [
       "LIT-36639789-082f-5276-bc44-eb3740f0d061"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -29378,7 +27389,6 @@
     "lit_ids": [
       "LIT-2e19f111-eb5b-5b83-afef-19ab54dd0391"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -29505,7 +27515,6 @@
     "lit_ids": [
       "LIT-2e19f111-eb5b-5b83-afef-19ab54dd0391"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -29632,7 +27641,6 @@
     "lit_ids": [
       "LIT-0068b8ae-d88e-566a-8413-0fff614d1887"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -29736,7 +27744,6 @@
     "lit_ids": [
       "LIT-0068b8ae-d88e-566a-8413-0fff614d1887"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -29840,7 +27847,6 @@
     "lit_ids": [
       "LIT-fc4a58af-6940-53d0-97b8-e735e9b4173a"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -29992,7 +27998,6 @@
     "lit_ids": [
       "LIT-733835a6-0da8-58b3-b2b1-a5654e981b2b"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -30104,7 +28109,6 @@
     "lit_ids": [
       "LIT-b6bfafe9-b4d1-5bcb-881c-dbf03dfa5482"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {
@@ -30231,7 +28235,6 @@
     "lit_ids": [
       "LIT-75e0b642-a10f-50d7-9e31-2430ce9e5b3d"
     ],
-    "source_uses": {},
     "parent_aphia_id": null,
     "source": "extraction_2019_2024",
     "extraction_2019_2024": {

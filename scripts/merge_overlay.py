@@ -40,7 +40,8 @@ DATASETS = {
 }
 META_KEYS = {"contributors", "provenance", "verification", "verifications"}
 # Fields excluded from verification hashes / audit staleness checks.
-AUDIT_EXCLUDED_FIELDS = {"distribution"}
+# source_uses is a deprecated legacy MolluscaBase field that is no longer stored.
+AUDIT_EXCLUDED_FIELDS = {"distribution", "source_uses"}
 PROTECTED_FIELDS = {"id", "contributors", "provenance", "verification", "verifications"}
 CUSTOM_KEY_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,40}$")
 ORCID_RE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
@@ -293,6 +294,7 @@ def sanitize_taxonomy_record(record: dict) -> dict:
         return record
     ttype = str(record.get("type") or "").strip()
     level = str(record.get("level") or "").strip()
+    record.pop("source_uses", None)
     if ttype == "common record":
         record.pop("name", None)
     elif ttype == "new synonym":
@@ -417,6 +419,8 @@ def taxonomy_edit_error(store: DatasetStore, record_id: str, field: str, value, 
     effective_type = str(value or "").strip() if field == "type" else current_type
     if field == "status":
         return "taxonomy status is inferred automatically and cannot be edited"
+    if field == "source_uses":
+        return "source_uses is deprecated and cannot be edited or saved"
     if effective_type == "new synonym" and field in TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS:
         return "name, Chinese name, level, authority and related fields of new synonym are derived and cannot be edited"
     if effective_type == "type species designation" and field in TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS:

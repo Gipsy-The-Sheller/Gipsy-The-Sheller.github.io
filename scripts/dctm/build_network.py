@@ -271,6 +271,9 @@ def main():
     taxa_entries = []
     used_existing_ids = set()
     aphia_to_tax_id = {}
+    # Internal-only mapping for building literature_network edges. The legacy
+    # taxonomy `source_uses` field is deprecated and no longer persisted.
+    source_uses_by_tid = {}
 
     def make_tax_entry(aid_s, rec, is_parent=False):
         aid = int(rec.get('AphiaID'))
@@ -378,8 +381,9 @@ def main():
             'rank': rec.get('rank') or '',
             'molluscabase_url': rec.get('url') or ('https://www.molluscabase.org/aphia.php?p=taxdetails&id=%s' % aid),
             'lit_ids': lit_ids,
-            'source_uses': {str(s): u for s, u in edge_map.items()},
         })
+        entry.pop('source_uses', None)
+        source_uses_by_tid[tid] = {str(s): u for s, u in edge_map.items()}
         # parent link if known
         parent_aid = rec.get('parentNameUsageID')
         if parent_aid is not None:
@@ -460,7 +464,11 @@ def main():
         merged_taxa.append(t)
     for t in existing_tax:
         if t.get('id') not in seen_ids:
-            merged_taxa.append(dict(t))
+            extra = dict(t)
+            inherited_uses = extra.pop('source_uses', None)
+            if inherited_uses:
+                source_uses_by_tid[extra.get('id')] = inherited_uses
+            merged_taxa.append(extra)
             seen_ids.add(t.get('id'))
 
     # ---- build network edges ----
@@ -470,12 +478,13 @@ def main():
     seen_edge_keys = set()
     seen_mother_keys = set()
     for t in merged_taxa:
-        if 'source_uses' not in t:
-            continue
         tid = t['id']
+        uses = source_uses_by_tid.get(tid) or {}
+        if not uses:
+            continue
         name = t.get('name')
         edges = []
-        for sid_s, use in t.get('source_uses', {}).items():
+        for sid_s, use in uses.items():
             sid = int(sid_s)
             lid = source_to_lit_id.get(sid)
             if not lid:
@@ -611,7 +620,7 @@ def main():
     print('lit years', min(yrs) if yrs else None, max(yrs) if yrs else None)
     print('taxa with legacy', sum(1 for t in merged_taxa if t.get('legacy')))
     print('taxa with lit_id', sum(1 for t in merged_taxa if t.get('lit_id')))
-    print('taxa without lit_id', sum(1 for t in merged_taxa if 'source_uses' in t and not t.get('lit_id')))
+    print('taxa without lit_id', sum(1 for t in merged_taxa if source_uses_by_tid.get(t.get('id')) and not t.get('lit_id')))
     # mother link sample
     for l in mother_links[:3]:
         print('LINK', l)

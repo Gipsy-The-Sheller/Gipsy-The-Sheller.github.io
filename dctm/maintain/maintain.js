@@ -1596,6 +1596,7 @@
       taxonomyFieldDisabledForType(recType, fieldKey) {
         const t = String(recType || '');
         if (fieldKey === 'status') return true;
+        if (fieldKey === 'source_uses') return true;
         if (fieldKey === 'valid_tax_id' && isTaxonomyValidTaxIdDisabledType(t)) return true;
         if (t === 'common record' && fieldKey === 'name') return true;
         if (t === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
@@ -1606,6 +1607,7 @@
         const out = rec || {};
         const type = String(out.type || '').trim();
         const level = String(out.level || '').trim();
+        delete out.source_uses;
         if (type === 'common record') delete out.name;
         else if (type === 'new synonym') {
           TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.forEach((key) => { delete out[key]; });

@@ -192,6 +192,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
       </a>
       <nav class="site-nav" style="display: flex; margin-left: auto; gap: 14px; flex-wrap: wrap;">
         <a class="nav-link" href="/dctm/">DCTM</a>
+        <a class="nav-link" href="/dctm/merge">Merge</a>
         <a class="nav-link" href="/dctm/#molecular">Molecular</a>
         <a class="nav-link" href="/zjxc/admin">ZJXC Admin</a>
         <a class="nav-link" href="/">Home</a>
@@ -1008,6 +1009,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           }
         }
         if (state.entity === 'taxonomy') {
+          delete payload.source_uses;
           const parentVal = String(payload.parent_tax_id || '').trim();
           const inheritedVal = String(payload.inherited_tax_id || '').trim();
           const validTaxVal = String(payload.valid_tax_id || '').trim();

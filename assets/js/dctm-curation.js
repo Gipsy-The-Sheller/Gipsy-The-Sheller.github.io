@@ -16,7 +16,8 @@
   const OverlayStore = window.DctmOverlayStore || null;
   const META_KEYS = ['contributors', 'provenance', 'verification', 'verifications'];
   // Fields intentionally excluded from verification hashes / audit staleness.
-  const AUDIT_EXCLUDED_FIELDS = ['distribution'];
+  // source_uses is a deprecated legacy MolluscaBase field that is no longer stored.
+  const AUDIT_EXCLUDED_FIELDS = ['distribution', 'source_uses'];
   const DmsCoordinate = (window.DmsCoordinate && window.DmsCoordinate.component)
     ? window.DmsCoordinate.component
     : null;
@@ -481,6 +482,7 @@
       isTaxonomyFieldDisabledForType(recType, fieldKey) {
         const t = String(recType || '');
         if (fieldKey === 'status') return true;
+        if (fieldKey === 'source_uses') return true;
         if (fieldKey === 'valid_tax_id' && isTaxonomyValidTaxIdDisabledType(t)) return true;
         if (t === 'common record' && fieldKey === 'name') return true;
         if (t === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
@@ -1642,6 +1644,7 @@
         const out = record || {};
         const type = String(out.type || '').trim();
         const level = String(out.level || '').trim();
+        delete out.source_uses;
         if (type === 'common record') {
           delete out.name;
         } else if (type === 'new synonym') {
@@ -1888,6 +1891,10 @@
       setFieldEdit(dataset, id, field, newValue) {
         if (dataset === 'taxonomy' && field === 'status') {
           this.notifyCuration(this.L('分类状态由系统自动推理，不能手动修改', 'Taxonomy status is inferred automatically and cannot be edited'));
+          return;
+        }
+        if (dataset === 'taxonomy' && field === 'source_uses') {
+          this.notifyCuration(this.L('source_uses 字段已弃用，不能编辑或保存', 'source_uses is deprecated and cannot be edited or saved'));
           return;
         }
         if (field === 'authors') {

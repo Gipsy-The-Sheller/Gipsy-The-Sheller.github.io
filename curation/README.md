@@ -9,9 +9,9 @@ Text-only curation data used by the DCTM main site and `scripts/merge_overlay.py
   `record_hash` is SHA-256 of the stable JSON serialization of the canonical record
   (sorted keys, compact separators, UTF-8) after excluding `contributors`,
   `provenance`, `verification`, `verifications`, and audit-excluded fields
-  (`distribution`). Changes to excluded fields do not invalidate verification or
-  mark the record as stale. If any audited content changes later, the hash no
-  longer matches and the site displays ☆（待复核）.
+  (`distribution`, deprecated `source_uses`). Changes to excluded fields do not
+  invalidate verification or mark the record as stale. If any audited content
+  changes later, the hash no longer matches and the site displays ☆（待复核）.
 - `contributors.json` — public contributor registry (name / ORCID / affiliation only;
   do **not** store private emails or phone numbers here).
 - `reviews.jsonl` — append-only review event log written by `merge_overlay.py`
@@ -34,6 +34,21 @@ successful migration; `lastLitId` is retained). Overlays are exported as
 python scripts/merge_overlay.py --overlay dctm-overlay.json --repo . --dry-run
 python scripts/merge_overlay.py --overlay dctm-overlay.json --repo .
 ```
+
+Local web merge UI (localhost only): when `server.py` is running, open
+`/dctm/merge` (linked from the main page when local admin is available and from
+`/dctm/admin`). The page loads canonical JSON, imports an external
+`dctm-overlay` JSON, computes all diffs (creations, field edits, deletions,
+reviews, verifications), tags each diff by primary dataset category, change
+type and field, and groups/sorts by primary category (optionally by change
+type). Each diff renders as Git-style two-column cards (current canonical on
+the left, incoming overlay result on the right) with removed/added field
+highlighting. `+` includes a diff and `−` excludes it (per item, per group, or
+globally); the filtered overlay can be downloaded, dry-run via
+`/api/dctm/merge/apply` (`dry_run: true`), or applied to canonical JSON through
+the local-only endpoint (which invokes `scripts/merge_overlay.py` and rebuilds
+`dctm_overview.json`). Both the page route and API return 403 from non-local
+addresses.
 
 Accepted field edits / custom fields also add `contributors` and `provenance` to
 the modified entry.
@@ -145,7 +160,14 @@ allowed in JSON data and are still displayed on TAXid detail views with a
 `（已弃用）/ (deprecated)` label. Likewise the literature `reference`
 ("MolluscaBase 引用文本 / MolluscaBase reference") field no longer has an
 editing box in any UI form; existing values remain allowed in JSON and are
-displayed on literature detail views with a deprecated label.
+displayed on literature detail views with a deprecated label. The legacy
+MolluscaBase `source_uses` field is deprecated and no longer stored: its
+values were removed from `taxonomy.json`; overlay edits to `source_uses` are
+rejected, creations are sanitized to drop it, and local admin/server writes
+strip it. Verification hashes exclude `source_uses` (and the affected verified
+taxonomy hashes were recomputed after removal). `scripts/dctm/build_network.py`
+uses source-use edges only in memory when rebuilding `literature_network.json`
+and no longer writes `source_uses` to taxonomy output.
 
 Taxonomic treatment chains link through `inherited_tax_id` for `new
 combination`, `new status`, `new nomen`, and `new synonym`. The main DCTM
