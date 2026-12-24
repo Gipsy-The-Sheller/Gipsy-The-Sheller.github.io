@@ -25,6 +25,11 @@ HOT_EXCLUDE_DIRS = (
 HOT_ROOT_FILES = ("bhl.svg", "favicon.ico", "open-access.svg")
 IGNORE_NAMES = {".DS_Store", "Thumbs.db"}
 IGNORE_SUFFIXES = (".local.txt", ".pyc")
+# Normalize CRLF so the content hash and bundle are identical on Windows/Linux.
+TEXT_SUFFIXES = (
+    ".html", ".htm", ".js", ".mjs", ".css", ".svg", ".json", ".jsonl",
+    ".md", ".txt", ".xml", ".csv", ".webmanifest",
+)
 DEFAULT_MIN_APP_VERSION_CODE = 5
 DEFAULT_BUNDLE_URL = "https://gipsy-the-sheller.github.io/android-web-update/dctm-web.zip"
 
@@ -67,10 +72,17 @@ def collect_files(repo: Path) -> list[tuple[str, Path]]:
     return files
 
 
+def normalized_bytes(rel: str, path: Path) -> bytes:
+    data = path.read_bytes()
+    if rel.lower().endswith(TEXT_SUFFIXES):
+        data = data.replace(bytes((13, 10)), bytes((10,)))
+    return data
+
+
 def content_hash(files: list[tuple[str, Path]]) -> str:
     digest = hashlib.sha256()
     for rel, path in files:
-        data = path.read_bytes()
+        data = normalized_bytes(rel, path)
         digest.update(rel.encode("utf-8"))
         digest.update(b"\0")
         digest.update(str(len(data)).encode("ascii"))
@@ -120,7 +132,7 @@ def write_bundle(
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             info.flag_bits |= 0x800  # UTF-8 file names
-            zf.writestr(info, path.read_bytes())
+            zf.writestr(info, normalized_bytes(rel, path))
     os.replace(tmp_zip, zip_path)
 
     zip_bytes = zip_path.read_bytes()
