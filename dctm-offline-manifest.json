@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
   "app": "dctm",
-  "generated_at": "2026-12-24T02:54:39Z",
-  "dataset_version": "f7b5c31b7914-2026-12-24T02:54:39Z",
-  "commit": "f7b5c31b7914",
+  "generated_at": "2026-12-24T09:51:28Z",
+  "dataset_version": "7d505d1bc326-20261224T095128Z",
+  "commit": "7d505d1bc326",
   "cloud_base": "https://gipsy-the-sheller.github.io/",
   "datasets": {
     "literature.json": {
-      "sha256": "sha256:df1cef95dd5be6801f729b4db98af58c9dfcc30ef737e87242f085909839b58e",
-      "bytes": 1238949,
+      "sha256": "sha256:fe2b6c52d694f7a353a6a61b2209c5b8098f0f69e81f5d93fd50d5c020a49f11",
+      "bytes": 1218360,
       "json": true
     },
     "taxonomy.json": {
-      "sha256": "sha256:640426845ffd081f8b5b068aa91c7599442e7ecf810b693904c80eab8accba30",
-      "bytes": 2073965,
+      "sha256": "sha256:5212a1e276aeb89576f33da56c24e1039065674ba71ccca624e60942e7c03c7b",
+      "bytes": 2045263,
       "json": true
     },
     "sample.json": {
-      "sha256": "sha256:57f59772a0fc032ad0c705b44b6d0d20cc48f6a90903d7e75d119e2e83b13a4e",
-      "bytes": 96869,
+      "sha256": "sha256:5f9548866f54b4807e849cd188b38fde25ac4ac4e336e1e0298200dfab1f9532",
+      "bytes": 93120,
       "json": true
     },
     "molecular_resources.json": {
-      "sha256": "sha256:cccd903a317d185d7b83726660fc9bf6122aa9f1448b3473902235e9c79b5ae5",
-      "bytes": 3071675,
+      "sha256": "sha256:0b989a5baffd8996c0a4a8632cb7196c7db622a8cc7a1622edb6b2683a40b8d3",
+      "bytes": 2997498,
       "json": true
     },
     "taxonomists.json": {
-      "sha256": "sha256:03ff0021f05d66f3e1b35d4d779836ded43af2494c1d3d50e18800cc67b0b9be",
-      "bytes": 5327,
+      "sha256": "sha256:19fced69d7014f4f999e6f68920dae5d339ce702b5741b753b52dc5d15b75356",
+      "bytes": 5098,
       "json": true
     },
     "institutions.json": {
-      "sha256": "sha256:e853873a8af16e02fed8c516772458af98a31203dcf77d9850372c84d72960f0",
-      "bytes": 13472,
+      "sha256": "sha256:884865ce30de61f05ba5bc94bab84ab054a4ef2816d0e913633b37f85d138f37",
+      "bytes": 12908,
       "json": true
     },
     "orthologs.json": {
@@ -42,33 +42,33 @@
       "json": true
     },
     "zjxc.json": {
-      "sha256": "sha256:d88f7bc12508592c547fe6db93bbeb2d97369b80060d2ed101490017f6b1b7ac",
-      "bytes": 110111,
+      "sha256": "sha256:832d4aedb6178544336dabd67d2a53f23d839b4b88007454ad23bbbf9874d830",
+      "bytes": 106263,
       "json": true
     },
     "literature_network.json": {
-      "sha256": "sha256:907896b27f71b3432c98c8aea8e08c8bdd9239436ff82776fbe778457a5330ca",
-      "bytes": 916809,
+      "sha256": "sha256:fe5271aa5ede9095287b42162afc943901da22d3ebdfa1256dddbee0aee03104",
+      "bytes": 889408,
       "json": true
     },
     "dctm_overview.json": {
-      "sha256": "sha256:bcd131a234ade5c65a1146a74b70f84f253336a470c23f1703f95ca4d2b6a953",
-      "bytes": 7614,
+      "sha256": "sha256:bbfc42db881447fb9d1bfe9f3f3c10ce95a30aaed6a0387de66913fecb142a73",
+      "bytes": 7175,
       "json": true
     },
     "curation/verifications.json": {
-      "sha256": "sha256:a80215ad3aae17830b54596c7b2db5ffd283c7dcec03b5296a5273ade2036b78",
-      "bytes": 37178,
+      "sha256": "sha256:f14505974c73cc0a3649d56653a3a2151ef8958c1de8cdbb29dec7a1271090c7",
+      "bytes": 36218,
       "json": true
     },
     "curation/contributors.json": {
-      "sha256": "sha256:8206f5d7a0e68287cb92b8f5ce53be0371ccf4ea58fa5b438f99be72cf0dba7b",
-      "bytes": 284,
+      "sha256": "sha256:b8790957e7964cdf247cd786b70b463a5e624bb4dbf231926ef9eeb2d7ea5462",
+      "bytes": 270,
       "json": true
     },
     "curation/reviews.jsonl": {
-      "sha256": "sha256:03baafb54ae484987b541db59583272117460152c978aba44f5564155a0e1ed3",
-      "bytes": 61207,
+      "sha256": "sha256:8124e794daf31e3ff25df174868da59896382bc8305439489ee668c598d26942",
+      "bytes": 60996,
       "json": false
     },
     "assets/data/china-provinces.json": {
@@ -77,8 +77,8 @@
       "json": true
     },
     "assets/data/province-aliases.json": {
-      "sha256": "sha256:cc8cfa04ae7d3e0637ef1bc54fb589514eba2c89842175e1923a3720ab9c6ea8",
-      "bytes": 5827,
+      "sha256": "sha256:a62f92169a90e0c7ef815f651916d7db4eb135bbd9ad4d18cebccb7536eda9b3",
+      "bytes": 5447,
       "json": true
     }
   }
