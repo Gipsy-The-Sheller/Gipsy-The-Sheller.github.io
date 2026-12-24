@@ -1,4 +1,4 @@
-/* DCTM offline / local-first data layer.
+/* DCTM offline / local-first data layer (Android WebView app only).
  *
  * - Intercepts same-origin fetches for canonical DCTM JSON files and serves the
  *   local IndexedDB snapshot when present (bootstrap caches first-seen network
@@ -8,6 +8,9 @@
  *   download before atomically replacing the local snapshot.
  * - Auto-checks on app startup, when the app returns to foreground, on network
  *   changes while foregrounded, and manually from the floating sync panel.
+ * - The Sync widget, IndexedDB cache and background sync are disabled in normal
+ *   browsers: the web version always loads canonical data directly and has no
+ *   "Sync" UI.
  * - Exposes `shareJsonFile()` so overlay exports use the Android WebView share
  *   bridge (QQ / WeChat / mail), Web Share API, or a normal file download.
  */
@@ -68,6 +71,11 @@
     return null;
   }
   function isNative() {
+    try {
+      if (window.DctmPlatform && typeof window.DctmPlatform.isNativeApp === 'function') {
+        return !!window.DctmPlatform.isNativeApp();
+      }
+    } catch (e) { /* fall back to direct bridge check */ }
     const v = nativeCall('isNativeApp');
     return v === true || v === 'true';
   }
@@ -278,7 +286,7 @@
   }
 
   const originalFetch = rawFetch;
-  if (originalFetch && !window.__DCTM_OFFLINE_FETCH_PATCHED__) {
+  if (originalFetch && isNative() && !window.__DCTM_OFFLINE_FETCH_PATCHED__) {
     window.__DCTM_OFFLINE_FETCH_PATCHED__ = true;
     window.fetch = function (input, init) {
       if (!isGetRequest(input, init)) return originalFetch(input, init);
@@ -422,6 +430,7 @@
   async function runSync(opts) {
     opts = opts || {};
     const manual = !!opts.manual;
+    if (!isNative()) return { ok: false, skipped: true, reason: 'native-only' };
     if (!rawFetch) return { ok: false, error: 'fetch unavailable' };
     if (syncPromise) return syncPromise;
 
@@ -916,6 +925,7 @@
   }
 
   function createWidget() {
+    if (!isNative()) return;
     if (widgetEls || !document.body) return;
     const root = document.createElement('div');
     root.id = 'dctm-offline-root';
@@ -949,6 +959,9 @@
   /* ---------- startup & triggers ---------- */
 
   function init() {
+    // Offline snapshot + Sync UI are app-only; browser pages load canonical
+    // data directly from the site/server and never show Sync controls.
+    if (!isNative()) return;
     createWidget();
     try {
       if (navigator.storage && navigator.storage.persist) {

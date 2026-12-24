@@ -296,31 +296,39 @@ and byte size. `scripts/dctm/build_offline_manifest.py` regenerates it, and the
 `Update DCTM overview` GitHub Action rebuilds and commits it together with
 `dctm_overview.json` whenever canonical data changes.
 
-`assets/js/dctm-offline.js` (with `assets/css/dctm-offline.css`) is loaded by
-the DCTM main page, advanced search, and immersive maintenance pages. It:
+`assets/js/dctm-offline.js` (with `assets/css/dctm-offline.css`) and
+`assets/js/dctm-platform.js` are loaded by the DCTM pages. In normal browsers
+`dctm-platform.js` detects that `DctmAndroid.isNativeApp()` is absent, so the
+web version has no “同步 / Sync” widget, no IndexedDB snapshot cache and no
+background sync: pages fetch canonical JSON directly from the site/server.
+Only inside the Android WebView app does the offline layer:
 
-- intercepts same-origin `fetch()` calls for those canonical files and serves
-  the local IndexedDB snapshot (`dctm-offline` → `datasets`) when present;
+- intercept same-origin `fetch()` calls for canonical files and serve the
+  local IndexedDB snapshot (`dctm-offline` → `datasets`) when present;
   first-seen network responses are opportunistically cached so one online
   visit enables offline use;
-- syncs from GitHub Pages (`https://gipsy-the-sheller.github.io/` in the
-  Android app; same origin in a browser) by comparing the manifest hashes,
-  downloading only changed datasets, verifying byte size and SHA-256, and
-  swapping the snapshot atomically after every download succeeds;
-- checks automatically when the app starts / returns to the foreground, on
+- sync from GitHub Pages (`https://gipsy-the-sheller.github.io/`) by comparing
+  the manifest hashes, downloading only changed datasets, verifying byte size
+  and SHA-256, and swapping the snapshot atomically after every download
+  succeeds;
+- check automatically when the app starts / returns to the foreground, on
   network changes while foregrounded, and manually from the floating
   “同步 / Sync” panel; the panel has toggles for foreground auto-check and
   Wi-Fi-only auto-sync (manual sync is never restricted), shows network type,
   local snapshot version, last sync time, storage usage, and offers a reload
   button after an update (overlay drafts are never overwritten by a sync);
-- exposes `DctmOffline.shareJsonFile(filename, text)`, used by overlay exports
-  in both the main curation UI and immersive maintenance. Inside the Android
-  WebView it calls the native `DctmAndroid.shareJson` bridge (writes the JSON
-  to cache and opens Android's `ACTION_SEND` chooser for QQ / WeChat / email
-  etc.); in supporting browsers it uses the Web Share API with files; otherwise
-  it falls back to a normal file download.
+- expose `DctmOffline.shareJsonFile(filename, text)` (used by overlay exports
+  in the main curation UI and immersive maintenance in both app and browser).
+  Inside the Android WebView it calls the native `DctmAndroid.shareJson`
+  bridge (writes the JSON to cache and opens Android's `ACTION_SEND` chooser
+  for QQ / WeChat / email etc.); in supporting browsers it uses the Web Share
+  API with files; otherwise it falls back to a normal file download.
 
-Phone portrait controls are redesigned in `assets/css/dctm-mobile.css`:
+Phone portrait app controls are redesigned in `assets/css/dctm-mobile.css`,
+scoped to `html.dctm-native-app` (added by `dctm-platform.js` only when the
+Android bridge is present). Browser pages—including phone browsers in
+portrait—always keep the website layout and never switch to the mobile app
+interface. Inside the app:
 the DCTM main page gets a compact hero, a sticky horizontally scrollable tab
 strip, full-width search/filter controls, single-column cards, and tapping a
 card opens the full-screen detail modal (the side panel stays desktop-only);

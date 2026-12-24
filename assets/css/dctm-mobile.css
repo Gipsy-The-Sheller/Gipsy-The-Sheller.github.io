@@ -1,5 +1,7 @@
-/* DCTM mobile portrait redesign (WebView app + phone browsers).
- * Desktop layout is untouched; overrides are scoped to narrow portrait widths.
+/* DCTM mobile app portrait redesign (Android WebView app only).
+ * The html.dctm-native-app class is added by dctm-platform.js when the
+ * DctmAndroid bridge is present. Browser pages always keep the website layout
+ * (including phone browsers in portrait); only phone-portrait rules are scoped.
  */
 
 /* Desktop-hidden mobile-only controls */
@@ -67,35 +69,35 @@
    ============================================================ */
 
 @media (max-width: 820px) {
-  :root {
+  html.dctm-native-app{
     --header-h: 54px;
   }
 
-  .header-inner {
+  html.dctm-native-app .header-inner{
     height: var(--header-h);
     gap: 8px;
   }
 
-  .brand-name {
+  html.dctm-native-app .brand-name{
     font-size: 1rem;
   }
 
-  .menu-btn {
+  html.dctm-native-app .menu-btn{
     width: 36px;
     height: 36px;
   }
 
-  .site-nav {
+  html.dctm-native-app .site-nav{
     top: calc(var(--header-h) + 6px);
     max-height: calc(100dvh - var(--header-h) - 18px);
   }
 
   /* App-style DCTM top bar: only the database title + ZH/EN switch */
-  .site-header.is-dctm .brand-copy {
+  html.dctm-native-app .site-header.is-dctm .brand-copy{
     display: none;
   }
 
-  .site-header.is-dctm .brand-mobile-title {
+  html.dctm-native-app .site-header.is-dctm .brand-mobile-title{
     display: inline;
     overflow: hidden;
     color: #fff;
@@ -108,35 +110,35 @@
     white-space: nowrap;
   }
 
-  .site-header.is-dctm .site-nav {
+  html.dctm-native-app .site-header.is-dctm .site-nav{
     display: none !important;
   }
 
-  .site-header.is-dctm .menu-btn {
+  html.dctm-native-app .site-header.is-dctm .menu-btn{
     display: none !important;
   }
 
-  .site-header.is-dctm .header-inner {
+  html.dctm-native-app .site-header.is-dctm .header-inner{
     justify-content: space-between;
     gap: 10px;
   }
 
-  .site-header.is-dctm .header-tools {
+  html.dctm-native-app .site-header.is-dctm .header-tools{
     margin-left: auto;
     flex: none;
   }
 
-  .site-header.is-dctm .lang-switch {
+  html.dctm-native-app .site-header.is-dctm .lang-switch{
     flex: none;
   }
 
-  .page-shell {
+  html.dctm-native-app .page-shell{
     padding-top: 8px;
     padding-bottom: calc(126px + env(safe-area-inset-bottom, 0px));
   }
 
   /* Bottom navigation: 浏览 / 我的 */
-  .dctm-mobile-tabbar {
+  html.dctm-native-app .dctm-mobile-tabbar{
     position: fixed;
     right: 0;
     bottom: 0;
@@ -154,7 +156,7 @@
     box-shadow: 0 -6px 20px rgba(31, 44, 71, 0.1);
   }
 
-  .dctm-mobile-tabbar a {
+  html.dctm-native-app .dctm-mobile-tabbar a{
     position: relative;
     display: flex;
     flex: 1 1 0;
@@ -173,14 +175,14 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  .dctm-mobile-tabbar a svg {
+  html.dctm-native-app .dctm-mobile-tabbar a svg{
     width: 22px;
     height: 22px;
     flex: none;
   }
 
   /* Center "+" button and animated action sheet */
-  .dctm-tab-plus-wrap {
+  html.dctm-native-app .dctm-tab-plus-wrap{
     position: relative;
     display: flex;
     flex: 0 0 64px;
@@ -188,7 +190,7 @@
     justify-content: center;
   }
 
-  .dctm-tab-plus {
+  html.dctm-native-app .dctm-tab-plus{
     display: grid;
     place-items: center;
     width: 52px;
@@ -205,32 +207,32 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  .dctm-tab-plus svg {
+  html.dctm-native-app .dctm-tab-plus svg{
     width: 24px;
     height: 24px;
   }
 
-  .dctm-tab-plus.is-open {
+  html.dctm-native-app .dctm-tab-plus.is-open{
     background: linear-gradient(135deg, var(--seal-700, #8f2e34), var(--seal-600, #ba3e45));
     box-shadow: 0 10px 24px rgba(186, 62, 69, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     transform: rotate(45deg);
   }
 
-  .dctm-tab-plus:not(.is-open):active {
+  html.dctm-native-app .dctm-tab-plus:not(.is-open):active{
     transform: scale(0.94);
   }
 
-  .dctm-tab-sheet {
+  html.dctm-native-app .dctm-tab-sheet{
     position: fixed;
     inset: 0;
     z-index: 90;
   }
 
-  .dctm-tab-sheet[hidden] {
+  html.dctm-native-app .dctm-tab-sheet[hidden]{
     display: none;
   }
 
-  .dctm-tab-sheet-backdrop {
+  html.dctm-native-app .dctm-tab-sheet-backdrop{
     position: absolute;
     inset: 0;
     background: rgba(20, 30, 50, 0.38);
@@ -240,11 +242,11 @@
     transition: opacity 0.22s ease;
   }
 
-  .dctm-tab-sheet.is-open .dctm-tab-sheet-backdrop {
+  html.dctm-native-app .dctm-tab-sheet.is-open .dctm-tab-sheet-backdrop{
     opacity: 1;
   }
 
-  .dctm-tab-sheet-actions {
+  html.dctm-native-app .dctm-tab-sheet-actions{
     position: fixed;
     left: 50%;
     bottom: calc(64px + env(safe-area-inset-bottom, 0px));
@@ -256,11 +258,11 @@
     transform: translateX(-50%);
   }
 
-  .dctm-tab-sheet.is-open .dctm-tab-sheet-actions {
+  html.dctm-native-app .dctm-tab-sheet.is-open .dctm-tab-sheet-actions{
     pointer-events: auto;
   }
 
-  .dctm-tab-action {
+  html.dctm-native-app .dctm-tab-action{
     display: flex;
     align-items: center;
     gap: 11px;
@@ -280,25 +282,25 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  .dctm-tab-action:nth-child(1) {
+  html.dctm-native-app .dctm-tab-action:nth-child(1){
     transition-delay: 0.07s;
   }
 
-  .dctm-tab-action:nth-child(2) {
+  html.dctm-native-app .dctm-tab-action:nth-child(2){
     transition-delay: 0.02s;
   }
 
-  .dctm-tab-sheet.is-open .dctm-tab-action {
+  html.dctm-native-app .dctm-tab-sheet.is-open .dctm-tab-action{
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 
-  .dctm-tab-action:active {
+  html.dctm-native-app .dctm-tab-action:active{
     background: rgba(78, 105, 154, 0.08);
     transform: scale(0.98);
   }
 
-  .dctm-tab-action-icon {
+  html.dctm-native-app .dctm-tab-action-icon{
     display: grid;
     place-items: center;
     flex: none;
@@ -309,40 +311,40 @@
     color: var(--ink-700);
   }
 
-  .dctm-tab-action-icon.pdf {
+  html.dctm-native-app .dctm-tab-action-icon.pdf{
     background: rgba(186, 62, 69, 0.1);
     color: var(--seal-700);
   }
 
-  .dctm-tab-action-text {
+  html.dctm-native-app .dctm-tab-action-text{
     display: flex;
     flex-direction: column;
     gap: 2px;
     min-width: 0;
   }
 
-  .dctm-tab-action-text strong {
+  html.dctm-native-app .dctm-tab-action-text strong{
     color: var(--ink-900);
     font-size: 0.9rem;
     font-weight: 700;
     line-height: 1.25;
   }
 
-  .dctm-tab-action-text small {
+  html.dctm-native-app .dctm-tab-action-text small{
     color: var(--text-muted);
     font-size: 0.68rem;
     line-height: 1.35;
   }
 
-  body.dctm-sheet-open {
+  html.dctm-native-app body.dctm-sheet-open{
     overflow: hidden;
   }
 
-  body.dctm-sheet-open .dctm-offline-root {
+  html.dctm-native-app body.dctm-sheet-open .dctm-offline-root{
     visibility: hidden;
   }
 
-  .dctm-shell-toast {
+  html.dctm-native-app .dctm-shell-toast{
     position: fixed;
     bottom: calc(126px + env(safe-area-inset-bottom, 0px));
     left: 50%;
@@ -361,21 +363,21 @@
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
-  .dctm-shell-toast.is-visible {
+  html.dctm-native-app .dctm-shell-toast.is-visible{
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
 
-  .dctm-shell-toast[hidden] {
+  html.dctm-native-app .dctm-shell-toast[hidden]{
     display: none;
   }
 
-  .dctm-mobile-tabbar a.active {
+  html.dctm-native-app .dctm-mobile-tabbar a.active{
     background: rgba(78, 105, 154, 0.12);
     color: var(--ink-800);
   }
 
-  .dctm-mobile-tabbar a.active::before {
+  html.dctm-native-app .dctm-mobile-tabbar a.active::before{
     content: "";
     position: absolute;
     top: 2px;
@@ -389,7 +391,7 @@
 
   /* ---------- compact hero ---------- */
 
-  .page-head {
+  html.dctm-native-app .page-head{
     margin-bottom: 10px;
     padding: 12px 14px 14px;
     border-radius: 14px;
@@ -398,32 +400,32 @@
 
   /* The app top bar already carries the DCTM title; keep the hero as an
      intro/actions card without repeating it. */
-  .page-head.dctm-page-head .crumbs,
-  .page-head.dctm-page-head h1 {
+  html.dctm-native-app .page-head.dctm-page-head .crumbs,
+  html.dctm-native-app .page-head.dctm-page-head h1{
     display: none;
   }
 
-  .page-head.dctm-page-head {
+  html.dctm-native-app .page-head.dctm-page-head{
     padding: 10px 14px 12px;
   }
 
-  .page-head.dctm-page-head .page-lede {
+  html.dctm-native-app .page-head.dctm-page-head .page-lede{
     margin-top: 0;
   }
 
-  .page-head .crumbs {
+  html.dctm-native-app .page-head .crumbs{
     margin-bottom: 7px;
     gap: 5px;
     font-size: 0.68rem;
   }
 
-  .page-head h1 {
+  html.dctm-native-app .page-head h1{
     font-size: 1.42rem;
     line-height: 1.25;
     letter-spacing: 0;
   }
 
-  .page-head .page-lede {
+  html.dctm-native-app .page-head .page-lede{
     display: -webkit-box;
     margin-top: 6px;
     overflow: hidden;
@@ -433,13 +435,13 @@
     -webkit-line-clamp: 2;
   }
 
-  .page-head .page-lede.is-expanded {
+  html.dctm-native-app .page-head .page-lede.is-expanded{
     display: block;
     overflow: visible;
     -webkit-line-clamp: unset;
   }
 
-  .dctm-intro-toggle {
+  html.dctm-native-app .dctm-intro-toggle{
     display: inline-flex;
     align-items: center;
     margin-top: 5px;
@@ -453,7 +455,7 @@
     cursor: pointer;
   }
 
-  .dctm-title-tools {
+  html.dctm-native-app .dctm-title-tools{
     width: 100%;
     margin-top: 9px;
     margin-left: 0;
@@ -461,11 +463,11 @@
     gap: 6px;
   }
 
-  .dctm-title-tools .placeholder-chip {
+  html.dctm-native-app .dctm-title-tools .placeholder-chip{
     display: none;
   }
 
-  .dctm-title-tools .btn {
+  html.dctm-native-app .dctm-title-tools .btn{
     min-height: 32px;
     padding: 5px 10px;
     border-radius: 9px;
@@ -473,22 +475,22 @@
     line-height: 1.25;
   }
 
-  .dctm-license-btn {
+  html.dctm-native-app .dctm-license-btn{
     padding: 5px 8px 5px 7px;
     gap: 5px;
     font-size: 0.68rem;
   }
 
-  .dctm-cc-svg {
+  html.dctm-native-app .dctm-cc-svg{
     width: 52px;
     height: 15px;
   }
 
-  .dctm-license-wrap {
+  html.dctm-native-app .dctm-license-wrap{
     position: static;
   }
 
-  .dctm-license-pop {
+  html.dctm-native-app .dctm-license-pop{
     position: fixed;
     top: auto !important;
     right: 10px;
@@ -502,52 +504,52 @@
 
   /* ---------- mode bar ---------- */
 
-  .curation-topbar {
+  html.dctm-native-app .curation-topbar{
     margin-bottom: 8px;
   }
 
-  .curation-mode-bar {
+  html.dctm-native-app .curation-mode-bar{
     gap: 6px;
     padding: 6px 7px;
     border-radius: 12px;
   }
 
-  .curation-mode-label {
+  html.dctm-native-app .curation-mode-label{
     display: none;
   }
 
-  .curation-mode-buttons {
+  html.dctm-native-app .curation-mode-buttons{
     flex: 1 1 auto;
   }
 
-  .curation-mode-buttons button {
+  html.dctm-native-app .curation-mode-buttons button{
     flex: 1;
     min-height: 32px;
     padding: 5px 10px;
     font-size: 0.78rem;
   }
 
-  .curation-mode-hint {
+  html.dctm-native-app .curation-mode-hint{
     display: none;
   }
 
-  .curation-draft-count {
+  html.dctm-native-app .curation-draft-count{
     font-size: 0.7rem;
   }
 
-  .curation-mode-bar .btn {
+  html.dctm-native-app .curation-mode-bar .btn{
     flex: none;
     min-height: 32px;
     padding: 5px 9px;
     font-size: 0.72rem;
   }
 
-  .dctm-mobile-create {
+  html.dctm-native-app .dctm-mobile-create{
     display: block;
     margin-bottom: 8px;
   }
 
-  .dctm-mobile-create .curation-create-trigger {
+  html.dctm-native-app .dctm-mobile-create .curation-create-trigger{
     display: flex;
     align-items: center;
     gap: 8px;
@@ -558,17 +560,17 @@
     text-align: left;
   }
 
-  .dctm-mobile-create .curation-create-text strong {
+  html.dctm-native-app .dctm-mobile-create .curation-create-text strong{
     font-size: 0.8rem;
   }
 
-  .dctm-mobile-create .curation-create-text span {
+  html.dctm-native-app .dctm-mobile-create .curation-create-text span{
     display: none;
   }
 
   /* ---------- sticky, scrollable tab strip ---------- */
 
-  .dctm-tabs {
+  html.dctm-native-app .dctm-tabs{
     position: sticky;
     top: calc(var(--header-h) + 4px);
     z-index: 46;
@@ -584,11 +586,11 @@
     box-shadow: 0 4px 14px rgba(31, 44, 71, 0.12), var(--shadow-inset);
   }
 
-  .dctm-tabs::-webkit-scrollbar {
+  html.dctm-native-app .dctm-tabs::-webkit-scrollbar{
     display: none;
   }
 
-  .dctm-tabs > button {
+  html.dctm-native-app .dctm-tabs > button{
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
@@ -601,15 +603,15 @@
     scroll-snap-align: start;
   }
 
-  .dctm-tabs > .dctm-tabs-more {
+  html.dctm-native-app .dctm-tabs > .dctm-tabs-more{
     display: none;
   }
 
-  .dctm-tabs > .dctm-tab-extra {
+  html.dctm-native-app .dctm-tabs > .dctm-tab-extra{
     display: inline-flex;
   }
 
-  .dctm-tabs-count {
+  html.dctm-native-app .dctm-tabs-count{
     margin-left: 4px;
     padding: 1px 5px;
     font-size: 0.62rem;
@@ -617,94 +619,94 @@
 
   /* ---------- panels, stats, layout ---------- */
 
-  .dctm-layout {
+  html.dctm-native-app .dctm-layout{
     display: block;
     min-width: 0;
   }
 
-  .dctm-layout > section.panel {
+  html.dctm-native-app .dctm-layout > section.panel{
     width: 100%;
     min-width: 0;
   }
 
-  .dctm-layout > .detail-panel {
+  html.dctm-native-app .dctm-layout > .detail-panel{
     display: none !important;
   }
 
-  .panel {
+  html.dctm-native-app .panel{
     --pad-x: 13px;
     --pad-y: 13px;
     padding: 13px;
     border-radius: 14px;
   }
 
-  .panel-head {
+  html.dctm-native-app .panel-head{
     margin-bottom: 12px;
     padding: 10px 13px;
   }
 
-  .panel-head h2 {
+  html.dctm-native-app .panel-head h2{
     font-size: 1rem;
   }
 
-  .panel-head .panel-latin {
+  html.dctm-native-app .panel-head .panel-latin{
     font-size: 0.66rem;
   }
 
-  .dctm-stats {
+  html.dctm-native-app .dctm-stats{
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 12px;
   }
 
-  .stat-card {
+  html.dctm-native-app .stat-card{
     padding: 10px 12px;
     border-radius: 12px;
   }
 
-  .stat-card .num {
+  html.dctm-native-app .stat-card .num{
     font-size: 1.3rem;
   }
 
-  .stat-card .label {
+  html.dctm-native-app .stat-card .label{
     margin-top: 2px;
     font-size: 0.68rem;
   }
 
-  .card-grid {
+  html.dctm-native-app .card-grid{
     gap: 12px;
   }
 
-  .card-grid.cols-2,
-  .cols-2,
-  .cols-3 {
+  html.dctm-native-app .card-grid.cols-2,
+  html.dctm-native-app .cols-2,
+  html.dctm-native-app .cols-3{
     grid-template-columns: 1fr;
   }
 
-  .section {
+  html.dctm-native-app .section{
     padding-top: 16px;
   }
 
-  .section-head {
+  html.dctm-native-app .section-head{
     margin-bottom: 10px;
     padding: 8px 11px;
     border-radius: 9px;
   }
 
-  .section-head h2 {
+  html.dctm-native-app .section-head h2{
     font-size: 0.98rem;
   }
 
-  .section-head .sub {
+  html.dctm-native-app .section-head .sub{
     font-size: 0.68rem;
   }
 
-  .dctm-toolbar {
+  html.dctm-native-app .dctm-toolbar{
     gap: 7px;
     margin-bottom: 10px;
   }
 
-  .dctm-toolbar .input {
+  html.dctm-native-app .dctm-toolbar .input{
     flex: 1 1 100%;
     width: 100%;
     min-width: 0;
@@ -712,7 +714,7 @@
     font-size: 16px;
   }
 
-  .dctm-toolbar .curation-filter-select {
+  html.dctm-native-app .dctm-toolbar .curation-filter-select{
     flex: 1 1 calc(50% - 4px);
     width: auto;
     max-width: none;
@@ -720,29 +722,29 @@
     font-size: 0.82rem;
   }
 
-  .dctm-toolbar .btn {
+  html.dctm-native-app .dctm-toolbar .btn{
     flex: 1 1 auto;
     min-height: 38px;
     padding: 7px 12px;
     font-size: 0.78rem;
   }
 
-  .dctm-toolbar .form-hint {
+  html.dctm-native-app .dctm-toolbar .form-hint{
     display: none;
   }
 
-  .dctm-toolbar .chip-btn {
+  html.dctm-native-app .dctm-toolbar .chip-btn{
     min-height: 32px;
     padding: 5px 10px;
     font-size: 0.74rem;
   }
 
-  .dctm-toolbar select.input {
+  html.dctm-native-app .dctm-toolbar select.input{
     flex: 1 1 100%;
     max-width: none !important;
   }
 
-  .dctm-toolbar select.dctm-sort-select {
+  html.dctm-native-app .dctm-toolbar select.dctm-sort-select{
     flex: 1 1 calc(50% - 4px);
     width: auto;
     height: 38px;
@@ -752,60 +754,60 @@
 
   /* ---------- cards ---------- */
 
-  .dctm-card-grid {
+  html.dctm-native-app .dctm-card-grid{
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
-  .dctm-card-grid > *,
-  .dctm-card,
-  .entry-card {
+  html.dctm-native-app .dctm-card-grid > *,
+  html.dctm-native-app .dctm-card,
+  html.dctm-native-app .entry-card{
     min-width: 0;
     max-width: 100%;
   }
 
-  .dctm-card {
+  html.dctm-native-app .dctm-card{
     gap: 5px;
     padding: 12px 13px;
     border-radius: 12px;
     overflow-wrap: anywhere;
   }
 
-  .dctm-card-head {
+  html.dctm-native-app .dctm-card-head{
     min-width: 0;
     margin-bottom: 2px;
   }
 
-  .card-title {
+  html.dctm-native-app .card-title{
     font-size: 0.96rem;
     line-height: 1.38;
     overflow-wrap: anywhere;
   }
 
-  .card-desc {
+  html.dctm-native-app .card-desc{
     font-size: 0.78rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
 
-  .id-badge {
+  html.dctm-native-app .id-badge{
     max-width: 100%;
     padding: 2px 6px;
     font-size: 0.64rem;
     overflow-wrap: anywhere;
   }
 
-  .curation-card-topline {
+  html.dctm-native-app .curation-card-topline{
     flex-wrap: wrap;
     gap: 6px;
     min-width: 0;
   }
 
-  .lit-list {
+  html.dctm-native-app .lit-list{
     min-width: 0;
   }
 
-  .lit-card {
+  html.dctm-native-app .lit-card{
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
     padding: 12px 13px;
@@ -814,76 +816,76 @@
     overflow-wrap: anywhere;
   }
 
-  .lit-card > * {
+  html.dctm-native-app .lit-card > *{
     min-width: 0;
     max-width: 100%;
   }
 
-  .lit-title {
+  html.dctm-native-app .lit-title{
     font-size: 0.94rem;
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
 
-  .lit-meta {
+  html.dctm-native-app .lit-meta{
     font-size: 0.76rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
 
-  .lit-year {
+  html.dctm-native-app .lit-year{
     font-size: 0.76rem;
   }
 
-  .lit-tags {
+  html.dctm-native-app .lit-tags{
     flex-wrap: wrap;
     gap: 4px;
   }
 
-  .pagination {
+  html.dctm-native-app .pagination{
     flex-wrap: wrap;
     gap: 8px;
   }
 
-  .curation-star {
+  html.dctm-native-app .curation-star{
     width: 30px;
     height: 30px;
     font-size: 1.24rem;
   }
 
-  .curation-card-actions {
+  html.dctm-native-app .curation-card-actions{
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 4px;
   }
 
-  .curation-card-actions .btn,
-  .curation-card-actions button {
+  html.dctm-native-app .curation-card-actions .btn,
+  html.dctm-native-app .curation-card-actions button{
     min-height: 32px;
     padding: 5px 9px;
     font-size: 0.72rem;
   }
 
-  .form-hint {
+  html.dctm-native-app .form-hint{
     font-size: 0.7rem;
   }
 
-  .detail-item {
+  html.dctm-native-app .detail-item{
     font-size: 0.82rem;
   }
 
-  .detail-item > label {
+  html.dctm-native-app .detail-item > label{
     font-size: 0.7rem;
   }
 
   /* ---------- full-screen detail modal ---------- */
 
-  .modal-backdrop {
+  html.dctm-native-app .modal-backdrop{
     align-items: stretch;
     padding: 0;
   }
 
-  .modal-panel {
+  html.dctm-native-app .modal-panel{
     width: 100%;
     height: 100dvh;
     max-height: none;
@@ -892,7 +894,7 @@
     background: rgb(248, 251, 255);
   }
 
-  .modal-head {
+  html.dctm-native-app .modal-head{
     position: sticky;
     top: 0;
     z-index: 4;
@@ -901,151 +903,151 @@
     padding-top: calc(9px + env(safe-area-inset-top, 0px));
   }
 
-  .modal-head h2 {
+  html.dctm-native-app .modal-head h2{
     font-size: 0.98rem;
   }
 
-  .modal-back {
+  html.dctm-native-app .modal-back{
     min-width: 34px;
     min-height: 34px;
     font-size: 1.2rem;
   }
 
-  .modal-close {
+  html.dctm-native-app .modal-close{
     width: 40px;
     height: 40px;
     font-size: 1.35rem;
   }
 
-  .modal-body {
+  html.dctm-native-app .modal-body{
     padding: 13px 13px calc(28px + env(safe-area-inset-bottom, 0px));
   }
 
-  .modal-body h3 {
+  html.dctm-native-app .modal-body h3{
     font-size: 1.02rem;
   }
 
-  .modal-title {
+  html.dctm-native-app .modal-title{
     font-size: 1.04rem;
   }
 
-  .modal-body .btn {
+  html.dctm-native-app .modal-body .btn{
     min-height: 38px;
   }
 
-  .curation-panel input,
-  .curation-panel textarea,
-  .curation-panel select,
-  .curation-create-modal input,
-  .curation-create-modal textarea,
-  .curation-create-modal select,
-  .modal-body input,
-  .modal-body textarea,
-  .modal-body select {
+  html.dctm-native-app .curation-panel input,
+  html.dctm-native-app .curation-panel textarea,
+  html.dctm-native-app .curation-panel select,
+  html.dctm-native-app .curation-create-modal input,
+  html.dctm-native-app .curation-create-modal textarea,
+  html.dctm-native-app .curation-create-modal select,
+  html.dctm-native-app .modal-body input,
+  html.dctm-native-app .modal-body textarea,
+  html.dctm-native-app .modal-body select{
     font-size: 16px;
   }
 
   /* ---------- D3 charts & overview blocks ---------- */
 
-  .d3-chart {
+  html.dctm-native-app .d3-chart{
     max-width: 100%;
     overflow-x: auto;
   }
 
-  .d3-chart svg {
+  html.dctm-native-app .d3-chart svg{
     max-width: 100%;
     height: auto;
   }
 
-  .contributor-chart {
+  html.dctm-native-app .contributor-chart{
     overflow-x: auto;
   }
 
-  .contributor-chart svg {
+  html.dctm-native-app .contributor-chart svg{
     min-width: 560px;
   }
 
-  .decade-chart-toolbar {
+  html.dctm-native-app .decade-chart-toolbar{
     gap: 6px;
   }
 
-  .contributor-chart-legend {
+  html.dctm-native-app .contributor-chart-legend{
     flex-wrap: wrap;
     gap: 6px 10px;
     font-size: 0.7rem;
   }
 
-  .mol-table-wrap {
+  html.dctm-native-app .mol-table-wrap{
     margin: 0 -13px;
     padding: 0 13px;
   }
 
-  .adv-layout {
+  html.dctm-native-app .adv-layout{
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .adv-sidebar,
-  .adv-main {
+  html.dctm-native-app .adv-sidebar,
+  html.dctm-native-app .adv-main{
     min-width: 0;
     max-width: 100%;
   }
 
-  .adv-sidebar {
+  html.dctm-native-app .adv-sidebar{
     padding: 13px;
   }
 
-  .adv-sidebar .input {
+  html.dctm-native-app .adv-sidebar .input{
     max-width: 100%;
     font-size: 16px;
   }
 
-  .adv-syntax {
+  html.dctm-native-app .adv-syntax{
     overflow-wrap: anywhere;
   }
 
-  .adv-query-input {
+  html.dctm-native-app .adv-query-input{
     min-height: 96px;
     max-width: 100%;
     font-size: 16px;
   }
 
-  .adv-search-actions .btn {
+  html.dctm-native-app .adv-search-actions .btn{
     flex: 1 1 auto;
     min-height: 40px;
   }
 
-  .adv-result {
+  html.dctm-native-app .adv-result{
     padding: 12px 13px;
   }
 
-  .adv-result-title {
+  html.dctm-native-app .adv-result-title{
     font-size: 0.9rem;
   }
 
-  .adv-result-meta,
-  .adv-result-snippet {
+  html.dctm-native-app .adv-result-meta,
+  html.dctm-native-app .adv-result-snippet{
     font-size: 0.78rem;
   }
 
-  .adv-examples {
+  html.dctm-native-app .adv-examples{
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 2px;
     scrollbar-width: none;
   }
 
-  .adv-examples::-webkit-scrollbar {
+  html.dctm-native-app .adv-examples::-webkit-scrollbar{
     display: none;
   }
 
-  .adv-examples .chip-btn {
+  html.dctm-native-app .adv-examples .chip-btn{
     flex: 0 0 auto;
     white-space: nowrap;
   }
 
   /* ---------- curation toast & misc ---------- */
 
-  .curation-toast {
+  html.dctm-native-app .curation-toast{
     right: 12px;
     bottom: calc(122px + env(safe-area-inset-bottom, 0px));
     left: 12px;
@@ -1054,14 +1056,14 @@
     text-align: center;
   }
 
-  .site-footer {
+  html.dctm-native-app .site-footer{
     margin-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
     padding: 16px 0;
     font-size: 0.76rem;
   }
 
-  .details-summary,
-  .tree-controls {
+  html.dctm-native-app .details-summary,
+  html.dctm-native-app .tree-controls{
     max-width: 100%;
   }
 }
@@ -1071,35 +1073,35 @@
    ============================================================ */
 
 @media (min-width: 881px) and (max-width: 1080px) {
-  .maint-title .maint-title-desktop {
+  html.dctm-native-app .maint-title .maint-title-desktop{
     display: inline;
   }
 }
 
 @media (max-width: 880px) {
-  :root {
+  html.dctm-native-app{
     --maint-topbar-h: 50px;
     --maint-tabs-h: 58px;
   }
 
   /* maintain.css hides all .maint-title spans ≤1080px; keep our title span visible */
-  .maint-title .maint-title-mobile {
+  html.dctm-native-app .maint-title .maint-title-mobile{
     display: inline;
   }
 
-  body.maint-body {
+  html.dctm-native-app body.maint-body{
     height: 100dvh;
     overflow: hidden;
   }
 
-  #app.maint-app {
+  html.dctm-native-app #app.maint-app{
     height: 100dvh;
     min-height: 0;
     overflow: hidden;
   }
 
   /* top bar */
-  .maint-topbar {
+  html.dctm-native-app .maint-topbar{
     height: 50px;
     min-height: 50px;
     flex-wrap: nowrap;
@@ -1108,53 +1110,53 @@
     padding-top: calc(5px + env(safe-area-inset-top, 0px));
   }
 
-  .maint-brand {
+  html.dctm-native-app .maint-brand{
     gap: 6px;
     min-width: 0;
     flex: 0 1 auto;
   }
 
-  .maint-back {
+  html.dctm-native-app .maint-back{
     gap: 2px;
     padding: 6px 5px;
     font-size: 11.5px;
   }
 
-  .maint-back-text {
+  html.dctm-native-app .maint-back-text{
     display: none;
   }
 
-  .maint-title strong {
+  html.dctm-native-app .maint-title strong{
     font-size: 14px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .maint-title .maint-title-desktop {
+  html.dctm-native-app .maint-title .maint-title-desktop{
     display: none;
   }
 
-  .maint-title .maint-title-mobile {
+  html.dctm-native-app .maint-title .maint-title-mobile{
     display: inline;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .maint-title span:not(.maint-title-mobile),
-  .maint-exp-badge,
-  .maint-save-state,
-  .maint-top-actions .maint-export-btn {
+  html.dctm-native-app .maint-title span:not(.maint-title-mobile),
+  html.dctm-native-app .maint-exp-badge,
+  html.dctm-native-app .maint-save-state,
+  html.dctm-native-app .maint-top-actions .maint-export-btn{
     display: none;
   }
 
-  .maint-top-actions {
+  html.dctm-native-app .maint-top-actions{
     gap: 5px;
     margin-left: auto;
     flex-shrink: 0;
   }
 
-  .maint-top-actions .btn {
+  html.dctm-native-app .maint-top-actions .btn{
     min-height: 34px;
     padding: 5px 8px;
     border-radius: 9px;
@@ -1163,25 +1165,25 @@
     white-space: nowrap;
   }
 
-  .maint-export-full {
+  html.dctm-native-app .maint-export-full{
     display: none;
   }
 
-  .maint-export-short {
+  html.dctm-native-app .maint-export-short{
     display: inline;
   }
 
-  .maint-top-actions .lang-switch {
+  html.dctm-native-app .maint-top-actions .lang-switch{
     padding: 2px;
   }
 
-  .maint-top-actions .lang-switch button {
+  html.dctm-native-app .maint-top-actions .lang-switch button{
     padding: 3px 6px;
     font-size: 0.66rem;
   }
 
   /* main pane container: only one pane visible at a time */
-  .maint-layout {
+  html.dctm-native-app .maint-layout{
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -1191,7 +1193,7 @@
     overflow: hidden;
   }
 
-  .maint-panel {
+  html.dctm-native-app .maint-panel{
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -1200,12 +1202,12 @@
     backdrop-filter: none;
   }
 
-  .maint-layout > .maint-left,
-  .maint-layout > .maint-right {
+  html.dctm-native-app .maint-layout > .maint-left,
+  html.dctm-native-app .maint-layout > .maint-right{
     display: none !important;
   }
 
-  .maint-layout.mobile-pane-reader > .maint-left {
+  html.dctm-native-app .maint-layout.mobile-pane-reader > .maint-left{
     display: flex !important;
     flex: 1 1 auto;
     flex-direction: column;
@@ -1215,7 +1217,7 @@
     overflow: hidden;
   }
 
-  .maint-layout:not(.mobile-pane-reader) > .maint-right {
+  html.dctm-native-app .maint-layout:not(.mobile-pane-reader) > .maint-right{
     display: flex !important;
     flex: 1 1 auto;
     flex-direction: column;
@@ -1225,34 +1227,34 @@
     overflow: hidden;
   }
 
-  .maint-layout:not(.mobile-pane-literature) .maint-lit-bar {
+  html.dctm-native-app .maint-layout:not(.mobile-pane-literature) .maint-lit-bar{
     display: none;
   }
 
-  .maint-layout.mobile-pane-literature .m-section:not(.m-section-literature),
-  .maint-layout.mobile-pane-taxonomy .m-section:not(.m-section-taxonomy),
-  .maint-layout.mobile-pane-sample .m-section:not(.m-section-sample),
-  .maint-layout.mobile-pane-molecular .m-section:not(.m-section-molecular) {
+  html.dctm-native-app .maint-layout.mobile-pane-literature .m-section:not(.m-section-literature),
+  html.dctm-native-app .maint-layout.mobile-pane-taxonomy .m-section:not(.m-section-taxonomy),
+  html.dctm-native-app .maint-layout.mobile-pane-sample .m-section:not(.m-section-sample),
+  html.dctm-native-app .maint-layout.mobile-pane-molecular .m-section:not(.m-section-molecular){
     display: none;
   }
 
   /* reader pane */
-  .maint-source-bar {
+  html.dctm-native-app .maint-source-bar{
     gap: 6px;
     padding: 7px 8px;
   }
 
-  .maint-source-tabs {
+  html.dctm-native-app .maint-source-tabs{
     flex: 0 0 auto;
   }
 
-  .maint-source-tabs button {
+  html.dctm-native-app .maint-source-tabs button{
     min-height: 32px;
     padding: 5px 10px;
     font-size: 12px;
   }
 
-  .maint-source-controls {
+  html.dctm-native-app .maint-source-controls{
     display: flex;
     flex: 1 1 100%;
     flex-wrap: wrap;
@@ -1261,13 +1263,13 @@
     min-width: 0;
   }
 
-  .maint-file-btn {
+  html.dctm-native-app .maint-file-btn{
     min-height: 34px;
     padding: 6px 9px;
     font-size: 11.5px;
   }
 
-  .maint-url-input {
+  html.dctm-native-app .maint-url-input{
     flex: 1 1 130px;
     width: auto;
     min-width: 0;
@@ -1275,71 +1277,71 @@
     font-size: 13px;
   }
 
-  .maint-source-controls .btn {
+  html.dctm-native-app .maint-source-controls .btn{
     min-height: 34px;
     padding: 5px 9px;
     font-size: 11.5px;
   }
 
-  .maint-rotate-control {
+  html.dctm-native-app .maint-rotate-control{
     height: 34px;
   }
 
-  .maint-rotate-select {
+  html.dctm-native-app .maint-rotate-select{
     height: 32px;
   }
 
-  .maint-library-open {
+  html.dctm-native-app .maint-library-open{
     gap: 6px;
   }
 
-  .maint-library-select {
+  html.dctm-native-app .maint-library-select{
     flex: 1 1 130px;
     height: 34px;
     font-size: 13px;
   }
 
-  .maint-library-open .btn {
+  html.dctm-native-app .maint-library-open .btn{
     min-height: 34px;
     padding: 5px 9px;
     font-size: 11.5px;
   }
 
-  .maint-left-status {
+  html.dctm-native-app .maint-left-status{
     padding: 5px 10px;
     font-size: 11px;
   }
 
-  .maint-viewer {
+  html.dctm-native-app .maint-viewer{
     flex: 1 1 auto;
     min-height: 0;
   }
 
-  .maint-viewer-empty {
+  html.dctm-native-app .maint-viewer-empty{
     padding: 18px 16px;
     gap: 8px;
   }
 
-  .maint-viewer-empty p {
+  html.dctm-native-app .maint-viewer-empty p{
     font-size: 12.5px;
     line-height: 1.55;
   }
 
-  .maint-empty-steps {
+  html.dctm-native-app .maint-empty-steps{
     gap: 5px;
   }
 
-  .maint-empty-steps span {
+  html.dctm-native-app .maint-empty-steps span{
     font-size: 10.5px;
   }
 
-  .maint-selection-tray,
-  .maint-float-menu {
+  html.dctm-native-app .maint-selection-tray,
+  html.dctm-native-app .maint-float-menu{
     display: none !important;
   }
 
   /* records pane */
-  .maint-right-scroll {
+  html.dctm-native-app .maint-right-scroll{
     flex: 1 1 auto;
     min-height: 0;
     max-height: none;
@@ -1350,31 +1352,31 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .maint-lit-bar {
+  html.dctm-native-app .maint-lit-bar{
     padding: 8px 10px;
   }
 
-  .maint-lit-select {
+  html.dctm-native-app .maint-lit-select{
     height: 38px;
     font-size: 13px;
   }
 
-  .maint-lit-id-input {
+  html.dctm-native-app .maint-lit-id-input{
     height: 36px;
     font-size: 13px;
   }
 
-  .maint-lit-load-btn {
+  html.dctm-native-app .maint-lit-load-btn{
     height: 36px;
     padding: 0 13px;
     font-size: 12px;
   }
 
-  .m-section {
+  html.dctm-native-app .m-section{
     border-radius: 12px;
   }
 
-  .m-section-head {
+  html.dctm-native-app .m-section-head{
     position: sticky;
     top: 0;
     z-index: 5;
@@ -1382,155 +1384,155 @@
     padding: 9px 11px;
   }
 
-  .m-section-title strong {
+  html.dctm-native-app .m-section-title strong{
     font-size: 13.5px;
   }
 
-  .m-section-body {
+  html.dctm-native-app .m-section-body{
     padding: 9px 9px 12px;
   }
 
-  .m-section-toolbar {
+  html.dctm-native-app .m-section-toolbar{
     gap: 6px;
   }
 
-  .m-filter-input {
+  html.dctm-native-app .m-filter-input{
     height: 38px;
     font-size: 16px;
   }
 
-  .m-add-btn {
+  html.dctm-native-app .m-add-btn{
     min-height: 38px;
     padding: 6px 10px;
     font-size: 12px;
   }
 
-  .maint-sort-select {
+  html.dctm-native-app .maint-sort-select{
     max-width: 140px;
     height: 34px;
     font-size: 12px;
   }
 
-  .m-section-toolbar .maint-sort-select {
+  html.dctm-native-app .m-section-toolbar .maint-sort-select{
     flex: 1 1 100%;
     max-width: none;
   }
 
-  .maint-lit-bar-top {
+  html.dctm-native-app .maint-lit-bar-top{
     flex-wrap: wrap;
     row-gap: 4px;
   }
 
-  .maint-lit-bar-actions {
+  html.dctm-native-app .maint-lit-bar-actions{
     flex-wrap: wrap;
     gap: 4px;
   }
 
-  .m-entry-head {
+  html.dctm-native-app .m-entry-head{
     min-height: 44px;
     padding: 8px 9px;
   }
 
-  .m-entry-title {
+  html.dctm-native-app .m-entry-title{
     font-size: 13px;
   }
 
-  .m-entry-sub {
+  html.dctm-native-app .m-entry-sub{
     font-size: 10.5px;
     white-space: normal;
     overflow-wrap: anywhere;
     line-height: 1.4;
   }
 
-  .m-entry-remove {
+  html.dctm-native-app .m-entry-remove{
     width: 36px;
     height: 36px;
   }
 
-  .m-fields {
+  html.dctm-native-app .m-fields{
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
 
-  .m-field {
+  html.dctm-native-app .m-field{
     padding: 8px;
     border-radius: 10px;
   }
 
-  .m-field-label {
+  html.dctm-native-app .m-field-label{
     font-size: 11.5px;
     white-space: normal;
   }
 
-  .m-field-key {
+  html.dctm-native-app .m-field-key{
     font-size: 9.5px;
   }
 
-  .m-field-control input,
-  .m-field-control textarea,
-  .m-field-control select {
+  html.dctm-native-app .m-field-control input,
+  html.dctm-native-app .m-field-control textarea,
+  html.dctm-native-app .m-field-control select{
     min-height: 40px;
     padding: 8px 9px;
     font-size: 16px;
     line-height: 1.4;
   }
 
-  .m-field-control textarea {
+  html.dctm-native-app .m-field-control textarea{
     min-height: 76px;
   }
 
-  .m-field.has-box-actions .m-field-control input,
-  .m-field.has-box-actions .m-field-control textarea {
+  html.dctm-native-app .m-field.has-box-actions .m-field-control input,
+  html.dctm-native-app .m-field.has-box-actions .m-field-control textarea{
     padding-right: 78px;
   }
 
-  .m-box-actions {
+  html.dctm-native-app .m-box-actions{
     top: 5px;
     right: 5px;
     gap: 4px;
   }
 
-  .m-mini-btn {
+  html.dctm-native-app .m-mini-btn{
     width: 32px;
     height: 32px;
     font-size: 16px;
     border-radius: 8px;
   }
 
-  .m-field-hint,
-  .m-field-warning {
+  html.dctm-native-app .m-field-hint,
+  html.dctm-native-app .m-field-warning{
     font-size: 11px;
   }
 
-  .m-voucher-row {
+  html.dctm-native-app .m-voucher-row{
     gap: 5px;
   }
 
-  .m-voucher-inst,
-  .m-voucher-num {
+  html.dctm-native-app .m-voucher-inst,
+  html.dctm-native-app .m-voucher-num{
     min-height: 40px;
     font-size: 16px;
   }
 
-  .m-entry-toolbar,
-  .m-section-toolbar,
-  .m-radio-group {
+  html.dctm-native-app .m-entry-toolbar,
+  html.dctm-native-app .m-section-toolbar,
+  html.dctm-native-app .m-radio-group{
     flex-wrap: wrap;
   }
 
-  .m-radio-option {
+  html.dctm-native-app .m-radio-option{
     min-height: 34px;
     padding: 5px 9px;
     font-size: 12px;
   }
 
-  .m-load-more,
-  .m-add-bottom {
+  html.dctm-native-app .m-load-more,
+  html.dctm-native-app .m-add-bottom{
     min-height: 40px;
   }
 
   /* bottom view tabs */
-  .maint-mobile-tabs {
+  html.dctm-native-app .maint-mobile-tabs{
     display: flex;
     flex-shrink: 0;
     align-items: stretch;
@@ -1544,7 +1546,7 @@
     z-index: 80;
   }
 
-  .maint-mobile-tabs button {
+  html.dctm-native-app .maint-mobile-tabs button{
     position: relative;
     display: flex;
     flex: 1 1 0;
@@ -1566,18 +1568,18 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  .maint-mobile-tabs button svg {
+  html.dctm-native-app .maint-mobile-tabs button svg{
     width: 21px;
     height: 21px;
     flex: none;
   }
 
-  .maint-mobile-tabs button.active {
+  html.dctm-native-app .maint-mobile-tabs button.active{
     background: rgba(78, 105, 154, 0.12);
     color: var(--ink-800);
   }
 
-  .maint-mobile-tabs button.active::after {
+  html.dctm-native-app .maint-mobile-tabs button.active::after{
     content: "";
     position: absolute;
     top: 2px;
@@ -1589,7 +1591,7 @@
     transform: translateX(-50%);
   }
 
-  .mt-count {
+  html.dctm-native-app .mt-count{
     position: absolute;
     top: 3px;
     right: max(4px, calc(50% - 26px));
@@ -1603,13 +1605,13 @@
     text-align: center;
   }
 
-  .maint-mobile-tabs button.active .mt-count {
+  html.dctm-native-app .maint-mobile-tabs button.active .mt-count{
     background: var(--ink-600);
     color: #fff;
   }
 
   /* mobile selection dock (replaces desktop tray/float menu) */
-  .maint-mobile-sel-dock {
+  html.dctm-native-app .maint-mobile-sel-dock{
     position: fixed;
     right: 8px;
     bottom: calc(var(--maint-tabs-h) + env(safe-area-inset-bottom, 0px) + 7px);
@@ -1625,7 +1627,7 @@
     box-shadow: 0 12px 32px rgba(31, 44, 71, 0.34);
   }
 
-  .maint-mobile-sel-dock .dock-text {
+  html.dctm-native-app .maint-mobile-sel-dock .dock-text{
     max-height: 2.9em;
     overflow: hidden;
     color: rgba(255, 255, 255, 0.92);
@@ -1633,13 +1635,13 @@
     line-height: 1.45;
   }
 
-  .maint-mobile-sel-dock .dock-row {
+  html.dctm-native-app .maint-mobile-sel-dock .dock-row{
     display: flex;
     align-items: center;
     gap: 5px;
   }
 
-  .maint-mobile-sel-dock .dock-target {
+  html.dctm-native-app .maint-mobile-sel-dock .dock-target{
     flex: 1 1 auto;
     min-width: 0;
     overflow: hidden;
@@ -1649,7 +1651,7 @@
     white-space: nowrap;
   }
 
-  .maint-mobile-sel-dock button {
+  html.dctm-native-app .maint-mobile-sel-dock button{
     flex: none;
     min-height: 36px;
     padding: 6px 10px;
@@ -1664,30 +1666,30 @@
     cursor: pointer;
   }
 
-  .maint-mobile-sel-dock button.rep {
+  html.dctm-native-app .maint-mobile-sel-dock button.rep{
     border-color: transparent;
     background: var(--seal-600);
   }
 
-  .maint-mobile-sel-dock button.plus {
+  html.dctm-native-app .maint-mobile-sel-dock button.plus{
     border-color: transparent;
     background: var(--ink-500);
   }
 
-  .maint-mobile-sel-dock button.clear {
+  html.dctm-native-app .maint-mobile-sel-dock button.clear{
     width: 34px;
     padding: 0;
     font-size: 18px;
   }
 
-  .maint-toast {
+  html.dctm-native-app .maint-toast{
     bottom: calc(var(--maint-tabs-h) + env(safe-area-inset-bottom, 0px) + 12px);
     max-width: calc(100vw - 24px);
     font-size: 12px;
   }
 
   /* keep the offline sync pill clear of the selection dock */
-  body.maint-body:has(.maint-mobile-sel-dock) .dctm-offline-root {
+  html.dctm-native-app body.maint-body:has(.maint-mobile-sel-dock) .dctm-offline-root{
     bottom: calc(var(--maint-tabs-h) + env(safe-area-inset-bottom, 0px) + 96px);
   }
 }

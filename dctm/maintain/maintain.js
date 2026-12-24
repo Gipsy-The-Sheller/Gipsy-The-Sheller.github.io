@@ -2143,7 +2143,8 @@
         if (!viewer) return;
         const sel = window.getSelection ? window.getSelection() : null;
         const mobilePaneHidden = this.mobilePane !== 'reader' &&
-          !!(window.matchMedia && window.matchMedia('(max-width: 880px)').matches);
+          !!(window.DctmPlatform && typeof window.DctmPlatform.isMobilePortrait === 'function' &&
+             window.DctmPlatform.isMobilePortrait(880));
         if (!sel || sel.rangeCount === 0) {
           if (!mobilePaneHidden && this.selectedText) this.clearSelection();
           return;

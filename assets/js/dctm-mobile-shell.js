@@ -1,4 +1,5 @@
-/* DCTM mobile app shell: center "+" action button in the bottom tab bar.
+/* DCTM mobile app shell (Android WebView app only): center "+" action button
+ * in the bottom tab bar.
  *
  * Clicking the center circle opens an animated menu with:
  *   - 添加条目 (open the create-entry modal; navigates to the main page if needed)
@@ -15,6 +16,20 @@
       return location.origin + '/';
     }
   })();
+
+  function isNativeApp() {
+    try {
+      if (window.DctmPlatform && typeof window.DctmPlatform.isNativeApp === 'function') {
+        return !!window.DctmPlatform.isNativeApp();
+      }
+      const bridge = window.DctmAndroid;
+      if (!bridge || typeof bridge.isNativeApp !== 'function') return false;
+      const value = bridge.isNativeApp();
+      return value === true || value === 'true';
+    } catch (e) {
+      return false;
+    }
+  }
 
   function isEn() {
     try { return localStorage.getItem('gts-site-lang') === 'en'; } catch (e) { return false; }
@@ -178,6 +193,9 @@
   }
 
   function init() {
+    // The mobile app shell (bottom tab bar, center "+" action sheet) is only
+    // for the Android WebView app, not browser visitors in portrait.
+    if (!isNativeApp()) return;
     const tabbar = document.querySelector('.dctm-mobile-tabbar');
     if (!tabbar || tabbar.querySelector('.dctm-tab-plus-wrap')) return;
     const links = tabbar.querySelectorAll('a');
