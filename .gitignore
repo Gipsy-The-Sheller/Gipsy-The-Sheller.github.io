@@ -2,3 +2,12 @@ __pycache__/
 *.pyc
 zjxc_key.local.txt
 .DS_Store
+
+# Android build artifacts / generated web assets
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/
+android/.idea/
+*.iml

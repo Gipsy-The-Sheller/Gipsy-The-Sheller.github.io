@@ -12,9 +12,14 @@ on:
       - institutions.json
       - orthologs.json
       - zjxc.json
+      - literature_network.json
       - curation/contributors.json
+      - curation/verifications.json
+      - curation/reviews.jsonl
       - assets/data/china-provinces.json
+      - assets/data/province-aliases.json
       - scripts/dctm/build_overview.py
+      - scripts/dctm/build_offline_manifest.py
       - .github/workflows/update-dctm-overview.yml
   workflow_dispatch:
 
@@ -39,14 +44,19 @@ jobs:
       - name: Rebuild dctm_overview.json
         run: python scripts/dctm/build_overview.py
 
+      - name: Rebuild offline data manifest
+        run: |
+          python scripts/dctm/build_offline_manifest.py --repo . \
+            --version "$(git rev-parse --short=12 HEAD)-$(date -u +%Y%m%dT%H%M%SZ)"
+
       - name: Commit if changed
         run: |
-          if git diff --quiet -- dctm_overview.json; then
-            echo "dctm_overview.json is up to date"
+          if git diff --quiet -- dctm_overview.json dctm-offline-manifest.json; then
+            echo "dctm_overview.json and offline manifest are up to date"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dctm_overview.json
-          git commit -m "Update dctm_overview.json [skip ci]"
+          git add dctm_overview.json dctm-offline-manifest.json
+          git commit -m "Update dctm_overview.json and offline manifest [skip ci]"
           git push origin HEAD:main

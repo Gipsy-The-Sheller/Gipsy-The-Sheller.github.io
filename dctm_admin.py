@@ -276,7 +276,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'verbatim_locality', label: 'Original locality description', type: 'textarea', hint: '原始采集地点描述；尽量使用源语言（原始文献 / 标本标签语言）记录，可收纳无法核实的地名。' },
             { key: 'bioproject', label: 'BioProject', placeholder: 'PRJNA...' },
             { key: 'biosample', label: 'BioSample', placeholder: 'SAMN...' },
-            { key: 'images', label: 'Image URLs (one per line)', type: 'lines-list', hint: '外部图片链接，每行一个 http(s) URL；会在 SMPid、直接上级 TAXid 与有效 TAXid 页面以懒加载方式展示。' },
+            { key: 'images', label: 'Photo URLs / crop JSON', type: 'lines-list', hint: '外部照片链接，每行一个 http(s) URL；已裁剪条目也可保存为 JSON 数组（{"url":"...","crop":{"x":0,"y":0,"w":1,"h":1}}，0–1 归一化裁剪参数）。会在 SMPid、直接上级 TAXid 与有效 TAXid 页面以懒加载方式展示；推荐在主站 / 沉浸式维护的照片组件中加载预览并裁剪。' },
             { key: 'voucher', label: 'Voucher', type: 'voucher-json', hint: 'JSON 数组：[{"institution":"INST-...","number":"XXXXX"}]；主站维护界面提供嵌套编辑。' },
             { key: 'type_status', label: 'Type status', type: 'select', options: [['holotype', '正模 / Holotype'], ['paratype', '副模 / Paratype'], ['non_type', '非模式标本 / Non-type'], ['lectotype', '选模 / Lectotype']], hint: '不含合模（syntype）：合模在发表时已作为正模处理。' },
             { key: 'collector', label: 'Collector' },
@@ -403,7 +403,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
         taxonomy: {
           label: 'Taxonomy',
           titleField: 'name',
-          searchKeys: ['id', 'name', 'chinese_name', 'level', 'type', 'family', 'genus', 'authority', 'lit_id', 'zoobank', 'description', 'distribution', 'valid_tax_id', 'inherited_tax_id', 'verbatim_old_name', 'type_species_id', 'type_species_mode'],
+          searchKeys: ['id', 'name', 'chinese_name', 'level', 'type', 'family', 'genus', 'authority', 'lit_id', 'zoobank', 'description', 'distribution', 'images', 'valid_tax_id', 'inherited_tax_id', 'verbatim_old_name', 'type_species_id', 'type_species_mode'],
           columns: [
             { key: 'id', label: 'TAXid' },
             { key: 'name', label: 'Name' },
@@ -428,7 +428,8 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'verbatim_old_name', label: 'Verbatim old name (placeholder)', placeholder: '旧名 TAXid 尚未关联时用于占位/搜索' },
             { key: 'parent_tax_id', label: 'Parent TAXid', type: 'taxon-ref', hint: '输入学名/中文名/TAXid 搜索并点选；只有点选有效 TAXid 才会保存' },
             { key: 'description', label: 'Description', type: 'textarea' },
-            { key: 'distribution', label: 'Distribution (text only, excluded from audit)', type: 'textarea', hint: '可选字段；仅文字记录，不参与核验哈希 / 审计。' }
+            { key: 'distribution', label: 'Distribution (text only, excluded from audit)', type: 'textarea', hint: '可选字段；仅文字记录，不参与核验哈希 / 审计。' },
+            { key: 'images', label: 'Photo URLs (mainly non-voucher ecological photos, excluded from audit)', type: 'lines-list', hint: '可选字段；主要为非 voucher 的生态照 / 活体照片链接（每行一个 URL；裁剪条目可写 JSON 数组 {"url":"...","crop":{"x":0,"y":0,"w":1,"h":1}}）。不参与核验哈希 / 审计；推荐在主站 / 沉浸式维护中加载预览并裁剪。' }
           ]
         }
       };
@@ -622,7 +623,16 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           return '<div class="field"><label>' + esc(field.label) + '</label><input class="input" data-field="' + field.key + '" value="' + esc(text) + '">' + hint + '</div>';
         }
         if (field.type === 'lines-list') {
-          const text = Array.isArray(value) ? value.join('\n') : (value || '');
+          let text = '';
+          if (Array.isArray(value)) {
+            if (value.some(function (v) { return v && typeof v === 'object'; })) {
+              text = JSON.stringify(value, null, 2);
+            } else {
+              text = value.join('\n');
+            }
+          } else {
+            text = value || '';
+          }
           return '<div class="field"><label>' + esc(field.label) + '</label><textarea class="input" data-field="' + field.key + '" rows="3" placeholder="https://...">' + esc(text) + '</textarea>' + hint + '</div>';
         }
         if (field.type === 'compartment-checkboxes') {
@@ -967,7 +977,20 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           } else if (field.type === 'lines-list') {
             const el = document.querySelector('[data-field="' + field.key + '"]');
             const raw = el ? el.value.trim() : '';
-            out[field.key] = raw ? raw.split(/\r?\n+/).map(function (x) { return x.trim(); }).filter(Boolean) : [];
+            if (!raw) {
+              out[field.key] = [];
+            } else if (raw.charAt(0) === '[') {
+              let parsed;
+              try {
+                parsed = JSON.parse(raw);
+              } catch (e) {
+                throw new Error(field.key + ': invalid JSON list');
+              }
+              if (!Array.isArray(parsed)) throw new Error(field.key + ': JSON list must be an array');
+              out[field.key] = parsed;
+            } else {
+              out[field.key] = raw.split(/\r?\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+            }
           } else if (field.type === 'voucher-json') {
             const el = document.querySelector('[data-field="' + field.key + '"]');
             const raw = el ? el.value.trim() : '';

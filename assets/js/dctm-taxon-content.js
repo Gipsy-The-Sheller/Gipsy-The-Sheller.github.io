@@ -431,13 +431,23 @@
 
   const SampleGallery = (window.TaxonMedia && window.TaxonMedia.SampleGallery) || null;
   const TaxonSampleMap = (window.TaxonMedia && window.TaxonMedia.TaxonSampleMap) || null;
+  const PhotoGallery = (window.DctmPhotoTools && window.DctmPhotoTools.PhotoGallery) || null;
+  function normalizePhotoEntries(value) {
+    if (window.DctmPhotoTools && typeof window.DctmPhotoTools.normalizeEntries === 'function') {
+      return window.DctmPhotoTools.normalizeEntries(value);
+    }
+    return window.TaxonMedia && typeof window.TaxonMedia.normalizeImageEntries === 'function'
+      ? window.TaxonMedia.normalizeImageEntries(value)
+      : [];
+  }
 
   const TaxonAcceptedContent = {
     name: 'TaxonAcceptedContent',
     components: Object.assign(
       {},
       SampleGallery ? { 'sample-gallery': SampleGallery } : {},
-      TaxonSampleMap ? { 'taxon-sample-map': TaxonSampleMap } : {}
+      TaxonSampleMap ? { 'taxon-sample-map': TaxonSampleMap } : {},
+      PhotoGallery ? { 'photo-gallery': PhotoGallery } : {}
     ),
     props: {
       taxon: { type: Object, default: null },
@@ -503,6 +513,9 @@
       },
       directRawSamples() {
         return this.directSamples.map((row) => row.sample);
+      },
+      taxonPhotos() {
+        return normalizePhotoEntries(this.taxon && this.taxon.images);
       },
       aggregatedImageItems() {
         return this.buildImageItems(this.aggregatedSamples, 'agg');
@@ -641,15 +654,16 @@
         (rows || []).forEach((row) => {
           const sample = row && row.sample;
           if (!sample) return;
-          const urls = typeof this.$root.sampleImageUrls === 'function'
-            ? this.$root.sampleImageUrls(sample)
-            : (window.TaxonMedia ? window.TaxonMedia.normalizeImageUrls(sample.images) : []);
+          const entries = typeof this.$root.sampleImageEntries === 'function'
+            ? this.$root.sampleImageEntries(sample)
+            : normalizePhotoEntries(sample.images);
           const voucherLabel = this.voucherSummary(sample);
           const sourceText = row.sourceLitId ? this.citationLabel(row.sourceLitId) : '';
-          for (let i = 0; i < urls.length; i++) {
+          for (let i = 0; i < entries.length; i++) {
             items.push({
               key: scope + '-' + row.id + '-' + i,
-              url: urls[i],
+              url: entries[i].url,
+              crop: entries[i].crop || null,
               sampleId: row.id,
               sampleLabel: voucherLabel || sample.collector || this.L('样本', 'Specimen'),
               meta: [sample.collector, sourceText].filter(Boolean).join(' · ')
@@ -681,6 +695,14 @@
     },
     template: `
       <div v-if="active" class="taxon-accepted-content" :class="'taxon-accepted-content-' + variant">
+        <div v-if="taxonPhotos.length" class="detail-block taxon-content-block taxon-photo-gallery-block">
+          <h3 class="taxon-content-heading">
+            {{ L('照片画廊', 'Photo gallery') }}
+            <span class="taxon-content-count">{{ taxonPhotos.length }}</span>
+          </h3>
+          <p class="form-hint taxon-content-hint">{{ L('主要为非 voucher 的生态照 / 活体照片；默认仅加载第一张，可点击“全部加载”后使用 ‹ › 或左右滑动浏览。', 'Mainly non-voucher ecological / live photos; only the first photo is loaded initially — click “Load all”, then browse with ‹ › or swipe.') }}</p>
+          <photo-gallery :photos="taxonPhotos" :lang="lang"></photo-gallery>
+        </div>
         <details v-if="hasDirectContent" class="taxon-act-scope" :open="directOpen">
           <summary class="taxon-act-scope-summary">
             <span class="taxon-act-scope-title">{{ L('仅本次分类学行为', 'Only this taxonomic act') }}</span>

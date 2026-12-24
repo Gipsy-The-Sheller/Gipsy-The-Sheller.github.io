@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.gipsythesheller.dctm'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "org.gipsythesheller.dctm"
+        minSdk 26
+        targetSdk 34
+        versionCode 4
+        versionName "1.0.3"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.13.1'
+}
+
+// Refresh the bundled static site before every build so the APK always carries
+// the current web UI and canonical JSON baseline.
+tasks.register('syncWebAssets', Exec) {
+    workingDir rootProject.projectDir.parentFile
+    commandLine 'python', 'scripts/build_android_assets.py'
+}
+
+tasks.named('preBuild') {
+    dependsOn 'syncWebAssets'
+}

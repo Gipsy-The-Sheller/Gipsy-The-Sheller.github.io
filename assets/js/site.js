@@ -99,13 +99,14 @@
       window.removeEventListener('scroll', this.onScroll);
     },
     template: `
-      <header class="site-header" :class="{ 'is-scrolled': scrolled }">
+      <header class="site-header" :class="{ 'is-scrolled': scrolled, 'is-dctm': active === 'dctm' }">
         <div class="container header-inner">
-          <a class="brand" href="/" @click="mobileOpen = false">
+          <a class="brand" :href="active === 'dctm' ? '/dctm/index.html' : '/'" @click="mobileOpen = false">
             <span class="brand-copy">
               <span class="brand-name">{{ t('brand.name') }}</span>
               <span class="brand-sub">{{ t('brand.sub') }}</span>
             </span>
+            <span class="brand-mobile-title">{{ L('中国陆贝数据库', 'China Land Mollusc Database') }}</span>
           </a>
 
           <nav class="site-nav" :class="{ open: mobileOpen }" aria-label="Primary navigation">
@@ -134,7 +135,7 @@
 
           <div class="header-tools">
             <div class="lang-switch" role="group" :aria-label="t('lang.label')">
-              <button type="button" :class="{ active: lang === 'zh' }" @click="setLang('zh')" aria-label="中文">中</button>
+              <button type="button" :class="{ active: lang === 'zh' }" @click="setLang('zh')" aria-label="中文">ZH</button>
               <button type="button" :class="{ active: lang === 'en' }" @click="setLang('en')" aria-label="English">EN</button>
             </div>
             <button type="button" class="menu-btn" :class="{ open: mobileOpen }" :aria-expanded="mobileOpen ? 'true' : 'false'" aria-label="Menu" @click="mobileOpen = !mobileOpen">

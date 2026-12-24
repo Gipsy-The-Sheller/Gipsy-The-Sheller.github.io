@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "app": "dctm",
+  "generated_at": "2026-12-24T02:54:39Z",
+  "dataset_version": "f7b5c31b7914-2026-12-24T02:54:39Z",
+  "commit": "f7b5c31b7914",
+  "cloud_base": "https://gipsy-the-sheller.github.io/",
+  "datasets": {
+    "literature.json": {
+      "sha256": "sha256:df1cef95dd5be6801f729b4db98af58c9dfcc30ef737e87242f085909839b58e",
+      "bytes": 1238949,
+      "json": true
+    },
+    "taxonomy.json": {
+      "sha256": "sha256:640426845ffd081f8b5b068aa91c7599442e7ecf810b693904c80eab8accba30",
+      "bytes": 2073965,
+      "json": true
+    },
+    "sample.json": {
+      "sha256": "sha256:57f59772a0fc032ad0c705b44b6d0d20cc48f6a90903d7e75d119e2e83b13a4e",
+      "bytes": 96869,
+      "json": true
+    },
+    "molecular_resources.json": {
+      "sha256": "sha256:cccd903a317d185d7b83726660fc9bf6122aa9f1448b3473902235e9c79b5ae5",
+      "bytes": 3071675,
+      "json": true
+    },
+    "taxonomists.json": {
+      "sha256": "sha256:03ff0021f05d66f3e1b35d4d779836ded43af2494c1d3d50e18800cc67b0b9be",
+      "bytes": 5327,
+      "json": true
+    },
+    "institutions.json": {
+      "sha256": "sha256:e853873a8af16e02fed8c516772458af98a31203dcf77d9850372c84d72960f0",
+      "bytes": 13472,
+      "json": true
+    },
+    "orthologs.json": {
+      "sha256": "sha256:c571967309629ba016ab3d961df2683e38f6d94eee901412a9eb058252a974b5",
+      "bytes": 1488,
+      "json": true
+    },
+    "zjxc.json": {
+      "sha256": "sha256:d88f7bc12508592c547fe6db93bbeb2d97369b80060d2ed101490017f6b1b7ac",
+      "bytes": 110111,
+      "json": true
+    },
+    "literature_network.json": {
+      "sha256": "sha256:907896b27f71b3432c98c8aea8e08c8bdd9239436ff82776fbe778457a5330ca",
+      "bytes": 916809,
+      "json": true
+    },
+    "dctm_overview.json": {
+      "sha256": "sha256:bcd131a234ade5c65a1146a74b70f84f253336a470c23f1703f95ca4d2b6a953",
+      "bytes": 7614,
+      "json": true
+    },
+    "curation/verifications.json": {
+      "sha256": "sha256:a80215ad3aae17830b54596c7b2db5ffd283c7dcec03b5296a5273ade2036b78",
+      "bytes": 37178,
+      "json": true
+    },
+    "curation/contributors.json": {
+      "sha256": "sha256:8206f5d7a0e68287cb92b8f5ce53be0371ccf4ea58fa5b438f99be72cf0dba7b",
+      "bytes": 284,
+      "json": true
+    },
+    "curation/reviews.jsonl": {
+      "sha256": "sha256:03baafb54ae484987b541db59583272117460152c978aba44f5564155a0e1ed3",
+      "bytes": 61207,
+      "json": false
+    },
+    "assets/data/china-provinces.json": {
+      "sha256": "sha256:99adfeded5223848bbe37a0a12f8023e11ee12161c7800521c27db42fdeac275",
+      "bytes": 582522,
+      "json": true
+    },
+    "assets/data/province-aliases.json": {
+      "sha256": "sha256:cc8cfa04ae7d3e0637ef1bc54fb589514eba2c89842175e1923a3720ab9c6ea8",
+      "bytes": 5827,
+      "json": true
+    }
+  }
+}

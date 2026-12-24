@@ -18,12 +18,29 @@
   // Fields intentionally excluded from verification hashes / audit staleness.
   // source_uses is a deprecated legacy MolluscaBase field that is no longer stored.
   const AUDIT_EXCLUDED_FIELDS = ['distribution', 'source_uses'];
+  // Dataset-specific audit exclusions: TAXid ecological photos are not audited.
+  const AUDIT_EXCLUDED_BY_DATASET = {
+    taxonomy: ['images']
+  };
+  function isAuditExcludedField(dataset, fieldPath) {
+    const fp = String(fieldPath || '');
+    if (!fp) return false;
+    if (AUDIT_EXCLUDED_FIELDS.indexOf(fp) !== -1) return true;
+    const list = AUDIT_EXCLUDED_BY_DATASET[String(dataset || '')] || [];
+    return list.indexOf(fp) !== -1;
+  }
   const DmsCoordinate = (window.DmsCoordinate && window.DmsCoordinate.component)
     ? window.DmsCoordinate.component
     : null;
   const MolecularTools = window.DctmMolecularTools || {};
   const SampleRefPicker = MolecularTools.SampleRefPicker || null;
   const InsdcAccessionField = MolecularTools.InsdcAccessionField || null;
+  const PhotoTools = window.DctmPhotoTools || {};
+  const PhotoField = PhotoTools.PhotoField || null;
+  function normalizePhotoFieldValue(value) {
+    if (!PhotoField) return value;
+    return PhotoTools.entriesToValue(PhotoTools.normalizeEntries(value));
+  }
 
   const DATASET_LABELS = {
     literature: ['文献', 'Literature'],
@@ -147,7 +164,8 @@
       { key: 'verbatim_old_name', labelZh: '旧名原文（占位）', labelEn: 'Verbatim old name (placeholder)', type: 'text', showIf: { key: 'type', value: 'new synonym' }, full: true, placeholder: '旧名 TAXid 尚未关联时用于占位/搜索' },
       { key: 'parent_tax_id', labelZh: '上一级分类（TAXid）', labelEn: 'Parent taxonomy (TAXid)', type: 'taxon_ref', full: true },
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true },
-      { key: 'distribution', labelZh: '分布（仅文字，不纳入审计）', labelEn: 'Distribution (text only, excluded from audit)', type: 'textarea', full: true, placeholder: '自由文字记录分布，例如 广西；贵州南部', hintZh: '可选字段；仅保存文字，不参与核验哈希 / 审计。', hintEn: 'Optional free-text field; stored as text only and excluded from the verification hash / audit.' }
+      { key: 'distribution', labelZh: '分布（仅文字，不纳入审计）', labelEn: 'Distribution (text only, excluded from audit)', type: 'textarea', full: true, placeholder: '自由文字记录分布，例如 广西；贵州南部', hintZh: '可选字段；仅保存文字，不参与核验哈希 / 审计。', hintEn: 'Optional free-text field; stored as text only and excluded from the verification hash / audit.' },
+      { key: 'images', labelZh: '照片链接（主要为非 voucher 生态照，不纳入审计）', labelEn: 'Photo URLs (mainly non-voucher ecological photos; excluded from audit)', type: 'photos', full: true, hintZh: '可选字段；主要用于非 voucher 的生态照 / 活体照片。粘贴 URL 后可加载预览并人工裁剪（多物种合一的图版可只保留单一物种），裁剪参数会随照片保存并在下次展示时自动应用；不参与核验哈希 / 审计。', hintEn: 'Optional field; mainly non-voucher ecological / live photos. Paste a URL to load a preview and crop manually (crop one species from a multi-species plate); crop parameters are saved with the photo and applied automatically when displayed again. Excluded from the verification hash / audit.' }
     ],
     taxonomist: [
       { key: 'name', labelZh: '标准姓名（名称 + 姓氏）', labelEn: 'Standard name (given name + surname)', type: 'text', full: true, placeholder: 'e.g. Chung-Chi Hwang' },
@@ -179,7 +197,7 @@
       { key: 'altitude', labelZh: '海拔', labelEn: 'Altitude', type: 'number', placeholder: '如 1200（米）', hintZh: '可选字段；建议填写海拔高度（米），可填负数表示低于海平面。', hintEn: 'Optional field; elevation (metres recommended). Negative values are allowed.' },
       { key: 'bioproject', labelZh: 'BioProject', labelEn: 'BioProject', type: 'text' },
       { key: 'biosample', labelZh: 'BioSample', labelEn: 'BioSample', type: 'text' },
-      { key: 'images', labelZh: '图片链接（每行一个 URL）', labelEn: 'Image URLs (one per line)', type: 'list', listSeparator: '\n', multiline: true, full: true, placeholder: 'https://…/photo1.jpg', hintZh: '外部图片链接；会在 SMPid、直接上级 TAXid 与有效 TAXid 页面展示，图片按需懒加载。', hintEn: 'External image URLs; shown on the SMPid page, its direct parent TAXid and valid TAXid. Images are lazy-loaded.' },
+      { key: 'images', labelZh: '照片链接（支持预览与裁剪）', labelEn: 'Photo URLs (preview & crop)', type: 'photos', full: true, hintZh: '外部照片链接；粘贴 URL 后可加载预览并人工裁剪（多物种合一的图版可只保留单一物种），裁剪参数会随照片保存并在下次展示时自动应用；会在 SMPid、直接上级 TAXid 与有效 TAXid 页面展示并按需懒加载。', hintEn: 'External photo URLs; paste a URL to load a preview and crop manually (crop one species from a multi-species plate); crop parameters are saved with the photo and applied automatically when displayed again. Shown on the SMPid page, its direct parent TAXid and valid TAXid; lazy-loaded.' },
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true }
     ],
     molecular: [
@@ -219,10 +237,10 @@
     return '{' + keys.map((k) => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
   }
 
-  function contentStringify(record) {
+  function contentStringify(record, dataset) {
     const out = {};
     Object.keys(record || {}).forEach((key) => {
-      if (META_KEYS.indexOf(key) !== -1 || AUDIT_EXCLUDED_FIELDS.indexOf(key) !== -1) return;
+      if (META_KEYS.indexOf(key) !== -1 || isAuditExcludedField(dataset, key)) return;
       out[key] = record[key];
     });
     return stableStringify(out);
@@ -276,7 +294,7 @@
         curationCreateDataset: 'literature',
         curationToast: '',
         curationOverlay: { reviews: {}, verifications: {}, edits: {}, creations: {}, deletions: {} },
-        curationReviewer: { name: '', contact: '' },
+        curationReviewer: { name: '', contact: '', orcid: '' },
         curationFilters: { literature: 'all', taxonomy: 'all', sample: 'all', taxonomist: 'all', institution: 'all', molecular: 'all', ortholog: 'all', zjxc: 'all' },
         curationBaseVerifications: {},
         curationBaseContributors: {},
@@ -416,7 +434,7 @@
         });
         lines.push('- 贡献者：' + name + (contact ? '（' + contact + '）' : ''));
         lines.push('');
-        lines.push('请查收随邮件发送的 overlay JSON 附件（由页面“下载 overlay JSON”生成）。');
+        lines.push('请查收随邮件发送的 overlay JSON 附件（由页面“分享 / 导出 overlay JSON”生成）。');
         lines.push('如果无法添加附件，也可在页面“复制 JSON”后粘贴到本邮件正文。');
         lines.push('');
         lines.push('—— 来自 DCTM 主站审核 / 维护模式');
@@ -434,11 +452,28 @@
           this.reloadCurationOverlayFromStore();
         });
       }
+      if (window.DctmProfile && typeof window.DctmProfile.onChange === 'function') {
+        this._curationProfileUnsub = window.DctmProfile.onChange((profile) => {
+          if (!profile) return;
+          const next = {
+            name: typeof profile.name === 'string' ? profile.name : '',
+            contact: typeof profile.contact === 'string' ? profile.contact : '',
+            orcid: typeof profile.orcid === 'string' ? profile.orcid : ''
+          };
+          if (next.name !== this.curationReviewer.name || next.contact !== this.curationReviewer.contact || next.orcid !== this.curationReviewer.orcid) {
+            this.curationReviewer = Object.assign({}, this.curationReviewer, next);
+          }
+        });
+      }
     },
     beforeUnmount() {
       if (this._curationOverlayExternalUnsub) {
         this._curationOverlayExternalUnsub();
         this._curationOverlayExternalUnsub = null;
+      }
+      if (this._curationProfileUnsub) {
+        this._curationProfileUnsub();
+        this._curationProfileUnsub = null;
       }
     },
     methods: {
@@ -798,6 +833,12 @@
           taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.valid_tax_id,
           taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.lit_id, taxon.description, taxon.distribution, taxon.zoobank
         ];
+        if (taxon.images) {
+          const imageList = (window.DctmPhotoTools && window.DctmPhotoTools.normalizeImageUrls)
+            ? window.DctmPhotoTools.normalizeImageUrls(taxon.images)
+            : (Array.isArray(taxon.images) ? taxon.images.map((x) => (x && typeof x === 'object' ? x.url : x)).filter(Boolean) : []);
+          imageList.forEach((url) => parts.push(url));
+        }
         if (taxon.type === 'common record') {
           const lit = taxon.lit_id ? this.curationLiteratureById(taxon.lit_id) : null;
           const cite = lit ? this.literatureShortCitation(lit) : '';
@@ -1181,7 +1222,8 @@
         try {
           if (OverlayStore) overlay = await OverlayStore.loadOverlay();
           else overlay = await idbGet('overlay');
-          profile = await idbGet('profile');
+          if (window.DctmProfile) profile = await window.DctmProfile.load();
+          else profile = await idbGet('profile');
         } catch (e) {
           try {
             const raw = localStorage.getItem(LS_OVERLAY_FALLBACK);
@@ -1202,7 +1244,8 @@
         if (profile && typeof profile === 'object') {
           this.curationReviewer = {
             name: typeof profile.name === 'string' ? profile.name : '',
-            contact: typeof profile.contact === 'string' ? profile.contact : ''
+            contact: typeof profile.contact === 'string' ? profile.contact : '',
+            orcid: typeof profile.orcid === 'string' ? profile.orcid : ''
           };
         }
         this.curationReady = true;
@@ -1255,14 +1298,31 @@
       persistCurationProfile() {
         if (this._curationProfileTimer) clearTimeout(this._curationProfileTimer);
         this._curationProfileTimer = setTimeout(() => {
+          this._curationProfileTimer = null;
           const snapshot = {
             name: String((this.curationReviewer && this.curationReviewer.name) || ''),
-            contact: String((this.curationReviewer && this.curationReviewer.contact) || '')
+            contact: String((this.curationReviewer && this.curationReviewer.contact) || ''),
+            orcid: String((this.curationReviewer && this.curationReviewer.orcid) || '')
           };
+          if (window.DctmProfile) {
+            window.DctmProfile.save(snapshot).catch(() => {
+              try { localStorage.setItem(LS_PROFILE_FALLBACK, JSON.stringify(snapshot)); } catch (e) { /* ignore */ }
+            });
+            return;
+          }
           idbSet('profile', snapshot).catch(() => {
             try { localStorage.setItem(LS_PROFILE_FALLBACK, JSON.stringify(snapshot)); } catch (e) { /* ignore */ }
           });
         }, 120);
+      },
+      normalizeCurationOrcid() {
+        if (!this.curationReviewer) return;
+        if (window.DctmProfile) {
+          this.curationReviewer.orcid = window.DctmProfile.normalizeOrcid(this.curationReviewer.orcid);
+        } else {
+          this.curationReviewer.orcid = String(this.curationReviewer.orcid || '').trim();
+        }
+        this.persistCurationProfile();
       },
 
       /* ---------- mode / filters / submit UI ---------- */
@@ -1458,7 +1518,7 @@
         const editsEntry = this.curationOverlay.edits[key];
         const fields = (editsEntry && editsEntry.fields) || {};
         const fieldKeys = Object.keys(fields);
-        const auditedFieldKeys = fieldKeys.filter((fp) => AUDIT_EXCLUDED_FIELDS.indexOf(fp) === -1);
+        const auditedFieldKeys = fieldKeys.filter((fp) => !isAuditExcludedField(dataset, fp));
         let lastEditAt = '';
         auditedFieldKeys.forEach((fp) => {
           const at = (fields[fp] && fields[fp].updated_at) || '';
@@ -1868,7 +1928,7 @@
           const baseMap = this._curationBase[sp.dataset];
           const base = baseMap && baseMap.get(sp.id);
           if (!base) return;
-          sha256Hex(contentStringify(base)).then((hex) => {
+          sha256Hex(contentStringify(base, sp.dataset)).then((hex) => {
             if (hex) this.curationBaseHashes[key] = 'sha256:' + hex;
           });
         });
@@ -2179,7 +2239,7 @@
             if (field.defaultEmpty) record[field.key] = '';
             else record[field.key] = field.defaultValue || (field.options && field.options[0]) || '';
           }
-          else if (field.type === 'list' || field.type === 'voucher') record[field.key] = [];
+          else if (field.type === 'list' || field.type === 'voucher' || field.type === 'photos') record[field.key] = [];
           else if (field.type === 'number') record[field.key] = '';
           else record[field.key] = '';
         });
@@ -2740,6 +2800,9 @@
         if (field.type === 'list') {
           return val ? this.splitListFieldValue(field, val) : [];
         }
+        if (field.type === 'photos') {
+          return normalizePhotoFieldValue(val);
+        }
         if (field.type === 'authors') {
           return this.joinAuthorsField(this.parseAuthorsField(val));
         }
@@ -3072,7 +3135,8 @@
           base: { dataset: 'dctm-main', counts: counts },
           reviewer: {
             name: String((this.curationReviewer && this.curationReviewer.name) || '').trim(),
-            contact: String((this.curationReviewer && this.curationReviewer.contact) || '').trim()
+            contact: String((this.curationReviewer && this.curationReviewer.contact) || '').trim(),
+            orcid: String((this.curationReviewer && this.curationReviewer.orcid) || '').trim()
           },
           reviews: reviews,
           verifications: verifications,
@@ -3087,11 +3151,27 @@
           return;
         }
         const payload = this.buildCurationPayload();
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const filename = this.curationExportFilename;
+        const jsonText = JSON.stringify(payload, null, 2);
+        const offline = window.DctmOffline;
+        if (offline && typeof offline.shareJsonFile === 'function') {
+          Promise.resolve(offline.shareJsonFile(filename, jsonText)).then((mode) => {
+            if (mode === 'cancelled') return;
+            if (mode === 'native-share' || mode === 'web-share') {
+              this.notifyCuration(this.L('已打开系统分享，可选择 QQ / 微信 / 邮件等发送 overlay JSON', 'System share opened; choose QQ / WeChat / mail to send the overlay JSON'));
+            } else {
+              this.notifyCuration(this.L('已导出 overlay JSON；请发送至 ' + REVIEW_EMAIL, 'Exported overlay JSON; please email it to ' + REVIEW_EMAIL));
+            }
+          }).catch(() => {
+            this.notifyCuration(this.L('导出失败，请重试或使用“复制 JSON”', 'Export failed; retry or use “Copy JSON”'));
+          });
+          return;
+        }
+        const blob = new Blob([jsonText], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = this.curationExportFilename;
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -3129,7 +3209,7 @@
         this.copyCurationText(text).then((ok) => {
           this.notifyCuration(ok
             ? this.L('已复制 overlay JSON，可粘贴到邮件正文', 'Overlay JSON copied; paste it into the email body')
-            : this.L('复制失败，请使用“下载 overlay JSON”', 'Copy failed; use “Download overlay JSON” instead'));
+            : this.L('复制失败，请使用“分享 / 导出 overlay JSON”', 'Copy failed; use “Share / export overlay JSON” instead'));
         });
       },
       copyCurationEmail() {
@@ -3233,6 +3313,7 @@
             if (parsed.reviewer && typeof parsed.reviewer === 'object') {
               if (!this.curationReviewer.name && typeof parsed.reviewer.name === 'string') this.curationReviewer.name = parsed.reviewer.name;
               if (!this.curationReviewer.contact && typeof parsed.reviewer.contact === 'string') this.curationReviewer.contact = parsed.reviewer.contact;
+              if (!this.curationReviewer.orcid && typeof parsed.reviewer.orcid === 'string') this.curationReviewer.orcid = parsed.reviewer.orcid;
               this.persistCurationProfile();
             }
             this.curationOverlay = { reviews: reviewsMap, verifications: verificationsMap, edits: editsMap, creations: creationsMap, deletions: deletionsMap };
@@ -3877,7 +3958,7 @@
 
   const CreateModal = {
     name: 'CurationCreateModal',
-    components: { 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField },
+    components: Object.assign({ 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField }, PhotoField ? { 'photo-field': PhotoField } : {}),
     data() {
       return {
         dataset: 'literature',
@@ -4045,6 +4126,21 @@
         this.$root.curationCreateDataset = dataset;
       },
       close() { this.$root.closeCurationCreate(); },
+      onFieldPaste(field, event) {
+        if (!field || field.key !== 'zoobank' || !window.DctmZoobank) return;
+        if (this.$root.curationFieldDisabled(this.dataset, field, this.form)) return;
+        const text = event && event.clipboardData ? event.clipboardData.getData('text') : '';
+        if (!text || !window.DctmZoobank.isUrlLike(text)) return;
+        event.preventDefault();
+        this.$root.notifyCuration(this.$root.L('正在从 ZooBank 链接提取 LSID…', 'Resolving ZooBank LSID from URL…'));
+        window.DctmZoobank.resolve(text).then((res) => {
+          if (!res || !res.lsid) throw new Error('empty LSID');
+          this.form[field.key] = res.lsid;
+          this.$root.notifyCuration(this.$root.L('已提取 ZooBank LSID：', 'ZooBank LSID extracted: ') + res.lsid);
+        }).catch((err) => {
+          this.$root.notifyCuration(this.$root.L('ZooBank LSID 解析失败：', 'Failed to resolve ZooBank LSID: ') + (err && err.message ? err.message : String(err)));
+        });
+      },
       downloadTemplate() {
         this.$root.downloadCurationTsvTemplate(this.dataset);
       },
@@ -4242,6 +4338,8 @@
             }
           } else if (field.type === 'list' && !Array.isArray(val)) {
             val = this.$root.splitListFieldValue(field, val);
+          } else if (field.type === 'photos') {
+            val = normalizePhotoFieldValue(val);
           } else if (field.type === 'authors') {
             val = this.$root.joinAuthorsField(this.$root.parseAuthorsField(val));
           } else if (field.type === 'voucher') {
@@ -4433,6 +4531,7 @@
                         <span>{{ $root.fieldOptionLabel(field, opt) }}</span>
                       </label>
                     </div>
+                    <photo-field v-else-if="field.type === 'photos'" :model-value="form[field.key]" :lang="$root.lang" :disabled="$root.curationFieldDisabled(dataset, field, form)" @update:model-value="form[field.key] = $event"></photo-field>
                     <div v-else-if="field.type === 'lit_ref'" class="curation-taxon-picker">
                       <input
                         class="input curation-input"
@@ -4486,7 +4585,7 @@
                     <textarea v-else-if="field.type === 'list' && field.multiline" class="input curation-input" rows="3" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="field.placeholder || $root.L('每行一个值', 'One value per line')" :disabled="$root.curationFieldDisabled(dataset, field, form)"></textarea>
                     <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" @input="onListInput(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')" :disabled="$root.curationFieldDisabled(dataset, field, form)">
                     <dms-coordinate v-else-if="field.type === 'number' && dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude')" :model-value="form[field.key]" :coordinate="field.key" input-class="input curation-input" :placeholder="field.placeholder || ''" @update:model-value="form[field.key] = $event"></dms-coordinate>
-                    <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :step="field.type === 'number' ? 'any' : null" v-model="form[field.key]" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, form)">
+                    <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :step="field.type === 'number' ? 'any' : null" v-model="form[field.key]" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, form)" @paste="onFieldPaste(field, $event)">
                     <p v-if="dataset === 'taxonomy' && field.key === 'type' && form.type === 'new synonym'" class="form-hint curation-field-hint">{{ $root.L('new synonym 记录一次异名行为：inherited_tax_id 为旧名 TAXid（可留空待补），valid_tax_id 为指定的新分类 TAXid；旧名 TAXid 补齐前禁止星标为 validated。', 'new synonym records one synonymy act: inherited_tax_id is the old-name TAXid (may be linked later), valid_tax_id is the designated new taxon TAXid; verification is blocked until the old TAXid is linked.') }}</p>
                     <p v-if="dataset === 'taxonomy' && field.key === 'type' && form.type === 'type species designation'" class="form-hint curation-field-hint">{{ $root.L('type species designation 记录后续模式种指定：继承属级 TAXid（new taxon / new status / new nomen，level 必须为 Genus），填写 type_species_id（Species 或 Subspecies）与文献 LITid；学名、中文名、级别、命名人等禁用。', 'type species designation records a subsequent designation: inherit a genus-level TAXid (new taxon / new status / new nomen, level Genus), provide type_species_id (Species or Subspecies) and lit_id; name, Chinese name, level and authority are disabled.') }}</p>
                     <p v-if="field.hintZh || field.hintEn" class="form-hint curation-field-hint">{{ $root.L(field.hintZh || field.hintEn, field.hintEn || field.hintZh) }}</p>
@@ -4517,7 +4616,7 @@
 
   const Panel = {
     name: 'CurationPanel',
-    components: { 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField },
+    components: Object.assign({ 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField }, PhotoField ? { 'photo-field': PhotoField } : {}),
     props: {
       dataset: { type: String, required: true },
       entry: { type: Object, required: true }
@@ -4661,6 +4760,21 @@
           }
         }
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, val);
+      },
+      onFieldPaste(field, event) {
+        if (!field || field.key !== 'zoobank' || !window.DctmZoobank) return;
+        if (this.$root.curationFieldDisabled(this.dataset, field, this.entry)) return;
+        const text = event && event.clipboardData ? event.clipboardData.getData('text') : '';
+        if (!text || !window.DctmZoobank.isUrlLike(text)) return;
+        event.preventDefault();
+        this.$root.notifyCuration(this.$root.L('正在从 ZooBank 链接提取 LSID…', 'Resolving ZooBank LSID from URL…'));
+        window.DctmZoobank.resolve(text).then((res) => {
+          if (!res || !res.lsid) throw new Error('empty LSID');
+          this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, res.lsid);
+          this.$root.notifyCuration(this.$root.L('已提取 ZooBank LSID：', 'ZooBank LSID extracted: ') + res.lsid);
+        }).catch((err) => {
+          this.$root.notifyCuration(this.$root.L('ZooBank LSID 解析失败：', 'Failed to resolve ZooBank LSID: ') + (err && err.message ? err.message : String(err)));
+        });
       },
       onDmsInput(field, value) {
         let val = value;
@@ -4860,6 +4974,7 @@
                 input-class="input curation-input"
                 @update:model-value="onFieldValueChange(field, $event)"
               ></sample-ref-picker>
+              <photo-field v-else-if="field.type === 'photos'" :model-value="fieldValue(field)" :lang="$root.lang" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @update:model-value="onFieldValueChange(field, $event)"></photo-field>
               <textarea v-else-if="field.type === 'textarea'" class="input curation-input" rows="2" :value="fieldValue(field)" :placeholder="field.placeholder || ''" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onFieldChange(field, $event)"></textarea>
               <select v-else-if="field.type === 'boolean'" class="input curation-input" :value="booleanSelectValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onBooleanChange(field, $event)">
                 <option value="true">{{ $root.L('是', 'Yes') }}</option>
@@ -4964,7 +5079,7 @@
               <textarea v-else-if="field.type === 'list' && field.multiline" class="input curation-input" rows="3" :value="listInputValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onListChange(field, $event)" :placeholder="field.placeholder || $root.L('每行一个值', 'One value per line')"></textarea>
               <input v-else-if="field.type === 'list'" class="input curation-input" type="text" :value="listInputValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onListChange(field, $event)" :placeholder="field.listSeparator === ';' ? $root.L('多个值用分号分隔', 'Semicolon separated values') : $root.L('多个值用逗号分隔', 'Comma separated values')">
               <dms-coordinate v-else-if="field.type === 'number' && dataset === 'sample' && (field.key === 'latitude' || field.key === 'longitude')" :model-value="fieldValue(field)" :coordinate="field.key" input-class="input curation-input" :placeholder="field.placeholder || ''" @update:model-value="onDmsInput(field, $event)"></dms-coordinate>
-              <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :step="field.type === 'number' ? 'any' : null" :value="fieldValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onFieldChange(field, $event)" :placeholder="field.placeholder || ''">
+              <input v-else class="input curation-input" :type="field.type === 'number' ? 'number' : (field.type === 'url' ? 'url' : 'text')" :step="field.type === 'number' ? 'any' : null" :value="fieldValue(field)" :disabled="$root.curationFieldDisabled(dataset, field, entry)" @change="onFieldChange(field, $event)" @paste="onFieldPaste(field, $event)" :placeholder="field.placeholder || ''">
               <p v-if="dataset === 'taxonomy' && field.key === 'type' && entry.type === 'new synonym'" class="form-hint curation-field-hint">{{ $root.L('new synonym 记录一次异名行为：inherited_tax_id 为旧名 TAXid（可留空待补），valid_tax_id 为指定的新分类 TAXid；旧名 TAXid 补齐前禁止星标为 validated。', 'new synonym records one synonymy act: inherited_tax_id is the old-name TAXid (may be linked later), valid_tax_id is the designated new taxon TAXid; verification is blocked until the old TAXid is linked.') }}</p>
               <p v-if="dataset === 'taxonomy' && field.key === 'type' && entry.type === 'type species designation'" class="form-hint curation-field-hint">{{ $root.L('type species designation 记录后续模式种指定：继承属级 TAXid（new taxon / new status / new nomen，level 必须为 Genus），填写 type_species_id（Species 或 Subspecies）与文献 LITid；学名、中文名、级别、命名人等禁用。', 'type species designation records a subsequent designation: inherit a genus-level TAXid (new taxon / new status / new nomen, level Genus), provide type_species_id (Species or Subspecies) and lit_id; name, Chinese name, level and authority are disabled.') }}</p>
               <p v-if="field.hintZh || field.hintEn" class="form-hint curation-field-hint">{{ $root.L(field.hintZh || field.hintEn, field.hintEn || field.hintZh) }}</p>
@@ -5028,7 +5143,9 @@
     DATASET_LABELS: DATASET_LABELS,
     stableStringify: stableStringify,
     contentStringify: contentStringify,
+    isAuditExcludedField: isAuditExcludedField,
     AUDIT_EXCLUDED_FIELDS: AUDIT_EXCLUDED_FIELDS,
+    AUDIT_EXCLUDED_BY_DATASET: AUDIT_EXCLUDED_BY_DATASET,
     mixin: mixin,
     components: {
       'curation-mode-bar': ModeBar,

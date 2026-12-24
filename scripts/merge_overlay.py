@@ -42,6 +42,8 @@ META_KEYS = {"contributors", "provenance", "verification", "verifications"}
 # Fields excluded from verification hashes / audit staleness checks.
 # source_uses is a deprecated legacy MolluscaBase field that is no longer stored.
 AUDIT_EXCLUDED_FIELDS = {"distribution", "source_uses"}
+# Dataset-specific audit exclusions: TAXid ecological photos are not audited.
+AUDIT_EXCLUDED_BY_DATASET = {"taxonomy": {"images"}}
 PROTECTED_FIELDS = {"id", "contributors", "provenance", "verification", "verifications"}
 CUSTOM_KEY_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,40}$")
 ORCID_RE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
@@ -67,8 +69,14 @@ def canonical_json(value) -> str:
     return json.dumps(js_normalize(value), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
-def content_hash(record: dict) -> str:
-    filtered = {k: v for k, v in record.items() if k not in META_KEYS and k not in AUDIT_EXCLUDED_FIELDS}
+def is_audit_excluded_field(dataset: str | None, field: str) -> bool:
+    if field in AUDIT_EXCLUDED_FIELDS:
+        return True
+    return field in AUDIT_EXCLUDED_BY_DATASET.get(str(dataset or ""), set())
+
+
+def content_hash(record: dict, dataset: str | None = None) -> str:
+    filtered = {k: v for k, v in record.items() if k not in META_KEYS and not is_audit_excluded_field(dataset, k)}
     return "sha256:" + hashlib.sha256(canonical_json(filtered).encode("utf-8")).hexdigest()
 
 
@@ -212,7 +220,7 @@ class CurationStore:
                 "by": cid if cid != "anonymous" else str(event.get("by") or "anonymous"),
                 "at": at or now_iso(),
                 "basis": basis,
-                "record_hash": content_hash(record),
+                "record_hash": content_hash(record, dataset),
             }
         else:
             prev = self.verifications["items"].get(key)
@@ -1737,7 +1745,7 @@ def main():
         item = cur.verifications["items"].get(key)
         if not isinstance(item, dict) or not item.get("verified"):
             continue
-        new_hash = content_hash(record)
+        new_hash = content_hash(record, dataset)
         if item.get("record_hash") and item.get("record_hash") == new_hash:
             continue
         item["previous"] = {

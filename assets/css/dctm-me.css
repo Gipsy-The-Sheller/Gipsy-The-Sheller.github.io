@@ -1,0 +1,530 @@
+/* DCTM "我的 / Me" page — local diff viewer + local PDF library */
+
+.me-page {
+  max-width: 920px;
+}
+
+.me-page-head {
+  margin: 4px 0 12px;
+  padding: 2px 2px 0;
+}
+
+.me-page-head h1 {
+  font-size: 1.55rem;
+  letter-spacing: 0;
+}
+
+.me-page-lede {
+  margin-top: 5px;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.panel.me-panel {
+  --pad-x: 15px;
+  --pad-y: 15px;
+  margin-bottom: 14px;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+.me-panel .panel-head {
+  margin: -15px -15px 12px;
+  padding: 11px 15px;
+}
+
+.me-panel .panel-head h2 {
+  font-size: 1.02rem;
+}
+
+.me-panel-body {
+  min-width: 0;
+}
+
+.me-changes-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.me-summary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.me-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.me-chip.active {
+  border-color: var(--ink-600);
+  background: var(--ink-600);
+  color: #fff;
+}
+
+.me-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgba(78, 105, 154, 0.14);
+  color: var(--ink-800);
+  font-size: 0.64rem;
+  line-height: 1;
+}
+
+.me-chip.active .me-chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.me-export-btn {
+  flex: none;
+  margin-left: auto;
+  min-height: 34px;
+  padding: 6px 11px;
+  font-size: 0.75rem;
+}
+
+.me-hint {
+  margin: 8px 0 10px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.me-empty {
+  margin: 4px 0 2px;
+  padding: 16px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.me-error {
+  color: var(--seal-700);
+}
+
+/* ---------- diff cards ---------- */
+
+.diff-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.diff-card {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink-600);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 8px rgba(31, 44, 71, 0.05);
+}
+
+.diff-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.diff-card-id {
+  min-width: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  overflow-wrap: anywhere;
+}
+
+.diff-card-title {
+  margin: 0 0 8px;
+  color: var(--ink-900);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.diff-item {
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.diff-item + .diff-item {
+  margin-top: 8px;
+}
+
+.diff-item-label {
+  margin-bottom: 4px;
+  color: var(--ink-800);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.diff-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.diff-line + .diff-line {
+  margin-top: 4px;
+}
+
+.diff-line.diff-old {
+  border-color: rgba(186, 62, 69, 0.2);
+  background: rgba(186, 62, 69, 0.08);
+  color: #7d2a30;
+}
+
+.diff-line.diff-new {
+  border-color: rgba(47, 138, 93, 0.22);
+  background: rgba(47, 138, 93, 0.09);
+  color: #1f5a3b;
+}
+
+.diff-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.diff-old .diff-mark {
+  background: var(--seal-600);
+}
+
+.diff-new .diff-mark {
+  background: #2f8a5d;
+}
+
+.diff-val {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- PDF library ---------- */
+
+.me-pdf-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.me-add-pdf-btn {
+  flex: none;
+  min-height: 38px;
+  padding: 7px 13px;
+  font-size: 0.8rem;
+}
+
+.me-pdf-hint {
+  flex: 1 1 180px;
+  margin: 0;
+}
+
+.pdf-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.pdf-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 8px rgba(31, 44, 71, 0.05);
+}
+
+.pdf-card.is-focus {
+  border-color: var(--seal-500);
+  box-shadow: 0 0 0 2px rgba(186, 62, 69, 0.14), 0 4px 12px rgba(31, 44, 71, 0.08);
+}
+
+.pdf-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 46px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--seal-700), var(--seal-600));
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.pdf-info {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.pdf-title {
+  margin: 0;
+  color: var(--ink-900);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+
+.pdf-meta {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.pdf-original {
+  margin-top: 1px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-actions {
+  display: flex;
+  flex: 1 1 100%;
+  gap: 6px;
+}
+
+.pdf-act {
+  flex: 1 1 0;
+  min-height: 36px;
+  padding: 5px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink-700);
+  font: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pdf-act.primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--ink-700), var(--ink-600));
+  color: #fff;
+}
+
+.pdf-act.danger {
+  border-color: rgba(186, 62, 69, 0.26);
+  color: var(--seal-700);
+}
+
+.pdf-act:active {
+  transform: translateY(1px);
+}
+
+/* ---------- rename modal & toast ---------- */
+
+.me-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(20, 30, 50, 0.5);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.me-modal {
+  width: min(380px, 100%);
+  padding: 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: rgba(250, 252, 255, 0.98);
+  box-shadow: var(--shadow-2);
+}
+
+.me-modal h3 {
+  margin: 0;
+  color: var(--ink-900);
+  font-size: 1.02rem;
+}
+
+.me-modal-sub {
+  margin: 4px 0 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.me-rename-input {
+  width: 100%;
+  min-height: 42px;
+  font-size: 16px;
+}
+
+.me-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.me-modal-actions .btn {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+.me-toast {
+  position: fixed;
+  bottom: calc(126px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 320;
+  max-width: calc(100vw - 28px);
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(31, 44, 71, 0.95);
+  color: #fff;
+  font-size: 0.79rem;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: var(--shadow-2);
+  transform: translateX(-50%);
+}
+
+@media (min-width: 821px) {
+  .me-toast {
+    bottom: 24px;
+  }
+}
+
+/* ---------- profile panel & collapsible sections ---------- */
+
+.me-collapsible-head {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.me-collapsible-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.me-collapsible-head:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+.me-panel-chevron {
+  display: inline-block;
+  font-size: 0.78rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.me-panel-chevron.collapsed {
+  transform: rotate(-90deg);
+}
+
+.me-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.me-profile-field label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-soft);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.me-profile-field .input {
+  width: 100%;
+  min-height: 42px;
+  font-size: 16px;
+}
+
+.me-profile-field .input.is-invalid {
+  border-color: var(--seal-500);
+  box-shadow: 0 0 0 3px rgba(186, 62, 69, 0.1);
+}
+
+.me-profile-hint {
+  margin: 4px 0 0;
+  color: var(--seal-700);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.me-profile-note {
+  margin: 9px 0 0;
+}
+
+.me-profile-status {
+  margin: 5px 0 0;
+  color: #2f8a5d;
+  font-size: 0.7rem;
+  font-weight: 600;
+}

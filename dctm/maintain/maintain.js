@@ -14,6 +14,12 @@
   const MolecularTools = window.DctmMolecularTools || {};
   const SampleRefPicker = MolecularTools.SampleRefPicker || null;
   const InsdcAccessionField = MolecularTools.InsdcAccessionField || null;
+  const PhotoTools = window.DctmPhotoTools || {};
+  const PhotoField = PhotoTools.PhotoField || null;
+  function normalizePhotoFieldValue(value) {
+    if (!PhotoTools || typeof PhotoTools.entriesToValue !== 'function') return value;
+    return PhotoTools.entriesToValue(PhotoTools.normalizeEntries(value));
+  }
 
   const LS_KEY = 'dctm-immersive-maintenance-v1';
   const LANG_KEY = 'dctm-immersive-lang';
@@ -140,7 +146,10 @@
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true, rows: 3 },
       { key: 'distribution', labelZh: '分布（仅文字，不纳入审计）', labelEn: 'Distribution (text only, excluded from audit)', type: 'textarea', full: true, rows: 2,
         hintZh: '可选字段；仅保存文字，不参与核验哈希 / 审计。',
-        hintEn: 'Optional free-text field; excluded from the verification hash / audit.' }
+        hintEn: 'Optional free-text field; excluded from the verification hash / audit.' },
+      { key: 'images', labelZh: '照片链接（主要为非 voucher 生态照，不纳入审计）', labelEn: 'Photo URLs (mainly non-voucher ecological photos; excluded from audit)', type: 'photos', full: true,
+        hintZh: '可选字段；主要用于非 voucher 的生态照 / 活体照片。粘贴 URL 后可加载预览并人工裁剪（多物种合一的图版可只保留单一物种），裁剪参数随照片保存并在下次展示自动应用；不参与核验哈希 / 审计。',
+        hintEn: 'Optional field; mainly non-voucher ecological / live photos. Paste a URL to load a preview and crop manually (crop one species from a multi-species plate); crop parameters are saved with the photo and applied automatically when displayed again. Excluded from the verification hash / audit.' }
     ],
     sample: [
       { key: 'tax_id', labelZh: '分类 TAXid', labelEn: 'Taxon TAXid', type: 'taxon_ref', full: true,
@@ -168,9 +177,9 @@
         hintZh: '可选字段；建议填写海拔高度（米），可填负数。', hintEn: 'Optional; elevation (metres recommended). Negative values allowed.' },
       { key: 'bioproject', labelZh: 'BioProject', labelEn: 'BioProject', type: 'text' },
       { key: 'biosample', labelZh: 'BioSample', labelEn: 'BioSample', type: 'text' },
-      { key: 'images', labelZh: '图片链接（每行一个 URL）', labelEn: 'Image URLs (one per line)', type: 'list', listSeparator: '\n', multiline: true, full: true, rows: 2,
-        hintZh: '会在 SMPid、直接上级 TAXid 与有效 TAXid 页面展示，按需懒加载。',
-        hintEn: 'Shown on the SMPid, direct parent TAXid and valid TAXid pages; lazy-loaded.' },
+      { key: 'images', labelZh: '照片链接（支持预览与裁剪）', labelEn: 'Photo URLs (preview & crop)', type: 'photos', full: true,
+        hintZh: '外部照片链接；粘贴 URL 后可加载预览并人工裁剪（多物种合一的图版可只保留单一物种），裁剪参数随照片保存并在下次展示自动应用；会在 SMPid、直接上级 TAXid 与有效 TAXid 页面展示并按需懒加载。',
+        hintEn: 'External photo URLs; paste a URL to load a preview and crop manually (crop one species from a multi-species plate); crop parameters are saved with the photo and applied automatically when displayed again. Shown on the SMPid, direct parent TAXid and valid TAXid pages; lazy-loaded.' },
       { key: 'verbatim_locality', labelZh: '原始采集地点描述', labelEn: 'Original locality description', type: 'textarea', full: true, rows: 2,
         hintZh: '尽量使用源语言。', hintEn: 'Use the source language when possible.' },
       { key: 'description', labelZh: '描述', labelEn: 'Description', type: 'textarea', full: true, rows: 2 }
@@ -336,7 +345,7 @@
 
   const FieldBox = {
     name: 'FieldBox',
-    components: { 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField, 'maint-voucher-field': MaintVoucherField },
+    components: Object.assign({ 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField, 'maint-voucher-field': MaintVoucherField }, PhotoField ? { 'photo-field': PhotoField } : {}),
     props: {
       field: { type: Object, required: true },
       entry: { type: Object, required: true },
@@ -382,7 +391,7 @@
       isActive() { return this.$root.isActiveTarget(this.dataset, this.entry, this.field); },
       applied() { return this.$root.isJustApplied(this.dataset, this.entry, this.field); },
       showActions() {
-        return !this.disabled && !this.customMolecularControl && !this.isVoucherControl && this.field.type !== 'select' && this.field.type !== 'radio' && !!this.$root.selectedText;
+        return !this.disabled && !this.customMolecularControl && !this.isVoucherControl && this.field.type !== 'select' && this.field.type !== 'radio' && this.field.type !== 'photos' && !!this.$root.selectedText;
       },
       hint() { return this.$root.fieldHint(this.dataset, this.entry, this.field); },
       warning() { return this.$root.fieldWarning(this.dataset, this.entry, this.field); },
@@ -419,6 +428,20 @@
         if (this.disabled) return;
         this.$root.setFieldValue(this.dataset, this.entry, this.field, ev.target.value);
       },
+      onPasteField(field, ev) {
+        if (this.disabled || !field || field.key !== 'zoobank' || !window.DctmZoobank) return;
+        const text = ev && ev.clipboardData ? ev.clipboardData.getData('text') : '';
+        if (!text || !window.DctmZoobank.isUrlLike(text)) return;
+        ev.preventDefault();
+        this.$root.notify(this.$root.L('正在从 ZooBank 链接提取 LSID…', 'Resolving ZooBank LSID from URL…'));
+        window.DctmZoobank.resolve(text).then((res) => {
+          if (!res || !res.lsid) throw new Error('empty LSID');
+          this.$root.setFieldValue(this.dataset, this.entry, field, res.lsid);
+          this.$root.notify(this.$root.L('已提取 ZooBank LSID：', 'ZooBank LSID extracted: ') + res.lsid);
+        }).catch((err) => {
+          this.$root.notify(this.$root.L('ZooBank LSID 解析失败：', 'Failed to resolve ZooBank LSID: ') + (err && err.message ? err.message : String(err)));
+        });
+      },
       onCoordinateInput(value) {
         if (this.disabled) return;
         this.$root.setFieldValue(this.dataset, this.entry, this.field, value);
@@ -434,6 +457,10 @@
       onVoucherChange(entries) {
         if (this.disabled) return;
         this.$root.setFieldValue(this.dataset, this.entry, this.field, Array.isArray(entries) ? entries : []);
+      },
+      onPhotosChange(value) {
+        if (this.disabled) return;
+        this.$root.setFieldValue(this.dataset, this.entry, this.field, value);
       },
       onAccessionChange(value) {
         if (this.disabled) return;
@@ -488,6 +515,11 @@
                                :lang="$root.lang"
                                :disabled="disabled"
                                @update:model-value="onVoucherChange"></maint-voucher-field>
+          <photo-field v-else-if="field.type === 'photos'"
+                       :model-value="entry[field.key]"
+                       :lang="$root.lang"
+                       :disabled="disabled"
+                       @update:model-value="onPhotosChange"></photo-field>
           <textarea v-else-if="controlType === 'textarea'"
                     :value="shownValue"
                     :disabled="disabled"
@@ -519,7 +551,8 @@
                  spellcheck="false"
                  @focus="onFocus"
                  @blur="onBlur"
-                 @input="onInput">
+                 @input="onInput"
+                 @paste="onPasteField(field, $event)">
           <div v-if="showActions" class="m-box-actions" @mousedown.prevent>
             <button type="button" class="m-mini-btn plus"
                     @mousedown.prevent
@@ -559,6 +592,8 @@
         pdfPageCount: 0,
         pdfRendered: 0,
         pdfRotation: 0,
+        libraryPdfs: [],
+        libraryPdfId: '',
 
         xmlUrl: '',
         xmlLoading: false,
@@ -584,6 +619,10 @@
         saveState: 'saved',
 
         // UI state
+        mobilePane: 'literature',
+        literatureSort: 'time_desc',
+        taxonomySort: 'time_desc',
+        profileReviewer: { name: '', contact: '', orcid: '' },
         openSections: {
           literature: true,
           taxonomy: true,
@@ -668,9 +707,18 @@
         const rows = Array.from(map.values()).map((lit) => ({
           id: lit.id,
           label: this.litOptionLabel(lit),
+          title: String(lit.title || ''),
           year: Number(lit.year_int || String(lit.year || '').slice(0, 4)) || 0
         }));
-        rows.sort((a, b) => (b.year - a.year) || String(a.label).localeCompare(String(b.label)));
+        const mode = this.literatureSort || 'time_desc';
+        rows.sort((a, b) => {
+          const nameCmp = String(a.title || a.label || a.id).localeCompare(String(b.title || b.label || b.id), undefined, { numeric: true, sensitivity: 'base' });
+          if (mode === 'name_asc') return nameCmp;
+          if (mode === 'name_desc') return -nameCmp;
+          const dy = (a.year || 0) - (b.year || 0);
+          if (mode === 'time_asc') return dy || nameCmp;
+          return -dy || nameCmp;
+        });
         return rows;
       },
       draftLitOptions() {
@@ -693,7 +741,27 @@
       filteredTaxa() {
         if (!this.workspace) return [];
         const q = this.normalizeQuery(this.sectionFilters.taxonomy);
-        return this.workspace.taxonomy.filter((entry) => this.entryMatchesFilter('taxonomy', entry, q));
+        const list = this.workspace.taxonomy.filter((entry) => this.entryMatchesFilter('taxonomy', entry, q)).slice();
+        const mode = this.taxonomySort || 'time_desc';
+        const nameOf = (entry) => String(this.taxonomyDisplayName(entry) || entry.id || '');
+        const timeOf = (entry) => {
+          const litId = entry && entry.lit_id ? String(entry.lit_id) : '';
+          let lit = litId && this._baseMaps && this._baseMaps.literature ? this._baseMaps.literature[litId] : null;
+          if (!lit && this._base && Array.isArray(this._base.literature)) {
+            lit = this._base.literature.find((l) => l && String(l.id) === litId) || null;
+          }
+          const raw = (lit && (lit.year_int || lit.year)) || (entry && entry.year) || '';
+          const y = parseInt(String(raw).slice(0, 4), 10);
+          return isNaN(y) ? 0 : y;
+        };
+        const nameCmp = (a, b) => nameOf(a).localeCompare(nameOf(b), undefined, { numeric: true, sensitivity: 'base' }) || String(a.id).localeCompare(String(b.id));
+        const timeCmpAsc = (a, b) => (timeOf(a) - timeOf(b)) || nameCmp(a, b);
+        const timeCmpDesc = (a, b) => (timeOf(b) - timeOf(a)) || nameCmp(a, b);
+        if (mode === 'name_asc') list.sort(nameCmp);
+        else if (mode === 'name_desc') list.sort((a, b) => nameCmp(b, a));
+        else if (mode === 'time_asc') list.sort(timeCmpAsc);
+        else list.sort(timeCmpDesc);
+        return list;
       },
       filteredSamples() {
         if (!this.workspace) return [];
@@ -1851,6 +1919,9 @@
           return '';
         }
         const v = entry[field.key];
+        if (field.type === 'photos') {
+          return normalizePhotoFieldValue(v);
+        }
         if (field.type === 'list') {
           const joinSep = field.listSeparator === '\n' ? '\n' : ', ';
           if (Array.isArray(v)) return v.join(joinSep);
@@ -1863,6 +1934,7 @@
       },
       fieldHasContent(dataset, entry, field) {
         const v = this.fieldDisplayValue(dataset, entry, field);
+        if (field && field.type === 'photos') return Array.isArray(v) && v.length > 0;
         return String(v || '').trim() !== '';
       },
       fieldOptionLabel(dataset, field, opt) {
@@ -2019,6 +2091,8 @@
         let value = rawValue;
         if (field.key === 'is_oa') {
           value = rawValue === '' ? '' : rawValue === 'true';
+        } else if (field.type === 'photos') {
+          value = normalizePhotoFieldValue(rawValue);
         } else if (field.type === 'list') {
           value = this.parseListValue(rawValue, field.listSeparator);
         } else if (field.type === 'voucher') {
@@ -2068,15 +2142,17 @@
         const viewer = this.$refs.viewer;
         if (!viewer) return;
         const sel = window.getSelection ? window.getSelection() : null;
+        const mobilePaneHidden = this.mobilePane !== 'reader' &&
+          !!(window.matchMedia && window.matchMedia('(max-width: 880px)').matches);
         if (!sel || sel.rangeCount === 0) {
-          if (this.selectedText) this.clearSelection();
+          if (!mobilePaneHidden && this.selectedText) this.clearSelection();
           return;
         }
         const range = sel.getRangeAt(0);
         if (!viewer.contains(range.commonAncestorContainer)) return;
         const text = String(sel.toString() || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
         if (!text) {
-          if (this.selectedText) this.clearSelection();
+          if (!mobilePaneHidden && this.selectedText) this.clearSelection();
           return;
         }
         this.selectedText = text;
@@ -2154,7 +2230,11 @@
         }
         const incoming = String(text).replace(/\s+/g, ' ').trim();
         let nextValue;
-        if (field.type === 'list') {
+        if (field.type === 'photos') {
+          const oldList = PhotoTools && typeof PhotoTools.normalizeEntries === 'function' ? PhotoTools.normalizeEntries(entry[field.key]) : [];
+          const incomingList = PhotoTools && typeof PhotoTools.normalizeEntries === 'function' ? PhotoTools.normalizeEntries([incoming]) : [];
+          nextValue = normalizePhotoFieldValue(mode === 'replace' ? incomingList : oldList.concat(incomingList));
+        } else if (field.type === 'list') {
           const oldList = Array.isArray(entry[field.key]) ? entry[field.key].slice() : this.parseListValue(entry[field.key], field.listSeparator);
           const incomingList = this.parseListValue(incoming, field.listSeparator);
           nextValue = mode === 'replace' ? incomingList : oldList.concat(incomingList);
@@ -2243,6 +2323,33 @@
       toggleSection(key) {
         this.openSections[key] = !this.openSections[key];
       },
+      setMobilePane(pane) {
+        if (!pane) return;
+        this.mobilePane = pane;
+        if (pane === 'reader') {
+          this.$nextTick(() => { this.onViewerScroll(); });
+          return;
+        }
+        if (Object.prototype.hasOwnProperty.call(this.openSections, pane)) {
+          this.openSections[pane] = true;
+        }
+        this.$nextTick(() => {
+          const scroll = this.$refs.rightScroll;
+          if (scroll) scroll.scrollTop = 0;
+        });
+      },
+      mobileGoFill() {
+        const t = this.activeTargetResolved;
+        if (t) {
+          this.setMobilePane(t.dataset);
+          this.$nextTick(() => {
+            const el = document.querySelector('.m-field.is-active-target');
+            if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          return;
+        }
+        if (this.mobilePane === 'reader') this.setMobilePane('literature');
+      },
       entryModified(dataset, entry) {
         if (!entry || entry._isNew) return false;
         if (!this._baseMaps || !this._baseMaps[dataset]) return false;
@@ -2261,7 +2368,13 @@
       entryMatchesFilter(dataset, entry, q) {
         if (!q) return true;
         const parts = [entry.id, entry.name, entry.chinese_name, entry.type, entry.level, entry.description, entry.authority];
-        if (dataset === 'taxonomy') parts.push(this.taxonomyDisplayName(entry), entry.inherited_tax_id, entry.valid_tax_id, entry.verbatim_old_name, entry.type_species_id, entry.type_species_mode, entry.distribution);
+        if (dataset === 'taxonomy') {
+          parts.push(this.taxonomyDisplayName(entry), entry.inherited_tax_id, entry.valid_tax_id, entry.verbatim_old_name, entry.type_species_id, entry.type_species_mode, entry.distribution);
+          if (entry.images) {
+            const urls = PhotoTools && typeof PhotoTools.normalizeImageUrls === 'function' ? PhotoTools.normalizeImageUrls(entry.images) : [];
+            urls.forEach((url) => parts.push(url));
+          }
+        }
         if (dataset === 'sample') {
           parts.push(entry.tax_id, this.sampleEntryTitle(entry), entry.collector, entry.country, entry.province, entry.verbatim_locality, entry.description, entry.altitude);
         }
@@ -2300,6 +2413,7 @@
             parent_tax_id: '',
             description: '',
             distribution: '',
+            images: [],
             _isNew: true
           };
           this.workspace.taxonomy.push(entry);
@@ -2443,11 +2557,64 @@
         this.pdfStatus = this.L('正在读取本地 PDF…', 'Reading local PDF…');
         this.pdfLabel = file.name;
         file.arrayBuffer().then((buffer) => {
+          // Copy the opened PDF into the app's local PDF library ("我的").
+          if (window.DctmPdfLibrary) {
+            window.DctmPdfLibrary.importBytes(file.name || 'document.pdf', new Uint8Array(buffer)).then((rec) => {
+              if (rec && rec.id) {
+                this.libraryPdfId = rec.id;
+                this.refreshLibraryPdfs();
+                if (rec.created !== false) {
+                  this.notify(this.L('PDF 已复制到本机文献库（可在「我的」中管理）', 'PDF copied to local PDF library (manage in Me)'));
+                }
+              }
+            }).catch(() => { /* ignore copy failure; viewing still works */ });
+          }
           return this.loadPdfFromArrayBuffer(buffer, file.name);
         }).catch((err) => {
           this.pdfLoading = false;
           this.pdfError = this.L('PDF 读取失败：', 'Failed to read PDF: ') + (err && err.message ? err.message : String(err));
         });
+      },
+      async refreshLibraryPdfs() {
+        if (!window.DctmPdfLibrary) return;
+        try {
+          const list = await window.DctmPdfLibrary.list();
+          this.libraryPdfs = Array.isArray(list) ? list.slice().sort(function (a, b) {
+            return String(b.addedAt || '').localeCompare(String(a.addedAt || ''));
+          }) : [];
+          if (this.libraryPdfId && !this.libraryPdfs.some((p) => String(p.id) === String(this.libraryPdfId))) {
+            this.libraryPdfId = '';
+          }
+        } catch (e) { /* ignore */ }
+      },
+      async loadLibraryPdf(id) {
+        if (!id || !window.DctmPdfLibrary) return;
+        const rec = this.libraryPdfs.find((p) => String(p.id) === String(id));
+        this.sourceMode = 'pdf';
+        this.resetPdfView();
+        this.pdfError = '';
+        this.pdfLoading = true;
+        const label = ((rec && rec.title) || id) + '.pdf';
+        this.pdfLabel = label;
+        this.pdfStatus = this.L('正在读取本机 PDF…', 'Reading local PDF…');
+        try {
+          const bytes = await window.DctmPdfLibrary.readBytes(id);
+          if (!bytes || !bytes.length) throw new Error('PDF not found');
+          const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+          await this.loadPdfFromArrayBuffer(buffer, label);
+        } catch (err) {
+          this.pdfLoading = false;
+          this.pdfError = this.L('本机 PDF 读取失败：', 'Failed to read local PDF: ') + (err && err.message ? err.message : String(err));
+        }
+      },
+      openInitialPdfFromQuery() {
+        const params = new URLSearchParams(window.location.search);
+        const pdfId = params.get('pdf') || params.get('pdfid') || '';
+        if (!pdfId) return;
+        if (!this.libraryPdfs.some((p) => String(p.id) === String(pdfId))) return;
+        this.libraryPdfId = pdfId;
+        this.mobilePane = 'reader';
+        this.$nextTick(() => { this.loadLibraryPdf(pdfId); });
       },
       async loadPdfFromArrayBuffer(buffer, label) {
         if (!this.ensurePdfJs()) throw new Error('PDF.js 未加载');
@@ -3042,6 +3209,12 @@
         return rec;
       },
       buildOverlayPayload() {
+        const profile = this.profileReviewer || {};
+        const reviewer = {
+          name: String(profile.name || '').trim(),
+          contact: String(profile.contact || '').trim(),
+          orcid: String(profile.orcid || '').trim()
+        };
         const counts = {
           literature: this._base && Array.isArray(this._base.literature) ? this._base.literature.length : 0,
           taxonomy: this._base && Array.isArray(this._base.taxonomy) ? this._base.taxonomy.length : 0,
@@ -3050,14 +3223,14 @@
         };
         const Store = window.DctmOverlayStore;
         if (Store) {
-          const payload = Store.overlayToPayload(this._overlay || {}, counts, { tool: 'dctm-immersive-maintenance' });
+          const payload = Store.overlayToPayload(this._overlay || {}, counts, { tool: 'dctm-immersive-maintenance', reviewer: reviewer });
           payload.context = { lit_id: this.currentLitId };
           return payload;
         }
         return {
           kind: 'dctm-overlay', schema_version: 1, created_at: new Date().toISOString(),
           tool: 'dctm-immersive-maintenance', context: { lit_id: this.currentLitId },
-          base: { dataset: 'dctm-main', counts: counts }, reviewer: { name: '', contact: '' },
+          base: { dataset: 'dctm-main', counts: counts }, reviewer: reviewer,
           reviews: [], verifications: [], edits: [], creations: [], deletions: []
         };
       },
@@ -3071,17 +3244,34 @@
           return;
         }
         const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const filename = 'dctm-overlay-maintenance-' + stamp + '.json';
+        const jsonText = JSON.stringify(payload, null, 2);
+        const summary = this.L('（' + payload.edits.length + ' 项修改 / ' + payload.creations.length + ' 项新建 / ' + payload.deletions.length + ' 项删除）',
+          ' (' + payload.edits.length + ' edits / ' + payload.creations.length + ' creations / ' + payload.deletions.length + ' deletions)');
+        const offline = window.DctmOffline;
+        if (offline && typeof offline.shareJsonFile === 'function') {
+          Promise.resolve(offline.shareJsonFile(filename, jsonText)).then((mode) => {
+            if (mode === 'cancelled') return;
+            if (mode === 'native-share' || mode === 'web-share') {
+              this.notify(this.L('已打开系统分享，可选择 QQ / 微信 / 邮件等发送 overlay JSON', 'System share opened; choose QQ / WeChat / mail to send the overlay JSON') + summary);
+            } else {
+              this.notify(this.L('已导出 overlay JSON', 'Exported overlay JSON') + summary);
+            }
+          }).catch(() => {
+            this.notify(this.L('导出失败，请重试', 'Export failed; please retry'));
+          });
+          return;
+        }
+        const blob = new Blob([jsonText], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'dctm-overlay-maintenance-' + stamp + '.json';
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        this.notify(this.L('已导出 overlay JSON（' + payload.edits.length + ' 项修改 / ' + payload.creations.length + ' 项新建 / ' + payload.deletions.length + ' 项删除）',
-          'Exported overlay JSON (' + payload.edits.length + ' edits / ' + payload.creations.length + ' creations / ' + payload.deletions.length + ' deletions)'));
+        this.notify(this.L('已导出 overlay JSON', 'Exported overlay JSON') + summary);
       },
 
       /* ---------- keyboard ---------- */
@@ -3121,6 +3311,14 @@
       } catch (e) { /* ignore */ }
       window.addEventListener('keydown', this.onKeydown);
       window.addEventListener('resize', this.onViewerScroll);
+      this._onSelectionChange = () => {
+        if (this.mobilePane !== 'reader') return;
+        if (this._selectionTimer) clearTimeout(this._selectionTimer);
+        this._selectionTimer = setTimeout(() => {
+          if (this.mobilePane === 'reader') this.captureSelection();
+        }, 200);
+      };
+      document.addEventListener('selectionchange', this._onSelectionChange);
       window.addEventListener('beforeunload', () => {
         if (this._saveTimer) {
           clearTimeout(this._saveTimer);
@@ -3133,14 +3331,40 @@
           this.onExternalOverlayChange();
         });
       }
-      this.loadBaseData();
+      if (window.DctmProfile) {
+        window.DctmProfile.load().then((p) => { if (p) this.profileReviewer = p; }).catch(() => {});
+        this._profileUnsub = window.DctmProfile.onChange((p) => {
+          if (p) this.profileReviewer = Object.assign({}, p);
+        });
+      }
+      this._onPdfLibraryChange = () => { this.refreshLibraryPdfs(); };
+      window.addEventListener('dctm-pdf-library-change', this._onPdfLibraryChange);
+      Promise.all([this.refreshLibraryPdfs(), this.loadBaseData()]).then(() => {
+        this.openInitialPdfFromQuery();
+      }).catch(() => { /* loadBaseData surfaces its own error */ });
     },
     beforeUnmount() {
       window.removeEventListener('keydown', this.onKeydown);
       window.removeEventListener('resize', this.onViewerScroll);
+      if (this._onPdfLibraryChange) {
+        window.removeEventListener('dctm-pdf-library-change', this._onPdfLibraryChange);
+        this._onPdfLibraryChange = null;
+      }
+      if (this._onSelectionChange) {
+        document.removeEventListener('selectionchange', this._onSelectionChange);
+        this._onSelectionChange = null;
+      }
+      if (this._selectionTimer) {
+        clearTimeout(this._selectionTimer);
+        this._selectionTimer = null;
+      }
       if (this._overlayExternalUnsub) {
         this._overlayExternalUnsub();
         this._overlayExternalUnsub = null;
+      }
+      if (this._profileUnsub) {
+        this._profileUnsub();
+        this._profileUnsub = null;
       }
     }
   });

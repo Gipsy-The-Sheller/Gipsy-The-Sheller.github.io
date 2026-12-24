@@ -3,22 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/dctm-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/dctm-favicon-192.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="../assets/img/dctm-favicon-256.png">
+  <link rel="apple-touch-icon" href="../assets/img/dctm-apple-touch-icon.png">
   <title>中国陆贝数据库 · DCTM</title>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261246">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261256">
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261231">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
+  <link rel="stylesheet" href="../assets/css/dctm-offline.css?v=20261252">
+  <link rel="stylesheet" href="../assets/css/dctm-mobile.css?v=20261255">
   <script src="../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
   <script src="../assets/js/i18n.js?v=20261217"></script>
-  <script src="../assets/js/site.js?v=20261230"></script>
+  <script src="../assets/js/site.js?v=20261252"></script>
+  <script src="../assets/js/dctm-profile.js?v=20261255"></script>
+  <script src="../assets/js/dctm-offline.js?v=20261253"></script>
+  <script src="../assets/js/dctm-pdf-library.js?v=20261252"></script>
+  <script src="../assets/js/dctm-zoobank.js?v=20261255"></script>
   <script src="../assets/js/dms-coordinate.js?v=20261233"></script>
-  <script src="../assets/js/taxon-media.js?v=20261241"></script>
+  <script src="../assets/js/dctm-photo-tools.js?v=20261256"></script>
+  <script src="../assets/js/taxon-media.js?v=20261256"></script>
   <script src="../assets/js/dctm-molecular-tools.js?v=20261247"></script>
   <script src="../assets/js/dctm-overlay-store.js?v=20261242"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261247"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261256"></script>
   <script src="../assets/js/dctm-taxonomy-timeline.js?v=20261245"></script>
-  <script src="../assets/js/dctm-taxon-content.js?v=20261248"></script>
+  <script src="../assets/js/dctm-taxon-content.js?v=20261256"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
   <script src="../assets/js/dctm-tree.js?v=20261247"></script>
@@ -37,7 +48,8 @@
         <div class="page-title-row">
           <div>
             <h1>{{ L('中国陆贝数据库 · DCTM', 'DCTM Database') }}</h1>
-            <p class="page-lede">{{ L('以 LITid / TAXid / SMPid 三级体系组织中国陆生贝类数据：数据总览与 D3 图表、文献/分类/样本卡片浏览、双击查看详情（每个 TAXid 含分类变更时间线），以及从最早文献开始的母级文献关联网络。', 'A LITid / TAXid / SMPid data system for Chinese terrestrial molluscs: overview with D3 charts and a locality heatmap, card browsing for literature/taxa/specimens with double-click details (each TAXid includes a taxonomic change timeline), and a mother-literature network built from the earliest publications.') }}</p>
+            <p class="page-lede" :class="{ 'is-expanded': mobileIntroOpen }">{{ L('以 LITid / TAXid / SMPid 三级体系组织中国陆生贝类数据：数据总览与 D3 图表、文献/分类/样本卡片浏览、双击查看详情（每个 TAXid 含分类变更时间线），以及从最早文献开始的母级文献关联网络。', 'A LITid / TAXid / SMPid data system for Chinese terrestrial molluscs: overview with D3 charts and a locality heatmap, card browsing for literature/taxa/specimens with double-click details (each TAXid includes a taxonomic change timeline), and a mother-literature network built from the earliest publications.') }}</p>
+            <button type="button" class="dctm-intro-toggle" :aria-expanded="mobileIntroOpen ? 'true' : 'false'" @click="mobileIntroOpen = !mobileIntroOpen">{{ mobileIntroOpen ? L('收起简介 ▴', 'Less ▴') : L('展开简介 ▾', 'More ▾') }}</button>
           </div>
           <div class="dctm-title-tools">
             <span class="placeholder-chip">LITid · TAXid · SMPid</span>
@@ -110,12 +122,17 @@
 
       <div v-else>
         <curation-mode-bar></curation-mode-bar>
+        <div class="dctm-mobile-create">
+          <curation-create-trigger></curation-create-trigger>
+        </div>
         <nav class="dctm-tabs" aria-label="DCTM sections">
           <button :class="{ active: activeTab === 'overview' }" @click="switchTab('overview')">{{ L('概览', 'Overview') }}</button>
           <button :class="{ active: activeTab === 'tree' }" @click="switchTab('tree')">{{ L('生命之树', 'Tree of Life') }}</button>
           <button :class="{ active: activeTab === 'literature' }" @click="switchTab('literature')">{{ L('文献 (LITid)', 'Literature (LITid)') }}<span class="dctm-tabs-count">{{ literature.length }}</span></button>
           <button :class="{ active: activeTab === 'taxonomy' }" @click="switchTab('taxonomy')">{{ L('分类 (TAXid)', 'Taxa (TAXid)') }}<span class="dctm-tabs-count">{{ taxonomy.length }}</span></button>
           <button :class="{ active: activeTab === 'samples' }" @click="switchTab('samples')">{{ L('样本 (SMPid)', 'Specimens (SMPid)') }}<span class="dctm-tabs-count">{{ samples.length }}</span></button>
+          <button class="dctm-tab-extra" :class="{ active: activeTab === 'taxonomists' }" @click="switchTab('taxonomists')">{{ L('分类学家', 'Taxonomists') }}<span class="dctm-tabs-count">{{ taxonomists.length }}</span></button>
+          <button class="dctm-tab-extra" :class="{ active: activeTab === 'institutions' }" @click="switchTab('institutions')">{{ L('收藏机构', 'Institutions') }}<span class="dctm-tabs-count">{{ institutions.length }}</span></button>
           <div class="dctm-tabs-more">
             <button
               type="button"
@@ -265,6 +282,12 @@
             <div class="dctm-toolbar">
               <input class="input" type="search" v-model="literatureSearch" :placeholder="L('搜索文献...', 'Search literature...')">
               <curation-filter-select dataset="literature"></curation-filter-select>
+              <select class="input compact dctm-sort-select" v-model="literatureSort" :aria-label="L('文献排序', 'Sort literature')">
+                <option value="time_desc">{{ L('时间：新 → 旧', 'Time: newest first') }}</option>
+                <option value="time_asc">{{ L('时间：旧 → 新', 'Time: oldest first') }}</option>
+                <option value="name_asc">{{ L('字典序：A → Z', 'Alphabetical: A → Z') }}</option>
+                <option value="name_desc">{{ L('字典序：Z → A', 'Alphabetical: Z → A') }}</option>
+              </select>
               <button type="button" class="btn btn-primary" :disabled="legacyFilteredLiterature.length === 0" @click="exportLiteratureRIS(legacyFilteredLiterature)">{{ L('导出 RIS', 'Export RIS') }} ({{ legacyFilteredLiterature.length }})</button>
               <span class="form-hint">{{ L('双击卡片查看完整详情', 'Double-click a card for full details') }}</span>
             </div>
@@ -358,6 +381,12 @@
             <div class="dctm-toolbar">
               <input class="input" type="search" v-model="taxonomySearch" :placeholder="L('搜索分类...', 'Search taxa...')">
               <curation-filter-select dataset="taxonomy"></curation-filter-select>
+              <select class="input compact dctm-sort-select" v-model="taxonomySort" :aria-label="L('分类排序', 'Sort taxa')">
+                <option value="time_desc">{{ L('时间：新 → 旧', 'Time: newest first') }}</option>
+                <option value="time_asc">{{ L('时间：旧 → 新', 'Time: oldest first') }}</option>
+                <option value="name_asc">{{ L('字典序：A → Z', 'Alphabetical: A → Z') }}</option>
+                <option value="name_desc">{{ L('字典序：Z → A', 'Alphabetical: Z → A') }}</option>
+              </select>
               <span class="form-hint">{{ L('双击卡片查看完整详情', 'Double-click a card for full details') }}</span>
             </div>
             <p v-if="legacyFilteredTaxonomy.length === 0" class="state-line">{{ L('没有匹配的分类', 'No matching taxa') }}</p>
@@ -981,7 +1010,7 @@
                   v-for="lit in pagedLiterature"
                   :key="lit.id"
                   :class="{ selected: selectedLitId === lit.id }"
-                  @click="selectedLitId = lit.id"
+                  @click="selectLinkLiterature(lit)"
                   @dblclick="openModal(lit, 'literature')"
                 >
                   <div class="lit-year">{{ litYear(lit) }}</div>
@@ -1562,7 +1591,7 @@
         </div>
         <div class="modal-body">
           <div class="curation-submit-intro">
-            <p>{{ L('审核、核验和字段修改仅保存在当前浏览器（IndexedDB），不会直接改动正式数据。完成后请下载 overlay JSON，并发送到 zjxmolls@outlook.com；维护者会用 merge_overlay.py 审核合并。', 'Review marks, verifications, and field edits stay in this browser (IndexedDB) and never modify canonical data directly. When finished, download the overlay JSON and email it to zjxmolls@outlook.com; maintainers merge it with merge_overlay.py.') }}</p>
+            <p>{{ L('审核、核验和字段修改仅保存在当前浏览器（IndexedDB），不会直接改动正式数据。完成后请导出或分享 overlay JSON，并发送到 zjxmolls@outlook.com；维护者会用 merge_overlay.py 审核合并。', 'Review marks, verifications, and field edits stay in this browser (IndexedDB) and never modify canonical data directly. When finished, export or share the overlay JSON and send it to zjxmolls@outlook.com; maintainers merge it with merge_overlay.py.') }}</p>
           </div>
 
           <div class="detail-block">
@@ -1574,7 +1603,11 @@
               </div>
               <div class="field">
                 <label for="curation-reviewer-contact">{{ L('联系方式（可选）', 'Contact (optional)') }}</label>
-                <input id="curation-reviewer-contact" class="input" type="text" v-model="curationReviewer.contact" @input="persistCurationProfile" :placeholder="L('邮箱 / ORCID / 单位', 'Email / ORCID / affiliation')" maxlength="120">
+                <input id="curation-reviewer-contact" class="input" type="text" v-model="curationReviewer.contact" @input="persistCurationProfile" :placeholder="L('邮箱 / 单位', 'Email / affiliation')" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="curation-reviewer-orcid">ORCID</label>
+                <input id="curation-reviewer-orcid" class="input" type="text" v-model="curationReviewer.orcid" @input="persistCurationProfile" @blur="normalizeCurationOrcid" :placeholder="L('0000-0000-0000-0000', '0000-0000-0000-0000')" maxlength="120">
               </div>
             </div>
             <p class="form-hint">{{ L('公开贡献者档案中只写姓名 / ORCID / 单位；联系方式仅随导出 JSON 和邮件发送给 zjxmolls@outlook.com，不会自动上传。', 'Only name / ORCID / affiliation enter the public contributor registry; contact details are only sent to zjxmolls@outlook.com via your exported JSON / email and are never uploaded automatically.') }}</p>
@@ -1597,12 +1630,12 @@
           <div class="detail-block">
             <h3>{{ L('3. 导出并发送到邮箱', '3. Export and send to email') }}</h3>
             <ol class="curation-submit-steps">
-              <li>{{ L('点击“下载 overlay JSON”，保存审核/核验/字段修改文件。', 'Click “Download overlay JSON” to save your review / verification / field edits.') }}</li>
+              <li>{{ L('点击“分享 / 导出 overlay JSON”，保存文件或直接通过系统分享发送到 QQ / 微信 / 邮件。', 'Click “Share / export overlay JSON” to save the file or send it via system share to QQ / WeChat / mail.') }}</li>
               <li>{{ L('点击“打开邮件客户端”，将预填收件人 zjxmolls@outlook.com、主题与摘要。', 'Click “Open email client” to prefill zjxmolls@outlook.com, subject, and summary.') }}</li>
               <li>{{ L('把下载的 JSON 文件作为附件发送；若无法添加附件，可点击“复制 JSON”粘贴到邮件正文。', 'Attach the downloaded JSON file and send; if attachments are unavailable, click “Copy JSON” and paste it into the email body.') }}</li>
             </ol>
             <div class="curation-submit-actions">
-              <button type="button" class="btn btn-primary" :disabled="curationOverlayEntryCount === 0" @click="exportCurationOverlay">{{ L('下载 overlay JSON', 'Download overlay JSON') }} ({{ curationOverlayEntryCount }})</button>
+              <button type="button" class="btn btn-primary" :disabled="curationOverlayEntryCount === 0" @click="exportCurationOverlay">{{ L('分享 / 导出 overlay JSON', 'Share / export overlay JSON') }} ({{ curationOverlayEntryCount }})</button>
               <button type="button" class="btn btn-ghost" @click="openCurationMail">{{ L('打开邮件客户端', 'Open email client') }}</button>
               <button type="button" class="btn btn-ghost" :disabled="curationOverlayEntryCount === 0" @click="copyCurationJSON">{{ L('复制 JSON', 'Copy JSON') }}</button>
               <button type="button" class="btn btn-ghost" @click="copyCurationEmail">{{ L('复制邮箱地址', 'Copy email address') }}</button>
@@ -1631,6 +1664,17 @@
     <div class="curation-toast" v-if="curationToast">{{ curationToast }}</div>
 
     <site-footer license="CC BY-SA 4.0" license-url="https://creativecommons.org/licenses/by-sa/4.0/"></site-footer>
+
+    <nav class="dctm-mobile-tabbar" aria-label="主导航">
+      <a class="active" href="index.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>{{ L('浏览', 'Browse') }}</span>
+      </a>
+      <a href="me/index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.2" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.6-3.6 3.4-5.8 7-5.8s6.4 2.2 7 5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>{{ L('我的', 'Me') }}</span>
+      </a>
+    </nav>
   </div>
 
   <template id="dctm-tree-template">
@@ -1716,6 +1760,7 @@
         'dctm-tree-tab': window.DctmTree.component,
         'sample-gallery': window.TaxonMedia.SampleGallery,
         'taxon-sample-map': window.TaxonMedia.TaxonSampleMap,
+        'photo-gallery': window.DctmPhotoTools.PhotoGallery,
         'taxon-accepted-content': window.DctmTaxonContent.component
       }),
       data() {
@@ -1725,6 +1770,7 @@
           activeTab: 'overview',
           treeMounted: false,
           licenseOpen: false,
+          mobileIntroOpen: false,
           literature: [],
           taxonomy: [],
           samples: [],
@@ -1750,6 +1796,8 @@
           chinaGeo: null,
           literatureSearch: '',
           taxonomySearch: '',
+          literatureSort: 'time_desc',
+          taxonomySort: 'time_desc',
           sampleSearch: '',
           selected_item: null,
           selected_item_type: '',
@@ -2017,19 +2065,33 @@
         legacyFilteredLiterature() {
           const term = (this.literatureSearch || '').trim().toLowerCase();
           const fields = ['id', 'title', 'authors', 'journal', 'year', 'volume', 'issue', 'pages', 'article_number', 'doi', 'abstract', 'zoobank'];
-          return this.literature.filter((item) => {
+          const list = this.literature.filter((item) => {
             if (!this.curationFilterMatch('literature', item.id, item)) return false;
             if (!term) return true;
             return fields.some((f) => String(item[f] || '').toLowerCase().includes(term)) || this.authorDisplay(item.authors).toLowerCase().includes(term);
           });
+          return this.sortRowsByMode(
+            list,
+            this.literatureSort,
+            (item) => { const y = this.litYearNumber(item); return y === 9999 ? 0 : y; },
+            (item) => String(item.title || ''),
+            (item) => String(item.id || '')
+          );
         },
         legacyFilteredTaxonomy() {
           const term = (this.taxonomySearch || '').trim().toLowerCase();
-          return this.taxonomy.filter((item) => {
+          const list = this.taxonomy.filter((item) => {
             if (!this.curationFilterMatch('taxonomy', item.id, item)) return false;
             if (!term) return true;
             return this.taxonomyMatchesQuery(item, term);
           });
+          return this.sortRowsByMode(
+            list,
+            this.taxonomySort,
+            (item) => this.taxonYearNumber(item),
+            (item) => String(this.taxonomyDisplayName(item) || ''),
+            (item) => String(item.id || '')
+          );
         },
         legacyFilteredSamples() {
           const term = (this.sampleSearch || '').trim().toLowerCase();
@@ -2153,12 +2215,14 @@
         document.addEventListener('click', this._onDocClick);
         this.checkAdmin();
         this.loadAll();
+        window.dctmOpenCreateEntry = (hint) => this.mobileOpenCreateEntry(hint);
         if (this.curationMode === 'maintain') this.ensureMolecularDatasetLoaded();
       },
       beforeUnmount() {
         window.removeEventListener('keydown', this._onKey);
         window.removeEventListener('resize', this._onResize);
         document.removeEventListener('click', this._onDocClick);
+        if (window.dctmOpenCreateEntry) { try { delete window.dctmOpenCreateEntry; } catch (e) { window.dctmOpenCreateEntry = null; } }
       },
       methods: {
         async checkAdmin() {
@@ -2295,6 +2359,12 @@
             if (this.activeTab === 'links' && !this.selectedLitId && this.filteredLiterature.length) {
               this.selectedLitId = this.filteredLiterature[0].id;
             }
+            const createParam = params.get('create');
+            if (createParam) {
+              const hint = createParam === '1' ? '' : createParam;
+              try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
+              this.$nextTick(() => this.mobileOpenCreateEntry(hint));
+            }
             if (!deepLinked && this.activeTab === 'overview') this.scheduleOverviewRender();
           } catch (e) {
             this.error = this.L('加载 DCTM 数据失败：' + e.message, 'Could not load DCTM data: ' + e.message);
@@ -2420,6 +2490,7 @@
             this.selected_item = person;
             this.selected_item_type = 'taxonomist';
             try { history.replaceState(null, '', '#taxonomists'); } catch (e) { location.hash = 'taxonomists'; }
+            if (this.isMobilePortrait()) { this.openModal(person, 'taxonomist'); return; }
             this.$nextTick(() => {
               const el = document.querySelector('.dctm-layout .detail-panel');
               if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2435,6 +2506,7 @@
             this.selected_item = inst;
             this.selected_item_type = 'institution';
             try { history.replaceState(null, '', '#institutions'); } catch (e) { location.hash = 'institutions'; }
+            if (this.isMobilePortrait()) { this.openModal(inst, 'institution'); return; }
             this.$nextTick(() => {
               const el = document.querySelector('.dctm-layout .detail-panel');
               if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2475,6 +2547,7 @@
           this.selected_item = item;
           this.selected_item_type = dataset;
           try { history.replaceState(null, '', '#' + tab); } catch (e) { location.hash = tab; }
+          if (this.isMobilePortrait()) { this.openModal(item, dataset); return; }
           this.$nextTick(() => {
             const el = document.querySelector('.dctm-layout .detail-panel');
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2563,9 +2636,54 @@
           this.tabsMoreOpen = false;
           this.switchTab(tab);
         },
+        isMobilePortrait() {
+          try { return !!(window.matchMedia && window.matchMedia('(max-width: 820px)').matches); } catch (e) { return false; }
+        },
+        sortRowsByMode(list, mode, timeFn, nameFn, idFn) {
+          const rows = (Array.isArray(list) ? list : []).slice();
+          const nameOf = (r) => String(nameFn(r) || idFn(r) || '');
+          const nameCmp = (a, b) => nameOf(a).localeCompare(nameOf(b), undefined, { numeric: true, sensitivity: 'base' }) || String(idFn(a)).localeCompare(String(idFn(b)));
+          const timeCmpAsc = (a, b) => ((Number(timeFn(a)) || 0) - (Number(timeFn(b)) || 0)) || nameCmp(a, b);
+          const timeCmpDesc = (a, b) => ((Number(timeFn(b)) || 0) - (Number(timeFn(a)) || 0)) || nameCmp(a, b);
+          if (mode === 'name_asc') rows.sort(nameCmp);
+          else if (mode === 'name_desc') rows.sort((a, b) => nameCmp(b, a));
+          else if (mode === 'time_asc') rows.sort(timeCmpAsc);
+          else rows.sort(timeCmpDesc);
+          return rows;
+        },
+        taxonYearNumber(taxon) {
+          if (!taxon) return 0;
+          const litId = taxon.lit_id ? String(taxon.lit_id) : '';
+          const lit = litId ? this.litById[litId] : null;
+          const raw = (lit && (lit.year_int || lit.year)) || taxon.year || '';
+          const m = String(raw).match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/);
+          return m ? parseInt(m[1], 10) : 0;
+        },
+        mobileOpenCreateEntry(datasetHint) {
+          if (this.loading) return;
+          const allowed = ['literature', 'taxonomy', 'sample', 'molecular', 'taxonomist', 'institution'];
+          let hint = datasetHint && allowed.indexOf(datasetHint) !== -1 ? datasetHint : '';
+          if (!hint) {
+            const tabMap = {
+              literature: 'literature', links: 'literature', taxonomy: 'taxonomy',
+              samples: 'sample', taxonomists: 'taxonomist', institutions: 'institution', molecular: 'molecular'
+            };
+            hint = tabMap[this.activeTab] || 'literature';
+          }
+          if (this.curationMode !== 'maintain') this.setCurationMode('maintain');
+          this.openCurationCreate(hint);
+        },
         selectItem(item, type) {
           this.selected_item = item;
           this.selected_item_type = type;
+          // On phone portrait the side detail panel is hidden; tapping a card
+          // opens the full-screen detail modal directly (single tap, no dblclick).
+          if (this.isMobilePortrait()) this.openModal(item, type);
+        },
+        selectLinkLiterature(lit) {
+          if (!lit) return;
+          this.selectedLitId = lit.id;
+          if (this.isMobilePortrait()) this.openModal(lit, 'literature');
         },
         deselectItem() {
           this.selected_item = null;
@@ -2861,16 +2979,23 @@
           }
           return current;
         },
+        sampleImageEntries(sample) {
+          const raw = sample && typeof sample === 'object' ? sample.images : sample;
+          if (window.DctmPhotoTools) return window.DctmPhotoTools.normalizeEntries(raw);
+          return window.TaxonMedia ? window.TaxonMedia.normalizeImageEntries(raw) : [];
+        },
         sampleImageUrls(sample) {
           const raw = sample && typeof sample === 'object' ? sample.images : sample;
+          if (window.DctmPhotoTools) return window.DctmPhotoTools.normalizeImageUrls(raw);
           return window.TaxonMedia ? window.TaxonMedia.normalizeImageUrls(raw) : [];
         },
         sampleImageItems(sample) {
           if (!sample) return [];
-          const urls = this.sampleImageUrls(sample);
-          return urls.map((url, idx) => ({
+          const entries = this.sampleImageEntries(sample);
+          return entries.map((entry, idx) => ({
             key: String(sample.id || 'sample') + '-' + idx,
-            url: url,
+            url: entry.url,
+            crop: entry.crop || null,
             sampleId: sample.id || '',
             meta: ''
           }));
@@ -2881,12 +3006,13 @@
           const samples = this.samplesByTaxId[id] || [];
           const items = [];
           for (const sample of samples) {
-            const urls = this.sampleImageUrls(sample);
-            for (let i = 0; i < urls.length; i++) {
+            const entries = this.sampleImageEntries(sample);
+            for (let i = 0; i < entries.length; i++) {
               const voucherLabel = this.sampleVoucherSummary(sample);
               items.push({
                 key: String(sample.id || 'sample') + '-' + i,
-                url: urls[i],
+                url: entries[i].url,
+                crop: entries[i].crop || null,
                 sampleId: sample.id || '',
                 sampleLabel: voucherLabel || sample.collector || this.L('样本', 'Specimen'),
                 meta: voucherLabel && sample.collector ? sample.collector : ''
@@ -3103,6 +3229,7 @@
         selectResource(r) {
           if (!r) return;
           this.selectedResourceId = r.id;
+          if (this.isMobilePortrait()) this.openModal(r, 'molecular');
         },
         openResource(r) {
           if (!r) return;
@@ -3629,5 +3756,6 @@
       }
     });
   </script>
+  <script src="../assets/js/dctm-mobile-shell.js?v=20261253"></script>
 </body>
 </html>

@@ -9,7 +9,8 @@ Text-only curation data used by the DCTM main site and `scripts/merge_overlay.py
   `record_hash` is SHA-256 of the stable JSON serialization of the canonical record
   (sorted keys, compact separators, UTF-8) after excluding `contributors`,
   `provenance`, `verification`, `verifications`, and audit-excluded fields
-  (`distribution`, deprecated `source_uses`). Changes to excluded fields do not
+  (`distribution`, deprecated `source_uses`; plus TAXid `images`, see
+  `AUDIT_EXCLUDED_BY_DATASET`). Changes to excluded fields do not
   invalidate verification or mark the record as stale. If any audited content
   changes later, the hash no longer matches and the site displays ☆（待复核）.
 - `contributors.json` — public contributor registry (name / ORCID / affiliation only;
@@ -86,8 +87,24 @@ allowed). Optional TAXid `distribution` is a free-text field only; it is
 displayed on TAXid detail views and indexed by search, and is excluded from
 verification hashes / audit staleness (see `AUDIT_EXCLUDED_FIELDS` in
 `assets/js/dctm-curation.js` and `scripts/merge_overlay.py`).
-SMPid `images` stores an array of external http(s) image URLs (one per line
-in the editing forms). They are lazy-loaded (`loading="lazy"` +
+Optional TAXid `images` stores external http(s) photo URLs intended mainly for
+non-voucher ecological / live photos (other TAXid photo links are also allowed).
+It is excluded from TAXid verification hashes / audit staleness, so adding or
+changing TAXid photos does not mark a verified TAXid as stale. On accepted TAXid
+detail panels / modals (`TaxonAcceptedContent`) the photos render as a gallery
+(`PhotoGallery`) that initially loads only the first photo, shows a “全部加载 /
+Load all” prompt for the remaining photos, and then supports ‹ › arrows, touch
+swiping and thumbnails.
+SMPid `images` stores an array of external http(s) images. Image entries may be
+plain URL strings or `{"url": "...", "crop": {"x":0.1,"y":0.2,"w":0.5,"h":0.4}}`
+objects, where crop values are normalized 0–1 fractions of the natural image
+width / height. The shared `assets/js/dctm-photo-tools.js` component
+(`PhotoField`, used by the main curation panel, creation modal and immersive
+maintenance) loads a URL preview and opens a manual crop editor (drag / resize
+the selection, useful for separating one species from a multi-species plate),
+saves crop parameters with the photo, and applies the saved crop automatically
+whenever the photo is displayed again; identical URLs also remember their last
+crop locally. SMPid images are lazy-loaded (`loading="lazy"` +
 `decoding="async"`) and displayed on the SMPid card/detail window as well as
 on its direct parent TAXid and effective `valid_tax_id` TAXid pages. The same
 TAXid detail panels draw a local GeoJSON + D3 map of the linked SMPid
@@ -267,3 +284,105 @@ toast offers an immediate Undo. Immersive edits, new drafts and deletions are
 saved into the shared local overlay store rather than a separate workspace file;
 the page shows main-page drafts (edits, creations and deletions) and the main
 DCTM page shows immersive drafts in turn.
+
+## Offline data layer, sync & mobile WebView app
+
+`dctm-offline-manifest.json` lists every canonical file needed by the DCTM
+pages (`literature.json`, `taxonomy.json`, `sample.json`,
+`molecular_resources.json`, `taxonomists.json`, `institutions.json`,
+`orthologs.json`, `zjxc.json`, `literature_network.json`, `dctm_overview.json`,
+curation ledgers, and the bundled province GeoJSON/aliases) with its SHA-256
+and byte size. `scripts/dctm/build_offline_manifest.py` regenerates it, and the
+`Update DCTM overview` GitHub Action rebuilds and commits it together with
+`dctm_overview.json` whenever canonical data changes.
+
+`assets/js/dctm-offline.js` (with `assets/css/dctm-offline.css`) is loaded by
+the DCTM main page, advanced search, and immersive maintenance pages. It:
+
+- intercepts same-origin `fetch()` calls for those canonical files and serves
+  the local IndexedDB snapshot (`dctm-offline` → `datasets`) when present;
+  first-seen network responses are opportunistically cached so one online
+  visit enables offline use;
+- syncs from GitHub Pages (`https://gipsy-the-sheller.github.io/` in the
+  Android app; same origin in a browser) by comparing the manifest hashes,
+  downloading only changed datasets, verifying byte size and SHA-256, and
+  swapping the snapshot atomically after every download succeeds;
+- checks automatically when the app starts / returns to the foreground, on
+  network changes while foregrounded, and manually from the floating
+  “同步 / Sync” panel; the panel has toggles for foreground auto-check and
+  Wi-Fi-only auto-sync (manual sync is never restricted), shows network type,
+  local snapshot version, last sync time, storage usage, and offers a reload
+  button after an update (overlay drafts are never overwritten by a sync);
+- exposes `DctmOffline.shareJsonFile(filename, text)`, used by overlay exports
+  in both the main curation UI and immersive maintenance. Inside the Android
+  WebView it calls the native `DctmAndroid.shareJson` bridge (writes the JSON
+  to cache and opens Android's `ACTION_SEND` chooser for QQ / WeChat / email
+  etc.); in supporting browsers it uses the Web Share API with files; otherwise
+  it falls back to a normal file download.
+
+Phone portrait controls are redesigned in `assets/css/dctm-mobile.css`:
+the DCTM main page gets a compact hero, a sticky horizontally scrollable tab
+strip, full-width search/filter controls, single-column cards, and tapping a
+card opens the full-screen detail modal (the side panel stays desktop-only);
+immersive maintenance becomes a single-pane workspace with bottom tabs
+(`阅读 / 文献 / 分类 / 样本 / 分子`), a persistent selection dock, and large
+`+ / r` field actions so text selected in the PDF/XML can be appended or
+replaced in any record pane while switching tabs.
+
+The Android WebView shell lives in `android/` (see `android/README.md`). It
+bundles the static site into APK assets via `scripts/build_android_assets.py`,
+serves it with `WebViewAssetLoader` at `https://appassets.androidplatform.net/`,
+and exposes the small `DctmAndroid` JavaScript bridge (`isNativeApp`,
+`getNetworkType`, `shareJson`, plus foreground/network callbacks).
+
+## Mobile app shell: top/bottom bars, “我的” diff & local PDF library
+
+Phone-portrait DCTM pages use an app-style shell: the top bar shows only the
+database title (`中国陆贝数据库` / `China Land Mollusc Database`) and the
+`ZH / EN` switch, and a fixed bottom bar switches between `浏览` (the main
+DCTM page) and `我的` (`dctm/me/index.html`; search page also carries the bar).
+Immersive maintenance shows the same title/language switch with a back arrow
+and keeps its own bottom workspace tabs.
+
+The “我的” page (`assets/js/dctm-me.js`) has two sections:
+
+- **本机更改** reads the shared overlay store (`DctmOverlayStore`) and renders
+  one card per changed record; each change item is stacked vertically with the
+  old value in a red `−` block above the new value in a green `+` block
+  (field edits, review decision/note, verification, creation fields,
+  deletions), with type filter chips and a share/export overlay JSON button.
+- **PDF 文献** manages PDFs copied into the app data directory via
+  `DctmAndroid` (`listPdfs`, `importPdfBase64`, `readPdfBase64`, `deletePdf`,
+  `renamePdf`, `consumePendingOpenPdf`) using `assets/js/dctm-pdf-library.js`
+  (IndexedDB fallback in normal browsers). Users can add PDFs with the system
+  file picker, rename/remove them, open them in immersive maintenance
+  (`maintain/index.html?pdf=<id>` or the reader's local PDF selector), and the
+  Android app registers `ACTION_VIEW` / `ACTION_SEND` for `application/pdf`:
+  an opened PDF is copied into `filesDir/pdfs/` and surfaced in “我的”.
+  PDFs uploaded from the maintenance reader are copied to the same library.
+The app launcher icon uses the DCTM circular logo with the outer white area
+transparent and the interior white preserved (adaptive foreground + legacy
+mipmap PNGs). The DCTM web pages also use the same transparent logo PNGs as
+favicons (`assets/img/dctm-favicon-32.png`, `dctm-favicon-192.png`,
+`dctm-apple-touch-icon.png`; root `favicon.ico`).
+
+## Follow-up improvements (mobile shell & curation helpers)
+
+- Offline sync falls back to directly comparing/downloading the fixed canonical
+  dataset list from GitHub Pages when `dctm-offline-manifest.json` is missing
+  (HTTP 404), then returns to the manifest-verified path automatically.
+- Literature and taxonomy lists on the main page (literature / taxonomy tabs)
+  and immersive maintenance (literature selector / taxonomy list) support
+  time newest/oldest and lexicographic A→Z / Z→A sorting.
+- The mobile bottom bar has a center circular `+` button with an animated
+  action sheet: “添加条目” opens the create-entry modal (from any page) and
+  “添加文献” imports PDF file(s) into the local PDF library and lands on “我的”
+  focused on the new PDF.
+- “我的” panels (“本机更改”, “PDF 文献”) are collapsible; a top profile panel
+  stores nickname + ORCID in the shared patch profile (`assets/js/dctm-profile.js`,
+  `dctm-curation/kv/profile` + `dctm-curation-profile-v1` localStorage mirror),
+  shared bidirectionally with the main curation submit modal and maintenance
+  export; overlay JSON `reviewer` now includes `name`, `contact`, and `orcid`.
+- Pasting a ZooBank URL into `zoobank` fields (main creation/maintenance and
+  immersive maintenance) auto-resolves the ZooBank LSID via
+  `assets/js/dctm-zoobank.js` (direct URL parsing + fetched/CORS-proxy fallback).

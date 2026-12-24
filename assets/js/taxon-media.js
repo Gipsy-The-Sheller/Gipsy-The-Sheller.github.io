@@ -6,7 +6,10 @@
 (function () {
   'use strict';
 
-  function normalizeImageUrls(value) {
+  function normalizeImageEntries(value) {
+    if (window.DctmPhotoTools && typeof window.DctmPhotoTools.normalizeEntries === 'function') {
+      return window.DctmPhotoTools.normalizeEntries(value);
+    }
     let list = [];
     if (Array.isArray(value)) {
       list = value.slice();
@@ -43,7 +46,7 @@
         if (u.protocol !== 'http:' && u.protocol !== 'https:') continue;
         if (!seen[u.href]) {
           seen[u.href] = true;
-          out.push(u.href);
+          out.push({ url: u.href, crop: null });
         }
       } catch (e) {
         /* ignore non-URL values */
@@ -52,8 +55,25 @@
     return out;
   }
 
+  function normalizeImageUrls(value) {
+    const entries = normalizeImageEntries(value);
+    const out = [];
+    const seen = {};
+    for (let i = 0; i < entries.length; i++) {
+      const url = entries[i] && entries[i].url;
+      if (url && !seen[url]) {
+        seen[url] = true;
+        out.push(url);
+      }
+    }
+    return out;
+  }
+
+  const CroppedPhoto = (window.DctmPhotoTools && window.DctmPhotoTools.CroppedPhoto) || null;
+
   const SampleGallery = {
     name: 'SampleGallery',
+    components: Object.assign({}, CroppedPhoto ? { 'cropped-photo': CroppedPhoto } : {}),
     props: {
       items: { type: Array, default: function () { return []; } },
       compact: { type: Boolean, default: false },
@@ -62,6 +82,9 @@
     },
     emits: ['open-sample'],
     computed: {
+      useCroppedPhoto() {
+        return !!(this.$options.components && this.$options.components['cropped-photo']);
+      },
       displayItems() {
         const items = Array.isArray(this.items) ? this.items : [];
         return this.compact ? items.slice(0, 4) : items;
@@ -95,7 +118,12 @@
              rel="noopener noreferrer"
              :title="item.url"
              :data-fallback="L('图片加载失败', 'Image failed to load') + ' · ' + host(item.url)">
-            <img :src="item.url"
+            <cropped-photo v-if="useCroppedPhoto"
+                           :photo="{ url: item.url, crop: item.crop || null }"
+                           :alt="altText(item, idx)"
+                           :lang="lang"
+                           fit="cover"></cropped-photo>
+            <img v-else :src="item.url"
                  :alt="altText(item, idx)"
                  loading="lazy"
                  decoding="async"
@@ -515,6 +543,7 @@
 
   window.TaxonMedia = {
     normalizeImageUrls: normalizeImageUrls,
+    normalizeImageEntries: normalizeImageEntries,
     SampleGallery: SampleGallery,
     TaxonSampleMap: TaxonSampleMap
   };

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的 · DCTM</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/dctm-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/dctm-favicon-192.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="../../assets/img/dctm-favicon-256.png">
+  <link rel="apple-touch-icon" href="../../assets/img/dctm-apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261252">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=20261252">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261252">
+  <link rel="stylesheet" href="../../assets/css/dctm-offline.css?v=20261252">
+  <link rel="stylesheet" href="../../assets/css/dctm-mobile.css?v=20261255">
+  <link rel="stylesheet" href="../../assets/css/dctm-me.css?v=20261255">
+  <script src="../../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
+  <script src="../../assets/js/i18n.js?v=20261217"></script>
+  <script src="../../assets/js/site.js?v=20261252"></script>
+  <script src="../../assets/js/dctm-profile.js?v=20261255"></script>
+  <script src="../../assets/js/dctm-offline.js?v=20261253"></script>
+  <script src="../../assets/js/dctm-overlay-store.js?v=20261242"></script>
+  <script src="../../assets/js/dctm-pdf-library.js?v=20261252"></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <site-header active="dctm"></site-header>
+
+    <main class="container page-shell me-page">
+      <header class="me-page-head">
+        <h1>{{ L('我的', 'Me') }}</h1>
+        <p class="me-page-lede">{{ L('查看本机做出的全部更改，并管理保存在本机的 PDF 文献。', 'Review all local changes and manage PDFs saved on this device.') }}</p>
+      </header>
+
+      <p v-if="loading" class="state-line">{{ L('正在加载本机数据…', 'Loading local data…') }}</p>
+      <p v-else-if="loadError" class="state-line me-error">{{ loadError }}</p>
+      <template v-else>
+        <!-- ===== Personal profile (shared with curation patch profile) ===== -->
+        <section class="panel acrylic me-panel me-profile-panel">
+          <div class="panel-head">
+            <h2>{{ L('个人信息', 'Profile') }}</h2>
+            <span class="panel-latin">{{ L('导出 JSON 自动填写', 'Auto-filled in exports') }}</span>
+          </div>
+          <div class="me-panel-body">
+            <div class="me-profile-grid">
+              <div class="me-profile-field">
+                <label for="me-profile-name">{{ L('昵称', 'Nickname') }}</label>
+                <input id="me-profile-name" class="input" type="text" v-model="profileName" maxlength="80" autocomplete="nickname" :placeholder="L('用于贡献者署名与 reviewer.name', 'Used for attribution and reviewer.name')" @input="onProfileInput" @blur="onProfileBlur">
+              </div>
+              <div class="me-profile-field">
+                <label for="me-profile-orcid">ORCID</label>
+                <input id="me-profile-orcid" class="input" type="text" v-model="profileOrcid" maxlength="120" autocomplete="off" placeholder="0000-0000-0000-0000" :class="{ 'is-invalid': profileOrcid && !orcidValid }" @input="onProfileInput" @blur="onProfileBlur">
+                <p v-if="profileOrcid && !orcidValid" class="me-profile-hint">{{ L('ORCID 格式应为 0000-0000-0000-0000（也可粘贴 https://orcid.org/... 链接）', 'ORCID format: 0000-0000-0000-0000 (or paste an https://orcid.org/... URL)') }}</p>
+              </div>
+            </div>
+            <p class="me-hint me-profile-note">{{ L('昵称与 ORCID 保存在与主页面「提交审核结果」、沉浸式维护导出共用的本机档案（patch 缓存）中，导出 overlay JSON 时会自动填入 reviewer。', 'Nickname and ORCID are stored in the shared local profile (patch cache) used by the main curation submission and immersive maintenance export, and are auto-filled into the reviewer fields of exported overlay JSON.') }}</p>
+            <p v-if="profileSavedAt" class="me-profile-status">{{ L('已保存到本机档案', 'Saved to local profile') }} · {{ profileSavedAt }}</p>
+          </div>
+        </section>
+
+        <!-- ===== Local changes (merge-like diff) ===== -->
+        <section class="panel acrylic me-panel">
+          <div class="panel-head me-collapsible-head" role="button" tabindex="0" :aria-expanded="changesOpen ? 'true' : 'false'" @click="togglePanel('changes')" @keydown.enter.prevent="togglePanel('changes')" @keydown.space.prevent="togglePanel('changes')">
+            <h2><span class="me-panel-chevron" :class="{ collapsed: !changesOpen }" aria-hidden="true">▾</span>{{ L('本机更改', 'Local changes') }}</h2>
+            <span class="panel-latin">{{ groups.length }} {{ L('条记录', 'records') }}</span>
+          </div>
+          <div class="me-panel-body" v-show="changesOpen">
+            <div class="me-changes-top">
+              <div class="me-summary-chips" role="group" :aria-label="L('更改类型筛选', 'Filter change type')">
+                <button type="button" class="me-chip" :class="{ active: filterType === 'all' }" @click="filterType = 'all'">
+                  {{ L('全部', 'All') }} <span class="me-chip-count">{{ totalChangeItems }}</span>
+                </button>
+                <button type="button" class="me-chip" v-for="c in typeCounts" :key="c.kind" :class="{ active: filterType === c.kind }" @click="filterType = c.kind">
+                  {{ c.label }} <span class="me-chip-count">{{ c.count }}</span>
+                </button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm me-export-btn" :disabled="!groups.length" @click="exportChanges">
+                {{ L('分享 / 导出 JSON', 'Share / export JSON') }}
+              </button>
+            </div>
+            <p class="me-hint">{{ L('来自主页面「审核 / 维护」模式和沉浸式维护的共享本机草稿；合并进正式数据后会自动消失。每个更改项上方红色 − 为原值，下方绿色 + 为新值。', 'Shared local drafts from Review / Maintain mode and immersive maintenance; merged changes disappear automatically. In each change item the red − above is the old value and the green + below is the new value.') }}</p>
+
+            <p v-if="!groups.length" class="me-empty">{{ L('暂无本机更改。可在主页面切换到“审核 / 维护”模式，或使用沉浸式维护。', 'No local changes yet. Switch to Review / Maintain mode on the main page or use immersive maintenance.') }}</p>
+            <p v-else-if="!visibleGroups.length" class="me-empty">{{ L('该类型下没有更改。', 'No changes of this type.') }}</p>
+            <div v-else class="diff-card-list">
+              <article class="diff-card" v-for="g in visibleGroups" :key="g.key">
+                <div class="diff-card-head">
+                  <span class="tag sm" :class="{ accent: g.dataset === 'taxonomy' }">{{ datasetLabel(g.dataset) }}</span>
+                  <span class="diff-card-id">{{ g.id }}</span>
+                </div>
+                <h3 class="diff-card-title">{{ g.title }}</h3>
+                <div class="diff-item" v-for="(item, idx) in g.filteredItems" :key="idx">
+                  <div class="diff-item-label">{{ item.label }}</div>
+                  <div class="diff-line diff-old">
+                    <span class="diff-mark" aria-hidden="true">−</span>
+                    <div class="diff-val">{{ item.oldText }}</div>
+                  </div>
+                  <div class="diff-line diff-new">
+                    <span class="diff-mark" aria-hidden="true">+</span>
+                    <div class="diff-val">{{ item.newText }}</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Local PDF library ===== -->
+        <section class="panel acrylic me-panel me-pdf-panel">
+          <div class="panel-head me-collapsible-head" role="button" tabindex="0" :aria-expanded="pdfOpen ? 'true' : 'false'" @click="togglePanel('pdf')" @keydown.enter.prevent="togglePanel('pdf')" @keydown.space.prevent="togglePanel('pdf')">
+            <h2><span class="me-panel-chevron" :class="{ collapsed: !pdfOpen }" aria-hidden="true">▾</span>{{ L('PDF 文献', 'PDF library') }}</h2>
+            <span class="panel-latin">{{ pdfs.length }} {{ L('个文件', 'files') }}</span>
+          </div>
+          <div class="me-panel-body" v-show="pdfOpen">
+            <div class="me-pdf-top">
+              <button type="button" class="btn btn-primary me-add-pdf-btn" :disabled="pdfLoading" @click="triggerAddPdf">
+                {{ pdfLoading ? L('正在添加…', 'Adding…') : L('＋ 添加 PDF', '＋ Add PDF') }}
+              </button>
+              <input ref="pdfInput" type="file" accept="application/pdf,.pdf" multiple class="sr-only" @change="onAddPdfFiles">
+              <p class="me-hint me-pdf-hint">{{ L('在此添加、或在系统中用本软件打开的 PDF 会复制到本软件数据目录（应用私有存储）；可重命名、移除，并在沉浸式维护中打开查看。', 'PDFs added here or opened with this app are copied into the app data directory (private app storage); rename/remove them and open them in immersive maintenance.') }}</p>
+            </div>
+            <p v-if="pdfError" class="state-line me-error">{{ pdfError }}</p>
+            <p v-if="!pdfs.length" class="me-empty">{{ L('还没有本机 PDF 文献。点击“添加 PDF”选择文件，或在文件管理器中用 DCTM 打开 PDF。', 'No local PDFs yet. Tap “Add PDF” to pick files, or open a PDF with DCTM from your file manager.') }}</p>
+            <div v-else class="pdf-card-list">
+              <article class="pdf-card" v-for="pdf in pdfs" :key="pdf.id" :class="{ 'is-focus': focusPdfId === pdf.id }">
+                <div class="pdf-icon" aria-hidden="true">PDF</div>
+                <div class="pdf-info">
+                  <h3 class="pdf-title">{{ pdf.title }}</h3>
+                  <div class="pdf-meta">{{ formatSize(pdf.size) }} · {{ formatDate(pdf.addedAt) }}</div>
+                  <div class="pdf-original" v-if="pdf.originalName">{{ pdf.originalName }}</div>
+                </div>
+                <div class="pdf-actions">
+                  <button type="button" class="pdf-act primary" @click="openInMaintain(pdf)">{{ L('维护查看', 'Open in maintain') }}</button>
+                  <button type="button" class="pdf-act" @click="startRename(pdf)">{{ L('重命名', 'Rename') }}</button>
+                  <button type="button" class="pdf-act danger" @click="removePdf(pdf)">{{ L('移除', 'Remove') }}</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </template>
+    </main>
+
+    <site-footer license="CC BY-SA 4.0" license-url="https://creativecommons.org/licenses/by-sa/4.0/"></site-footer>
+
+    <nav class="dctm-mobile-tabbar" aria-label="主导航">
+      <a href="../index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>{{ L('浏览', 'Browse') }}</span>
+      </a>
+      <a class="active" href="index.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.2" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.6-3.6 3.4-5.8 7-5.8s6.4 2.2 7 5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>{{ L('我的', 'Me') }}</span>
+      </a>
+    </nav>
+
+    <!-- Rename PDF dialog -->
+    <div v-if="renameOpen" class="me-modal-backdrop" @click.self="cancelRename">
+      <div class="me-modal" role="dialog" aria-modal="true" :aria-label="L('重命名文献', 'Rename PDF')">
+        <h3>{{ L('重命名文献', 'Rename PDF') }}</h3>
+        <p class="me-modal-sub">{{ renameTarget ? renameTarget.originalName : '' }}</p>
+        <input ref="renameInput" class="input me-rename-input" type="text" v-model="renameValue" maxlength="160" :placeholder="L('输入新的文献名称', 'Enter a new title')" @keydown.enter.prevent="submitRename">
+        <div class="me-modal-actions">
+          <button type="button" class="btn btn-ghost" @click="cancelRename">{{ L('取消', 'Cancel') }}</button>
+          <button type="button" class="btn btn-primary" :disabled="!renameValue.trim()" @click="submitRename">{{ L('保存', 'Save') }}</button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="toast" class="me-toast" role="status" aria-live="polite">{{ toast }}</div>
+  </div>
+
+  <script src="../../assets/js/dctm-me.js?v=20261255"></script>
+  <script src="../../assets/js/dctm-mobile-shell.js?v=20261253"></script>
+</body>
+</html>
