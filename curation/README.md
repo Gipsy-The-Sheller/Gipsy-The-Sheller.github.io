@@ -301,7 +301,8 @@ and byte size. `scripts/dctm/build_offline_manifest.py` regenerates it, and the
 `dctm-platform.js` detects that `DctmAndroid.isNativeApp()` is absent, so the
 web version has no “同步 / Sync” widget, no IndexedDB snapshot cache and no
 background sync: pages fetch canonical JSON directly from the site/server.
-Only inside the Android WebView app does the offline layer:
+Only inside native apps (Android WebView / iOS WKWebView, both exposing the
+`DctmAndroid` bridge) does the offline layer:
 
 - intercept same-origin `fetch()` calls for canonical files and serve the
   local IndexedDB snapshot (`dctm-offline` → `datasets`) when present;
@@ -319,14 +320,14 @@ Only inside the Android WebView app does the offline layer:
   button after an update (overlay drafts are never overwritten by a sync);
 - expose `DctmOffline.shareJsonFile(filename, text)` (used by overlay exports
   in the main curation UI and immersive maintenance in both app and browser).
-  Inside the Android WebView it calls the native `DctmAndroid.shareJson`
-  bridge (writes the JSON to cache and opens Android's `ACTION_SEND` chooser
-  for QQ / WeChat / email etc.); in supporting browsers it uses the Web Share
-  API with files; otherwise it falls back to a normal file download.
+  Inside native apps it calls the native `DctmAndroid.shareJson` bridge
+  (Android `ACTION_SEND` chooser / iOS share sheet); in supporting browsers it
+  uses the Web Share API with files; otherwise it falls back to a normal file
+  download.
 
 Phone portrait app controls are redesigned in `assets/css/dctm-mobile.css`,
 scoped to `html.dctm-native-app` (added by `dctm-platform.js` only when the
-Android bridge is present). Browser pages—including phone browsers in
+native bridge is present). Browser pages—including phone browsers in
 portrait—always keep the website layout and never switch to the mobile app
 interface. Inside the app:
 the DCTM main page gets a compact hero, a sticky horizontally scrollable tab
@@ -344,14 +345,21 @@ The Android WebView shell lives in a separate repository,
 the app serves it with `WebViewAssetLoader` at
 `https://appassets.androidplatform.net/` and exposes the `DctmAndroid`
 JavaScript bridge (`isNativeApp`, `getNetworkType`, `shareJson`, PDF library
-and web hot-update methods, plus foreground/network callbacks). Web front-end
-changes are additionally published as a hash-verified hot-update bundle
-(`scripts/dctm/build_web_update.py` → `android-web-update/latest.json` +
-`dctm-web.zip` on GitHub Pages, refreshed by
+and web hot-update methods, plus foreground/network callbacks). The iOS
+WKWebView shell lives in `Gipsy-The-Sheller/dctm-ios`: it bundles the same
+assets via `scripts/build_android_assets.py --dest DCTM/WebAssets`, serves
+them from a loopback-only HTTP server, injects a `window.DctmAndroid` shim
+whose async methods resolve through `WKScriptMessageHandler` (the website PDF
+library, hot-update and share JS accept both synchronous Android results and
+Promise results), and implements the same hot-update manifest/extraction flow
+in Swift. Web front-end changes are additionally published as a hash-verified
+hot-update bundle (`scripts/dctm/build_web_update.py` →
+`android-web-update/latest.json` + `dctm-web.zip` on GitHub Pages, refreshed by
 `.github/workflows/publish-web-update.yml`). Android app versioning
 (`version.properties`, currently 1.1.1 / versionCode 6), signed GitHub
 Releases and automatic mirroring to Gitee Releases are managed in the Android
-repository.
+repository; iOS versioning (`version.properties`, 1.1.1 / build 6) and macOS CI
+(unsigned IPA + simulator unit tests) are managed in the iOS repository.
 
 ## Mobile app shell: top/bottom bars, “我的” diff & local PDF library
 
