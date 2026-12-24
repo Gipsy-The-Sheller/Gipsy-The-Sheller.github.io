@@ -23,6 +23,10 @@ on:
       - .github/workflows/update-dctm-overview.yml
   workflow_dispatch:
 
+concurrency:
+  group: dctm-main-writers
+  cancel-in-progress: false
+
 permissions:
   contents: write
 

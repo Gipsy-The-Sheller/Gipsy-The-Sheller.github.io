@@ -329,11 +329,21 @@ immersive maintenance becomes a single-pane workspace with bottom tabs
 `+ / r` field actions so text selected in the PDF/XML can be appended or
 replaced in any record pane while switching tabs.
 
-The Android WebView shell lives in `android/` (see `android/README.md`). It
-bundles the static site into APK assets via `scripts/build_android_assets.py`,
-serves it with `WebViewAssetLoader` at `https://appassets.androidplatform.net/`,
-and exposes the small `DctmAndroid` JavaScript bridge (`isNativeApp`,
-`getNetworkType`, `shareJson`, plus foreground/network callbacks).
+The Android WebView shell lives in a separate repository,
+`Gipsy-The-Sheller/dctm-android` (Gitee release mirror:
+`ZJXMolls/dctm-android`). Its CI checks out this website repository and runs
+`scripts/build_android_assets.py` to bundle the static site into APK assets;
+the app serves it with `WebViewAssetLoader` at
+`https://appassets.androidplatform.net/` and exposes the `DctmAndroid`
+JavaScript bridge (`isNativeApp`, `getNetworkType`, `shareJson`, PDF library
+and web hot-update methods, plus foreground/network callbacks). Web front-end
+changes are additionally published as a hash-verified hot-update bundle
+(`scripts/dctm/build_web_update.py` → `android-web-update/latest.json` +
+`dctm-web.zip` on GitHub Pages, refreshed by
+`.github/workflows/publish-web-update.yml`). Android app versioning
+(`version.properties`, currently 1.1.0 / versionCode 5), signed GitHub
+Releases and automatic mirroring to Gitee Releases are managed in the Android
+repository.
 
 ## Mobile app shell: top/bottom bars, “我的” diff & local PDF library
 

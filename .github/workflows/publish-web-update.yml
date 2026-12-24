@@ -1,0 +1,56 @@
+name: Publish Android web hot update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dctm/**'
+      - 'assets/**'
+      - 'scripts/dctm/web_bundle.py'
+      - 'scripts/dctm/build_web_update.py'
+      - 'scripts/build_android_assets.py'
+      - '.github/workflows/publish-web-update.yml'
+  workflow_dispatch:
+
+# Serialize with the overview/offline-manifest workflow so both can push main
+# safely without racing.
+concurrency:
+  group: dctm-main-writers
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish-web-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build Android web hot-update bundle
+        run: |
+          python scripts/dctm/build_web_update.py --repo . \
+            --out-dir android-web-update \
+            --min-app-version-code 5
+
+      - name: Commit bundle + manifest if changed
+        run: |
+          git add android-web-update/latest.json android-web-update/dctm-web.zip
+          if git diff --cached --quiet; then
+            echo "Android web hot-update bundle is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Android web hot-update bundle [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

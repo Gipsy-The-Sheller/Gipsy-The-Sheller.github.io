@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Copy the static DCTM site into the Android WebView app assets.
 
-Output: android/app/src/main/assets/ (generated; ignored by git).
-The Android app serves these files via WebViewAssetLoader at
-https://appassets.androidplatform.net/, mirroring the GitHub Pages root paths.
+Output defaults to ../dctm-android/app/src/main/assets/ (the separate Android
+source repository; generated, ignored by git). The Android app serves these
+files via WebViewAssetLoader at https://appassets.androidplatform.net/,
+mirroring the GitHub Pages root paths.
 
 The bundled canonical JSON files give the app an immediate offline baseline;
 the in-page DCTM offline layer (assets/js/dctm-offline.js) then syncs newer
@@ -12,9 +13,13 @@ datasets from GitHub Pages into IndexedDB.
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "dctm"))
+from web_bundle import web_version  # noqa: E402
 
 DIRS = ["assets", "dctm", "curation", "cv", "works", "zjxc", "yrplot", "biowasm"]
 ROOT_FILES = [
@@ -63,12 +68,16 @@ def main() -> int:
     parser.add_argument(
         "--dest",
         default=None,
-        help="destination assets dir (default: <repo>/android/app/src/main/assets)",
+        help="destination assets dir (default: <repo>/../dctm-android/app/src/main/assets)",
     )
     args = parser.parse_args()
 
     repo = Path(args.repo).resolve()
-    dest = Path(args.dest).resolve() if args.dest else repo / "android" / "app" / "src" / "main" / "assets"
+    dest = (
+        Path(args.dest).resolve()
+        if args.dest
+        else repo.parent / "dctm-android" / "app" / "src" / "main" / "assets"
+    )
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True, exist_ok=True)
@@ -99,7 +108,22 @@ def main() -> int:
     copied += 1
     total_bytes += len(ROOT_REDIRECT_HTML.encode("utf-8"))
 
-    print(f"Copied {copied} files ({total_bytes / (1024 * 1024):.1f} MB) into {dest}")
+    # Bundled web version lets the native hot-update manager compare the APK
+    # baseline with the remote manifest (same content hash as build_web_update).
+    bundle_version = web_version(repo)
+    build_info = json.dumps(
+        {"schema_version": 1, "kind": "dctm-web", "version": bundle_version},
+        ensure_ascii=False,
+        indent=2,
+    ) + "\n"
+    (dest / "web-build.json").write_text(build_info, encoding="utf-8")
+    copied += 1
+    total_bytes += len(build_info.encode("utf-8"))
+
+    print(
+        f"Copied {copied} files ({total_bytes / (1024 * 1024):.1f} MB) into {dest} "
+        f"[{bundle_version}]"
+    )
     return 0
 
 

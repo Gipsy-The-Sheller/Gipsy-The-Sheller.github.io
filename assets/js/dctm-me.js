@@ -357,6 +357,27 @@
     return out;
   }
 
+  function emptyHotStatus() {
+    return {
+      supported: false,
+      appVersion: '',
+      appVersionCode: 0,
+      bundledVersion: '',
+      activeVersion: '',
+      webVersion: '',
+      hotActive: false,
+      state: 'unsupported',
+      busy: false,
+      error: '',
+      requiresAppUpdate: false,
+      minAppVersionCode: 0,
+      lastCheckAt: '',
+      updatedAt: '',
+      downloadPercent: -1,
+      needsReload: false
+    };
+  }
+
   Site.mount({
     pageTitle: { zh: '我的 · DCTM', en: 'Me · DCTM' },
     data() {
@@ -379,7 +400,10 @@
         profileOrcid: '',
         profileSavedAt: '',
         changesOpen: true,
-        pdfOpen: true
+        pdfOpen: true,
+        hotOpen: true,
+        hotStatus: emptyHotStatus(),
+        hotAutoCheck: true
       };
     },
     computed: {
@@ -438,6 +462,19 @@
         return Object.keys(o.reviews || {}).length + Object.keys(o.verifications || {}).length +
           Object.keys(o.edits || {}).length + Object.keys(o.creations || {}).length +
           Object.keys(o.deletions || {}).length;
+      },
+      hotHeadLabel() {
+        const h = this.hotStatus || {};
+        if (!h.supported) return this.L('仅 Android 应用', 'Android app only');
+        if (h.busy) return this.L('更新中…', 'Updating…');
+        if (h.needsReload) return this.L('已就绪 · 需刷新', 'Ready · reload');
+        return (h.webVersion || h.bundledVersion || this.L('未检查', 'Not checked'));
+      },
+      hotStatusText() {
+        if (window.DctmHotUpdate && typeof window.DctmHotUpdate.stateText === 'function') {
+          return window.DctmHotUpdate.stateText(this.hotStatus, isEnLang() ? 'en' : 'zh');
+        }
+        return this.L('热更新仅在 Android 应用内可用', 'Hot updates are available in the Android app only');
       }
     },
     mounted() {
@@ -447,8 +484,18 @@
           const parsed = JSON.parse(pref);
           if (typeof parsed.changesOpen === 'boolean') this.changesOpen = parsed.changesOpen;
           if (typeof parsed.pdfOpen === 'boolean') this.pdfOpen = parsed.pdfOpen;
+          if (typeof parsed.hotOpen === 'boolean') this.hotOpen = parsed.hotOpen;
         }
       } catch (e) { /* ignore */ }
+      if (window.DctmHotUpdate) {
+        this.hotStatus = Object.assign(emptyHotStatus(), window.DctmHotUpdate.getStatus());
+        this.hotAutoCheck = window.DctmHotUpdate.getAutoCheck ? window.DctmHotUpdate.getAutoCheck() : true;
+      }
+      this._onHotChange = (ev) => {
+        const detail = ev && ev.detail ? ev.detail : (window.DctmHotUpdate ? window.DctmHotUpdate.getStatus() : null);
+        this.hotStatus = Object.assign(emptyHotStatus(), detail || {});
+      };
+      window.addEventListener('dctm-hotupdate:change', this._onHotChange);
       this._onProfileChange = (ev) => {
         const p = ev && ev.detail ? ev.detail : (window.DctmProfile ? window.DctmProfile.getCached() : null);
         if (!p) return;
@@ -481,6 +528,7 @@
     beforeUnmount() {
       if (this._unsubOverlay) this._unsubOverlay();
       if (this._onProfileChange) window.removeEventListener('dctm-profile-change', this._onProfileChange);
+      if (this._onHotChange) window.removeEventListener('dctm-hotupdate:change', this._onHotChange);
       if (this._onPdfChange) window.removeEventListener('dctm-pdf-library-change', this._onPdfChange);
       if (this._onVisible) document.removeEventListener('visibilitychange', this._onVisible);
       if (this._profileSaveTimer) { clearTimeout(this._profileSaveTimer); this._profileSaveTimer = null; }
@@ -592,9 +640,50 @@
       togglePanel(which) {
         if (which === 'changes') this.changesOpen = !this.changesOpen;
         else if (which === 'pdf') this.pdfOpen = !this.pdfOpen;
+        else if (which === 'hot') this.hotOpen = !this.hotOpen;
         try {
-          localStorage.setItem('dctm-me-panels-v1', JSON.stringify({ changesOpen: this.changesOpen, pdfOpen: this.pdfOpen }));
+          localStorage.setItem('dctm-me-panels-v1', JSON.stringify({ changesOpen: this.changesOpen, pdfOpen: this.pdfOpen, hotOpen: this.hotOpen }));
         } catch (e) { /* ignore */ }
+      },
+      hotTime(iso) {
+        if (window.DctmHotUpdate && typeof window.DctmHotUpdate.formatTime === 'function') {
+          return window.DctmHotUpdate.formatTime(iso);
+        }
+        return String(iso || '');
+      },
+      async checkHotUpdate() {
+        if (!window.DctmHotUpdate) return;
+        const result = await window.DctmHotUpdate.check();
+        const s = result && result.status ? result.status : window.DctmHotUpdate.getStatus();
+        this.hotStatus = Object.assign(emptyHotStatus(), s);
+        if (s.state === 'updated') {
+          this.toastMessage(this.L('热更新已下载，刷新页面后生效', 'Web update downloaded; reload to apply'));
+        } else if (s.state === 'up-to-date') {
+          this.toastMessage(this.L('已是最新 Web 版本', 'Web front-end is up to date'));
+        } else if (s.state === 'skipped' && s.requiresAppUpdate) {
+          this.toastMessage(this.L('此热更新需要更新 APK', 'This web update requires a newer APK'));
+        } else if (s.state === 'error') {
+          this.toastMessage(this.L('热更新失败：', 'Hot update failed: ') + (s.error || ''));
+        }
+      },
+      reloadForHotUpdate() {
+        if (window.DctmHotUpdate) window.DctmHotUpdate.reload();
+        else location.reload();
+      },
+      async resetHotUpdate() {
+        if (!window.DctmHotUpdate) return;
+        const ok = window.confirm(this.L('恢复内置 Web 版本并清除已下载的热更新？页面将重新加载。', 'Restore the bundled web assets and remove downloaded hot updates? The page will reload.'));
+        if (!ok) return;
+        const result = await window.DctmHotUpdate.reset();
+        if (result && result.ok) {
+          this.toastMessage(this.L('已恢复内置版本，正在刷新…', 'Bundled version restored; reloading…'));
+          setTimeout(() => { location.reload(); }, 250);
+        } else {
+          this.toastMessage(this.L('恢复失败', 'Restore failed'));
+        }
+      },
+      onHotAutoToggle(checked) {
+        this.hotAutoCheck = window.DctmHotUpdate ? window.DctmHotUpdate.setAutoCheck(!!checked) : !!checked;
       },
       onProfileInput() {
         if (this._profileSaveTimer) clearTimeout(this._profileSaveTimer);

@@ -14,11 +14,13 @@
   <link rel="stylesheet" href="../../assets/css/dctm-offline.css?v=20261252">
   <link rel="stylesheet" href="../../assets/css/dctm-mobile.css?v=20261255">
   <link rel="stylesheet" href="../../assets/css/dctm-me.css?v=20261255">
+  <link rel="stylesheet" href="../../assets/css/dctm-hotupdate.css?v=20261257">
   <script src="../../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
   <script src="../../assets/js/i18n.js?v=20261217"></script>
   <script src="../../assets/js/site.js?v=20261252"></script>
   <script src="../../assets/js/dctm-profile.js?v=20261255"></script>
   <script src="../../assets/js/dctm-offline.js?v=20261253"></script>
+  <script src="../../assets/js/dctm-hotupdate.js?v=20261257"></script>
   <script src="../../assets/js/dctm-overlay-store.js?v=20261242"></script>
   <script src="../../assets/js/dctm-pdf-library.js?v=20261252"></script>
 </head>
@@ -138,6 +140,43 @@
             </div>
           </div>
         </section>
+
+        <!-- ===== App / web hot update ===== -->
+        <section class="panel acrylic me-panel me-hot-panel">
+          <div class="panel-head me-collapsible-head" role="button" tabindex="0" :aria-expanded="hotOpen ? 'true' : 'false'" @click="togglePanel('hot')" @keydown.enter.prevent="togglePanel('hot')" @keydown.space.prevent="togglePanel('hot')">
+            <h2><span class="me-panel-chevron" :class="{ collapsed: !hotOpen }" aria-hidden="true">▾</span>{{ L('应用更新', 'App update') }}</h2>
+            <span class="panel-latin">{{ hotHeadLabel }}</span>
+          </div>
+          <div class="me-panel-body" v-show="hotOpen">
+            <template v-if="hotStatus.supported">
+              <div class="me-hot-rows">
+                <div class="me-hot-row"><span>{{ L('应用版本', 'App version') }}</span><b>{{ hotStatus.appVersion || '—' }} ({{ hotStatus.appVersionCode || '—' }})</b></div>
+                <div class="me-hot-row"><span>{{ L('内置 Web 版本', 'Bundled web') }}</span><b class="me-hot-mono">{{ hotStatus.bundledVersion || '—' }}</b></div>
+                <div class="me-hot-row">
+                  <span>{{ L('当前 Web 版本', 'Active web') }}</span>
+                  <b class="me-hot-mono">{{ hotStatus.webVersion || '—' }}<span v-if="hotStatus.hotActive" class="me-hot-tag">{{ L('热更新', 'hot') }}</span><span v-else class="me-hot-tag bundled">{{ L('内置', 'bundled') }}</span></b>
+                </div>
+                <div class="me-hot-row"><span>{{ L('上次检查', 'Last check') }}</span><b>{{ hotStatus.lastCheckAt ? hotTime(hotStatus.lastCheckAt) : '—' }}</b></div>
+              </div>
+              <p class="me-hot-status" :class="'is-' + hotStatus.state">{{ hotStatusText }}</p>
+              <div class="me-hot-actions">
+                <button type="button" class="btn btn-primary btn-sm" :disabled="hotStatus.busy" @click="checkHotUpdate">
+                  {{ hotStatus.busy ? L('检查中…', 'Checking…') : L('检查热更新', 'Check hot update') }}
+                </button>
+                <button v-if="hotStatus.needsReload" type="button" class="btn btn-primary btn-sm" @click="reloadForHotUpdate">{{ L('刷新页面', 'Reload') }}</button>
+                <button v-if="hotStatus.hotActive" type="button" class="btn btn-ghost btn-sm" :disabled="hotStatus.busy" @click="resetHotUpdate">{{ L('恢复内置版本', 'Restore bundled') }}</button>
+              </div>
+              <label class="me-hot-check">
+                <input type="checkbox" :checked="hotAutoCheck" @change="onHotAutoToggle($event.target.checked)">
+                <span>{{ L('在 WLAN / 以太网前台时自动检查热更新', 'Auto-check for web updates on Wi-Fi / Ethernet in foreground') }}</span>
+              </label>
+              <p class="me-hint">{{ L('热更新只替换 Web 前端文件（HTML / CSS / JS / 图标），无需重新安装 APK；若改动涉及原生能力，仍需更新 APK。', 'Web hot updates replace front-end files (HTML / CSS / JS / icons) without reinstalling the APK. Native changes still require a new APK.') }}</p>
+            </template>
+            <template v-else>
+              <p class="me-hint">{{ L('热更新仅在 Android 应用内可用；浏览器端始终直接从服务器加载最新前端。', 'Hot updates are available in the Android app only; the browser always loads the latest front-end from the server.') }}</p>
+            </template>
+          </div>
+        </section>
       </template>
     </main>
 
@@ -170,7 +209,7 @@
     <div v-if="toast" class="me-toast" role="status" aria-live="polite">{{ toast }}</div>
   </div>
 
-  <script src="../../assets/js/dctm-me.js?v=20261255"></script>
+  <script src="../../assets/js/dctm-me.js?v=20261257"></script>
   <script src="../../assets/js/dctm-mobile-shell.js?v=20261253"></script>
 </body>
 </html>
