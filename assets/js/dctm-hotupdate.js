@@ -1,9 +1,9 @@
-/* DCTM Android WebView web hot-update bridge + UI.
+/* DCTM native app web hot-update bridge + UI (Android WebView / iOS WKWebView).
  *
  * The native shell owns downloading, SHA-256 verification, safe zip extraction
- * and atomic activation (WebHotUpdateManager). This script only talks to the
- * DctmAndroid bridge, polls progress, and shows a reload banner / Me panel.
- * In a normal browser it is a harmless no-op ("Android only").
+ * and atomic activation. This script only talks to the DctmAndroid bridge,
+ * polls progress, and shows a reload banner / Me panel.
+ * In a normal browser it is a harmless no-op (native app only).
  */
 (function () {
   'use strict';
@@ -138,7 +138,7 @@
       s.state === 'extracting' || s.state === 'applying' || s.busy === true;
   }
 
-  function check() {
+  async function check() {
     if (!hasNativeBridge()) {
       state.status = normalizeStatus({ state: 'unsupported' });
       emitChange();
@@ -149,7 +149,7 @@
     }
     let started = true;
     try {
-      started = !!bridge().startHotUpdateCheck();
+      started = !!(await Promise.resolve(bridge().startHotUpdateCheck()));
     } catch (e) {
       state.lastError = e && e.message ? e.message : String(e);
       state.status = normalizeStatus({ state: 'error', error: state.lastError });
@@ -202,12 +202,12 @@
     });
   }
 
-  function reset() {
+  async function reset() {
     if (!hasNativeBridge() || typeof bridge().resetHotUpdate !== 'function') {
       return Promise.resolve({ ok: false, unsupported: true, status: getStatus() });
     }
     try {
-      const ok = !!bridge().resetHotUpdate();
+      const ok = !!(await Promise.resolve(bridge().resetHotUpdate()));
       if (ok) {
         state.needsReload = false;
         stopPoll();
@@ -230,8 +230,8 @@
     function T(zh, enText) { return en ? enText : zh; }
     switch (status.state) {
       case 'unsupported':
-        return T('热更新仅在 DCTM Android 应用内可用；浏览器端始终加载服务器最新前端。',
-          'Hot updates are available in the DCTM Android app only; the browser always loads the latest front-end from the server.');
+        return T('热更新仅在 DCTM 应用内可用；浏览器端始终加载服务器最新前端。',
+          'Hot updates are available in the DCTM app only; the browser always loads the latest front-end from the server.');
       case 'checking':
         return T('正在检查热更新…', 'Checking for web updates…');
       case 'downloading': {

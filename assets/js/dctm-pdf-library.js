@@ -1,7 +1,7 @@
 /* DCTM local PDF library.
  *
- * In the Android WebView app PDFs are copied into the app's private data
- * directory (filesDir/pdfs/) through the DctmAndroid bridge. In a normal
+ * In native apps (Android WebView / iOS WKWebView) PDFs are copied into the
+ * app's private data directory through the DctmAndroid bridge. In a normal
  * browser the same API falls back to an IndexedDB store so the "我的" page and
  * the hand-off to immersive maintenance work identically during development.
  */
@@ -32,6 +32,14 @@
   function parseJson(raw, fallback) {
     if (!raw) return fallback;
     try { return JSON.parse(raw); } catch (e) { return fallback; }
+  }
+
+  // Native bridges can return either a synchronous value (Android
+  // @JavascriptInterface) or a Promise (iOS WKWebView message handler).
+  function callBridge(bridge, method, args) {
+    return Promise.resolve().then(function () {
+      return bridge[method].apply(bridge, args || []);
+    });
   }
 
   function bytesToBase64(input) {
@@ -144,13 +152,10 @@
   function list() {
     const bridge = nativeBridge();
     if (bridge) {
-      try {
-        const raw = bridge.listPdfs();
+      return callBridge(bridge, 'listPdfs', []).then(function (raw) {
         const parsed = parseJson(raw, []);
-        return Promise.resolve(Array.isArray(parsed) ? parsed : []);
-      } catch (e) {
-        return Promise.resolve([]);
-      }
+        return Array.isArray(parsed) ? parsed : [];
+      }).catch(function () { return []; });
     }
     return webList().catch(function () { return []; });
   }
@@ -168,14 +173,11 @@
     const safeName = cleanName(name);
     const bridge = nativeBridge();
     if (bridge && typeof bridge.importPdfBase64 === 'function') {
-      try {
-        const raw = bridge.importPdfBase64(safeName, bytesToBase64(bytes));
+      return callBridge(bridge, 'importPdfBase64', [safeName, bytesToBase64(bytes)]).then(function (raw) {
         const rec = parseJson(raw, null);
-        if (!rec || !rec.id) return Promise.reject(new Error('import failed'));
-        return Promise.resolve(rec);
-      } catch (e) {
-        return Promise.reject(e);
-      }
+        if (!rec || !rec.id) throw new Error('import failed');
+        return rec;
+      });
     }
     // browser fallback
     return webList().then(function (items) {
@@ -209,13 +211,10 @@
   function readBytes(id, title) {
     const bridge = nativeBridge();
     if (bridge && typeof bridge.readPdfBase64 === 'function') {
-      try {
-        const b64 = bridge.readPdfBase64(String(id));
-        if (!b64) return Promise.reject(new Error('PDF not found'));
-        return Promise.resolve(base64ToBytes(b64));
-      } catch (e) {
-        return Promise.reject(e);
-      }
+      return callBridge(bridge, 'readPdfBase64', [String(id)]).then(function (b64) {
+        if (!b64) throw new Error('PDF not found');
+        return base64ToBytes(b64);
+      });
     }
     return webGet(id).then(function (rec) {
       if (!rec || !rec.bytes) throw new Error('PDF not found');
@@ -226,7 +225,9 @@
   function remove(id) {
     const bridge = nativeBridge();
     if (bridge && typeof bridge.deletePdf === 'function') {
-      try { return Promise.resolve(!!bridge.deletePdf(String(id))); } catch (e) { return Promise.resolve(false); }
+      return callBridge(bridge, 'deletePdf', [String(id)]).then(function (value) {
+        return !!value;
+      }).catch(function () { return false; });
     }
     return idbReq('readwrite', function (store) { store.delete(String(id)); }).then(function () { return true; });
   }
@@ -236,14 +237,11 @@
     if (!nextTitle) return Promise.reject(new Error('empty title'));
     const bridge = nativeBridge();
     if (bridge && typeof bridge.renamePdf === 'function') {
-      try {
-        const raw = bridge.renamePdf(String(id), nextTitle);
+      return callBridge(bridge, 'renamePdf', [String(id), nextTitle]).then(function (raw) {
         const rec = parseJson(raw, null);
-        if (!rec || !rec.id) return Promise.reject(new Error('rename failed'));
-        return Promise.resolve(rec);
-      } catch (e) {
-        return Promise.reject(e);
-      }
+        if (!rec || !rec.id) throw new Error('rename failed');
+        return rec;
+      });
     }
     return webGet(id).then(function (rec) {
       if (!rec) throw new Error('PDF not found');
@@ -264,22 +262,22 @@
   function handlePendingOpen() {
     const bridge = nativeBridge();
     if (!bridge || typeof bridge.consumePendingOpenPdf !== 'function') return Promise.resolve(null);
-    let raw = '';
-    try { raw = bridge.consumePendingOpenPdf(); } catch (e) { raw = ''; }
-    const rec = parseJson(raw, null);
-    if (!rec || !rec.id) return Promise.resolve(null);
-    const path = String(location.pathname || '');
-    const isMe = /\/dctm\/me\/(index\.html)?$/.test(path) || /\/me\/index\.html$/.test(path);
-    if (isMe) {
-      try {
-        if (window.history && history.replaceState) history.replaceState(null, '', '?focus=' + encodeURIComponent(rec.id));
-      } catch (e) { /* ignore */ }
-      dispatchChange({ opened: rec });
-      return Promise.resolve(rec);
-    }
-    const target = new URL('dctm/me/index.html?focus=' + encodeURIComponent(rec.id), ROOT_URL).href;
-    location.replace(target);
-    return Promise.resolve(rec);
+    return callBridge(bridge, 'consumePendingOpenPdf', []).then(function (raw) {
+      const rec = parseJson(raw, null);
+      if (!rec || !rec.id) return null;
+      const path = String(location.pathname || '');
+      const isMe = /\/dctm\/me\/(index\.html)?$/.test(path) || /\/me\/index\.html$/.test(path);
+      if (isMe) {
+        try {
+          if (window.history && history.replaceState) history.replaceState(null, '', '?focus=' + encodeURIComponent(rec.id));
+        } catch (e) { /* ignore */ }
+        dispatchChange({ opened: rec });
+        return rec;
+      }
+      const target = new URL('dctm/me/index.html?focus=' + encodeURIComponent(rec.id), ROOT_URL).href;
+      location.replace(target);
+      return rec;
+    }).catch(function () { return null; });
   }
 
   function formatSize(bytes) {

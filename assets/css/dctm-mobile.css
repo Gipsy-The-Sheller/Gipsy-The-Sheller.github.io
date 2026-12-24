@@ -1,4 +1,4 @@
-/* DCTM mobile app portrait redesign (Android WebView app only).
+/* DCTM mobile app portrait redesign (native app only: Android / iOS).
  * The html.dctm-native-app class is added by dctm-platform.js when the
  * DctmAndroid bridge is present. Browser pages always keep the website layout
  * (including phone browsers in portrait); only phone-portrait rules are scoped.

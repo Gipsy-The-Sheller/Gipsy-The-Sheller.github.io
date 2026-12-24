@@ -1,4 +1,4 @@
-/* DCTM offline / local-first data layer (Android WebView app only).
+/* DCTM offline / local-first data layer (native app only: Android / iOS).
  *
  * - Intercepts same-origin fetches for canonical DCTM JSON files and serves the
  *   local IndexedDB snapshot when present (bootstrap caches first-seen network
@@ -11,8 +11,9 @@
  * - The Sync widget, IndexedDB cache and background sync are disabled in normal
  *   browsers: the web version always loads canonical data directly and has no
  *   "Sync" UI.
- * - Exposes `shareJsonFile()` so overlay exports use the Android WebView share
- *   bridge (QQ / WeChat / mail), Web Share API, or a normal file download.
+ * - Exposes `shareJsonFile()` so overlay exports use the native share bridge
+ *   (Android ACTION_SEND / iOS share sheet), Web Share API, or a normal file
+ *   download.
  */
 (function () {
   'use strict';
@@ -725,10 +726,10 @@
   async function shareJsonFile(filename, text) {
     const safeName = String(filename || 'dctm-overlay.json').replace(/[\\/:*?"<>|]+/g, '_');
     const content = String(text == null ? '' : text);
-    // 1) Android WebView native share bridge (ACTION_SEND chooser: QQ / WeChat / mail...)
+    // 1) Native share bridge (Android ACTION_SEND / iOS share sheet)
     try {
       if (window.DctmAndroid && typeof window.DctmAndroid.shareJson === 'function') {
-        const ok = window.DctmAndroid.shareJson(safeName, content);
+        const ok = await Promise.resolve(window.DctmAndroid.shareJson(safeName, content));
         if (ok) return 'native-share';
       }
     } catch (e) { /* fall through */ }

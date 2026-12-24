@@ -2,8 +2,9 @@
  *
  * Loaded synchronously in <head> before the page body so app-only styles can
  * be enabled before first paint. The mobile app interface and offline Sync
- * layer are Android WebView app features: browser pages (including phone
- * browsers in portrait) keep the normal website layout and fetch data directly.
+ * layer are native app features (Android WebView / iOS WKWebView expose the
+ * DctmAndroid bridge): browser pages (including phone browsers in portrait)
+ * keep the normal website layout and fetch data directly.
  */
 (function () {
   'use strict';

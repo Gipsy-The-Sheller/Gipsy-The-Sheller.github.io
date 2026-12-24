@@ -1,5 +1,5 @@
-/* DCTM mobile app shell (Android WebView app only): center "+" action button
- * in the bottom tab bar.
+/* DCTM mobile app shell (native app only: Android / iOS): center "+" action
+ * button in the bottom tab bar.
  *
  * Clicking the center circle opens an animated menu with:
  *   - 添加条目 (open the create-entry modal; navigates to the main page if needed)
@@ -194,7 +194,7 @@
 
   function init() {
     // The mobile app shell (bottom tab bar, center "+" action sheet) is only
-    // for the Android WebView app, not browser visitors in portrait.
+    // for the native app, not browser visitors in portrait.
     if (!isNativeApp()) return;
     const tabbar = document.querySelector('.dctm-mobile-tabbar');
     if (!tabbar || tabbar.querySelector('.dctm-tab-plus-wrap')) return;
