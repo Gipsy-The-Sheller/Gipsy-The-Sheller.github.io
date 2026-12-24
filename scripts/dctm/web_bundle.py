@@ -30,7 +30,7 @@ TEXT_SUFFIXES = (
     ".html", ".htm", ".js", ".mjs", ".css", ".svg", ".json", ".jsonl",
     ".md", ".txt", ".xml", ".csv", ".webmanifest",
 )
-DEFAULT_MIN_APP_VERSION_CODE = 5
+DEFAULT_MIN_APP_VERSION_CODE = 6
 DEFAULT_BUNDLE_URL = "https://gipsy-the-sheller.github.io/android-web-update/dctm-web.zip"
 
 # Fixed timestamp so rebuilding unchanged sources produces byte-identical zips.

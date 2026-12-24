@@ -341,7 +341,7 @@ changes are additionally published as a hash-verified hot-update bundle
 (`scripts/dctm/build_web_update.py` → `android-web-update/latest.json` +
 `dctm-web.zip` on GitHub Pages, refreshed by
 `.github/workflows/publish-web-update.yml`). Android app versioning
-(`version.properties`, currently 1.1.0 / versionCode 5), signed GitHub
+(`version.properties`, currently 1.1.1 / versionCode 6), signed GitHub
 Releases and automatic mirroring to Gitee Releases are managed in the Android
 repository.
 

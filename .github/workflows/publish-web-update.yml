@@ -40,7 +40,7 @@ jobs:
         run: |
           python scripts/dctm/build_web_update.py --repo . \
             --out-dir android-web-update \
-            --min-app-version-code 5
+            --min-app-version-code 6
 
       - name: Commit bundle + manifest if changed
         run: |
