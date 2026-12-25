@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "app": "dctm",
-  "generated_at": "2026-12-25T05:25:19Z",
-  "dataset_version": "b443e9ae1f44-20261225T052519Z",
-  "commit": "b443e9ae1f44",
+  "generated_at": "2026-12-25T05:38:11Z",
+  "dataset_version": "7770baddb7ca-20261225T053811Z",
+  "commit": "7770baddb7ca",
   "cloud_base": "https://gipsy-the-sheller.github.io/",
   "datasets": {
     "literature.json": {
@@ -12,13 +12,13 @@
       "json": true
     },
     "taxonomy.json": {
-      "sha256": "sha256:47d8877bd1074a45ba187508842856928a9f9f801c7ddd4a0408145e31f9f8d9",
-      "bytes": 2047487,
+      "sha256": "sha256:0eb312d6ddd31388469cff61edfe2c2aaa9174c13ac8fadc1da9d9d1175eab0a",
+      "bytes": 2050285,
       "json": true
     },
     "sample.json": {
-      "sha256": "sha256:f4f1b24b256b46fa8d8a8a93f36b769616bb53d0a71759c0db7cb35ebab910fd",
-      "bytes": 102692,
+      "sha256": "sha256:ba78891ebd8e013115bf550e2e6502326fe26d67d213c64ae8bc4841c93550ad",
+      "bytes": 106669,
       "json": true
     },
     "molecular_resources.json": {
@@ -32,8 +32,8 @@
       "json": true
     },
     "institutions.json": {
-      "sha256": "sha256:e9907d12403e92a6e65bdf1d38e4dbcfb01569707781d868bdd17ce30ac22006",
-      "bytes": 15180,
+      "sha256": "sha256:4dea53186f5b152773d7296197cb1ada3410641a983cb81700b171dd5852d29b",
+      "bytes": 15713,
       "json": true
     },
     "orthologs.json": {
@@ -52,13 +52,13 @@
       "json": true
     },
     "dctm_overview.json": {
-      "sha256": "sha256:0080556a86d2d2f55afd55154300fbe5fe0f965522e765b380f4f08936006b56",
-      "bytes": 7175,
+      "sha256": "sha256:2f57bff72b498b642776bc01215f50de466ed0de2e1a5c76f4f0ce4020c18742",
+      "bytes": 7176,
       "json": true
     },
     "curation/verifications.json": {
-      "sha256": "sha256:50b44d0b4c8351e69bdc6b80247b3e6f0604110ba8626dd4ad7631c096bfaf55",
-      "bytes": 40213,
+      "sha256": "sha256:6780efd1833f8cdb73c9035e102289a8beec07ed67419d46bc103dafc98edcd3",
+      "bytes": 42590,
       "json": true
     },
     "curation/contributors.json": {
