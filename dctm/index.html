@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261231">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
   <link rel="stylesheet" href="../assets/css/dctm-offline.css?v=20261252">
-  <link rel="stylesheet" href="../assets/css/dctm-mobile.css?v=20261259">
+  <link rel="stylesheet" href="../assets/css/dctm-mobile.css?v=20261260">
   <link rel="stylesheet" href="../assets/css/dctm-hotupdate.css?v=20261259">
   <script src="../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
   <script src="../assets/js/i18n.js?v=20261217"></script>
@@ -30,7 +30,7 @@
   <script src="../assets/js/taxon-media.js?v=20261256"></script>
   <script src="../assets/js/dctm-molecular-tools.js?v=20261247"></script>
   <script src="../assets/js/dctm-overlay-store.js?v=20261242"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261256"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261260"></script>
   <script src="../assets/js/dctm-taxonomy-timeline.js?v=20261245"></script>
   <script src="../assets/js/dctm-taxon-content.js?v=20261256"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
@@ -493,6 +493,14 @@
                 @jump-taxon="jumpToTaxon"
               ></taxon-accepted-content>
               <template v-else>
+                <div v-if="taxonPhotoEntries(selected_item).length" class="detail-block taxon-content-block taxon-photo-gallery-block">
+                  <h3 class="taxon-content-heading">
+                    {{ L('照片画廊', 'Photo gallery') }}
+                    <span class="taxon-content-count">{{ taxonPhotoEntries(selected_item).length }}</span>
+                  </h3>
+                  <p class="form-hint taxon-content-hint">{{ L('非标本照片（不纳入审计）；默认仅加载第一张，可点击“全部加载”后使用 ‹ › 或左右滑动浏览。', 'Non-voucher photos (excluded from audit); only the first photo is loaded initially — click “Load all”, then browse with ‹ › or swipe.') }}</p>
+                  <photo-gallery :photos="taxonPhotoEntries(selected_item)" :lang="lang"></photo-gallery>
+                </div>
                 <div v-if="selected_item.description" class="detail-item">
                   <label>{{ L('描述', 'Description') }}:</label>
                   <p>{{ selected_item.description }}</p>
@@ -1341,6 +1349,14 @@
               @jump-taxon="jumpToTaxon"
             ></taxon-accepted-content>
             <template v-else>
+              <div v-if="taxonPhotoEntries(modalItem).length" class="detail-block taxon-content-block taxon-photo-gallery-block">
+                <h3 class="taxon-content-heading">
+                  {{ L('照片画廊', 'Photo gallery') }}
+                  <span class="taxon-content-count">{{ taxonPhotoEntries(modalItem).length }}</span>
+                </h3>
+                <p class="form-hint taxon-content-hint">{{ L('非标本照片（不纳入审计）；默认仅加载第一张，可点击“全部加载”后使用 ‹ › 或左右滑动浏览。', 'Non-voucher photos (excluded from audit); only the first photo is loaded initially — click “Load all”, then browse with ‹ › or swipe.') }}</p>
+                <photo-gallery :photos="taxonPhotoEntries(modalItem)" :lang="lang"></photo-gallery>
+              </div>
               <div v-if="modalItem.description" class="detail-item">
                 <label>{{ L('描述', 'Description') }}:</label>
                 <p>{{ modalItem.description }}</p>
@@ -1896,14 +1912,14 @@
           return map;
         },
         filteredTaxonomists() {
-          const term = (this.taxonomistSearch || '').trim().toLowerCase();
+          const terms = this.searchTermsOf(this.taxonomistSearch);
           return this.taxonomists.filter((person) => {
             if (!this.curationFilterMatch('taxonomist', person.id, person)) return false;
-            if (!term) return true;
-            const hay = [
+            if (!terms.length) return true;
+            const hay = this.searchNorm([
               person.id, person.name, person.full_name, person.orcid, person.zoobank, person.notes
-            ].concat(Array.isArray(person.aliases) ? person.aliases : []).join(' ').toLowerCase();
-            return hay.includes(term);
+            ].concat(Array.isArray(person.aliases) ? person.aliases : []).join(' '));
+            return terms.every((term) => hay.includes(term));
           });
         },
         institutionById() {
@@ -2066,12 +2082,15 @@
           return '';
         },
         legacyFilteredLiterature() {
-          const term = (this.literatureSearch || '').trim().toLowerCase();
+          const terms = this.searchTermsOf(this.literatureSearch);
           const fields = ['id', 'title', 'authors', 'journal', 'year', 'volume', 'issue', 'pages', 'article_number', 'doi', 'abstract', 'zoobank'];
           const list = this.literature.filter((item) => {
             if (!this.curationFilterMatch('literature', item.id, item)) return false;
-            if (!term) return true;
-            return fields.some((f) => String(item[f] || '').toLowerCase().includes(term)) || this.authorDisplay(item.authors).toLowerCase().includes(term);
+            if (!terms.length) return true;
+            const hay = this.searchNorm(fields.map((f) => String(item[f] || '')).join(' ') + ' '
+              + this.authorDisplay(item.authors) + ' '
+              + (typeof this.authorSearchText === 'function' ? this.authorSearchText(item.authors) : ''));
+            return terms.every((term) => hay.includes(term));
           });
           return this.sortRowsByMode(
             list,
@@ -2108,7 +2127,7 @@
           });
         },
         filteredLiterature() {
-          const q = (this.search || '').trim().toLowerCase();
+          const terms = this.searchTermsOf(this.search);
           const ff = this.familyFilter;
           const list = this.literature.filter((lit) => {
             if (!this.curationFilterMatch('literature', lit.id, lit)) return false;
@@ -2116,15 +2135,17 @@
               const linked = this.taxaByLitId[lit.id] || [];
               if (!linked.some((t) => t.family === ff)) return false;
             }
-            if (!q) return true;
+            if (!terms.length) return true;
             const linked = this.taxaByLitId[lit.id] || [];
-            const hay = [
-              lit.title, this.authorDisplay(lit.authors), lit.journal, lit.year, lit.id,
+            const hay = this.searchNorm([
+              lit.title, lit.authors, this.authorDisplay(lit.authors),
+              (typeof this.authorSearchText === 'function' ? this.authorSearchText(lit.authors) : ''),
+              lit.journal, lit.year, lit.id, lit.doi,
               lit.volume, lit.issue, lit.pages, lit.article_number, lit.reference, lit.zoobank,
               linked.map((t) => this.taxonomyDisplayName(t)).join(' '),
               linked.map((t) => t.chinese_name || '').join(' ')
-            ].join(' ').toLowerCase();
-            return hay.includes(q);
+            ].join(' '));
+            return terms.every((term) => hay.includes(term));
           });
           return list.slice().sort((a, b) => {
             const ya = this.litYearNumber(a);
@@ -2648,6 +2669,21 @@
             }
           } catch (e) { return false; }
           return false;
+        },
+        searchNorm(value) {
+          let text = String(value === null || value === undefined ? '' : value);
+          try { text = text.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { /* ignore */ }
+          return text.toLowerCase().replace(/\s+/g, ' ').trim();
+        },
+        searchTermsOf(value) {
+          const q = this.searchNorm(value);
+          return q ? q.split(/\s+/).filter(Boolean) : [];
+        },
+        taxonPhotoEntries(taxon) {
+          if (!taxon || !taxon.images) return [];
+          const tools = window.DctmPhotoTools;
+          if (tools && typeof tools.normalizeEntries === 'function') return tools.normalizeEntries(taxon.images);
+          return Array.isArray(taxon.images) ? taxon.images.filter(Boolean) : [];
         },
         sortRowsByMode(list, mode, timeFn, nameFn, idFn) {
           const rows = (Array.isArray(list) ? list : []).slice();

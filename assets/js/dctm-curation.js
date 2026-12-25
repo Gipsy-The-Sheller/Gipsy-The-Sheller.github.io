@@ -848,7 +848,7 @@
             const tokens = this.citationAuthorTokens(lit.authors);
             const ym = String(lit.year || lit.year_int || '').match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/);
             const year = ym ? ym[1] : '';
-            parts.push(lit.id, lit.title, lit.journal, this.authorDisplayText(lit.authors, taxMap), lit.authors, lit.year, lit.year_int);
+            parts.push(lit.id, lit.title, lit.journal, this.authorDisplayText(lit.authors, taxMap), this.authorSearchText(lit.authors, taxMap), lit.authors, lit.year, lit.year_int);
             if (tokens.length) {
               parts.push(tokens.join(' '), tokens.join(' & '));
               if (year) parts.push(tokens[0] + ' ' + year, tokens[0] + ' et al ' + year, tokens.join(' & ') + ' ' + year);
@@ -866,33 +866,47 @@
           taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.valid_tax_id,
           taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.lit_id
         ];
+        if (taxon.images) {
+          const imageList = (window.DctmPhotoTools && window.DctmPhotoTools.normalizeImageUrls)
+            ? window.DctmPhotoTools.normalizeImageUrls(taxon.images)
+            : (Array.isArray(taxon.images) ? taxon.images.map((x) => (x && typeof x === 'object' ? x.url : x)).filter(Boolean) : []);
+          imageList.forEach((url) => parts.push(url));
+        }
         if (taxon.type === 'common record') {
           const lit = taxon.lit_id ? this.curationLiteratureById(taxon.lit_id) : null;
           const cite = lit ? this.literatureShortCitation(lit) : '';
           if (cite) parts.push(cite, cite.replace(/,/g, ' '), 'CR ' + cite);
           if (lit) {
+            const taxMap = (this.taxonomistById && typeof this.taxonomistById === 'object') ? this.taxonomistById : {};
             const tokens = this.citationAuthorTokens(lit.authors);
             const ym = String(lit.year || lit.year_int || '').match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/);
             const year = ym ? ym[1] : '';
-            parts.push(lit.id, lit.title, lit.journal, lit.authors, lit.year, lit.year_int);
+            parts.push(lit.id, lit.title, lit.journal, lit.authors, this.authorDisplayText(lit.authors, taxMap), this.authorSearchText(lit.authors, taxMap), lit.year, lit.year_int);
             if (tokens.length) {
               parts.push(tokens.join(' '), tokens.join(' & '));
               if (year) parts.push(tokens[0] + ' ' + year, tokens[0] + ' et al ' + year, tokens.join(' & ') + ' ' + year);
             }
+          } else if (taxon.lit_id) {
+            parts.push(taxon.lit_id);
           }
         }
         return parts.filter((x) => x !== null && x !== undefined && String(x).trim() !== '').join(' ').toLowerCase();
       },
+      normalizeCurationSearch(value) {
+        let text = String(value === null || value === undefined ? '' : value);
+        try { text = text.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { /* ignore */ }
+        return text.toLowerCase();
+      },
       taxonomyPickerMatchesQuery(taxon, query) {
-        const q = String(query === null || query === undefined ? '' : query).trim().toLowerCase();
+        const q = this.normalizeCurationSearch(query).trim();
         if (!q) return true;
-        const hay = this.taxonomyPickerText(taxon);
+        const hay = this.normalizeCurationSearch(this.taxonomyPickerText(taxon));
         return q.split(/\s+/).filter(Boolean).every((term) => hay.includes(term));
       },
       taxonomyMatchesQuery(taxon, query) {
-        const q = String(query === null || query === undefined ? '' : query).trim().toLowerCase();
+        const q = this.normalizeCurationSearch(query).trim();
         if (!q) return true;
-        const hay = this.taxonomySearchText(taxon);
+        const hay = this.normalizeCurationSearch(this.taxonomySearchText(taxon));
         return q.split(/\s+/).filter(Boolean).every((term) => hay.includes(term));
       },
       fieldOptionLabel(field, opt) {
@@ -985,6 +999,20 @@
       },
       authorDisplayText(value, taxMap) {
         return this.parseAuthorsField(value).map((t) => this.resolveAuthorName(t.raw, taxMap)).join('; ');
+      },
+      authorSearchText(value, taxMap) {
+        const map = taxMap || this.taxonomistById || {};
+        const parts = [];
+        this.parseAuthorsField(value).forEach((tok) => {
+          parts.push(tok.raw);
+          const norm = this.normalizeAuthorToken(tok.raw);
+          if (!/^AUTH-/i.test(norm)) return;
+          const who = map[norm] || map[norm.toUpperCase()] || null;
+          if (!who) return;
+          parts.push(who.id, who.name, who.full_name, who.orcid, who.zoobank, who.notes);
+          if (Array.isArray(who.aliases)) who.aliases.forEach((alias) => parts.push(alias));
+        });
+        return parts.filter(Boolean).join(' ');
       },
       zoobankHref(value) {
         const s = String(value === null || value === undefined ? '' : value).trim();
@@ -3479,12 +3507,13 @@
       queryMatches() {
         const q = this.norm(this.query);
         if (!q) return [];
+        const terms = q.split(/\s+/).filter(Boolean);
         return this.taxonomists.filter((t) => {
           if (!t || !t.id) return false;
-          const hay = [t.id, t.name, t.full_name, t.orcid, t.zoobank]
+          const hay = this.norm([t.id, t.name, t.full_name, t.orcid, t.zoobank, t.notes]
             .concat(Array.isArray(t.aliases) ? t.aliases : [])
-            .filter(Boolean).join(' ');
-          return this.norm(hay).indexOf(q) !== -1;
+            .filter(Boolean).join(' '));
+          return terms.every((term) => hay.indexOf(term) !== -1);
         }).slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''))).slice(0, 20);
       }
     },
@@ -3521,7 +3550,7 @@
         const matches = [];
         for (const t of this.taxonomists) {
           if (!t || !t.id) continue;
-          const keys = [t.name, t.full_name]
+          const keys = [t.id, t.name, t.full_name]
             .concat(Array.isArray(t.aliases) ? t.aliases : [])
             .filter(Boolean).map((x) => this.norm(x));
           if (keys.indexOf(n) !== -1) matches.push(t);
@@ -3537,7 +3566,10 @@
       },
       pick(taxonomist) {
         if (!taxonomist || !taxonomist.id) return;
-        this.emitTokens(this.tokens.map((t) => t.raw).concat([String(taxonomist.id)]));
+        const id = String(taxonomist.id);
+        const current = this.tokens.map((t) => t.raw);
+        if (current.map((x) => this.norm(x)).indexOf(this.norm(id)) === -1) current.push(id);
+        this.emitTokens(current);
         this.query = '';
         this.pickerOpen = false;
       },
@@ -3550,7 +3582,13 @@
       },
       onQueryEnter() {
         const q = this.norm(this.query);
-        const exact = this.queryMatches.find((t) => this.norm(t.name) === q || this.norm(t.full_name) === q);
+        const exact = this.queryMatches.find((t) => {
+          const keys = [t.id, t.name, t.full_name]
+            .concat(Array.isArray(t.aliases) ? t.aliases : [])
+            .filter(Boolean)
+            .map((x) => this.norm(x));
+          return keys.indexOf(q) !== -1;
+        });
         if (exact) this.pick(exact);
         else this.addFreeTokens();
       },
@@ -3603,11 +3641,11 @@
             :placeholder="$root.L('搜索 AUTHid（姓名 / 别名 / ORCID），或输入作者名（; 分隔）后按 Enter 添加', 'Search AUTHid (name / alias / ORCID), or type author names (; separated) and press Enter')"
           >
           <div v-if="pickerOpen && query.trim()" class="curation-taxon-menu" role="listbox">
-            <button type="button" class="curation-taxon-option" v-for="t in queryMatches" :key="t.id" @mousedown.prevent="pick(t)">
+            <button type="button" class="curation-taxon-option" v-for="t in queryMatches" :key="t.id" @pointerdown.prevent="pick(t)" @keydown.enter.prevent="pick(t)" @keydown.space.prevent="pick(t)">
               <span class="curation-taxon-name">{{ t.name }}</span><span v-if="t.full_name" class="curation-taxon-zh"> · {{ t.full_name }}</span>
               <span class="curation-taxon-meta">{{ [t.id, (t.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
             </button>
-            <button type="button" class="curation-taxon-option" @mousedown.prevent="addFreeTokens">
+            <button type="button" class="curation-taxon-option" @pointerdown.prevent="addFreeTokens" @keydown.enter.prevent="addFreeTokens" @keydown.space.prevent="addFreeTokens">
               <span class="curation-taxon-name">+ {{ $root.L('作为非标准作者添加', 'Add as free-text author') }}: {{ query.trim() }}</span>
             </button>
           </div>
@@ -3806,11 +3844,11 @@
                   @blur="onRowInstBlur(idx)"
                 >
                 <div v-if="activeIdx === idx" class="curation-taxon-menu" role="listbox">
-                  <button type="button" class="curation-taxon-option" v-for="inst in rowInstMatches" :key="inst.id" @mousedown.prevent="pickRowInstitution(idx, inst)">
+                  <button type="button" class="curation-taxon-option" v-for="inst in rowInstMatches" :key="inst.id" @pointerdown.prevent="pickRowInstitution(idx, inst)" @keydown.enter.prevent="pickRowInstitution(idx, inst)" @keydown.space.prevent="pickRowInstitution(idx, inst)">
                     <span class="curation-taxon-name">{{ inst.abbreviation || inst.name || inst.id }}</span><span v-if="inst.name" class="curation-taxon-zh"> · {{ inst.name }}</span>
                     <span class="curation-taxon-meta">{{ [inst.id, inst.name_en, inst.kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution'), (inst.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
                   </button>
-                  <button type="button" class="curation-taxon-option" v-if="instQuery.trim()" @mousedown.prevent="pickRowPersonal(idx)">
+                  <button type="button" class="curation-taxon-option" v-if="instQuery.trim()" @pointerdown.prevent="pickRowPersonal(idx)" @keydown.enter.prevent="pickRowPersonal(idx)" @keydown.space.prevent="pickRowPersonal(idx)">
                     <span class="curation-taxon-name">+ {{ $root.L('作为未登记机构 / 个人收藏', 'Use as unregistered institution / personal collection') }}: {{ instQuery.trim() }}</span>
                   </button>
                   <div v-if="rowInstMatches.length === 0 && !instQuery.trim()" class="curation-taxon-empty">{{ $root.L('尚未登记机构；可在「收藏机构」标签页增删机构。', 'No institutions registered yet; manage them in the Institutions tab.') }}</div>
@@ -3859,11 +3897,11 @@
               @blur="onNewBlur"
             >
             <div v-if="newPickerOpen" class="curation-taxon-menu" role="listbox">
-              <button type="button" class="curation-taxon-option" v-for="inst in newInstMatches" :key="inst.id" @mousedown.prevent="pickNewInstitution(inst)">
+              <button type="button" class="curation-taxon-option" v-for="inst in newInstMatches" :key="inst.id" @pointerdown.prevent="pickNewInstitution(inst)" @keydown.enter.prevent="pickNewInstitution(inst)" @keydown.space.prevent="pickNewInstitution(inst)">
                 <span class="curation-taxon-name">{{ inst.abbreviation || inst.name || inst.id }}</span><span v-if="inst.name" class="curation-taxon-zh"> · {{ inst.name }}</span>
                 <span class="curation-taxon-meta">{{ [inst.id, inst.name_en, inst.kind === 'personal' ? $root.L('个人收藏', 'Personal collection') : $root.L('正规机构', 'Institution'), (inst.aliases || []).join('; ')].filter(Boolean).join(' · ') }}</span>
               </button>
-              <button type="button" class="curation-taxon-option" v-if="newInst.trim()" @mousedown.prevent="pickNewPersonal">
+              <button type="button" class="curation-taxon-option" v-if="newInst.trim()" @pointerdown.prevent="pickNewPersonal" @keydown.enter.prevent="pickNewPersonal" @keydown.space.prevent="pickNewPersonal">
                 <span class="curation-taxon-name">+ {{ $root.L('作为未登记机构 / 个人收藏添加', 'Add as unregistered institution / personal collection') }}: {{ newInst.trim() }}</span>
               </button>
               <div v-if="newInstMatches.length === 0 && !newInst.trim()" class="curation-taxon-empty">{{ $root.L('尚未登记机构；可在「收藏机构」标签页增删机构。', 'No institutions registered yet; manage them in the Institutions tab.') }}</div>
@@ -4545,7 +4583,7 @@
                         :placeholder="$root.L('输入题名 / 作者 / 年份 / LITid 搜索并点选...', 'Type title / authors / year / LITid to search and select...')"
                       >
                       <div v-if="litPickerOpen" class="curation-taxon-menu" role="listbox">
-                        <button type="button" class="curation-taxon-option" v-for="l in litMatches" :key="l.id" @mousedown.prevent="selectFormLit(field, l)">
+                        <button type="button" class="curation-taxon-option" v-for="l in litMatches" :key="l.id" @pointerdown.prevent="selectFormLit(field, l)" @keydown.enter.prevent="selectFormLit(field, l)" @keydown.space.prevent="selectFormLit(field, l)">
                           <span class="curation-lit-title">{{ l.title || l.id }}</span>
                           <span class="curation-taxon-meta">{{ [$root.authorDisplay(l.authors), l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
                         </button>
@@ -4570,7 +4608,7 @@
                         :placeholder="field.key === 'inherited_tax_id' ? (form.type === 'type species designation' ? $root.L('搜索可继承的属级 TAXid（new taxon / new status / new nomen，Genus）...', 'Search inheritable genus-level TAXid (new taxon / new status / new nomen, Genus)...') : (form.type === 'new synonym' ? $root.L('搜索旧名 TAXid（可稍后补）...', 'Search old-name TAXid (can be linked later)...') : $root.L('搜索可继承的 TAXid（new taxon / new combination / new status / new nomen）...', 'Search inheritable TAXid (new taxon / new combination / new status / new nomen)...'))) : (field.key === 'type_species_id' ? $root.L('搜索模式种 TAXid（Species / Subspecies）...', 'Search type species TAXid (Species / Subspecies)...') : (field.key === 'valid_tax_id' && form.type === 'new synonym' ? $root.L('搜索指定的新分类 TAXid（不能是 common record / new synonym）...', 'Search designated new taxon TAXid (not common record / new synonym)...') : $root.L('输入学名 / 中文名 / TAXid 搜索并点选...', 'Type name / Chinese name / TAXid to search and select...')))"
                       >
                       <div v-if="taxonPickerOpen && taxonPickerField === field.key" class="curation-taxon-menu" role="listbox">
-                        <button type="button" class="curation-taxon-option" v-for="t in taxonMatches" :key="t.id" @mousedown.prevent="selectFormTaxon(field, t)">
+                        <button type="button" class="curation-taxon-option" v-for="t in taxonMatches" :key="t.id" @pointerdown.prevent="selectFormTaxon(field, t)" @keydown.enter.prevent="selectFormTaxon(field, t)" @keydown.space.prevent="selectFormTaxon(field, t)">
                           <span class="curation-taxon-name">{{ $root.taxonomyDisplayName(t) }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
                           <span class="curation-taxon-meta">{{ t.type || t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>
                         </button>
@@ -4997,7 +5035,7 @@
                     <div class="curation-dup-head">{{ $root.L('同一 LITid 下已有相似学名：', 'Similar names already registered under this LITid:') }}</div>
                     <div class="curation-dup-row" v-for="s in nameSuggestions" :key="s.id">
                       <span class="curation-dup-name">{{ s.name }}<span v-if="s.chinese_name"> · {{ s.chinese_name }}</span></span>
-                      <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @mousedown.prevent="$root.goToCurationEntry('taxonomy', s.id)" @click.stop>{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
+                      <button type="button" class="btn btn-ghost btn-sm curation-dup-edit" @click.prevent.stop="$root.goToCurationEntry('taxonomy', s.id)">{{ $root.L('转到 Edit', 'Go to Edit') }}</button>
                     </div>
                   </div>
                 </template>
@@ -5020,7 +5058,7 @@
                     class="curation-taxon-option"
                     v-for="l in litMatches"
                     :key="l.id"
-                    @mousedown.prevent="selectLitRef(field, l)"
+                    @pointerdown.prevent="selectLitRef(field, l)" @keydown.enter.prevent="selectLitRef(field, l)" @keydown.space.prevent="selectLitRef(field, l)"
                   >
                     <span class="curation-lit-title">{{ l.title || l.id }}</span>
                     <span class="curation-taxon-meta">{{ [$root.authorDisplay(l.authors), l.journal, l.year, l.id].filter(Boolean).join(' · ') }}</span>
@@ -5053,7 +5091,7 @@
                     class="curation-taxon-option"
                     v-for="t in taxonMatches"
                     :key="t.id"
-                    @mousedown.prevent="selectTaxonRef(field, t)"
+                    @pointerdown.prevent="selectTaxonRef(field, t)" @keydown.enter.prevent="selectTaxonRef(field, t)" @keydown.space.prevent="selectTaxonRef(field, t)"
                   >
                     <span class="curation-taxon-name">{{ $root.taxonomyDisplayName(t) }}</span><span v-if="t.chinese_name" class="curation-taxon-zh"> · {{ t.chinese_name }}</span>
                     <span class="curation-taxon-meta">{{ t.type || t.level || '' }}<span v-if="t.family"> · {{ t.family }}</span> · {{ t.id }}</span>

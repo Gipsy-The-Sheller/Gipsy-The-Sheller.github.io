@@ -100,7 +100,7 @@
   const FIELD_DEFS = {
     literature: [
       { key: 'title', labelZh: '题名', labelEn: 'Title', type: 'textarea', full: true },
-      { key: 'authors', labelZh: '作者（; 分隔）', labelEn: 'Authors (semicolon-delimited)', type: 'text', full: true },
+      { key: 'authors', labelZh: '作者（; 分隔，支持 AUTHid 搜索）', labelEn: 'Authors (semicolon-delimited; AUTHid searchable)', type: 'authors', full: true },
       { key: 'journal', labelZh: '期刊', labelEn: 'Journal', type: 'text' },
       { key: 'year', labelZh: '年份', labelEn: 'Year', type: 'text' },
       { key: 'volume', labelZh: '卷', labelEn: 'Volume', type: 'text' },
@@ -233,6 +233,37 @@
     });
   }
 
+  function normalizeSearchText(value) {
+    let text = String(value === null || value === undefined ? '' : value);
+    try { text = text.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { /* ignore */ }
+    return text.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function normalizeAuthorToken(token) {
+    const s = String(token === null || token === undefined ? '' : token).trim();
+    if (/^auth-/i.test(s)) return 'AUTH-' + s.slice(5).trim();
+    return s;
+  }
+
+  function searchTerms(query) {
+    return normalizeSearchText(query).split(/\s+/).filter(Boolean);
+  }
+
+  function matchesSearchTerms(hay, query) {
+    const terms = searchTerms(query);
+    if (!terms.length) return true;
+    const text = normalizeSearchText(hay);
+    return terms.every(function (term) { return text.indexOf(term) !== -1; });
+  }
+
+  function taxonomistSearchHay(t) {
+    if (!t) return '';
+    return [t.id, t.name, t.full_name, t.orcid, t.zoobank, t.notes]
+      .concat(Array.isArray(t.aliases) ? t.aliases : [])
+      .filter(function (x) { return x !== null && x !== undefined && String(x).trim() !== ''; })
+      .join(' ');
+  }
+
   function setDatalistOptions() {
     /* placeholder kept for readability; real logic lives in the component methods */
   }
@@ -343,9 +374,319 @@
     `
   };
 
+  const MaintAuthorField = {
+    name: 'MaintAuthorField',
+    props: {
+      modelValue: { type: String, default: '' }
+    },
+    data() {
+      return { query: '', open: false };
+    },
+    computed: {
+      tokens() {
+        const raw = String(this.modelValue || '').trim();
+        if (!raw) return [];
+        return raw.split(/[;\n]+/).map((s) => s.trim()).filter(Boolean).map((token) => {
+          const norm = normalizeAuthorToken(token);
+          const isAuth = /^AUTH-/i.test(norm);
+          const who = isAuth && this.$root.findTaxonomist ? this.$root.findTaxonomist(norm) : null;
+          return {
+            raw: norm,
+            kind: isAuth ? 'auth' : 'text',
+            id: isAuth ? norm : '',
+            known: !isAuth || !!who,
+            name: who ? String(who.name || who.full_name || norm) : ''
+          };
+        });
+      },
+      queryMatches() {
+        const q = this.query;
+        if (!q || !q.trim()) return [];
+        const list = Array.isArray(this.$root.taxonomists) ? this.$root.taxonomists : [];
+        return list.filter((t) => t && t.id && matchesSearchTerms(taxonomistSearchHay(t), q))
+          .slice()
+          .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')))
+          .slice(0, 20);
+      }
+    },
+    methods: {
+      emitTokens(list) {
+        const out = (list || []).map((t) => {
+          if (typeof t === 'string') return t;
+          return (t && (t.raw || t.value || t.id)) || '';
+        }).map(normalizeAuthorToken).filter(Boolean);
+        const seen = {};
+        const dedup = [];
+        out.forEach((token) => {
+          if (seen[token]) return;
+          seen[token] = true;
+          dedup.push(token);
+        });
+        this.$emit('update:modelValue', dedup.join('; '));
+      },
+      removeToken(idx) {
+        const list = this.tokens.map((t) => t.raw);
+        list.splice(idx, 1);
+        this.emitTokens(list);
+      },
+      onFreeChange(idx, event) {
+        const pieces = String(event && event.target ? event.target.value : '').split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
+        const list = this.tokens.map((t) => t.raw);
+        list.splice(idx, 1, ...(pieces.length ? pieces : ['']));
+        this.emitTokens(list.filter((s) => String(s).trim() !== ''));
+      },
+      convertToAuth(idx, taxonomist) {
+        if (!taxonomist || !taxonomist.id) return;
+        const list = this.tokens.map((t) => t.raw);
+        list[idx] = String(taxonomist.id);
+        this.emitTokens(list);
+      },
+      pick(taxonomist) {
+        if (!taxonomist || !taxonomist.id) return;
+        this.emitTokens(this.tokens.map((t) => t.raw).concat([String(taxonomist.id)]));
+        this.query = '';
+        this.open = false;
+        if (this.$refs.search) this.$refs.search.blur();
+      },
+      addFreeTokens() {
+        const pieces = String(this.query || '').split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
+        if (!pieces.length) return;
+        this.emitTokens(this.tokens.map((t) => t.raw).concat(pieces));
+        this.query = '';
+        this.open = false;
+        if (this.$refs.search) this.$refs.search.blur();
+      },
+      onEnter() {
+        const q = normalizeSearchText(this.query);
+        if (!q) return;
+        const exact = this.queryMatches.find((t) => {
+          const keys = [t.id, t.name, t.full_name]
+            .concat(Array.isArray(t.aliases) ? t.aliases : [])
+            .filter(Boolean)
+            .map((x) => normalizeSearchText(x));
+          return keys.indexOf(q) !== -1 || normalizeSearchText(t.id) === normalizeSearchText(normalizeAuthorToken(this.query));
+        });
+        if (exact) this.pick(exact);
+        else this.addFreeTokens();
+      },
+      onFocus() {
+        this.open = true;
+      },
+      onBlur() {
+        const self = this;
+        setTimeout(function () { self.open = false; }, 180);
+      }
+    },
+    template: `
+      <div class="m-author-field">
+        <div v-if="tokens.length" class="m-author-list">
+          <div class="m-author-token" v-for="(tok, idx) in tokens" :key="tok.raw + '|' + idx" :class="tok.kind === 'auth' ? 'is-auth' : 'is-free'">
+            <template v-if="tok.kind === 'auth'">
+              <span class="m-author-badge auth">AUTH</span>
+              <span class="m-author-id">{{ tok.id }}</span>
+              <span v-if="tok.known" class="m-author-name">{{ tok.name }}</span>
+              <span v-else class="m-author-unknown">{{ $root.L('未登记 AUTHid', 'Unregistered AUTHid') }}</span>
+            </template>
+            <template v-else>
+              <span class="m-author-badge free">Free</span>
+              <input class="m-author-free-input" type="text" :value="tok.raw" :placeholder="$root.L('非标准作者字符串', 'Free-text author')" @change="onFreeChange(idx, $event)" @keydown.enter.prevent="$event.target.blur()">
+            </template>
+            <button type="button" class="m-author-remove" :title="$root.L('移除', 'Remove')" :aria-label="$root.L('移除作者', 'Remove author')" @click="removeToken(idx)">×</button>
+          </div>
+        </div>
+        <p v-else class="m-author-empty">{{ $root.L('暂无作者；可搜索 AUTHid 添加标准作者，或直接输入作者名后用 ; 分隔。', 'No authors yet; search an AUTHid to add a standard author, or type names separated by ;.') }}</p>
+        <div class="m-author-add">
+          <input ref="search" class="m-author-search" type="text" v-model="query" autocomplete="off" spellcheck="false"
+                 @focus="onFocus" @input="open = true" @keydown.enter.prevent="onEnter" @keydown.esc.prevent="open = false" @blur="onBlur"
+                 :placeholder="$root.L('搜索 AUTHid（AUTHid / 姓名 / 全名 / 别名 / ORCID / ZooBank），或输入作者名后回车', 'Search AUTHid (AUTHid / name / full name / alias / ORCID / ZooBank), or type names and press Enter')">
+          <div v-if="open && (queryMatches.length || query.trim())" class="m-author-menu" role="listbox">
+            <button type="button" class="m-author-option" v-for="t in queryMatches" :key="'auth-opt-' + t.id" role="option"
+                    @pointerdown.prevent="pick(t)" @keydown.enter.prevent="pick(t)" @keydown.space.prevent="pick(t)">
+              <span class="m-author-option-name">{{ t.name }}<template v-if="t.full_name"> · {{ t.full_name }}</template></span>
+              <span class="m-author-option-meta">{{ [t.id, (t.aliases || []).join('; '), t.orcid, t.zoobank].filter(Boolean).join(' · ') }}</span>
+            </button>
+            <button v-if="query.trim()" type="button" class="m-author-option is-free" role="option"
+                    @pointerdown.prevent="addFreeTokens" @keydown.enter.prevent="addFreeTokens" @keydown.space.prevent="addFreeTokens">
+              <span class="m-author-option-name">+ {{ $root.L('作为非标准作者添加：', 'Add as free-text author: ') }}{{ query.trim() }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `
+  };
+
+  const MaintRefField = {
+    name: 'MaintRefField',
+    props: {
+      field: { type: Object, required: true },
+      entry: { type: Object, required: true },
+      dataset: { type: String, required: true }
+    },
+    data() {
+      return { query: '', open: false, activeIndex: -1, dirty: false };
+    },
+    computed: {
+      value() { return this.$root.fieldDisplayValue(this.dataset, this.entry, this.field); },
+      kind() {
+        return (this.field.type === 'lit_ref' || this.field.key === 'lit_id') ? 'literature' : 'taxonomy';
+      },
+      candidates() {
+        return typeof this.$root.refCandidates === 'function'
+          ? this.$root.refCandidates(this.field, this.entry, this.dataset)
+          : [];
+      },
+      matches() {
+        const terms = searchTerms(this.query);
+        const list = this.candidates || [];
+        if (!terms.length) return list.slice(0, 30);
+        return list.filter((opt) => terms.every((term) => opt.hay.indexOf(term) !== -1)).slice(0, 40);
+      },
+      currentLabel() {
+        return typeof this.$root.refCurrentLabel === 'function'
+          ? this.$root.refCurrentLabel(this.kind, this.value)
+          : '';
+      },
+      placeholder() {
+        if (this.kind === 'literature') {
+          return this.$root.L('输入题名 / 作者 / AUTHid / 年份 / LITid 搜索并点选…', 'Search title / author / AUTHid / year / LITid…');
+        }
+        if (this.field.key === 'inherited_tax_id') {
+          if (this.entry && this.entry.type === 'new synonym') {
+            return this.$root.L('搜索旧名 TAXid（可稍后补）…', 'Search old-name TAXid (can be linked later)…');
+          }
+          return this.$root.L('搜索可继承的 TAXid（new taxon / new combination / new status / new nomen）…', 'Search inheritable TAXid (new taxon / new combination / new status / new nomen)…');
+        }
+        if (this.field.key === 'type_species_id') return this.$root.L('搜索模式种 TAXid（Species / Subspecies）…', 'Search type species TAXid (Species / Subspecies)…');
+        if (this.field.key === 'valid_tax_id') return this.$root.L('搜索指定的新分类 TAXid…', 'Search designated new taxon TAXid…');
+        return this.$root.L('输入学名 / 中文名 / TAXid 搜索并点选…', 'Search name / Chinese name / TAXid to select…');
+      }
+    },
+    watch: {
+      value(next) {
+        if (!this.open) {
+          this.query = next;
+          this.dirty = false;
+        } else if (!next && !this.dirty) {
+          this.query = '';
+        }
+      },
+      'field.key'() {
+        this.query = this.value;
+        this.open = false;
+        this.activeIndex = -1;
+        this.dirty = false;
+      }
+    },
+    mounted() {
+      this.query = this.value;
+    },
+    methods: {
+      onFocus() {
+        this.open = true;
+        this.activeIndex = -1;
+        this.dirty = false;
+        if (this.query === this.value) this.query = '';
+        if (this.$root.setActiveTarget) this.$root.setActiveTarget(this.dataset, this.entry, this.field);
+      },
+      onInput(ev) {
+        this.query = ev && ev.target ? ev.target.value : '';
+        this.open = true;
+        this.activeIndex = -1;
+        this.dirty = true;
+      },
+      commitRaw() {
+        if (this.query === this.value) return;
+        if (this.$root.setFieldValue) this.$root.setFieldValue(this.dataset, this.entry, this.field, this.query);
+      },
+      pick(opt) {
+        if (!opt || !opt.id) return;
+        this.query = opt.id;
+        this.open = false;
+        this.activeIndex = -1;
+        this.dirty = false;
+        if (this.$root.setFieldValue) this.$root.setFieldValue(this.dataset, this.entry, this.field, opt.id);
+        if (this.$refs.input && this.$refs.input.blur) this.$refs.input.blur();
+      },
+      onEnter() {
+        const list = this.matches;
+        if (this.activeIndex >= 0 && list[this.activeIndex]) {
+          this.pick(list[this.activeIndex]);
+          return;
+        }
+        const q = normalizeSearchText(this.query);
+        const exact = list.find((opt) => normalizeSearchText(opt.id) === q);
+        if (exact) {
+          this.pick(exact);
+          return;
+        }
+        if (list.length === 1 && q.length >= 2) {
+          this.pick(list[0]);
+          return;
+        }
+        this.open = false;
+        this.commitRaw();
+        this.dirty = false;
+      },
+      moveActive(dir) {
+        if (!this.open) this.open = true;
+        const count = this.matches.length;
+        if (!count) return;
+        this.activeIndex = (this.activeIndex + dir + count) % count;
+      },
+      onEsc() {
+        this.query = this.value;
+        this.open = false;
+        this.activeIndex = -1;
+        this.dirty = false;
+      },
+      onBlur() {
+        const self = this;
+        setTimeout(function () {
+          const wasOpen = self.open;
+          self.open = false;
+          self.activeIndex = -1;
+          if (!wasOpen) return;
+          if (self.dirty) {
+            const q = String(self.query || '').trim();
+            if (!q || /^(TAX|LIT)-/i.test(q)) {
+              self.commitRaw();
+            } else {
+              self.query = self.value;
+            }
+            self.dirty = false;
+          } else {
+            self.query = self.value;
+          }
+        }, 180);
+      }
+    },
+    template: `
+      <div class="m-ref-field">
+        <input ref="input" class="m-ref-input" type="text" :value="query" autocomplete="off" spellcheck="false"
+               :placeholder="placeholder"
+               @focus="onFocus" @input="onInput" @blur="onBlur"
+               @keydown.down.prevent="moveActive(1)" @keydown.up.prevent="moveActive(-1)"
+               @keydown.enter.prevent="onEnter" @keydown.esc.prevent="onEsc">
+        <div v-if="open" class="m-ref-menu" role="listbox">
+          <button v-for="(opt, idx) in matches" :key="opt.id" type="button" class="m-ref-option" role="option"
+                  :class="{ 'is-active': idx === activeIndex }"
+                  @pointerdown.prevent="pick(opt)" @keydown.enter.prevent="pick(opt)" @keydown.space.prevent="pick(opt)">
+            <span class="m-ref-option-title">{{ opt.label }}</span>
+            <span class="m-ref-option-meta">{{ opt.meta }}</span>
+          </button>
+          <div v-if="!matches.length" class="m-ref-empty">{{ $root.L('没有匹配结果；也可直接键入 ID 后离开输入框保存', 'No matches; you can also type an ID and leave the input to save') }}</div>
+        </div>
+        <div v-if="currentLabel" class="m-ref-current">
+          <span>{{ $root.L('当前', 'Current') }}:</span>
+          <strong>{{ currentLabel }}</strong>
+        </div>
+      </div>
+    `
+  };
+
   const FieldBox = {
     name: 'FieldBox',
-    components: Object.assign({ 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField, 'maint-voucher-field': MaintVoucherField }, PhotoField ? { 'photo-field': PhotoField } : {}),
+    components: Object.assign({ 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField, 'maint-voucher-field': MaintVoucherField, 'maint-author-field': MaintAuthorField, 'maint-ref-field': MaintRefField }, PhotoField ? { 'photo-field': PhotoField } : {}),
     props: {
       field: { type: Object, required: true },
       entry: { type: Object, required: true },
@@ -391,7 +732,7 @@
       isActive() { return this.$root.isActiveTarget(this.dataset, this.entry, this.field); },
       applied() { return this.$root.isJustApplied(this.dataset, this.entry, this.field); },
       showActions() {
-        return !this.disabled && !this.customMolecularControl && !this.isVoucherControl && this.field.type !== 'select' && this.field.type !== 'radio' && this.field.type !== 'photos' && !!this.$root.selectedText;
+        return !this.disabled && !this.customMolecularControl && !this.isVoucherControl && this.field.type !== 'select' && this.field.type !== 'radio' && this.field.type !== 'photos' && this.field.type !== 'authors' && !!this.$root.selectedText;
       },
       hint() { return this.$root.fieldHint(this.dataset, this.entry, this.field); },
       warning() { return this.$root.fieldWarning(this.dataset, this.entry, this.field); },
@@ -462,6 +803,10 @@
         if (this.disabled) return;
         this.$root.setFieldValue(this.dataset, this.entry, this.field, value);
       },
+      onAuthorChange(value) {
+        if (this.disabled) return;
+        this.$root.setFieldValue(this.dataset, this.entry, this.field, value);
+      },
       onAccessionChange(value) {
         if (this.disabled) return;
         this.$root.setFieldValue(this.dataset, this.entry, this.field, value);
@@ -488,7 +833,14 @@
           <span class="m-field-key">{{ field.key }}</span>
         </div>
         <div class="m-field-control">
-          <dms-coordinate v-if="isCoordinate"
+          <maint-ref-field v-if="field.type === 'taxon_ref' || field.type === 'lit_ref'"
+                           :field="field"
+                           :entry="entry"
+                           :dataset="dataset"></maint-ref-field>
+          <maint-author-field v-else-if="field.type === 'authors'"
+                              :model-value="displayValue"
+                              @update:model-value="onAuthorChange"></maint-author-field>
+          <dms-coordinate v-else-if="isCoordinate"
                           :model-value="displayValue"
                           :coordinate="field.key"
                           :disabled="disabled"
@@ -776,6 +1128,19 @@
       institutionCatalog() {
         return this._base && Array.isArray(this._base.institutions) ? this._base.institutions : [];
       },
+      taxonomists() {
+        return this._base && Array.isArray(this._base.taxonomists) ? this._base.taxonomists : [];
+      },
+      taxonomistById() {
+        const map = {};
+        this.taxonomists.forEach((t) => {
+          if (!t || !t.id) return;
+          const id = normalizeAuthorToken(t.id);
+          map[id] = t;
+          map[id.toUpperCase()] = t;
+        });
+        return map;
+      },
       sampleCatalog() {
         if (!this._base) return [];
         const map = new Map();
@@ -924,14 +1289,16 @@
             this.fetchJson('../../taxonomy.json'),
             this.fetchJson('../../sample.json'),
             this.fetchJson('../../molecular_resources.json'),
-            this.fetchJson('../../institutions.json').catch(() => [])
+            this.fetchJson('../../institutions.json').catch(() => []),
+            this.fetchJson('../../taxonomists.json').catch(() => [])
           ]);
           this._base = {
             literature: Array.isArray(results[0]) ? results[0] : [],
             taxonomy: Array.isArray(results[1]) ? results[1] : [],
             sample: Array.isArray(results[2]) ? results[2] : [],
             molecular: Array.isArray(results[3]) ? results[3] : [],
-            institutions: Array.isArray(results[4]) ? results[4] : []
+            institutions: Array.isArray(results[4]) ? results[4] : [],
+            taxonomists: Array.isArray(results[5]) ? results[5] : []
           };
           this._baseMaps = {
             literature: {},
@@ -1733,14 +2100,117 @@
       isInheritableTaxon(taxon) {
         return !!(taxon && TAXONOMY_INHERITABLE_TYPES.indexOf(String(taxon.type || '')) !== -1);
       },
+      findTaxonomist(id) {
+        const key = normalizeAuthorToken(id);
+        if (!key) return null;
+        const map = this.taxonomistById || {};
+        return map[key] || map[key.toUpperCase()] || null;
+      },
+      authorKeyFields(authors) {
+        const raw = String(authors === null || authors === undefined ? '' : authors).trim();
+        if (!raw) return [];
+        const out = [];
+        const add = (value) => {
+          if (value === null || value === undefined) return;
+          const text = String(value).trim();
+          if (text && out.indexOf(text) === -1) out.push(text);
+        };
+        raw.split(/[;\n]+/).map((s) => s.trim()).filter(Boolean).forEach((token) => {
+          add(token);
+          const norm = normalizeAuthorToken(token);
+          if (!/^AUTH-/i.test(norm)) return;
+          const who = this.findTaxonomist(norm);
+          if (!who) return;
+          add(who.id);
+          add(who.name);
+          add(who.full_name);
+          add(who.orcid);
+          add(who.zoobank);
+          if (Array.isArray(who.aliases)) who.aliases.forEach(add);
+        });
+        return out;
+      },
+      authorDisplay(authors) {
+        return String(authors === null || authors === undefined ? '' : authors).split(/[;\n]+/).map((s) => s.trim()).filter(Boolean).map((token) => {
+          const norm = normalizeAuthorToken(token);
+          if (/^AUTH-/i.test(norm)) {
+            const who = this.findTaxonomist(norm);
+            if (who) return String(who.name || who.full_name || norm);
+          }
+          return norm;
+        }).join('; ');
+      },
+      refCandidates(field, entry, dataset) {
+        const isLit = !!(field && (field.type === 'lit_ref' || field.key === 'lit_id'));
+        if (isLit) {
+          const selfId = dataset === 'literature' && entry ? String(entry.id || '') : '';
+          const lits = this.datalistLiterature || [];
+          return lits.filter((l) => l && l.id && String(l.id) !== selfId).map((l) => {
+            const resolvedAuthors = this.authorDisplay(l.authors);
+            const authorHay = this.authorKeyFields(l.authors);
+            const hay = normalizeSearchText([
+              l.id, l.title, l.authors, resolvedAuthors, l.journal, l.year, l.year_int, l.doi, l.url, l.zoobank
+            ].concat(authorHay).filter(Boolean).join(' '));
+            const title = String(l.title || '').replace(/\s+/g, ' ').trim();
+            const year = l.year || l.year_int || '';
+            const cite = this.literatureShortCitation(l) || resolvedAuthors || String(l.authors || '');
+            return {
+              id: String(l.id),
+              label: title || String(l.id),
+              meta: [year, cite, l.journal, l.id].filter(Boolean).join(' · '),
+              hay: hay
+            };
+          });
+        }
+        let taxa = this.datalistTaxa || [];
+        if (field && field.key === 'inherited_tax_id' && entry && entry.type !== 'new synonym') {
+          taxa = this.datalistInheritableTaxa || [];
+        }
+        const selfId = dataset === 'taxonomy' && entry ? String(entry.id || '') : '';
+        return taxa.filter((t) => t && t.id && String(t.id) !== selfId).map((t) => {
+          const litIds = [];
+          if (t.lit_id) litIds.push(t.lit_id);
+          if (Array.isArray(t.lit_ids)) t.lit_ids.forEach((id) => { if (id && litIds.indexOf(id) === -1) litIds.push(id); });
+          const litParts = [];
+          litIds.forEach((id) => {
+            const lit = this.findLiterature(id);
+            if (!lit) { litParts.push(id); return; }
+            litParts.push(lit.id, lit.title, lit.journal, lit.year, lit.year_int, lit.authors, this.authorDisplay(lit.authors));
+            this.authorKeyFields(lit.authors).forEach((value) => litParts.push(value));
+          });
+          const name = this.taxonomyDisplayName(t);
+          const hay = normalizeSearchText([
+            name, t.name, t.chinese_name, t.type, t.level, t.family, t.genus, t.authority, t.id,
+            t.parent_tax_id, t.inherited_tax_id, t.valid_tax_id, t.type_species_id, t.verbatim_old_name,
+            t.lit_id, t.zoobank, t.description, t.distribution
+          ].concat(litParts).filter(Boolean).join(' '));
+          const label = name + (t.chinese_name ? ' · ' + t.chinese_name : '');
+          const meta = [t.type || t.level || '', t.type && t.level ? t.level : '', t.family || '', t.id].filter(Boolean).join(' · ');
+          return { id: String(t.id), label: label || String(t.id), meta: meta, hay: hay };
+        });
+      },
+      refCurrentLabel(kind, id) {
+        const key = String(id === null || id === undefined ? '' : id).trim();
+        if (!key) return '';
+        if (kind === 'literature') {
+          const lit = this.findLiterature(key);
+          return lit ? this.litOptionLabel(lit) : '';
+        }
+        const taxon = this.findTaxon(key);
+        if (!taxon) return '';
+        const name = this.taxonomyDisplayName(taxon);
+        return name + (taxon.chinese_name ? ' · ' + taxon.chinese_name : '');
+      },
       citationAuthorTokens(authors) {
         const rawOriginal = String(authors === null || authors === undefined ? '' : authors).trim();
         if (!rawOriginal) return [];
         const authSurname = (token) => {
-          const norm = String(token || '').trim();
-          if (norm.indexOf(',') !== -1) return norm.split(',')[0].trim();
-          const parts = norm.split(/\s+/).filter(Boolean);
-          return parts.length > 1 ? parts[parts.length - 1] : norm;
+          const norm = normalizeAuthorToken(token);
+          const who = this.findTaxonomist(norm);
+          const display = who && who.name ? String(who.name) : norm;
+          if (display.indexOf(',') !== -1) return display.split(',')[0].trim();
+          const parts = display.split(/\s+/).filter(Boolean);
+          return parts.length > 1 ? parts[parts.length - 1] : display;
         };
         const raw = rawOriginal.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
         if (!raw) return [];
@@ -2371,6 +2841,15 @@
         const parts = [entry.id, entry.name, entry.chinese_name, entry.type, entry.level, entry.description, entry.authority];
         if (dataset === 'taxonomy') {
           parts.push(this.taxonomyDisplayName(entry), entry.inherited_tax_id, entry.valid_tax_id, entry.verbatim_old_name, entry.type_species_id, entry.type_species_mode, entry.distribution);
+          const litIds = [];
+          if (entry.lit_id) litIds.push(entry.lit_id);
+          if (Array.isArray(entry.lit_ids)) entry.lit_ids.forEach((id) => { if (id && litIds.indexOf(id) === -1) litIds.push(id); });
+          litIds.forEach((id) => {
+            const lit = this.findLiterature(id);
+            if (!lit) { parts.push(id); return; }
+            parts.push(lit.id, lit.title, lit.journal, lit.year, lit.year_int, lit.authors, this.authorDisplay(lit.authors));
+            this.authorKeyFields(lit.authors).forEach((value) => parts.push(value));
+          });
           if (entry.images) {
             const urls = PhotoTools && typeof PhotoTools.normalizeImageUrls === 'function' ? PhotoTools.normalizeImageUrls(entry.images) : [];
             urls.forEach((url) => parts.push(url));
@@ -2383,9 +2862,12 @@
           parts.push(entry.accession, entry.database, entry.title, entry.markers, entry.notes,
             Array.isArray(entry.smp_ids) ? entry.smp_ids.join(' ') : entry.smp_ids);
         }
-        if (dataset === 'literature') parts.push(entry.title, entry.authors, entry.journal, entry.doi);
-        const hay = parts.filter((x) => x !== null && x !== undefined && String(x).trim() !== '').join(' ').toLowerCase();
-        return q.split(/\s+/).filter(Boolean).every((term) => hay.indexOf(term) !== -1);
+        if (dataset === 'literature') {
+          parts.push(entry.title, entry.authors, this.authorDisplay(entry.authors), entry.journal, entry.doi);
+          this.authorKeyFields(entry.authors).forEach((value) => parts.push(value));
+        }
+        const hay = normalizeSearchText(parts.filter((x) => x !== null && x !== undefined && String(x).trim() !== '').join(' '));
+        return searchTerms(q).every((term) => hay.indexOf(term) !== -1);
       },
       loadMore(dataset) {
         if (dataset === 'taxonomy') this.sectionLimits.taxonomy += PAGE_STEP;

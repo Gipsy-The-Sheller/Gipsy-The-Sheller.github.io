@@ -1504,6 +1504,55 @@
     font-size: 11px;
   }
 
+  html.dctm-native-app .m-ref-option,
+  html.dctm-native-app .m-author-option{
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  html.dctm-native-app .m-ref-option-title,
+  html.dctm-native-app .m-author-option-name{
+    font-size: 13px;
+  }
+
+  html.dctm-native-app .m-ref-option-meta,
+  html.dctm-native-app .m-author-option-meta{
+    font-size: 11px;
+  }
+
+  html.dctm-native-app .m-ref-menu,
+  html.dctm-native-app .m-author-menu{
+    max-height: 280px;
+  }
+
+  html.dctm-native-app .m-author-token{
+    padding: 6px;
+    gap: 5px 6px;
+  }
+
+  html.dctm-native-app .m-author-id{
+    font-size: 10px;
+  }
+
+  html.dctm-native-app .m-author-name{
+    font-size: 12.5px;
+  }
+
+  html.dctm-native-app .m-field .m-author-free-input{
+    min-height: 36px;
+    font-size: 16px;
+  }
+
+  html.dctm-native-app .m-author-remove{
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  html.dctm-native-app .m-ref-current{
+    font-size: 11px;
+  }
+
   html.dctm-native-app .m-voucher-row{
     gap: 5px;
   }

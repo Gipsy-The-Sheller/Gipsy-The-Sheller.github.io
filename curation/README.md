@@ -91,10 +91,10 @@ Optional TAXid `images` stores external http(s) photo URLs intended mainly for
 non-voucher ecological / live photos (other TAXid photo links are also allowed).
 It is excluded from TAXid verification hashes / audit staleness, so adding or
 changing TAXid photos does not mark a verified TAXid as stale. On accepted TAXid
-detail panels / modals (`TaxonAcceptedContent`) the photos render as a gallery
-(`PhotoGallery`) that initially loads only the first photo, shows a “全部加载 /
-Load all” prompt for the remaining photos, and then supports ‹ › arrows, touch
-swiping and thumbnails.
+detail panels / modals (`TaxonAcceptedContent`) and on non-accepted TAXid detail
+panels / modals the photos render as a gallery (`PhotoGallery`) that initially
+loads only the first photo, shows a “全部加载 / Load all” prompt for the remaining
+photos, and then supports ‹ › arrows, touch swiping and thumbnails.
 SMPid `images` stores an array of external http(s) images. Image entries may be
 plain URL strings or `{"url": "...", "crop": {"x":0.1,"y":0.2,"w":0.5,"h":0.4}}`
 objects, where crop values are normalized 0–1 fractions of the natural image
@@ -283,7 +283,12 @@ removed; base-record deletions are exported under `deletions[]` and applied by
 toast offers an immediate Undo. Immersive edits, new drafts and deletions are
 saved into the shared local overlay store rather than a separate workspace file;
 the page shows main-page drafts (edits, creations and deletions) and the main
-DCTM page shows immersive drafts in turn.
+DCTM page shows immersive drafts in turn. TAXid and LITid lookup fields use a
+custom searchable picker (instead of native datalist) so tapping an option works
+on mobile WebViews; searches match IDs, names, Chinese names, types, linked
+literature, and AUTHid key fields (name, full name, aliases, ORCID, ZooBank).
+The literature authors field uses the same AUTHid-aware token editor as the main
+curation panel and stores standard authors as `AUTH-...` tokens.
 
 ## Offline data layer, sync & mobile WebView app
 

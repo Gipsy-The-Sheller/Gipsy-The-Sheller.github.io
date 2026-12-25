@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="../../assets/css/base.css?v=20261231">
   <link rel="stylesheet" href="../../assets/css/components.css?v=20261256">
   <link rel="stylesheet" href="../../assets/css/dctm-offline.css?v=20261252">
-  <link rel="stylesheet" href="maintain.css?v=20261252">
-  <link rel="stylesheet" href="../../assets/css/dctm-mobile.css?v=20261259">
+  <link rel="stylesheet" href="maintain.css?v=20261260">
+  <link rel="stylesheet" href="../../assets/css/dctm-mobile.css?v=20261260">
   <link rel="stylesheet" href="../../assets/css/dctm-hotupdate.css?v=20261259">
 </head>
 <body class="maint-body">
@@ -418,16 +418,6 @@
       </div>
     </div>
 
-    <datalist id="maint-taxa-datalist">
-      <option v-for="t in datalistTaxa" :key="'dt-' + t.id" :value="t.id" :label="taxonomyDisplayName(t)"></option>
-    </datalist>
-    <datalist id="maint-taxa-inheritable-datalist">
-      <option v-for="t in datalistInheritableTaxa" :key="'dit-' + t.id" :value="t.id" :label="taxonomyDisplayName(t)"></option>
-    </datalist>
-    <datalist id="maint-lit-datalist">
-      <option v-for="l in datalistLiterature" :key="'dl-' + l.id" :value="l.id" :label="litOptionLabel(l)"></option>
-    </datalist>
-
     <div v-if="toast" class="maint-toast" :class="{ 'has-undo': toastUndo }">
       <span>{{ toast }}</span>
       <button v-if="toastUndo" type="button" class="maint-toast-undo" @click="runUndo">{{ L('撤销', 'Undo') }}</button>
@@ -445,6 +435,6 @@
   <script src="../../assets/js/dctm-offline.js?v=20261259"></script>
   <script src="../../assets/js/dctm-hotupdate.js?v=20261259"></script>
   <script src="../../assets/js/dctm-pdf-library.js?v=20261259"></script>
-  <script src="maintain.js?v=20261258"></script>
+  <script src="maintain.js?v=20261260"></script>
 </body>
 </html>
