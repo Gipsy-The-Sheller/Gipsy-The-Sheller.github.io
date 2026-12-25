@@ -660,5 +660,30 @@
         "at": "2026-12-25T03:35:36.818Z"
       }
     ]
+  },
+  {
+    "abbreviation": "Oku",
+    "name": "Okubo",
+    "name_en": "Okubo",
+    "aliases": [],
+    "kind": "personal",
+    "country": "Japan",
+    "notes": "",
+    "id": "INST-f786a188-3c7c-4e5e-ab7a-35e5957c9ffb",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T02:44:54.341Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T02:44:58.151Z"
+      }
+    ]
   }
 ]

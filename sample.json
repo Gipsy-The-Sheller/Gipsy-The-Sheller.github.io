@@ -4099,5 +4099,165 @@
         "at": "2026-12-25T04:19:29.089Z"
       }
     ]
+  },
+  {
+    "tax_id": "TAX-efe39dcd-bbf6-4133-a7c9-bcd6070f68e4",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Guangxi, Hechi Shi, Tian'e Xian, Qimuxiang, Lahaoyan",
+    "voucher": [
+      {
+        "institution": "INST-e3094747-a016-49c0-9ef5-532bfb5ed963",
+        "number": "337477"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Okubo",
+    "latitude": 24.8498833333,
+    "longitude": 107.16605,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-15053844-15e8-4f21-bc4d-adffb7434718",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T02:44:24.129Z",
+        "fields": [
+          "collector"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T02:37:56.761Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T02:58:50.355Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-ff732746-038c-4495-b369-d2a469ef47d7",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Guangxi, from the road Fengshan Xian to Donglan Xian",
+    "voucher": [
+      {
+        "institution": "INST-e3094747-a016-49c0-9ef5-532bfb5ed963",
+        "number": "338275"
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "",
+    "latitude": "",
+    "longitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-15b8f1e6-a947-4503-9197-75d8c0490ecb",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T02:30:32.640Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T02:30:37.580Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-efe39dcd-bbf6-4133-a7c9-bcd6070f68e4",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Guangxi, Hechi Shi, Tian'e Xian, Qimuxiang, Lahaoyan",
+    "voucher": [
+      {
+        "institution": "INST-e3094747-a016-49c0-9ef5-532bfb5ed963",
+        "number": "337478"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Okubo",
+    "latitude": 24.8498833333,
+    "longitude": 107.16605,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-2005afc3-3429-4293-96fe-9efc7d593a17",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-22T02:44:33.650Z",
+        "fields": [
+          "collector"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T02:39:29.702Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T02:58:49.063Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-efe39dcd-bbf6-4133-a7c9-bcd6070f68e4",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Guangxi, Hechi Shi, Tian'e Xian, Qimuxiang, Lahaoyan",
+    "voucher": [
+      {
+        "institution": "INST-f786a188-3c7c-4e5e-ab7a-35e5957c9ffb",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Okubo",
+    "latitude": 24.8498833333,
+    "longitude": 107.16605,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-6df5636e-31e2-4c88-a168-29040391a9a1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T02:45:44.344Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T02:45:47.807Z"
+      }
+    ]
   }
 ]

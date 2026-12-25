@@ -7401,7 +7401,7 @@
     "description": "贝壳膨胀，暗棕色，9-9 1/2螺层。壳顶短，呈圆锥形，随后贝壳变得几乎呈圆柱形（最后3个螺层）。表面富光泽，细致而有规律地覆有肋纹，且顶端更明显，下端更纤细。雕刻由细肋和一明显的顺螺旋条带组成。颈部有更为粗壮皱褶的肋，并有一粗壮、竖直的位于背侧面的嵴，其由一突然外扩形成，并与闭板的外缘平行。壳口棕色，梨形，边缘外折，与毗邻螺层分离。上板发育完全，在壳内与螺旋板相连，在连接处有些许的下降。下板适度出现，在唇缘之前结束；下轴板在其下方，亦可见。主襞从腹-腹侧面开始，在到达唇后的颈处过程中不断变弱；下颚褶更为多变，且最低的和最接近上颚褶的发育最完全；其间的不显眼或消失。一些老熟个体会在嵴的内缘形成胼胝部，与基缘、上板末端相连。闭板舌外缘通过壳口可见。",
     "aphia_id": 933103,
     "authority": "Grego & Szekeres, 2011",
-    "status": "accepted",
+    "status": "unaccepted",
     "valid_aphia_id": 933103,
     "family": "Clausiliidae",
     "genus": "Distortiphaedusa",
@@ -7440,7 +7440,7 @@
         "valid_name": "Distortiphaedusa imprimata"
       }
     ],
-    "valid_tax_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1",
+    "valid_tax_id": "TAX-ff732746-038c-4495-b369-d2a469ef47d7",
     "contributors": [
       "C-0001"
     ],
@@ -28749,5 +28749,69 @@
     ],
     "status": "unaccepted",
     "valid_tax_id": "TAX-24240c85-b44f-576b-8552-c213560bf345"
+  },
+  {
+    "name": "Oospira (Distortiphaedusa) coffea",
+    "chinese_name": "咖啡色曲管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Nordsieck, 2012",
+    "zoobank": "",
+    "lit_id": "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-46f95e26-272c-4c88-adc5-ce34c665d94b",
+    "description": "贝壳壳顶部短圆锥形或稍渐细；红褐色；后生螺层密具肋状条纹，下部螺层更密，具螺旋纹，颈部在口缘之前另有 6–8 条较强的小肋；颈部圆而略膨大，基部龙骨不明显，缝合线下膨大明显；壳口略突出，梨形，具尖形窦，口缘外展、稍增厚；上板与螺旋板连续相接而无渐降；下板退隐于轴唇缘之后，直上升，向内呈螺旋状，位置高，前端多止于近轴唇缘处；下轴板近达口缘，斜视下向内可见较深；月状襞位于背侧—侧位或近侧位，主襞褶腹侧终止或几达次体螺层，前端止于口缘稍前；腭褶 4–7 条，上腭褶前后较长，下腭褶前部延长，其余腭褶近等长，部分个体第二和（或）第四腭褶较长，稀第三腭褶退化，部分个体腭褶间具不明显的月状襞状胼胝，最下腭褶不明显或缺失，月状襞前方（上、下腭褶之间）具不明显胼胝；闭板板部斜视下几乎不可见至近完全可见。",
+    "id": "TAX-efe39dcd-bbf6-4133-a7c9-bcd6070f68e4",
+    "genus": "Oospira",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T02:35:39.421Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T02:35:43.987Z"
+      }
+    ]
+  },
+  {
+    "name": "Oospira (Distortiphaedusa) imprimata",
+    "chinese_name": "王印曲管螺",
+    "level": "Species",
+    "type": "new combination",
+    "rank": "",
+    "authority": "Grego & Szekeres, 2011",
+    "zoobank": "",
+    "lit_id": "LIT-73907bc8-8ef8-5c2d-bd48-c61028278373",
+    "inherited_tax_id": "TAX-2b7b9e03-9c23-5f33-9df4-24c1b72c64b1",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-46f95e26-272c-4c88-adc5-ce34c665d94b",
+    "description": "",
+    "id": "TAX-ff732746-038c-4495-b369-d2a469ef47d7",
+    "genus": "Oospira",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-22T02:28:10.075Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-22T02:28:18.481Z"
+      }
+    ],
+    "status": "accepted",
+    "valid_tax_id": "TAX-ff732746-038c-4495-b369-d2a469ef47d7"
   }
 ]
