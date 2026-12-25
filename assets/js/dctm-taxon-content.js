@@ -1,12 +1,12 @@
 /* DCTM accepted-taxon content aggregation and rendering.
  *
  * For an accepted TAXid:
- * - its own direct description/SMPid content is folded into a collapsible
+ * - its own direct description/SMPid content is isolated in a collapsible
  *   "仅本次分类学行为" (Only this taxonomic act) block;
  * - the main description, SMPid and geographic distribution sections combine
- *   all inherited TAXids (following inherited_tax_id), common records ("CR")
- *   extending those inherited TAXids, and common records extending the current
- *   accepted TAXid;
+ *   the current entry's own content together with all inherited TAXids
+ *   (following inherited_tax_id), common records ("CR") extending those
+ *   inherited TAXids, and common records extending the current accepted TAXid;
  * - descriptions are tagged as original descriptions or re-descriptions with
  *   an interactive APA-style literature citation;
  * - specimens from synonym names that were labelled holotype or paratype are
@@ -183,7 +183,7 @@
       });
     }
 
-    /* 3) Descriptions: inherited records + their CRs + current entry's CRs. */
+    /* 3) Descriptions: inherited records + their CRs + current entry + its CRs. */
     function pushDescription(list, seen, rec, sourceKind, explicitRole) {
       const text = trim(rec && rec.description);
       if (!text) return;
@@ -214,6 +214,10 @@
         pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, cr, 'inherited_cr', 'redescription');
       });
     });
+    // The main aggregate includes this entry's own content (A) together with
+    // all inherited/CR content (B); the "Only this taxonomic act" block below
+    // keeps A isolated.
+    pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, current, 'direct', descriptionRole(current));
     const currentCommonRecords = sortedCrsFor(currentId);
     currentCommonRecords.forEach((cr) => {
       pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, cr, 'current_cr', 'redescription');
@@ -297,7 +301,7 @@
       const taxId = trim(sample && sample.tax_id);
       if (!taxId) return null;
       if (taxId === currentId) {
-        return { kind: 'direct', sourceTaxon: current, order: [-1, 0, 0] };
+        return { kind: 'direct', sourceTaxon: current, order: [1, 0, 0] };
       }
       if (inheritedById.has(taxId)) {
         const ancestor = inheritedById.get(taxId);
@@ -374,15 +378,14 @@
       if (!sampleId) return;
       const info = classifySample(sample);
       if (!info) return;
-      if (info.kind === 'direct') {
-        if (directSeen.has(sampleId)) return;
+      const row = makeSampleRow(sample, info, sampleIndex);
+      if (info.kind === 'direct' && !directSeen.has(sampleId)) {
         directSeen.add(sampleId);
-        directSamples.push(makeSampleRow(sample, info, sampleIndex));
-        return;
+        directSamples.push(row);
       }
       if (aggregatedSeen.has(sampleId)) return;
       aggregatedSeen.add(sampleId);
-      aggregatedSamples.push(makeSampleRow(sample, info, sampleIndex));
+      aggregatedSamples.push(row);
     });
 
     function compareOrder(a, b) {
@@ -503,9 +506,9 @@
         return !!(this.aggregatedDescriptions.length || this.aggregatedSamples.length);
       },
       directOpen() {
-        // When there is no inherited/CR aggregate yet (e.g. an accepted new
-        // taxon), keep the original direct content visible by default. Once an
-        // aggregate exists, the direct-only block starts collapsed.
+        // The main sections always include the current entry's direct content
+        // (A) alongside inherited/CR content (B), so the isolated direct-only
+        // block starts collapsed whenever there is aggregated content to show.
         return !this.hasAggregatedVisibleContent;
       },
       aggregatedRawSamples() {
@@ -768,7 +771,7 @@
               {{ L('描述', 'Description') }}
               <span v-if="aggregatedDescriptions.length" class="taxon-content-count">{{ aggregatedDescriptions.length }}</span>
             </h3>
-            <p class="form-hint taxon-content-hint">{{ L('叠加自所有被继承项目、被继承项目的延伸 CR，以及本条目延伸 CR。', 'Aggregated from all inherited entries, their extending CRs, and CRs extending this entry.') }}</p>
+            <p class="form-hint taxon-content-hint">{{ L('叠加自本条目自身、所有被继承项目、被继承项目的延伸 CR，以及本条目延伸 CR。', 'Aggregated from this entry itself, all inherited entries, their extending CRs, and CRs extending this entry.') }}</p>
             <div v-if="aggregatedDescriptions.length" class="taxon-description-list">
               <div class="taxon-description-item" v-for="d in aggregatedDescriptions" :key="d.key">
                 <div class="taxon-description-meta">
@@ -795,7 +798,7 @@
               {{ L('样本 SMPid 与地理分布', 'SMPid & geographic distribution') }}
               <span v-if="aggregatedSamples.length" class="taxon-content-count">{{ aggregatedSamples.length }}</span>
             </h3>
-            <p class="form-hint taxon-content-hint">{{ L('叠加自被继承项目、被继承项目延伸 CR 与本条目延伸 CR 的 SMPid。', 'SMPid combined from inherited entries, CRs extending inherited entries, and CRs extending this entry.') }}</p>
+            <p class="form-hint taxon-content-hint">{{ L('叠加自本条目自身、被继承项目、被继承项目延伸 CR 与本条目延伸 CR 的 SMPid。', 'SMPid combined from this entry itself, inherited entries, CRs extending inherited entries, and CRs extending this entry.') }}</p>
             <div v-if="aggregatedSamples.length" class="taxon-sample-links">
               <div class="taxon-sample-row taxon-sample-aggregate-row" v-for="row in aggregatedSamples" :key="row.key">
                 <button type="button" class="sample-id-ring" :title="row.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + row.id" @click.stop="copySampleId(row.id)">SMP</button>

@@ -210,13 +210,14 @@ and new records are created without a manual status so it is inferred
 automatically by chain resolution.
 
 On accepted TAXid detail views (side panel and full-detail modal),
-`assets/js/dctm-taxon-content.js` folds the entry's own direct content
-(description, SMPid, provincial distribution/map) into a collapsible
+`assets/js/dctm-taxon-content.js` isolates the entry's own direct content
+(description, SMPid, provincial distribution/map) in a collapsible
 `仅本次分类学行为 / Only this taxonomic act` block. The main description,
-SMPid and geographic-distribution sections aggregate all inherited TAXids
-following `inherited_tax_id`, the `common record` (CR) entries extending
-those inherited TAXids, and the CR entries extending the current accepted
-TAXid; synonym-linked old-name samples are also collected and deduplicated.
+SMPid and geographic-distribution sections aggregate that same direct content
+together with all inherited TAXids following `inherited_tax_id`, the `common
+record` (CR) entries extending those inherited TAXids, and the CR entries
+extending the current accepted TAXid; synonym-linked old-name samples are also
+collected and deduplicated.
 Descriptions are prefixed as `原始描述 / original description` or
 `重新描述（APA 引证）/ Re-description (APA citation)` with clickable
 literature citations. Holotype/paratype specimens originating from true
