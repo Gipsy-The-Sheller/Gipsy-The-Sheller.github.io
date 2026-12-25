@@ -1,10 +1,10 @@
 {
   "counts": {
-    "literature": 317,
+    "literature": 318,
     "taxa": 573,
-    "samples": 85,
+    "samples": 93,
     "zjxc_specimens": 145,
-    "localities_considered": 85,
+    "localities_considered": 93,
     "localities_unmatched": 0
   },
   "families": [
@@ -112,7 +112,7 @@
     },
     {
       "decade": "2020",
-      "count": 96
+      "count": 97
     }
   ],
   "decade_series": {
@@ -137,7 +137,7 @@
       "1990": 12,
       "2000": 26,
       "2010": 52,
-      "2020": 96
+      "2020": 97
     },
     "taxa": {
       "1770": 1,
@@ -164,7 +164,7 @@
     "samples": {
       "2000": 17,
       "2010": 7,
-      "2020": 61
+      "2020": 69
     },
     "new_taxa": {
       "1840": 2,
@@ -279,9 +279,9 @@
       "id": "C-0001",
       "name": "Zhi-Jie Xu",
       "orcid": "0009-0003-3855-0921",
-      "edit": 343,
-      "add": 110,
-      "total": 453,
+      "edit": 354,
+      "add": 124,
+      "total": 478,
       "affiliation": "Donghua University"
     },
     {
@@ -306,6 +306,10 @@
     {
       "name": "广西壮族自治区",
       "count": 23
+    },
+    {
+      "name": "山西省",
+      "count": 8
     },
     {
       "name": "贵州省",
@@ -349,10 +353,6 @@
     },
     {
       "name": "山东省",
-      "count": 0
-    },
-    {
-      "name": "山西省",
       "count": 0
     },
     {

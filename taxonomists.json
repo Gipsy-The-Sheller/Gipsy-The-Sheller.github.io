@@ -225,5 +225,29 @@
         "at": "2026-12-21T14:30:59.494Z"
       }
     ]
+  },
+  {
+    "name": "Zhe-Yu Chen",
+    "full_name": "陈哲宇",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-a79fc923-7757-44fe-ab2c-ca1d9604490f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:27:44.485Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:27:46.271Z"
+      }
+    ]
   }
 ]

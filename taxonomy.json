@@ -21724,11 +21724,11 @@
     "name": "Formosana jianyueae",
     "level": "Species",
     "type": "new taxon",
-    "lit_id": "LIT-b02f80f7-6f03-5f5b-9efc-5353971d1473",
+    "lit_id": "LIT-6e60d62d-2281-4e02-bcac-ccad54ea7ca3",
     "parent_tax_id": "TAX-9bb65275-8083-5087-8da4-b5355bed46d3",
-    "description": "Type material: Habitat Individuals were found in a decaying tree trunk, where they likely fed on rotten wood. Geographic range This new species is known only from the type locality (Fig. 3). This is the first record of a Clausiliidae species from Shanxi Province. Previous studies revealed that the terrestrial malacofauna of this region shows distinct northern characteristics, dominated by species of Palearctic distribution (Yen, 1935; Chen D-N & Gao, 1987; Zhao et",
+    "description": "贝壳右旋，纺锤形。顶部细长，逐渐变细。螺旋数为11至11.5。一些标本有缺口。贝壳呈红褐色，顶部较浅。体层的上周边部位有一条黄褐色带。肋状纹密集，螺旋扭曲在体层上，颈部更加明显。倒数第二个螺旋上每1毫米有八个肋骨。颈部圆润。口呈椭圆锥形。壳口缘分离并扩展。上板沿着同一延伸线与螺旋板分开。下板稍微凸起，陡然上升。下轴板稍微凸起，在垂直视角下不可见。侧壁板位于侧面。主颚褶起始于背外侧。四到五条明显且平行的腭褶。斜视下可部分看到螺旋板。\n测量：测量数据（mm）：\n完整个体（n=6）：贝壳高度：20.7-22.4（平均值：21.6）；贝壳宽度：4.2-4.6（平均值：4.4）；壳口高度：4.2-4.6（平均值：4.4）；壳口宽度：3.3-3.7（平均值：3.5）。\n缺口个体（n=2）：贝壳高度：16.6、18.8；贝壳宽度：4.4、4.5；壳口高度：4.4、4.5；壳口宽度：3.4、3.7。",
     "aphia_id": null,
-    "authority": "",
+    "authority": "Chen, 2022",
     "status": "extraction candidate",
     "valid_aphia_id": null,
     "family": "Clausiliidae",
@@ -21799,6 +21799,7 @@
     },
     "chinese_name": "见玥丽管螺",
     "contributors": [
+      "C-0001",
       "C-0002"
     ],
     "provenance": [
@@ -21809,7 +21810,57 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T03:31:50.085Z",
+        "fields": [
+          "lit_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T03:33:45.704Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T04:25:47.142Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T04:26:24.198Z",
+        "fields": [
+          "images"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:26:29.885Z"
       }
+    ],
+    "images": [
+      {
+        "url": "https://www.researchgate.net/profile/Zhe-Yu-Chen-chenzheyu/publication/340790044/figure/fig1/AS:882426180026369@1587398204826/Overview-of-Formosana-jianyueae-n-sp-A-shell-Holotype-HBUMM-10000-B-living_W640.jpg",
+        "crop": {
+          "x": 0.0168,
+          "y": 0.7287,
+          "w": 0.9832,
+          "h": 0.2713
+        }
+      },
+      "https://www.researchgate.net/profile/Zhe-Yu-Chen-chenzheyu/publication/340790044/figure/fig2/AS:882426184228864@1587398205107/Genitalia-of-Formosana-jianyueae-n-sp-paratype-HBUMM-10002-A-general-view-of_W640.jpg",
+      "https://www.researchgate.net/profile/Zhe-Yu-Chen-chenzheyu/publication/340790044/figure/fig3/AS:882426184228874@1587398205812/Distribution-of-Chinese-Formosana-species-A-Gray-area-provinces-where-Formosana-were_W640.jpg"
     ]
   },
   {

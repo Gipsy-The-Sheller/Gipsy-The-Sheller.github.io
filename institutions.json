@@ -560,5 +560,105 @@
         "at": "2026-12-22T01:40:03.380Z"
       }
     ]
+  },
+  {
+    "abbreviation": "LZP",
+    "name": "刘正平",
+    "name_en": "collection Zheng-Ping Liu",
+    "aliases": [],
+    "kind": "personal",
+    "country": "China: Chengdu",
+    "notes": "",
+    "id": "INST-62f25300-b181-4cfd-b448-e536156ec770",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:13:12.998Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:13:14.999Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "QL",
+    "name": "邱鹭",
+    "name_en": "Collection Lu Qiu",
+    "aliases": [],
+    "kind": "personal",
+    "country": "China: Luzhou",
+    "notes": "",
+    "id": "INST-b5e524fe-7015-40f8-99c4-c8e7138fb051",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:12:24.059Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:12:25.999Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "CZY",
+    "name": "陈哲宇",
+    "name_en": "Collection Zhe-Yu Chen",
+    "aliases": [],
+    "kind": "personal",
+    "country": "China: Wuhan",
+    "notes": "",
+    "id": "INST-ef33c953-4a9d-4517-9f92-809f084ce06a",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:11:30.968Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:11:36.119Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "HBUMM",
+    "name": "河北大学",
+    "name_en": "Mollusc collection of the Museum of Hebei University",
+    "aliases": [],
+    "kind": "institution",
+    "country": "China",
+    "notes": "",
+    "id": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T03:35:34.252Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T03:35:36.818Z"
+      }
+    ]
   }
 ]

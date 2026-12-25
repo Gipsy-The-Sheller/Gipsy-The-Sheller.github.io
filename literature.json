@@ -20586,5 +20586,45 @@
         "at": "2026-12-23T02:55:01.452Z"
       }
     ]
+  },
+  {
+    "id": "LIT-6e60d62d-2281-4e02-bcac-ccad54ea7ca3",
+    "title": "A NEW FORMOSANA SPECIES (GASTROPODA, STYLOMMATOPHORA, CLAUSILIIDAE) FROM SHANXI PROVINCE, NORTH CHINA",
+    "authors": "AUTH-a79fc923-7757-44fe-ab2c-ca1d9604490f",
+    "journal": "Journal of Conchology",
+    "year": "2022",
+    "volume": "43",
+    "issue": "",
+    "pages": "497-501",
+    "article_number": "",
+    "doi": "",
+    "url": "",
+    "zoobank": "",
+    "is_oa": "",
+    "abstract": "",
+    "source": "maintenance",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T04:28:08.527Z",
+        "fields": [
+          "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T03:27:09.133Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:28:12.704Z"
+      }
+    ]
   }
 ]

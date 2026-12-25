@@ -3745,5 +3745,359 @@
         "at": "2026-12-23T03:29:50.204Z"
       }
     ]
+  },
+  {
+    "tax_id": "TAX-04b617d2-421c-57d5-9ed7-248eb1e626b2",
+    "country": "China",
+    "province": "山西省",
+    "verbatim_locality": "P.R. China, Shanxi Province, Jincheng \rShi, Yangcheng Xian, Manghe Macaque National Nature Reserve, roadside near the parking \rlot",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10002"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jian-Yue Qiu & Hao Xu",
+    "latitude": 35.2441666667,
+    "longitude": 112.4433333333,
+    "altitude": 600,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-045a13a6-0d7d-40b6-bd5c-739debf37e4a",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:07:02.349Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:07:05.721Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-04b617d2-421c-57d5-9ed7-248eb1e626b2",
+    "country": "China",
+    "province": "山西省",
+    "verbatim_locality": "P.R. China, Shanxi Province, Jincheng \rShi, Yangcheng Xian, Manghe Macaque National Nature Reserve, roadside near the parking \rlot",
+    "voucher": [
+      {
+        "institution": "INST-ef33c953-4a9d-4517-9f92-809f084ce06a",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jian-Yue Qiu & Hao Xu",
+    "latitude": 35.2441666667,
+    "longitude": 112.4433333333,
+    "altitude": 600,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-34f3930d-9d16-4b6b-865c-da201130f299",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:16:55.650Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:16:59.556Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-04b617d2-421c-57d5-9ed7-248eb1e626b2",
+    "country": "China",
+    "province": "山西省",
+    "verbatim_locality": "P.R. China, Shanxi Province, Jincheng \rShi, Yangcheng Xian, Manghe Macaque National Nature Reserve, roadside near the parking \rlot",
+    "voucher": [
+      {
+        "institution": "INST-b5e524fe-7015-40f8-99c4-c8e7138fb051",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jian-Yue Qiu & Hao Xu",
+    "latitude": 35.2441666667,
+    "longitude": 112.4433333333,
+    "altitude": 600,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-42ea95e2-75a6-4b21-ad95-95e4c69375ff",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:18:20.509Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:18:24.732Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-04b617d2-421c-57d5-9ed7-248eb1e626b2",
+    "country": "China",
+    "province": "山西省",
+    "verbatim_locality": "P.R. China, Shanxi Province, Jincheng \rShi, Yangcheng Xian, Manghe Macaque National Nature Reserve, roadside near the parking \rlot",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10003"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jian-Yue Qiu & Hao Xu",
+    "latitude": 35.2441666667,
+    "longitude": 112.4433333333,
+    "altitude": 600,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-5c630a2e-55ae-496c-96e2-1777904ed28c",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:08:48.264Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:08:51.875Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-04b617d2-421c-57d5-9ed7-248eb1e626b2",
+    "country": "China",
+    "province": "山西省",
+    "verbatim_locality": "P.R. China, Shanxi Province, Jincheng \rShi, Yangcheng Xian, Manghe Macaque National Nature Reserve, roadside near the parking \rlot",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10000"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Jian-Yue Qiu & Hao Xu",
+    "latitude": 35.2441666667,
+    "longitude": 112.4433333333,
+    "altitude": 600,
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://www.researchgate.net/profile/Zhe-Yu-Chen-chenzheyu/publication/340790044/figure/fig1/AS:882426180026369@1587398204826/Overview-of-Formosana-jianyueae-n-sp-A-shell-Holotype-HBUMM-10000-B-living_W640.jpg",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.7116
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-a1a163b0-49b3-4d81-b8a7-10ec105288f1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T03:42:25.671Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T03:43:04.858Z",
+        "fields": [
+          "verbatim_locality"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T03:43:20.383Z",
+        "fields": [
+          "collector"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T03:43:30.593Z",
+        "fields": [
+          "latitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T03:43:43.757Z",
+        "fields": [
+          "longitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T03:43:57.705Z",
+        "fields": [
+          "altitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T03:38:38.340Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T03:44:16.577Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-04b617d2-421c-57d5-9ed7-248eb1e626b2",
+    "country": "China",
+    "province": "山西省",
+    "verbatim_locality": "P.R. China, Shanxi Province, Jincheng \rShi, Yangcheng Xian, Manghe Macaque National Nature Reserve, roadside near the parking \rlot",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10001"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jian-Yue Qiu & Hao Xu",
+    "latitude": 35.2441666667,
+    "longitude": 112.4433333333,
+    "altitude": 600,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-db032c2b-b3e7-4b96-8c9f-5bf46931c771",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:05:39.358Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:05:41.730Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-04b617d2-421c-57d5-9ed7-248eb1e626b2",
+    "country": "China",
+    "province": "山西省",
+    "verbatim_locality": "P.R. China, Shanxi Province, Jincheng \rShi, Yangcheng Xian, Manghe Macaque National Nature Reserve, roadside near the parking \rlot",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10004"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jian-Yue Qiu & Hao Xu",
+    "latitude": 35.2441666667,
+    "longitude": 112.4433333333,
+    "altitude": 600,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-ddf03daa-b00f-4e9a-b111-4416dc4d473e",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:10:04.935Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:10:06.803Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-04b617d2-421c-57d5-9ed7-248eb1e626b2",
+    "country": "China",
+    "province": "山西省",
+    "verbatim_locality": "P.R. China, Shanxi Province, Jincheng \rShi, Yangcheng Xian, Manghe Macaque National Nature Reserve, roadside near the parking \rlot",
+    "voucher": [
+      {
+        "institution": "INST-62f25300-b181-4cfd-b448-e536156ec770",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jian-Yue Qiu & Hao Xu",
+    "latitude": 35.2441666667,
+    "longitude": 112.4433333333,
+    "altitude": 600,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-e2655b48-766b-4d74-b7b0-21ebb90d1f18",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-25T04:19:27.128Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T04:19:29.089Z"
+      }
+    ]
   }
 ]
