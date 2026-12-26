@@ -74173,5 +74173,93 @@
       "notes": "",
       "range_expanded": false
     }
+  },
+  {
+    "id": "MOL-82fbfde8-0ff2-4b49-a409-7dee387b6af7",
+    "type": "dna_barcode",
+    "accession": "PZ099869.1",
+    "database": "GenBank",
+    "title": "Yuyao heyuemingi isolate XLl coi cytochrome c oxidase subunit I (COX1) gene, partial cds; mitochondrial",
+    "markers": "",
+    "smp_ids": [],
+    "lit_id": "LIT-030851a4-38d0-4422-b3aa-12e04043209f",
+    "notes": "",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-25T15:18:44.557Z"
+      }
+    ]
+  },
+  {
+    "id": "MOL-8a1a46dd-fff0-445e-87e3-f0e7a0209cd0",
+    "type": "dna_barcode",
+    "accession": "PZ068349.1",
+    "database": "",
+    "title": "Yuyao heyuemingi isolate XLl 5.8S ribosomal RNA gene, partial sequence; internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence",
+    "markers": "",
+    "smp_ids": [],
+    "lit_id": "LIT-030851a4-38d0-4422-b3aa-12e04043209f",
+    "notes": "",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-25T15:53:58.891Z"
+      }
+    ]
+  },
+  {
+    "id": "MOL-c825babb-c3ca-4dc1-bb71-74245b2fa064",
+    "type": "dna_barcode",
+    "accession": "JN122011.1",
+    "database": "GenBank",
+    "title": "Devibursaphelenchus eproctatus isolate Yuyao 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 28S ribosomal RNA gene, partial sequence",
+    "markers": "",
+    "smp_ids": [],
+    "lit_id": "LIT-030851a4-38d0-4422-b3aa-12e04043209f",
+    "notes": "",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-25T15:53:08.771Z"
+      }
+    ]
+  },
+  {
+    "id": "MOL-de442fd2-ef58-4861-bbcc-acf765cb3eb0",
+    "type": "dna_barcode",
+    "accession": "PZ068348.1",
+    "database": "",
+    "title": "Yuyao heyuemingi isolate XLl large subunit ribosomal RNA gene, partial sequence; mitochondrial",
+    "markers": "",
+    "smp_ids": [],
+    "lit_id": "LIT-030851a4-38d0-4422-b3aa-12e04043209f",
+    "notes": "",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-25T15:54:46.870Z"
+      }
+    ]
   }
 ]

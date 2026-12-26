@@ -18595,7 +18595,21 @@
     "molluscabase_url": "https://www.molluscabase.org/aphia.php?p=taxdetails&id=1889292",
     "lit_ids": [],
     "parent_aphia_id": 996164,
-    "valid_tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f"
+    "valid_tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
+    "chinese_name": "列缺长管螺",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-24T08:09:09.200Z",
+        "fields": [
+          "chinese_name"
+        ]
+      }
+    ]
   },
   {
     "id": "TAX-332adcac-ff57-44f3-83eb-8eca7021811e",
@@ -26708,10 +26722,10 @@
     "level": "Genus",
     "type": "new taxon",
     "lit_id": "LIT-1df5a67a-7fec-5c2c-830b-b95a20f42d24",
-    "parent_tax_id": null,
-    "description": "Description: Shell depressed. Whorls slightly convex. Suture slightly im pressed. Umbilicus broad. Protoconch with granules on strong radial sculpture. Peristome expanded. Adult shell surface without ribs, hairs or scales. Growth lines fine and evenly broken into granules on teleoconch. Shell with several thin bands above and beneath carina. General anatomy. A small pore externally present between ommatophore insertions. Eversible head wart very weakly developed. A mantle lobe present. Genitalia. Penial sheath absent. Penis externally without penial caecum. Pi lasters inside penis low and weak. Epiphallus very short. Epiphallic papilla rath er developed. Flagellum absent\n\nDiagnosis: Shell depressed. Protoconch and teleoconch granulate. Pro toconch strongly sculptured. Peristome expanded. Head wart low and tiny. Between the ommatophore insertions, a gland pore present. A mantle lobe present. Penial sheath absent. Epiphallus very short. Epiphallic papilla well de veloped. Flagellum absent\n\nRemarks: The new genus is conchologically close to many camaenids, such as Camaena Albers, 1850 and Burmochloritis Godwin-Austen, 1920, in having a large helicoid shell with multiple slender bands. In comparison to Camaena (sensu Schileyko 2003), the\n\nDistribution: China: Zhejiang\n\nEtymology: This new genus is named after “sino” (= China) and “camaena” which is a camaenid genus that includes many large-sized helicoid species\n\nChinese name: 中华坚螺属. Type species. Sinocamaena cheni Wu, gen. et sp. nov. Diagnosis. Shell depressed. Protoconch and teleoconch granul",
+    "parent_tax_id": "TAX-1f5970eb-be80-5e3f-825b-e0e09a1b7595",
+    "description": "Description: Shell depressed. Whorls slightly convex. Suture slightly im pressed. Umbilicus broad. Protoconch with granules on strong radial sculpture. Peristome expanded. Adult shell surface without ribs, hairs or scales. Growth lines fine and evenly broken into granules on teleoconch. Shell with several thin bands above and beneath carina. General anatomy. A small pore externally present between ommatophore insertions. Eversible head wart very weakly developed. A mantle lobe present. Genitalia. Penial sheath absent. Penis externally without penial caecum. Pi lasters inside penis low and weak. Epiphallus very short. Epiphallic papilla rath er developed. Flagellum absent\n\nDiagnosis: Shell depressed. Protoconch and teleoconch granulate. Pro toconch strongly sculptured. Peristome expanded. Head wart low and tiny. Between the ommatophore insertions, a gland pore present. A mantle lobe present. Penial sheath absent. Epiphallus very short. Epiphallic papilla well de veloped. Flagellum absent.",
     "aphia_id": null,
-    "authority": "",
+    "authority": "M. Wu, 2024",
     "status": "extraction candidate",
     "valid_aphia_id": null,
     "family": "",
@@ -26785,7 +26799,7 @@
       ],
       "vouchers": []
     },
-    "chinese_name": "华坚螺",
+    "chinese_name": "华坚螺属",
     "contributors": [
       "C-0002"
     ],
@@ -26797,8 +26811,49 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-25T13:05:02.351Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-25T13:05:21.828Z",
+        "fields": [
+          "parent_tax_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-25T13:05:50.778Z",
+        "fields": [
+          "authority"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-25T13:06:01.504Z",
+        "fields": [
+          "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-25T13:06:03.438Z",
+        "fields": [
+          "type_species_mode"
+        ]
       }
-    ]
+    ],
+    "type_species_mode": "monotypy"
   },
   {
     "id": "TAX-34abc45a-b1c8-55e4-b36d-b05165974f49",
@@ -26807,7 +26862,7 @@
     "type": "new taxon",
     "lit_id": "LIT-1df5a67a-7fec-5c2c-830b-b95a20f42d24",
     "parent_tax_id": "TAX-059e207b-e50e-515d-b594-5e2d0363f2a1",
-    "description": "Description: Shell (Fig. 1) large, depressed. Whorls slightly convex. Su ture shallowly impressed. Umbilicus broad with embryonic whorls visible, approximately one-fifth of shell major diameter. Bottom-umbilicus transition 143 ZooKeys 1202: 135–154 (2024), DOI: 10.3897/zookeys.1202.118964 Min Wu et al.: New camaenid genus from China Figure 1. Sinocamaena cheni Wu, gen. et sp. nov. A holotype, HBUMM08381-spec. 1 B paratype, HBUMM08382-spec. 1, reared to maturity in laboratory C, D HBUMM08381, holotype C shell apex D shell surface. Upper scale for A, B; lower scale for C, D. 144 ZooKeys 1202: 135–154 (2024), DOI: 10.3897/zookeys.1202.118964 Min Wu et al.: New camaenid genus from China Figure 2. Sinocamaena cheni Wu, gen. et sp. nov., paratype, HBUMM08382-spec. 1, a specimen reared to maturity in laboratory. changed gently. Columella oblique or obliquely curved. Columellar lip slightly covering umbilicus. Protoconch evenly granulate with strong radial sculpture (Fig. 1C). Teleoconch granulate, without hairs, scales or spiral furrows (Fig. 1D). Peristome evenly expanded, minutely sinuate. Aperture oblique, slightly expand ed. Body whorl large, straight in front, sharply carinate above periphery. Aper ture without inner ring-like thickening. Peristome thin, in faint purple. Shell dull and brownish yellow, with many clear thin brown bands above and beneath cari na. Measurements (types, N = 8): shell height 17.5–21.0 mm (18.7 ± 1.15 mm), shell breadth 41.2–46.8 mm (43.9 ± 1.89 mm), aperture height 14.2–16.8 mm (15.4 ± 0.86 mm), aperture breadth 20.6–23.8 mm (22.3 ± 1.34 mm), embryon ic shell whorls 1–11/4 (1.125 ± 0.1157 whorls), whorls 43/8–45/8 (4.531 ± 0.1108 whorls), shell height/breadth ratio 0.41–0.45 (0.43 ± 0.013). General anatomy (Figs 2–4). Externally, a small pore present between ommato phore insertions. Eversible head wart surrounding the pore very weakly present. A 145 ZooKeys 1202: 135–154 (2024), DOI: 10.3897/zookeys.1202.118964 Min Wu et al.: New camaenid genus from China Figure 3. Sinocamaena cheni Wu, gen. et sp. nov., general anatomy A–C holotype, HBUMM08381-spec.1 A lobe-like struc ture near the anus+ pneumostome B mantle lobe on the left margin of mantle collar C anterior part of the animal, dorsal view, between ommatophore tentacles, showing the head gland where the pore/opening is not obvious D–H paratype, HBUMM08367-spec.1 D lobe-like structure near the anus+ pneumostome E mantle lobe on the left margin of mantle col lar F dorsal view of anterior part of the animal, showing the pore among the contractive\n\nDiagnosis: Shell depressed. Protoconch and teleoconch granulate. Pro toconch strongly sculptured. Peristome expanded. Head wart low and tiny. Between the ommatophore insertions, a gland pore present. A mantle lobe present. Penial sheath absent. Epiphallus very short. Epiphallic papilla well de veloped. Flagellum absent\n\nRemarks: The new genus is conchologically close to many camaenids, such as Camaena Albers, 1850 and Burmochloritis Godwin-Austen, 1920, in having a large helicoid shell with multiple slender bands. In comparison to Camaena (sensu Schileyko 2003), the new genus has a strongly sculptured protoconch and an extremely short epiphallus (the part between penial retractor muscle insertion and vas deferens insertion), but has neither the axial corrugated pi lasters within penis nor the flagellum. The new genus differs from Burmochlo ritis (Páll-Gergely et al. 2023) in the absence of the flagellum, the long cylin 142 ZooKeys 1202: 135–154 (2024), DOI: 10.3897/zookeys.1202.118964 Min Wu et al.: New camaenid genus from China drical epiphallus, the penial caecum and the dart sac. Sinocamaena gen. nov. shares with Sinochloritis the possession of granules on the protoconch and the characters from both general and genital anatomy, including the presence of a visible gland pore between the ommatophore insertions, a mantle lobe, a well-developed epiphallic papilla and the absence of a penial sheath and a dart sac apparatus. Compared to Sinochloritis, the new taxon has neither a fla gellum nor a long epiphallus with the cylindrical trunk, nor prominent penial pi lasters. In terms of shell morphology, generally, the new genus looks different from any other Chinese indigenous camaenid genus. Regardless of the shell morphology, all the other Chinese camaenid genera having no dart sac appara tus, i.e., Amphidromus Albers, 1850, Landouria Godwin-Austen, 1918, Pancala Kuroda & Habe, 1949, Satsuma, Yakuchloritis Habe, 1955, Pseudostegodera and the above mentioned Sinochloritis, possess a well-developed flagellum in the male part of genitalia (table 1 in Wu 2023). The present phylogeny (Fig. 7) suggests that the new taxon is possibly the nearest relative of almost all the members of dart sac-bearing bradybaenines endemic to the South Gansu Plateau or Central China. It is noteworthy that the taxa that are basal on the phylogram, i.e., Nesiohelix, Traumatophora, Acusta, Bradybaena, Plectotropis, Aegista, Euhadra, Satsuma, Camaena, have mantle lobes. In general, the camaenids from Central China constitute a monophyly that receives high support values (clade X in Fig. 7), in which all terminals have a dart sac apparatus but lack a mantle lobe. The extended study of mantle lobes in helicoids taken here suggests that the pres ence of the mantle lobe could be a widely distributed and possibly a plesiomor phic character in the superfamily Helicoidea. Sinocamaena cheni Wu, gen. et sp. nov. https://zoobank.org/BAD768FA-1757-4938-83A2-E84FCE83B407 Chinese name. 陈氏中华坚螺\n\nDistribution: China: Zhejiang\n\nType material: Holotype: a fully mature living snail, HBUMM08381-spec. 1, Zhangjiadi [张家地], Yunhe County [云和县], Lishui [丽水], Zhejiang Province; around oaks in remote forest, 27.974°N, 119.379°E, c. 820 m a.s.l., 2019-VIII, coll. Chen, Tian [陈天]; molecular voucher specimen HBUMM08381a. Para types: five fully mature empty shells, HBUMM08381-spec. 2–6, same collection data as holotype; HBUMM08367, a fully mature living snail; Zhangjiadi, Yun he County, Lishui, Zhejiang Province; oak woods, coll. Chen, Tian; molecular voucher specimen HBUMM08367a-1; HBUMM08382-spec. 1, a living snail that reared to maturity at laboratory, same collection data as holotype; a fully ma ture empty shell, HBUMM08370-spec. 1, Mihougu [猕猴谷], Fengyangshan [凤阳 山], Longquan County [龙泉县], Lishui, Zhejiang Province; 27.897°N, 119.159°E, 1100 m a.s.l., 2019-VIII-26, coll. Ye, Shi-Han [叶诗涵]. Measurement of holotype. Shell height 19.2 mm, shell breadth 44.3 mm, aperture height 15.9 mm, aperture breadth 22.2 mm, embryonic shell whorls 11/4, whorls 45/8\n\nEtymology: This new genus is named after “sino” (= China) and “camaena” which is a camaenid genus that includes many large-sized helicoid species\n\nChinese name: 中华坚螺属. Type species. Sinocamaena cheni Wu, gen. et sp. nov. Diagnosis. Shell depressed. Protoconch and teleoconch granul",
+    "description": "Shell (Fig. 1) large, depressed. Whorls slightly convex. Suture shallowly impressed. Umbilicus broad with embryonic whorls visible,\napproximately one-fifth of shell major diameter. Bottom-umbilicus transition changed gently. Columella oblique or obliquely curved. Columellar lip slightly\ncovering umbilicus. Protoconch evenly granulate with strong radial sculpture\n(Fig. 1C). Teleoconch granulate, without hairs, scales or spiral furrows (Fig. 1D).\nPeristome evenly expanded, minutely sinuate. Aperture oblique, slightly expanded. Body whorl large, straight in front, sharply carinate above periphery. Aperture without inner ring-like thickening. Peristome thin, in faint purple. Shell dull\nand brownish yellow, with many clear thin brown bands above and beneath carina. Measurements (types, N = 8): shell height 17.5–21.0 mm (18.7 ± 1.15 mm),\nshell breadth 41.2–46.8 mm (43.9 ± 1.89 mm), aperture height 14.2–16.8 mm\n(15.4 ± 0.86 mm), aperture breadth 20.6–23.8 mm (22.3 ± 1.34 mm), embryonic shell whorls 1–11\n/4\n (1.125 ± 0.1157 whorls), whorls 43\n/8\n–45\n/8\n (4.531 ± 0.1108\nwhorls), shell height/breadth ratio 0.41–0.45 (0.43 ± 0.013).\nGeneral anatomy (Figs 2–4). Externally, a small pore present between ommatophore insertions. Eversible head wart surrounding the pore very weakly present. A mantle lobe present. Tentacles and body in dark leaden-black; sole in color lighter than dorsal side. Jaw arcuate; with 12 more or less projecting ribs (Fig. 3H).\nRadula (HBUMM08367-spec. 1) comprises numerous transverse rows of teeth,\neach row containing approximately 131 teeth, 38+27+1+27+38. Central tooth\nsymmetrically conic, without cuspid. Lateral tooth about more than two times\nlarger than central tooth, strong conic medially, weakly uni-cuspid at both sides.\nMarginal teeth gradually changing from broadly tri-cuspid to tetra-cuspid (Fig. 4).Genitalia (Figs 5, 6). Penial sheath absent. Penis club-shaped, swollen near\ninsertion of penial retractor muscle. Penis externally simple, internally with numerous longitudinal arranged low projections like scales, which do not connect\nto each other into pilasters along the penial inner wall. Epiphallic papilla rather\ndeveloped, on side of penial retractor muscle insertion with about several longitudinal pilasters which join apically. Epiphallus very short and stout, internally\nwith a septum longitudinally dividing epiphallus into two separate chambers\nwhich one is empty and another one with about 10 pieces of high and low pilasters among which middle one is the strongest (Fig. 6). Flagellum absent. Membranous sac surrounding terminal genitalia absent. Dart sac apparatus absent.\nVas deferens thin, slightly thickened near epiphallus. Vagina thick, subequal\nto penis in length. Bursa copulatrix duct thin, proximally not expanded. Measurement in holotype: P – 9.9 mm; Ep – 2.4 mm; VD – 19.4 mm; PR – 4.8 mm;\nVa – 7.2 mm; FO – 5.4 mm; BC plus BCD – 55.3 mm.",
     "aphia_id": null,
     "authority": "",
     "status": "extraction candidate",
@@ -26910,6 +26965,14 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-25T13:04:16.497Z",
+        "fields": [
+          "description"
+        ]
       }
     ]
   },
@@ -26920,7 +26983,7 @@
     "type": "new taxon",
     "lit_id": "LIT-abbf6045-2d6d-590f-87de-067e083d2b62",
     "parent_tax_id": null,
-    "description": "Treatment: Sinochloritis lii Wu & Chen, gen. & sp. nov. 为属模式种的华砾螺属Sinochloritis Wu & Chen, gen. nov. 与Yakuchlo ritis Habe, Nipponochloritis Habe, Neochloritis Minato及毛蜗牛属Trichochloritis Pilsbry接近，但因华 砾螺属的成体贝壳光滑无毛，成荚器乳突高度发达，具成荚器绑结肌以及交接器盲囊阙如而 与上述4属区别。李氏华砾螺记录于四川。另一新种廪君巴蜗牛Bradybaena linjun Wu & Chen sp. nov. 记录于湖北，它以两条色带, 呈中空的勺形恋矢及具有相对最短的粘液腺等特征与所 有其它中国巴蜗牛属物种相区别。 Keywords Bradybaeninae, Camaeninae, Hubei, Sichuan, taxonomy ZooKeys 861: 129–144 (2019) doi: 10.3897/zookeys.861.35430 http://zookeys.pensoft.net Copyright Min Wu et al. This is an open access article distributed under the terms of the Creative Commons Attribution License (CC BY 4.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited. RESEARCH ARTICLE Launched to accelerate biodiversity research A peer-reviewed open-access journal Min Wu et al. / ZooKeys 861: 129–144 (2019) 130 Introduction Trichochloritis Pilsbry, 1891 (type species Helix breviseta Pfeiffer, 1862, original des ignation) was established as a subgenus of Chloritis Beck, 1837 to accommodate species that featured a “shell depressed, rather thin, the spire low-convex or plane, last whorl not car",
+    "description": "Shell depressed. Whorls convex. Suture rather impressed. Protoconch and teleoconch densely and evenly covered with fine granules. Adult shell not\nhairy or scaly. Peristome abruptly angulated at top; narrowly and uniformly reflexed.\nShell glossy; uniformly colored; not banded.\nGenitalia. Penis sheath absent. Penis externally simple; internally with several pilasters. Epiphallus internally with a large epiphallic papilla that enters penis; externally\nwith proximal part connected with distal end of penis by strong muscles (epiphallusbinding muscles). Flagellum present. Vas deferens uniformly thin.",
     "aphia_id": null,
     "authority": "",
     "status": "extraction candidate",
@@ -26972,6 +27035,14 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-24T08:36:38.726Z",
+        "fields": [
+          "description"
+        ]
       }
     ]
   },
@@ -26982,7 +27053,7 @@
     "type": "new taxon",
     "lit_id": "LIT-abbf6045-2d6d-590f-87de-067e083d2b62",
     "parent_tax_id": "TAX-7d2435c9-6ea9-5fe7-8f81-dd201a0b6379",
-    "description": "Treatment: Sinochloritis lii Wu & Chen, gen. & sp. nov. 为属模式种的华砾螺属Sinochloritis Wu & Chen, gen. nov. 与Yakuchlo ritis Habe, Nipponochloritis Habe, Neochloritis Minato及毛蜗牛属Trichochloritis Pilsbry接近，但因华 砾螺属的成体贝壳光滑无毛，成荚器乳突高度发达，具成荚器绑结肌以及交接器盲囊阙如而 与上述4属区别。李氏华砾螺记录于四川。另一新种廪君巴蜗牛Bradybaena linjun Wu & Chen sp. nov. 记录于湖北，它以两条色带, 呈中空的勺形恋矢及具有相对最短的粘液腺等特征与所 有其它中国巴蜗牛属物种相区别。 Keywords Bradybaeninae, Camaeninae, Hubei, Sichuan, taxonomy ZooKeys 861: 129–144 (2019) doi: 10.3897/zookeys.861.35430 http://zookeys.pensoft.net Copyright Min Wu et al. This is an open access article distributed under the terms of the Creative Commons Attribution License (CC BY 4.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited. RESEARCH ARTICLE Launched to accelerate biodiversity research A peer-reviewed open-access journal Min Wu et al. / ZooKeys 861: 129–144 (2019) 130 Introduction Trichochloritis Pilsbry, 1891 (type species Helix breviseta Pfeiffer, 1862, original des ignation) was established as a subgenus of Chloritis Beck, 1837 to accommodate species that featured a “shell depressed, rather thin, the spire low-convex or plane, last whorl not car",
+    "description": "Description. Shell (Fig. 2). Depressed; thick and solid; dextral. Whorls convex. Suture\nrather impressed. Umbilicus closed by reflexed columellar lip. Columella oblique. Protoconch and teleoconch densely and uniformly covered with fine granules, without spiral\nfurrows. Aperture oblique; not sinuate at peristome. Body whorl not descending behind\naperture. Shell surface without ribs. Growth lines fine. Adult shell not hairy or scaly. Adult\nbody whorl rounded at periphery; basally convex. Ring-like thickening within aperture\nabsent. Peristome thin; abruptly angled at top; narrowly and uniformly reflexed; brownish\npurple. Callus thin and transparent. Shell glossy; uniformly reddish brown. Measurements (type material): shell height 16.0–17.1 (16.5 ± 0.55) mm, shell breadth 25.0–30.6 (27.0\n± 3.10) mm, aperture height 11.5–12.5 (11.9 ± 0.51) mm, aperture width 13.4–16.8\n(14.9 ± 1.72) mm, embryonic shell whorls 1.375–1.500 (1.458 ± 0.072), whorls 4.750–\n4.875 (4.833 ± 0.072), shell height/ breadth ratio 0.56–0.65 (0.62 ± 0.049).\nGeneral anatomy (Fig. 3). A heart-shaped head gland between ommatophore insertions present on inner body wall (Fig. 3C, arrowed), externally with a visible gland\npore (Fig. 3A, arrowed). On internal body wall, at the base of ommatophore with\ntwo groups of glands each consisted of numerous small sacs (Fig. 3C). On left side of\nmantle edge, a leaf-shaped appendage present (Fig. 3D, E). Body blueish purple with\nscattered lighter spots (Fig. 3H). Sole dirty white. Jaw arcuate; with twelve more or less\nprojecting ribs (Fig. 3F).\nGenitalia (Figs 4, 5). Penis sheath absent. Penis thick; externally simple; internally\nwith five thick and high plicae/pilasters (Fig. 5D). Epiphallus longer than penis; with\nsection between penial retractor muscle and epiphallic papilla one-third thickness of\npenis; section between penial retractor muscle and vas deferens insertion much thicker\nthan proximal part but thinner than penis (Fig. 5A); internally with a large peachshaped epiphallic papilla (approximate size 3.5×4.0×6.0 mm3) entering penis (Fig. 5A, B); externally, partially connected with distal penis by strong muscles that insert on\npenis just opposite to penial retractor muscle (Figs 4C, 4D, 5A, arrowed). Flagellum\ncylindrical; tapering. Inside flagellum and epiphallus, a long pilaster running from\ntip of flagellum to epiphallic papilla and a much shorter wavy pilaster running from\ntip of flagellum to vas deferens insertion (Fig. 5C). Vas deferens thin; of even thickness (Fig. 4A). Vagina subequal to penis in length (Fig. 4A). Base of bursa copulatrix\nduct expanded and ball-shaped (Fig. 4A); internal wall strongly corrugated (Fig. 5E).\nMeasurement of holotype: P–13.6 mm; Ep–19.3 mm; Fl–8.6 mm; VD–31.4 mm;\nPR–4.6 mm; Va–18.8 mm; FO–5.4 mm; BC plus BCD–37.9 mm.",
     "aphia_id": null,
     "authority": "",
     "status": "extraction candidate",
@@ -27050,6 +27121,14 @@
         "at": "2026-12-21T03:32:15.728Z",
         "fields": [
           "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-24T08:33:48.298Z",
+        "fields": [
+          "description"
         ]
       }
     ]
@@ -27270,7 +27349,7 @@
     "type": "new taxon",
     "lit_id": "LIT-36639789-082f-5276-bc44-eb3740f0d061",
     "parent_tax_id": "TAX-77f0c74c-badf-5c22-85f7-ec26a93753c5",
-    "description": "Diagnosis: Shell conical. Embryonic shell with pits and/or granules. Adult shell smooth. Peristome not reflexed. Head wart developed. Mantle lobe only present on left side. Jaw absent. Membranous sac surrounding t",
+    "description": "Shell (Figs 2, 6D, E). Conical; thin but solid; dextral. Whorls slightly convex. Suture impressed. Umbilicus a slit. Columella almost vertical. Protoconch\ndensely and evenly covered with fine centrally-uplifted pits (Fig. 6D, E). Teleoconch\nwithout spiral furrows. Aperture oblique; not sinuate at peristome. Body whorl not\ndescending behind aperture. Shell surface without ribs. Growth lines fine. Adult shell\nnot hairy or scaly. Adult body whorl rounded at periphery; with bottom convex. Ringlike thickening within aperture absent. Peristome thin; not reflexed. Callus thin and transparent. Shell glossy; white. A suture band, a supra-peripheral band and a subperipheral band more or less broken. Measurements (holotype): shell height 14.7 mm,\nshell breadth 8.7 mm, aperture height 5.3 mm, aperture width 3.5 mm, embryonic shell whorls 1.500, whorls 5.125, shell height/ breadth ratio 1.70.\nGeneral anatomy (Figs 3, 4). A crest-like head wart between and slightly behind ommatophore insertions present. On left edge of mantle collar a leaf-shaped appendage present. Body dorsally white; symmetrically with two lateral black pigmented\nstripes that become lighter near sole. Sole creamy white. Jaw absent (Fig. 4C, D, G).\nPallial complex (Fig. 5). Pallial roof not pigmented. Pallial gland thin, parallel to\nmantle collar. Hindgut running parallel to parietal-palatal margin for length of pallial\nchamber. Ureter slender, typical sigmurethrous, about 1/5 breadth of hindgut, adhering to hindgut for all its length. Secondary ureter developed. Kidney triangular, not\nbilobed, about as long as 1/2 of pallial chamber. Heart as long as 1/3 – 1/2 of kidney.\nMain pulmonary vein running along contour and apex of kidney, then diffusing into\nthinner veins mostly concentrated on anterior half.\nRadula (Fig. 6A–C): Teeth arranged in transversal rows, each row containing\nabout 151 (75-1-75) closely arranged teeth. Central tooth tricuspid, narrowly tongueshaped (Fig. 6A). Lateral teeth slightly thickened at inner edge; bicuspid (L1–2 or L1–3) (Fig. 6A), tricuspid (from L2 or L3 on) (Fig. 6A, B) and gradually transformed\nto marginals with one endocone and three or four ectocones (Fig. 6C).\nGenital system (Figs 7, 8). Penis sheath long, covering approximately 3/4 of penis. Penis thin; externally simple; internally with three pilasters. Epiphallus subequal\nto penis in length; without epiphallic papilla. Flagellum absent. Vas deferens ca. 1/2\nlength of epiphallus; of even thickness. Epiphallus and vas deferens sharply demarcated\n(Fig. 7). Dart sac apparatus large in size; distal 1/3 with a distinct accessory sac ventrally that is internally solid. Love dart very short, approximate 0.7 mm long; sharply\ntapering from distal end; transparent. Mucous gland with one common peduncle;\nsimply branched. Vagina as long as penis. Bursa copulatrix small, ball-shaped.\nMeasurements of holotype. DS–5.9 mm long, 1.5 mm broad; DtC–0.7 mm;\nMG–2.7 mm; P–7.3 mm; Ep–7.5 mm; VD–3.8 mm; PR–5.5 mm; Va–5.7 mm; FO–\n3.1 mm; BC plus BCD–5.7 mm.",
     "aphia_id": null,
     "authority": "",
     "status": "extraction candidate",
@@ -27360,6 +27439,14 @@
         "at": "2026-12-20T15:48:47.084Z",
         "fields": [
           "chinese_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-24T08:30:25.205Z",
+        "fields": [
+          "description"
         ]
       }
     ]
@@ -28813,5 +28900,308 @@
     ],
     "status": "accepted",
     "valid_tax_id": "TAX-ff732746-038c-4495-b369-d2a469ef47d7"
+  },
+  {
+    "id": "TAX-28d1639b-f5a6-4d63-b184-14045c4235d9",
+    "name": "Mirus heyunae",
+    "chinese_name": "何氏奇异螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang, Y.-M. He, H. Gao & Z.-G. Chen, 2026",
+    "zoobank": "53B2B237-4B52-483B-8491-EDE5382A6C32",
+    "lit_id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-ff44822e-9174-56a0-a657-6afc72d10758",
+    "description": "Shell fusiform; apex not abruptly pointed; dextral; shell most swollen at body whorl; thin, glossy; spiral furrows shallow and indistinct; growth lines fine and unclear; with 7.5–8 whorls. Whorls rather flattened, not shouldered. Protoconch whorls smooth and glossy; teleoconch whorls smooth. Suture shallow, without narrow band beneath it. Body whorl not ascending toward aperture, rounded at periphery. Aperture in a plane, subovate, oblique, not thickened or only slightly thickened, toothless, without angular tubercle, completely adnate to body whorl. Aperture not duplicated. Peristome unconnected; very thin and sharp, expanded, not reflexed. Parietal callus thin and indistinct. Columellar margin expanded, not reflexed. Umbilicus slit-shaped. Shell color gradually changes from yellowish brown in protoconch to reddish brown in body whorl, opaque, aperture white. Measurements. Shell height = 17.6 mm, shell width = 7.0 mm, aperture height = 5.6 mm, aperture width = 5.1 mm (holotype); shell height = 16.8–18 mm, shell width = 6.9–7.2 mm, aperture height = 5.5–5.8 mm, aperture width = 4.9–5.1 mm (paratypes, n = 5). Genitalia. Vas deferens long, slightly swollen proximally, with distinct demarcation at junction with epiphallus. Flagellum short, tubular, with a blunt distal end. Epiphallus cylindrical, externally smooth, distally swollen. Epiphallic caecum indistinct, terminally blunt, located near flagellum. Penis slightly swollen distally, with terminal entrance of epiphallus; penial wall with two longitudinal pilasters, fused at epiphallic pore, producing a single V- shaped structure, with proximal free end reaching insertion of penial retractor; distal ends not fused to form papilla. Penial process absent. Penial appendix branching from penis at ca. 1 mm from atrium; A-1 fused with A-2; A-3 separate; A-4 fused with A-5. Inner wall of A-1 and A-2 with intercrossing inner folds. A-3 with a proximal spine- like papilla extending into lumen of A-2. A-5 slightly long; simply coiled. Penial retractor muscle bifurcated; two branches arising in close proximity from body wall. Penial branch inserted at medial portion of penis; appendical branch inserted on fused A-1 + A-2, short and broad. Atrium short; atrial retractor muscle absent. Vagina short, slender, not expanded, nearly straight. Free oviduct short and approximately equal in length to vagina. Bursa copulatrix duct short and nearly straight. Bursa copulatrix subspherical, with a distinct stalk. Diverticle longer than bursa copulatrix, thicker than bursa copulatrix duct, tubular, terminally blunt and slightly expanded. Bursa copulatrix, its duct, and diverticle deeply embedded in surface of free oviduct and externally inseparable; however, bursa copulatrix and diverticle distinguishable from each other.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T03:46:50.613Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-3b8dddc0-7b2f-4e58-a50b-7c33b24d709c",
+    "name": "Mirus zhangquanyui ",
+    "chinese_name": "张氏奇异螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang, Y.-M. He, H. Gao & Z.-G. Chen, 2026",
+    "zoobank": "C7E6A6EA-F898-414A-82F0-39A9DFDCA319",
+    "lit_id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-ff44822e-9174-56a0-a657-6afc72d10758",
+    "description": "Shell. conic; apex not abruptly pointed; dextral; shell most swollen at body whorl; thin, dull; spiral furrows shallow and indistinct; growth lines fine and unclear; with 7.5–8 whorls. Whorls rather flattened, not shouldered. Protoconch whorls smooth; teleoconch whorls smooth. Suture shallow, without narrow band beneath it. Body whorl gradually ascending towards aperture, rounded at periphery. Aperture in a plane, subovate, oblique, slightly thickened, toothless, without angular tubercle, completely adnate to body whorl. Aperture not duplicated. Peristome unconnected; sharp, expanded, not reflexed. Parietal callus thin and indistinct. Columellar margin expanded, not reflexed. Umbilicus slit-shaped. Shell semi-translucent, with a yellowish-brown background and irregular white stripes, aperture white. Measurements. Shell height = 19.1 mm, shell width = 8.0 mm, aperture height = 7.5 mm, aperture width = 5.5 mm (holotype); shell height = 16.8–20.0 mm, shell width = 8.0–8.5 mm, aperture height = 6.2–7.5 mm, aperture width = 5.0–5.6 mm (paratypes, n = 5). Genitalia. Vas deferens slender, with distinct demarcation at junction with epiphallus. Flagellum short, tubular, with tip pointed. Epiphallus cylindrical, externally smooth, robust, gradually tapering from proximal to distal end. Epiphallic caecum indistinct, terminally blunt, located near flagellum. Penis with epiphallus entering terminally; penial wall with two longitudinal pilasters, fused proximally and distally, producing a single V-shaped structure, central pilaster arising from proximal end, extending distally, and forming a distinct papilla at distal end. Penial process absent. Penial appendix branching from penis at ca. 1.5 mm from atrium; A-1 fused with A-2; A-3 separate; A-4 fused with A-5. Penial retractor muscle bifurcated; two branches arising in close proximity from body wall. Penial branch inserted near distal portion of penis; appendical branch inserted on fused A-1 + A-2. Atrium short; atrial retractor muscle present. Vagina slender, strongly expanded at insertion of bursa copulatrix duct. Free oviduct approximately equal in length to vagina. Bursa copulatrix duct short. Bursa copulatrix lanceolate, with a distinct stalk. Diverticle longer than bursa copulatrix, tubular, slightly expanded at distal end. Bursa copulatrix and diverticle are distinguishable from each other.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T03:34:55.551Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-3e554528-f05b-44b1-b70b-2e23d0cfafea",
+    "name": "Cheniena",
+    "chinese_name": "锥纳螺属",
+    "level": "Genus",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Chen & Z.-G. Chen, 2026",
+    "zoobank": "B9E3E5F0-FFEA-430C-B402-0A617A374338",
+    "lit_id": "LIT-69cffaae-e99d-41f5-bc46-72b1517281b9",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "type_species_mode": "original_designation",
+    "type_species_id": "TAX-bb8365be-9b02-4132-8c5a-50755d962e6f",
+    "parent_tax_id": "TAX-dcb695fe-d9a0-5fc4-a76e-63f11cdffaf0",
+    "description": "Shell small, conical, light-brownish, consisting of 5–6 slightly convex and regularly increasing whorls; teleoconch gradually widening, with dense and irregular growth lines; aperture nearly oval, distinctly turning upward; peristome strongly expanded but not reflected, upper palatal and parietal edge almost attached to the suture; angular tubercle strongly developed; apertural barriers do not reach the peristome; one strong parietal plica present, distanced with angular tubercle inner side lower; one developed palatal plica present; two strong columellar lamellae present, usually parallel but situated at different depths; umbilicus open, cavernous, approximately ⅕ of the shell width.\n\nVas deferens long and very slender, without swelling, with a distinct demarcation\nat junction with epiphallus. Flagellum long, tubular, with tip pointed. Epiphallus long, cylindrical, externally smooth. Epiphallic caecum present, small, blunt apically, located near penis. Penis with a constriction near distal end; penial wall with two longitudinal pilasters at distal side of constriction and slightly thickened on proximal side of constriction; pilasters fused distally, producing a V-shaped structure, with proximal free ends extending to constriction and insertion of penial retractor muscle. Penial process absent. A-1 and A-2 of penial appendix fused with penis; A-3, A-4, and A-5 branching from proximal side of penial constriction; A-3, A-4 and A-5 fused. Penial retractor muscle unbranched. Penial branch inserted at proximal side of penial constriction; appendical branch absent. Atrium short, with atrial retractor muscle present. Vagina short and stout, nearly straight. Free oviduct approximately three times as long as vagina. Bursa copulatrix duct very long and slender. Bursa copulatrix ovate, with short stalk. Diverticle longer than bursa copulatrix, long, tubular, slightly expanded. (Two new genera and six new species of Enidae Woodward, 1903 (Gastropoda: Stylommatophora) from China, with taxonomic and nomenclatural notes)",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T02:23:00.441Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-5fadeb8f-7e4e-43e3-998f-a7932ff78158",
+    "name": "Serina xianghongquani ",
+    "chinese_name": "向氏金丝雀螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang, Y.-M. He, H. Gao & Z.-G. Chen, 2026",
+    "zoobank": "DEEE2A0E-AD10-41B1-A829-C5192B37040A",
+    "lit_id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell conic; apex not abruptly pointed; dextral; shell most swollen at body whorl; slightly thick, solid, opaque, sub-glossy; spiral furrows absent; growth lines indistinct; with 7.75–8.25 whorls. Protoconch whorls smooth; teleoconch whorls smooth, with weak, irregular ribs. Suture deep, with narrow band beneath it. Body whorl gradually ascending towards aperture; angulate below periphery; with a spiral periphery depression, about three- quarters of body whorl. Aperture in a plane and straight, ovate or subcircular; slightly oblique; completely adnate to body whorl; armed. Aperture not duplicated. Palatal margin rounded; toothless. Peristome and parietal callus almost completely fused except for a channel at upper insertion of peristome. Reflexed part of peristome straight and not curved backward. Parietal callus distinct. Parietal tooth very small to absent. Palatal wall without deep depression or tooth of irregular shape. Columellar margin reflexed; with a developed spiral tooth. Columellar arched. Umbilicus widely open. Shell dark brown, aperture white.\n\nMeasurements. Shell height = 10.7 mm, shell width = 5.1 mm, aperture height = 4.0 mm, aperture width = 3.3 mm (holotype); shell height = 10.6–11.2 mm, shell width = 4.9–5.3 mm, aperture height = 3.9–4.2 mm, aperture width = 3.3–3.4 mm (paratypes, n = 5).\n\nGenitalia. Vas deferens long, proximally not swollen, with distinct demarcation at junction with epiphallus. Flagellum short, tubular, with blunt distal end. Epiphallus very long, cylindrical, externally smooth. Epiphallic caecum absent. Penis slightly swollen at insertion of penial retractor muscle and distally; epiphallus entering penis terminally; penial wall with two longitudinal pilasters forming a V-shaped pilaster; proximal free end of V-shaped pilaster reaching insertion of penial retractor; distal ends not fused to form papilla; V-shaped pilaster weakly connected distally and becoming sinuous proximally, forming W-shaped configuration. Penial process absent. Penial appendix branching from penis at a certain distance from atrium; A-1 fused with A-2, A-3, A-4 and A-5 fused; inner walls of A-1 and A-2 with fine, evenly arranged longitudinal pilasters; junction between A-2 and A-3 without papilla; A-5 slightly long, simply coiled. Penial retractor biramous; two arms arising closely from body wall; penial branch attaching to medial penis; appendical branch attaching to fused A-1 + A-2. Atrium short; atrial retractor muscle well-developed. Vagina short; not swollen; nearly straight. Free oviduct long; approximately twice length of vagina. Bursa copulatrix duct extremely long, coiled along lateral side of vagina, basal portion swollen. Bursa copulatrix pyriform; long-stalked. Diverticle longer than bursa copulatrix, similar in shape, long-stalked; branching point between bursa copulatrix stalk and diverticle slightly fused.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T03:15:27.525Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-782da91a-0342-4b02-8f0a-8e618811ec83",
+    "name": "Lysocoilia ",
+    "chinese_name": "纾旋螺属",
+    "level": "Genus",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang, Y.-M. He, H. Gao & Z.-G. Chen, 2026",
+    "zoobank": "825164D5-D637-4DE1-9B9F-6923FACB8EBD",
+    "lit_id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "type_species_mode": "original_designation",
+    "type_species_id": "TAX-f0e92a81-f03d-43b7-8ea6-8fc533408543",
+    "parent_tax_id": "",
+    "description": "Shell small, thin, conical, dark brown, consisting of 6–6.5 convex whorls; suture deep; shell widest at the body whorl. Growth lines dense but indistinct; protoconch whorls smooth and glossy. Aperture nearly circular, usually neither ascending nor descending; internal thickening and apertural barriers absent; peristome strongly expanded but not reflexed. Body whorl completely detached, with the penultimate whorl partially detached; detached portion approximately 1.25 whorls. Umbilicus open, cavernous, approximately one-fourth of the shell width. Epiphallus cylindrical, proximal portion robust, median constricted, without an epiphallic caecum; flagellum short and stout, with a blunt tip. Penis robust; penial retractor muscle short, broad, and band-like; atrial retractor muscle present. Vagina short and stout. Bursa copulatrix duct straight and thick proximally, forming a Z-shaped fold medially; bursa copulatrix and diverticle both teardrop-shaped.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T03:55:03.549Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-9aede76a-6cc3-4eef-88b7-211835540db3",
+    "name": "Clausiliopsis xuangu ",
+    "chinese_name": "玄骨拟烟螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang, Y.-M. He, H. Gao & Z.-G. Chen, 2026",
+    "zoobank": "35978FEF-B51E-4B83-81A9-6C3B641EE749",
+    "lit_id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell ovate-turriform or elongate pupilliform; apex not abruptly pointed; dextral; shell most swollen at body whorl; shell solid, opaque, slightly glossy; spiral furrows absent; growth lines fine and indistinc; with 13.25–14.5 whorls. Whorls convex, without shoulder. Protoconch whorls smooth; teleoconch whorls smooth. Teleoconch sculptured with regularly spaced ribs, interspaces 0.2–0.5 mm. Suture deep, without a narrow band beneath it. Body whorl slightly ascending towards aperture; periphery rounded; with a indistinct spiral peripheral depression. Aperture plane slightly undulating, truncate-ovate, oblique; aperture adnate to body whorl, leaving only a channel at upper insertion of peristome; toothless; angular tubercle present. Peristome thickened and expanded; only columellar margin slightly reflexed. Parietal callus distinct. Umbilicus slit-shaped. Shell reddish-brown; ribs on body and penultimate whorls slightly yellowish; aperture pale yellow.\nMeasurements. Shell height = 19.5 mm, shell width = 4.1 mm, aperture height = 3.4 mm, aperture width = 2.8 mm (holotype); shell height = 16.3–19.5 mm, shell width = 3.9–4.2 mm, aperture height = 3.1–3.4 mm, aperture width = 2.7–3.0 mm (paratypes, n = 5).\nGenitalia. Vas deferens long, slender, with distinct demarcation at junction with epiphallus. Flagellum tubular, with a blunt distal end. Epiphallus cylindrical, externally smooth, robust, gradually tapering from proximal to distal end. Epiphallic caecum indistinct, terminally blunt, located near flagellum. Penis slightly stout; penial wall with two longitudinal pilasters, fused proximally, producing a single V-shaped structure, with proximal free end reaching insertion of penial retractor; distal ends slightly fused, forming a distinct papilla directed proximally. Penial process absent. Penial appendix branching from penis at ca. 1 mm from atrium; A-1 fused with A-2; A-3 separate but slender, similar to A-4; A-4 fused with A-5. Inner wall of A-2 with a ring-like thickening distally. Penial retractor muscle bifurcated; two branches arising in close proximity from body wall. Penial branch inserted near distal portion of penis; appendical branch inserted on fused A-1 + A-2. Atrium short; atrial retractor muscle absent. Vagina slender, strongly expanded at insertion of bursa copulatrix duct. Free oviduct approximately twice as long as vagina. Bursa copulatrix duct long. Bursa copulatrix teardrop-shaped, with a distinct stalk. Diverticle longer than bursa copulatrix, tubular, not expanded. Bursa copulatrix and diverticle are distinguishable from each other. ",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T03:10:12.066Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-a3ec9227-996c-45eb-aff6-d76e8efdc297",
+    "name": "Faeia ",
+    "chinese_name": "灵纳螺属",
+    "level": "Genus",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang, Y.-M. He, H. Gao & Z.-G. Chen, 2026",
+    "zoobank": "646BD8F5-D927-494E-809E-F6BB45774CEB",
+    "lit_id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "type_species_mode": "original_designation",
+    "type_species_id": "TAX-fbbd2d48-a3a7-44b0-89a9-500c4afa21e2",
+    "parent_tax_id": "TAX-dcb695fe-d9a0-5fc4-a76e-63f11cdffaf0",
+    "description": "Shell small, thick, conical, yellowish-brown, consisting of 5.75–6 convex whorls; suture shallow; teleoconch gradually widening, widest at the body whorl. Growth lines fine and indistinct; protoconch smooth. Aperture subtriangular, usually neither ascending nor descending; apertural barriers not reaching the peristome; one parietal plica present, colliculus; one palatal plica present, anterior end lower than posterior, middle portion elevated, in some specimens the elevation extends towards the anterior; two columellar lamellae present, both collicular, anterior ends more developed than posterior; lower columellar lamella situated near the aperture, upper one deeper and more developed, posterior end of lower columellar lamella connected with anterior end of upper columellar lamella. Peristome slightly thickened, not expanded, only columellar lip slightly expanded. Umbilicus open, cavernous. \n\nEpiphallus long, cylindrical; epiphallic caecum present, small, slightly closer to penis; flagellum long; tubular. Penial appendix branched off from penis near atrium; A-3, A-4, and A-5 absent; appendical branch arising from distal end of A-2 and fusing with penial branch near body wall to form a single branch. Vagina short. Bursa copulatrix duct long; bursa copulatrix ovate, with short stalk; diverticle long, tubular, not expanded.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T03:25:50.814Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-bb8365be-9b02-4132-8c5a-50755d962e6f",
+    "name": "Cheniena cheni ",
+    "chinese_name": "仙境锥纳螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Chen & Z.-G. Chen, 2026",
+    "zoobank": "D02D4811-DB86-44FC-A2F4-C07B7DDF271D",
+    "lit_id": "LIT-69cffaae-e99d-41f5-bc46-72b1517281b9",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-3e554528-f05b-44b1-b70b-2e23d0cfafea",
+    "description": "Shell (Figure 1) small, dextral, light-brownish, conical, consisting of 5.75 slightly convex and regularly increasing whorls, wider than high, suture shallow; shell periphery with angle, forming strong keel at body whorl; base of body whorl flatted; protoconch consists of one smooth and slightly glossy whorl; teleoconch gradually expanding, with dense and irregular growth lines; aperture nearly oval, distinctly turning upward; peristome strongly expanded but not reflected, upper palatal and parietal edge almost attached to suture; callus thickened, translucent, not elevated; angular tubercle strongly developed; apertural barriers do not reach peristome; one strong parietal plica present, distanced with angular tubercle inner side lower; one developed palatal plica present with nearly triangular base, upward strongly twisted, does not extend inwards; two strong columellar lamellae present, parallel but situated at different depths, not on one line; shallower columellar lamella opposite to palatal plica. umbilicus open, cavernous, approximately ⅕ of shell width.\n\nVas deferens long and very slender, without swelling, with a distinct demarcation\nat junction with epiphallus. Flagellum long, tubular, with tip pointed. Epiphallus long, cylindrical, externally smooth. Epiphallic caecum present, small, blunt apically, located near penis. Penis with a constriction near distal end; penial wall with two longitudinal pilasters at distal side of constriction and slightly thickened on proximal side of constriction; pilasters fused distally, producing a V-shaped structure, with proximal free ends extending to constriction and insertion of penial retractor muscle. Penial process absent. A-1 and A-2 of penial appendix fused with penis; A-3, A-4, and A-5 branching from proximal side of penial constriction; A-3, A-4 and A-5 fused. Penial retractor muscle unbranched. Penial branch inserted at proximal side of penial constriction; appendical branch absent. Atrium short, with atrial retractor muscle present. Vagina short and stout, nearly straight. Free oviduct approximately three times as long as vagina. Bursa copulatrix duct very long and slender. Bursa copulatrix ovate, with short stalk. Diverticle longer than bursa copulatrix, long, tubular, slightly expanded. (Two new genera and six new species of Enidae Woodward, 1903 (Gastropoda: Stylommatophora) from China, with taxonomic and nomenclatural notes)",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T02:51:55.815Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-c5ef3a55-ff14-4aa6-813a-1576541c2f53",
+    "name": "Sicradiscus panpanae",
+    "chinese_name": "潘攀微圈螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Páll-Gergely, Z.-W. Wang & Z.-G. Chen, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-f0077c3a-d4d0-4a62-b7d8-65d7d36516a0",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell light brown, dextral, nearly flat, with only protoconch slightly elevated from dorsal surface. Shell ca. 2–2.3 times wider than high. Body whorl shouldered. Entire shell consists of ca. 6 whorls. Protoconch consists of ca. 1.5 whorls, finely wrinkled. Dorsal surface of teleoconch with dense radial ribs and slightly weaker and denser spiral striation, resulting in a reticulated sculpture. On last whorl, every ca. 7th or 8th rib possesses a lamella-like periostracal, soft rib (termed here as \"lamella-bearing ribs\"). On ventral side (Fig. 2E), these periostracal lamellae constitute main sculptural\nelements, widely-spaced (ca. 30 on last whorl), thin, deciduous (come off easily), and rolled up. Spaces between ribs nearly smooth, only with slight indication of spiral and radial elements (not as strong as on dorsal side). Living specimens, mostly juveniles and subadults (see Fig. 4), bear additional, blunt, anteriorly leaning, spoon-like periostracal projections on lamella- bearing ribs, just below shoulder, resulting in a series of glossy elevated folds. Umbilicus wide (Fig. 2E), occupying nearly half of the shell's width; lacking periumbilical keel, body whorl rounded around umbilicus. Aperture comparatively small, semilunar. Peristome discontinuous, strongly thickened and expanded, only reflected at the umbilicus. Parietal callus area only slightly indicated with a thin, semitranslucent, matte calcareous layer. Opened specimens (Fig. 3; n = 6). Two vertical lamellae on parietal wall (Figs 3A–D, F, H), anterior extremely wide (usually wider than high or as wide as high), extends strongly anteriorly. Its anterior end irregular, sometimes lower, sometimes central part, sometimes both upper and lower ends extend most anteriorly. Posterior lamella strong, complete, rather straight, its upper and lower end slightly elongated in posterior direction. Posterior lamella connected to anterior lamella above with a thin bridge, but its lower end never connected to anterior lamella. No distinct upper and lower parietal plicae recognized. However, upper end of anterior lamella often protrudes anteriorly, suggesting that upper parietal plica fused with anterior lamella.\nix palatal plicae present (Figs 3E, G, I). First one short, situated close to suture and behind central line of palatal\nplicae. Second one long and straight, situated just under body whorl's shoulder. Third and fourth oblique or often depressed Z-shaped. Fifth one oblique. Posterior to third–fifth plicae usually small denticles (one per plica), which free from or connected to plicae anterior to them. Second to fifth plicae connected by a low ridge. Last (sixth) plica free, short and slightly oblique, situated very close to lower suture. \n\nMeasurements (in mm). D = 5.88–6.95, H = 2.69–3.33, D/H = 1.95–2.25 (n = 11)",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T05:23:48.669Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-f0e92a81-f03d-43b7-8ea6-8fc533408543",
+    "name": "Lysocoilia zhangquanyui ",
+    "chinese_name": "张氏纾旋螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang, Y.-M. He, H. Gao & Z.-G. Chen, 2026",
+    "zoobank": "E7ABC540-CC5A-4555-996D-DB2D7D86B95B",
+    "lit_id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell small, thin, conical, apex not abruptly pointed; dextral, shell most swollen at body whorl. Shell thin and glossy, without spiral furrows; growth lines fine and indistinct; with 6–6.5 whorls. Whorls convex; suture deep, without a narrow band beneath it. Protoconch whorls smooth and glossy; teleoconch smooth and weakly glossy. Aperture nearly circular, usually neither ascending nor descending; internal thickening and apertural barriers absent; peristome straight, strongly expanded but not reflexed. Body whorl completely detached and penultimate whorl partially detached; detached portion approximately 1.25 whorls. Umbilicus open and cavernous, approximately one-fourth of shell width. Shell dark brown; aperture pale yellow. Measurements. Shell height = 8.4 mm, shell width = 4.2 mm, aperture height = 2.3 mm, aperture width = 2.3 mm (holotype); shell height = 8.1–8.4 mm, shell width = 4.1–4.4 mm, aperture height = 2.2–2.4 mm, aperture width = 2.2–2.3 mm (paratypes, n = 5).\nGenitalia. Vas deferens long and slender, without swelling, with a distinct demarcation at junction with epiphallus. Flagellum short, tubular, with a blunt distal end. Epiphallus cylindrical, externally smooth, robust, and constricted medially. Epiphallic caecum absent. Penis slightly swollen distally, entering epiphallus smoothly without distinct demarcation; penial wall with two longitudinal pilasters situated opposite insertion of penial retractor muscle; pilasters fused distally, producing a V-shaped structure, with proximal free ends extending to insertion of penial retractor muscle and slightly fused. Penial process absent. Penial appendix branching from penis near atrium; A-1 fused with A-2; A-3, A-4 fused with A-5. A-3 with proximal short spine-like papilla extending into lumen of A-2. A-5 folded and slightly long. Penial retractor muscle bifurcated, with two branches arising in close proximity from body wall. Penial branch inserted near distal portion of penis; appendical branch inserted on fused A-1 + A-2, broad, flattened, and band-like. Atrium short, with atrial retractor muscle present. Vagina short and stout, nearly straight. Free oviduct approximately twice length of vagina. Bursa copulatrix duct short and stout, swollen proximally and Z-shaped folded. Bursa copulatrix teardrop-shaped, with distinct stalk. Diverticle longer than bursa copulatrix, narrower than bursa copulatrix duct, tubular, terminally blunt and slightly expanded. Bursa copulatrix and diverticle similar in shape.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T03:57:46.758Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-fbbd2d48-a3a7-44b0-89a9-500c4afa21e2",
+    "name": "Faeia zhangquanyui ",
+    "chinese_name": "张氏灵纳螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang, Y.-M. He, H. Gao & Z.-G. Chen, 2026",
+    "zoobank": "A3EA53A0-A9A4-4BDE-B0DB-FB68BF2E175A",
+    "lit_id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-a3ec9227-996c-45eb-aff6-d76e8efdc297",
+    "description": "Shell ovate-conical; apex not abruptly pointed; dextral; shell most swollen at body whorl; shell solid, dull; spiral furrows absent; growth lines fine and indistinct; with 5.75–6 whorls. Whorls rather flattened, without shoulder. Protoconch whorls smooth; teleoconch whorls smooth. Suture shallow, without a narrow band beneath it. Body whorl gradually ascending towards aperture; periphery rounded. Aperture in a plane, subtriangular, oblique downward, slightly expanded. Aperture not duplicated. Apertural barriers not reaching peristome; one parietal plica present, colliculus; one palatal plica present, anterior end lower than posterior, middle portion elevated, in some specimens, elevation extending towards anterior; two columellar lamellae present, both collicular, anterior ends more developed than posterior; lower columellar lamella situated near aperture, upper one deeper and more developed, posterior end of lower columellar lamella connected with anterior end of upper columellar lamella. Peristome slightly thickened, not expanded except for columellar margin. Parietal callus elevated or indistinct. Angular tubercle strongly developed. Columellar margin slightly expanded, not reflexed. Umbilicus open, cavernous. Shell opaque, yellowish-brown, becoming paler towards the aperture; aperture yellow.\n\nMeasurements. Shell height = 4.4 mm, shell width = 3.3 mm, aperture height = 1.8 mm, aperture width = 1.8 mm (holotype); shell height = 4.3–4.5 mm, shell width = 3.1–3.3 mm, aperture height = 1.7–1.8 mm, aperture width = 1.7–1.8 mm (paratypes, n = 5).\n\n Genitalia. Vas deferens long and slender, without swelling, with a distinct demarcation at junction with epiphallus. Flagellum long, tubular, with tip pointed. Epiphallus long, cylindrical, externally smooth. Epiphallic caecum present, small, blunt apically, located near penis. Penis slightly swollen distally, with epiphallus entering terminally; penial wall with two longitudinal pilasters; pilasters fused distally, producing a V-shaped structure, with proximal free ends extending to insertion of penial retractor muscle. Penial process absent. Penial appendix branching from penis near atrium; A-1 fused with A-2; A-3, A-4 and A-5 absent. Penial retractor muscle bifurcated, with two branches fusing near body wall to form a single branch. Penial branch inserted near distal portion of penis; appendical branch inserted at distal end of fused A-1 + A-2. Atrium short, with atrial retractor muscle present. Vagina short and stout, nearly straight. Free oviduct approximately twice length of vagina. Bursa copulatrix duct long and slender. Bursa copulatrix ovate, with short stalk. Diverticle longer than bursa copulatrix, long, tubular, not expanded.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T03:28:01.616Z"
+      }
+    ]
   }
 ]
