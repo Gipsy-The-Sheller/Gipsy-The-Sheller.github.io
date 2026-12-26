@@ -1,10 +1,10 @@
 {
   "counts": {
-    "literature": 322,
-    "taxa": 586,
-    "samples": 122,
+    "literature": 327,
+    "taxa": 593,
+    "samples": 151,
     "zjxc_specimens": 145,
-    "localities_considered": 122,
+    "localities_considered": 151,
     "localities_unmatched": 0
   },
   "families": [
@@ -26,7 +26,7 @@
     {
       "family": "Other",
       "label_zh": "其他 / 高级分类",
-      "count": 83
+      "count": 90
     }
   ],
   "literature_by_decade": [
@@ -112,7 +112,7 @@
     },
     {
       "decade": "2020",
-      "count": 101
+      "count": 106
     }
   ],
   "decade_series": {
@@ -137,7 +137,7 @@
       "1990": 12,
       "2000": 26,
       "2010": 52,
-      "2020": 101
+      "2020": 106
     },
     "taxa": {
       "1770": 1,
@@ -159,12 +159,12 @@
       "1990": 17,
       "2000": 67,
       "2010": 77,
-      "2020": 120
+      "2020": 127
     },
     "samples": {
       "2000": 17,
       "2010": 11,
-      "2020": 92
+      "2020": 121
     },
     "new_taxa": {
       "1840": 2,
@@ -183,7 +183,7 @@
       "1990": 5,
       "2000": 32,
       "2010": 45,
-      "2020": 105
+      "2020": 112
     },
     "new_combination": {
       "1770": 1,
@@ -223,7 +223,7 @@
         "1990": 5,
         "2000": 32,
         "2010": 45,
-        "2020": 105
+        "2020": 112
       },
       "new combination": {
         "1770": 1,
@@ -279,18 +279,18 @@
       "id": "C-0001",
       "name": "Zhi-Jie Xu",
       "orcid": "0009-0003-3855-0921",
-      "edit": 356,
-      "add": 131,
-      "total": 487,
+      "edit": 364,
+      "add": 141,
+      "total": 505,
       "affiliation": "Donghua University"
     },
     {
       "id": "C-0002",
       "name": "Yutong Ding",
       "orcid": "0009-0000-5604-2988",
-      "edit": 265,
-      "add": 63,
-      "total": 328
+      "edit": 272,
+      "add": 112,
+      "total": 384
     }
   ],
   "contributor_overview": {
@@ -306,13 +306,13 @@
     },
     {
       "name": "广西壮族自治区",
-      "count": 27,
-      "species_count": 5
+      "count": 31,
+      "species_count": 6
     },
     {
       "name": "四川省",
-      "count": 8,
-      "species_count": 3
+      "count": 10,
+      "species_count": 4
     },
     {
       "name": "山西省",
@@ -325,12 +325,37 @@
       "species_count": 3
     },
     {
+      "name": "河南省",
+      "count": 6,
+      "species_count": 2
+    },
+    {
+      "name": "福建省",
+      "count": 6,
+      "species_count": 1
+    },
+    {
       "name": "云南省",
       "count": 5,
       "species_count": 1
     },
     {
-      "name": "河南省",
+      "name": "山东省",
+      "count": 4,
+      "species_count": 1
+    },
+    {
+      "name": "河北省",
+      "count": 4,
+      "species_count": 1
+    },
+    {
+      "name": "广东省",
+      "count": 3,
+      "species_count": 1
+    },
+    {
+      "name": "海南省",
       "count": 3,
       "species_count": 1
     },
@@ -380,16 +405,6 @@
       "species_count": 0
     },
     {
-      "name": "山东省",
-      "count": 0,
-      "species_count": 0
-    },
-    {
-      "name": "广东省",
-      "count": 0,
-      "species_count": 0
-    },
-    {
       "name": "新疆维吾尔自治区",
       "count": 0,
       "species_count": 0
@@ -405,16 +420,6 @@
       "species_count": 0
     },
     {
-      "name": "河北省",
-      "count": 0,
-      "species_count": 0
-    },
-    {
-      "name": "海南省",
-      "count": 0,
-      "species_count": 0
-    },
-    {
       "name": "湖北省",
       "count": 0,
       "species_count": 0
@@ -426,11 +431,6 @@
     },
     {
       "name": "澳门特别行政区",
-      "count": 0,
-      "species_count": 0
-    },
-    {
-      "name": "福建省",
       "count": 0,
       "species_count": 0
     },

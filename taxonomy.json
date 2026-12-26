@@ -18582,9 +18582,9 @@
     "name": "Macrophaedusa lieque",
     "level": "Species",
     "type": "new taxon",
-    "lit_id": "",
+    "lit_id": "LIT-dbce8522-e2ff-4fdc-9e6d-14d8b0f5c74e",
     "parent_tax_id": "TAX-885e5e70-7f64-56d0-b86c-54b6f66896ce",
-    "description": "",
+    "description": "Shell middle-sized, slender-fusiform, sinistral, usually decollate, consisting of ca. 11.5 to 12 whorls if not decollate. Apex narrow. Shell reddish-brown when alive, fad to brown after long term storage; in most specimens with dendritic or lightning-like patterns of unknown reason. Surface of shell covered with dense, low spinose, irregular but distinct growth lines. Basal crest present but weak. Aperture pear-shaped, attached to the upper whorl. Peristome thick, light brown to pale white, expanded but not reflexed. Sinulus distinct but not closed. Superior lamella strong, continuous with the spiral lamella, gradually decreasing in height. Inferior lamella spirally ascending, well emerged, bending downward at the peristome; a short but distinct sub-inferior lamella arising dorsally on the inner side, visible through the aperture (Fig. 2C). Subcolumellar lamella not reaching peristome, external end bending downward and distinctly reduced in height, visible through aperture at certain angles. All lamellae originate ventrally along one radial line (Fig. D). Principal plica starts laterally or nearly ventrolaterally and terminates at a distance behind the peristome. Lunellar lateral in position, slightly curved; upper palatal plica present, fused below with a broad and weak lunella; lower palatal plica absent. Clausilium plate slender, about one-fifth as wide as long, scarcely visible through the aperture. Oviparous.",
     "aphia_id": 1889292,
     "authority": "Z.-Y. Chen, 2026",
     "status": "accepted",
@@ -18598,6 +18598,7 @@
     "valid_tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
     "chinese_name": "列缺长管螺",
     "contributors": [
+      "C-0001",
       "C-0002"
     ],
     "provenance": [
@@ -18608,6 +18609,27 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-26T16:30:19.464Z",
+        "fields": [
+          "lit_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-26T16:31:57.095Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:33:54.170Z"
       }
     ]
   },

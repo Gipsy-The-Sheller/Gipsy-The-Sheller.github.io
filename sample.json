@@ -3197,7 +3197,9 @@
     "longitude": "",
     "bioproject": "",
     "biosample": "",
-    "images": [],
+    "images": [
+      "https://api.gbif.org/v1/image/cache/x800/occurrence/1037391323/media/c7298f09fdb5162df3aa22b921441382"
+    ],
     "description": "",
     "id": "SMP-50c08dc7-01fa-43c4-8ae7-e312fe216000",
     "contributors": [
@@ -3213,6 +3215,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-22T01:26:57.859Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T13:04:20.451Z",
+        "fields": [
+          "images"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T13:04:31.735Z"
       }
     ]
   },
@@ -3665,7 +3680,11 @@
     "longitude": "",
     "bioproject": "",
     "biosample": "",
-    "images": [],
+    "images": [
+      "https://api.gbif.org/v1/image/cache/x800/occurrence/207924547/media/b8ca013bded29096f0501ca75d47eefd",
+      "https://api.gbif.org/v1/image/cache/x800/occurrence/207924547/media/c5a966001e25ad9196f79c0b7b4daacf",
+      "https://api.gbif.org/v1/image/cache/x800/occurrence/207924547/media/befd526222d43fa72a71404757539758"
+    ],
     "description": "",
     "id": "SMP-51b2ddbf-17d1-419f-b71c-e090a1e34292",
     "contributors": [
@@ -3681,6 +3700,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-22T02:09:50.691Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-25T13:01:46.801Z",
+        "fields": [
+          "images"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-25T13:01:52.099Z"
       }
     ]
   },
@@ -4117,7 +4149,11 @@
     "longitude": 107.16605,
     "bioproject": "",
     "biosample": "",
-    "images": [],
+    "images": [
+      "https://api.gbif.org/v1/image/cache/x800/occurrence/684326920/media/338e5c3e795bc6f1a61a756c8d4853fc",
+      "https://api.gbif.org/v1/image/cache/x800/occurrence/684326920/media/073c5b100a703ee4890768d97d5896e3",
+      "https://api.gbif.org/v1/image/cache/x800/occurrence/684326920/media/e54a0d23d97ef15354d81c8768fcf5a0"
+    ],
     "description": "",
     "id": "SMP-15053844-15e8-4f21-bc4d-adffb7434718",
     "contributors": [
@@ -4141,6 +4177,14 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-22T02:58:50.355Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-26T05:54:47.323Z",
+        "fields": [
+          "images"
+        ]
       }
     ]
   },
@@ -5698,6 +5742,256 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T07:55:52.594Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
+    "country": "China",
+    "province": "福建省",
+    "verbatim_locality": "Yongquan Temple [涌泉寺], Mt. Gushan [鼓山], Fuzhou City [福州市], Fujian Province",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": ""
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Yi-Feng Liu",
+    "latitude": 26.0597222222,
+    "longitude": 119.3866666667,
+    "altitude": 500,
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://cathaica.com/cover-images/C0203.jpg",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "w": 0.5167,
+          "h": 1
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-0bd30e57-c2e4-42c3-93b7-c868b07d0181",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:37:53.098Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:49:13.526Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
+    "country": "China",
+    "province": "福建省",
+    "verbatim_locality": "Mt. Gushan [鼓山], Fuzhou City [福州市], Fujian Province",
+    "voucher": [
+      {
+        "institution": "INST-3a3efa85-ce37-47fd-afa6-bc2226577951",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "local people",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-33e4567f-f1fc-4112-984c-7639fea752bb",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:50:53.535Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:50:55.937Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
+    "country": "China",
+    "province": "福建省",
+    "verbatim_locality": "Fenghuangshan scenic spot [凤凰山风景区], Putian City [莆田市], Fujian Province",
+    "voucher": [
+      {
+        "institution": "INST-22b33653-e727-456a-b302-ed1e2a0f72c0",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Qing-Long Zhou",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://cathaica.com/cover-images/C0203.jpg",
+        "crop": {
+          "x": 0.5033,
+          "y": 0,
+          "w": 0.4967,
+          "h": 1
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-5572c1e2-5f66-4944-9f8b-3ee6d50559d6",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:48:50.733Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:48:55.409Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
+    "country": "China",
+    "province": "福建省",
+    "verbatim_locality": "Yongquan Temple [涌泉寺], Mt. Gushan [鼓山], Fuzhou City [福州市], Fujian Province",
+    "voucher": [
+      {
+        "institution": "INST-ef33c953-4a9d-4517-9f92-809f084ce06a",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng Liu",
+    "latitude": 26.0597222222,
+    "longitude": 119.3866666667,
+    "altitude": 500,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-5b5692d9-3196-4604-9755-777911740de4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:44:25.597Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:44:28.917Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
+    "country": "China",
+    "province": "福建省",
+    "verbatim_locality": "Zhuangyuanling Trail [状元岭步道], Fuzhou Forest Park [福州森林公园], Fuzhou City [福州市]",
+    "voucher": [
+      {
+        "institution": "INST-ada4d5b8-ab1e-4fa1-9e79-60cbb467b7dd",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Li-Wen Lin",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-8a0448ee-6dac-4a4c-af13-3a1e0467c3ae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:50:10.164Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:50:13.451Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-10eb1f2d-5fd5-4d22-a781-cc9890a8550f",
+    "country": "China",
+    "province": "福建省",
+    "verbatim_locality": "Yongquan Temple [涌泉寺], Mt. Gushan [鼓山], Fuzhou City [福州市], Fujian Province",
+    "voucher": [
+      {
+        "institution": "INST-37c4c413-d218-4581-8977-3a9d5eba0faf",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng Liu",
+    "latitude": 26.0597222222,
+    "longitude": 119.3866666667,
+    "altitude": 500,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-9a016c83-00cf-4dbf-95fc-930004cdc16c",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-26T16:49:17.444Z",
+        "fields": [
+          "type_status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:45:11.523Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:49:19.653Z"
       }
     ]
   }

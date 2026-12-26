@@ -20842,5 +20842,31 @@
         "at": "2026-12-26T08:30:47.053Z"
       }
     ]
+  },
+  {
+    "title": "A new species of Macrophaedusa Möllendorff 1883 from Fujian, China (Gastropoda: Stylommatophora: Clausiliidae)",
+    "authors": "AUTH-a79fc923-7757-44fe-ab2c-ca1d9604490f",
+    "journal": "Cathaica",
+    "year": 2026,
+    "volume": "2",
+    "issue": "3",
+    "pages": "33-37",
+    "article_number": "",
+    "doi": "https://doi.org/10.5281/zenodo.19951713",
+    "url": "https://cathaica.com/article0203.html",
+    "zoobank": "urn:lsid:zoobank.org:pub:6B85A78A-C7D7-4AB3-A592-6C3874294200",
+    "is_oa": true,
+    "abstract": "A new species of Macrophaedusa Möllendorff, 1883 is described from Fujian, China. It is distinguished from all congeners by a divided inferior lamella, the presence of a basal crest and the absence of the lower palatal plica.",
+    "id": "LIT-dbce8522-e2ff-4fdc-9e6d-14d8b0f5c74e",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:27:10.646Z"
+      }
+    ]
   }
 ]

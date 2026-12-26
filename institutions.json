@@ -615,7 +615,9 @@
     "abbreviation": "CZY",
     "name": "陈哲宇",
     "name_en": "Collection Zhe-Yu Chen",
-    "aliases": [],
+    "aliases": [
+      "CZYC"
+    ],
     "kind": "personal",
     "country": "China: Wuhan",
     "notes": "",
@@ -633,6 +635,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-25T04:11:36.119Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-26T16:40:59.614Z",
+        "fields": [
+          "aliases"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:41:00.924Z"
       }
     ]
   },
@@ -809,6 +824,89 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T08:03:34.205Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "CZDY",
+    "name": "周德尧",
+    "name_en": "De-Yao Zhou private collection",
+    "aliases": [],
+    "kind": "personal",
+    "country": "China",
+    "notes": "",
+    "id": "INST-22b33653-e727-456a-b302-ed1e2a0f72c0",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-26T16:39:46.393Z",
+        "fields": [
+          "abbreviation"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:39:32.935Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:39:47.692Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "ZLJ",
+    "name": "张乐嘉",
+    "name_en": "Le-Jia Zhang private collection",
+    "aliases": [],
+    "kind": "personal",
+    "country": "China",
+    "notes": "",
+    "id": "INST-37c4c413-d218-4581-8977-3a9d5eba0faf",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:38:46.021Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:38:49.977Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "ZM",
+    "name": "自明",
+    "name_en": "Ming Zi private collection",
+    "aliases": [],
+    "kind": "personal",
+    "country": "China",
+    "notes": "",
+    "id": "INST-3a3efa85-ce37-47fd-afa6-bc2226577951",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-26T16:41:50.783Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-26T16:41:54.556Z"
       }
     ]
   }
