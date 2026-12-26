@@ -29203,5 +29203,194 @@
         "at": "2026-12-26T03:28:01.616Z"
       }
     ]
+  },
+  {
+    "id": "TAX-13561297-b231-46d4-ac34-eb1485ecab01",
+    "name": "Moellendorffia shenlong",
+    "chinese_name": "神龙多粒螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "R.-X. Lin & Z.-G. Chen, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-b91ad287-87fe-4714-b98e-5469866c65e4",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell dextral, medium-sized, depressed-conical, rather lenticular, reddish brown, rather thick, with 4.25–4.5 whorls separated by a shallow suture. Protoconch with 1.5 smooth to somewhat glossy whorls, bearing numerous regularly arranged rectangular granules. Body whorl with a strong keel above the periphery. Tubercles on the keel and its surrounding area covered with long hairs, approximately 1.1 mm in length. Second and third whorls with numerous regularly arranged rectangular granules. Aperture strongly expanded, subtriangular, free from the preceding whorl. Two palatal folds present, their highest parts oppositely positioned, with corresponding deep furrows distinctly present on the shell surface. Upper palatal fold weak. Basal palatal fold long, extending from about 1/8 of the body whorl anterior to the aperture to just behind the aperture. Columellar fold tiny but smooth. One small, prominent apertural nodule present. Peristome expanded and very slightly reflexed, with a yellowish-white margin. Umbilicus open, large, and deep, approximately 1/3 of shell major diameter, with the protoconch visible through it. Genitalia. Atrium short. Penis medium in length, inflated, smooth on the outside. Penial pilasters weakly visible through the penial wall. Epiphallus glossy, partly coiled, and distinctly longer than penis. Penial retractor muscle attached to epiphallus near the boundary between penis and epiphallus, threadlike and thin. Flagellum tube-shaped and terminally sharp, without appendix. Vas deferens long and flat, connected to epiphallus. Vagina relatively long, swollen, straight, and unpigmented. Spermoviduct moderately thick, distinctly longer than vagina. Bursa copulatrix long and straight, without apical ligament. Bursa copulatrix duct proximally inflated.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:37:33.514Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-23b9db45-61ee-48f7-946d-7bf08239487c",
+    "name": "Trichelix gengqii",
+    "chinese_name": "耿齐绒粒螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "R.-X. Lin & L.-W. Lin, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:C14B46F E-B5B9-45D5-84DD-4606F7B3EAD5",
+    "lit_id": "LIT-b3eeae24-5829-45bc-999d-86e2db6974fa",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell rather thin and fragile, biconcave in shape, dark brown, with light brown outer lip, dextral, c. 5½ whorls. Suture moderately impressed. Spire extremely low and flattened. Body whorl convex and well rounded, without keel, clearly descending behind aperture. Protoconch sur- face with micro-granules. Teleoconch surface smooth, uni- formly covered with bristles; long bristles about 0.6 mm in length. Aperture extended, oval, downward sloping, forming an angle with shell axis. Peristome expanded, reflexed, and slightly covering umbilicus. Aperture with two baso-palatal folds. Upper palatal fold prominent, situated at periphery, extending from aperture to a distance of around 1/10 of body whorl, internally highest near its end. Basal palatal fold short to form a pit just near aperture, corresponding with a protruding tooth inside aperture. Umbilicus open, wide, and deep, approximately 28% of shell diameter, with early whorls visible inside. Shell measurements. Major diameter 17.00–19.00 mm, shell height 8.15–9.00 mm (n = 6); aperture height 4.00– 4.25 mm, aperture width 7.85–8.20 mm (n = 4). Genitalia. Atrium short. Penis obviously inflated, smooth on the outside, penial pilasters visible through the wall, internally with bilobed verge and several axial pilasters. Epiphallus glossy, with smooth pilaster structure. Penial retractor muscle attached to the epiphallus in the mid, threadlike and strong. Flagellum tube-shaped, terminally blunt and without appendix. Vas deferens long and colum- nar, connected on epiphallus. Vagina of uniform thickness and unpigmented. Spermoviduct moderately thin, obviously shorter than vagina. Bursa copulatrix duct very thin, indistinguishable. Bursa copulatrix extremely oviform and inflated, with long stalk",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:18:00.368Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-3b3dbfed-7fbc-48f9-a50b-66c6b554d71b",
+    "name": "Diaphera bagua ",
+    "chinese_name": "八卦扭钻螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Chen, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:F86C632F- 4843-44E8-AD78-DF60FD9C5084",
+    "lit_id": "LIT-193b2676-2cd2-436d-9b28-e550c7efaaf5",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell small (holotype: height 3.18 mm, width 1.55 mm; paratypes, n = 5: height 2.96–3.14 mm, width 1.53–1.70 mm), pupilliform, entire shell consist- ing of 6¼–6¾ whorls, last whorl partially detached. Pro- toconch smooth to glossy, hemispherical, with 1½–2¼ whorls. Teleoconch with only dense, irregular growth lines. Suture depressed. Aperture rounded with conspicu- ous incision on parietal due to a deep suture, correspond- ing to parietal lamella. Aperture slightly oblique to shell axis, vertical or slightly downward sloping. Peristome slightly thickened and expanded. Parietal lamella strong, elevated, perpendicular to parietal; interior part slowly descending and ending in front of detached whorls (later- ally). A very inconspicuous palatal bulge sits on palatal lip; another, more pointed palatal tooth is deeper and lower in position. Two palatal teeth not contacting each other. Columellar lamella strongly oblique, long, and relatively sharp, with outer end close to peristome. Detached whorl accounts for a quarter of last whorl, with vallecular depres- sion corresponding to parietal, palatal, and columellar lamellae. Umbilicus closed.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:51:38.007Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-6845fc48-c95d-4a70-bab9-147b3c1e9ca6",
+    "name": "Cathaica heyuemingi ",
+    "chinese_name": "何氏华蜗牛",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang & Q.-Y. Zhang, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-59a5893e-e8cb-489a-8554-704ff57fda4a",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell (Fig. 2) low-conic, thin, dextral. Spire with strong ribs. Whorls convex. Suture deep. Umbilicus narrow, with a gradual transition from shell base. Spiral furrows absent. Shell surface with strong ribs; approximately 60 present on body whorl. Growth line between ribs indistinct. Both young and adult shells smooth and rounded. Body whorl somewhat shouldered, slightly descending in front, beneath convex. Columellar lip dilated. Aperture roundedly quadrate, slightly expanded below, internally with ring-like thickening. Aperture without basal tooth, or only slightly thickened near columellar. Peristome oblique, slightly sinuate, not continuous. Parietal callus indistinct. Shell dull, light brown, with a red band present below the periphery. Measurements: Holotype: number of whorls 5 1/2; shell width 15.9 mm; shell height 10.1 mm; aperture width 8.3 mm; aperture height 6.4 mm; umbilicus width 1.3 mm. Paratypes (n = 4): number of whorls 5 1/2; shell width 14.6–16.1 mm; shell height 9.9–11.2 mm; aperture width 7.9–9.1 mm; aperture height 5.5–6.6 mm; umbilicus width 1.2–2 mm. Genitalia (Fig. 3). Atrium short. Penis slender and externally simple. Penial sheath short, approximately one fifth the length of penis. Flagellum absent. Penial retractor muscle approximately half the length of penis. Vas deferens long and narrow, thickened near penial-retractor muscle, thickened region occupying approximately one-third. Dart saccylindrical, swollen near distal end. Proximal accessory sac two, equally developed, about half as large as dart sac. Love dart slightly curved, surface covered with dense villi and ends oriented in opposite directions, indicated by arrows on both sides of the dashed line (Fig. 3C); basal cross-section ovate, distal cross-section fusiform, approximately 6.5 mm. Mucus glands about twelve, slender, approximately equal to the length of dart sac, each with a distinct peduncle, almost unbranched, if so, usually simple, distal ends convoluted; not attached to vagina by connective tissue, opening into dart-sac chamber, continuous with opening of proximal accessory sac. Vagina cylindrical and swollen. Bursa copulatrix duct simple, anterior half somewhat inflated. Oviduct enlarged with curled lobules. Albumen gland curved ligulate. Hermaphroditic duct convoluted. Measurements (average of three individuals): DS 8.2 mm in length,\n2.3 mm in width; MG 6.1–7.8 mm; PS + P 18.1 mm; VD 19.5 mm; PR 6.1 mm; Va 6.4 mm; FO 6.2 mm; BC + BCD 15.8 mm",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:02:45.712Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-6bcd8e41-906f-4970-93d4-8f11a4f160de",
+    "name": "Cathaica qiguo ",
+    "chinese_name": "齐国华蜗牛",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Z.-Y. Wang, Y.-X. Huan & Q.-Y. Zhang, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-59a5893e-e8cb-489a-8554-704ff57fda4a",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell (Fig. 5) low-conic, thin, dextral. Whorls convex. Suture deep. Umbilicus slightly broad, with a gradual transition from shell base. Spiral furrows absent. Shell surface with fine ribs; approximately 60–90 present on body whorl, occasionally interrupted or fused. Growth line between ribs indistinct. Both young and adult shells smooth and rounded. Body whorl flattened or slightly shouldered, without distinct ascending or descending in front, beneath convex. Aperture roundedly quadrate, distinctly expanded, internally with ring-like thickening. Aperture with a very low, broad basal tooth. Peristome oblique, slightly sinuate, not continuous. Parietal callus indistinct. Shell dull, dirty white, with a very faint color band present below the periphery. Measurements. Holotype: number of whorls 5 3/8; shell width 18.3 mm; shell height 10.7 mm; aperture width 10 mm; aperture height 6.7 mm; umbilicus width 2.9 mm. Paratype (n=5): number of whorls 5 1/4–5 1/2; shell width 16.8–18.5 mm; shell height 9.7–11 mm; aperture width 9.4–10.5 mm; aperture height 6.5–7 mm; umbilicus width 2–3.1 mm. Genitalia (Fig. 6). Atrium short. Penis slender and externally simple. Penial sheath very short. Flagellum absent. Penial retractor muscle approximately half the length of penis. Vas deferens long\nand narrow, slightly thickened near penial-retractor muscle, thickened region occupying approximately one-third. Dart sac cylindrical, swollen near distal end. Proximal accessory sac two, left one slightly larger, about one-third as large as dart sac. Love dart curved, surface covered with dense villi except at the distal end; basal cross-section ovate, distal cross-section fusiform, approximately 6 mm. Mucus glands about six, slender, two long, surpassing dart sac, with complex branches; four others simple or unbranched, distal ends convoluted; not attached to vagina by connective tissue, opening into dart-sac chamber, continuous with opening of proximal accessory sac. Vagina cylindrical. Bursa copulatrix duct simple, anterior one-third slightly inflated. Oviduct enlarged with curled lobules. Albumen gland short and curved ligulate. Hermaphroditic duct convoluted. Measurements (average of three individuals): DS 6.9 mm in length, 1.8 mm in width; MG 4.8–7.2 mm; PS + P 12.1 mm; VD 13.3 mm; PR 6.9 mm; Va 5.8 mm; FO 8 mm; BC + BCD 12.1 mm.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:06:03.919Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-6d288cec-d5e5-4591-a2ff-d837b0e8ffed",
+    "name": "Moellendorffia daner",
+    "chinese_name": "儋耳多粒螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "R.-X. Lin & L.-W. Lin, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:C8F9F8B B-A1BF-41C4-B256-333B8ABB04A9",
+    "lit_id": "LIT-b3eeae24-5829-45bc-999d-86e2db6974fa",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell (Fig. 1) depressed-conical, lenticular, thin, reddish brown, with white spot near aperture, dextral, c. 4½ whorls. Suture rather deep. Spire low and domed. Periphery of last whorl strongly carinate, above middle, and clearly descending behind aperture. Protoconch with numerous regularly arranged elliptical granules. Teleoconch surface covered with bristles, longest on indistinct tubercles on keel of last whorl; long bristles about 1.0 mm long. Aper- ture vastly extended, squarish, free from preceding whorl. Peristome expanded, equally reflected. Parietal wall pro- truded to form prominent nodule; one columellar lamella slightly larger than prominent nodule; one elongated palatal lamella slightly depressed in middle. Umbilicus open, mod- erately wide and deep, approximately 30% of shell major diameter, with early whorls visible inside. Genitalia (Fig. 2). Atrium short. Penis small, extremely inflated, smooth on outside; penial pilasters not visible through wall of penis; penis internally with bilobed verge and several axial pilasters. Penial retractor muscle attached at middle of epiphallus, threadlike. Epiphallus glossy, partly helicoid, and obviously longer than penis. Flagellum tube- shaped, terminally blunt, without appendix. Vas deferens of uniform thickness, connected to epiphallus. Vagina long, uniformly inflated, unpigmented. Spermoviduct rather thin, not easily seen. Bursa copulatrix duct oval, thick, and with a long and swollen pedunculus. Bursa copulatrix blunt, thin- ner than bursa-copulatrix duct, with ribbon-like ligament. Shell measurements. Major diameter 20.80–21.50 mm, height 9.00–10.65 mm, aperture height 8.35–9.45 mm, aperture width 9.75–10.35 mm (n = 3).",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:16:13.751Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-931f9738-a92d-4876-a8c4-16bb3ccaf2b5",
+    "name": "Cathaica wangjiaxunae rubricliva",
+    "chinese_name": "王氏华蜗牛丹崖亚种",
+    "level": "Subspecies",
+    "type": "new taxon",
+    "rank": "",
+    "authority": " Z.-Y. Wang, Y.-X. Huan, Q.-Y. Zhang & X.-Y. Chen, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-59a5893e-e8cb-489a-8554-704ff57fda4a",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell (Fig. 8) depressed, thin, dextral. Whorls convex. Suture slightly impressed. Umbilicus narrow, with a gradual transition from shell base. Spiral furrows absent. Shell surface with shallow ribs. Growth lines between ribs indistinct. Young shell carinate, both young and adult shells smooth. Body whorl with blunt keel, without distinct ascending or descending in front, beneath convex. Aperture roundedly quadrate, slightly expanded, internally with ring-like thickening. Aperture without basal tooth. Peristome oblique, nearly straight, not continuous. Parietal callus indistinct. Shell dull, light yellow, with a reddish-brown band present below the periphery.\nMeasurements. Holotype: number of whorls 5 1/8; shell width 14.4 mm; shell height 7.3 mm; aperture width 8.2 mm; aperture height 5.8 mm; umbilicus width 1.3 mm. Paratype (n=3): number of whorls 4 7/8–5 1/8; shell width 13.1–14.4 mm; shell height 7.1–7.3 mm; aperture width 7.9–8.3 mm; aperture height 5.2–6 mm; umbilicus width 1–1.7 mm. Genitalia (Fig. 9). Atrium short. Penis slender and externally simple. Penial sheath very short. Flagellum absent. Penial retractor muscle approximately half the length of penis. Vas deferens long and narrow, slightly thickened near penial-retractor muscle, thickened region occupying approximately one-third. Dart sac cylindrical, swollen near distal end. Proximal accessory sac two, small and equally developed. Love dart slightly curved, surface covered with dense villi except at the distal end, indicated by arrows on both sides of the dashed line (Fig. 9C); basal cross-section ovate, distal cross-section fusiform, approximately 5 mm. Mucus glands about 8–10, ranging from one-third the length of the dart sac to equal in length, the middle glands being relatively longer; glands inflated, each with a distinct peduncle, uncurved and usually unbranched, if branched, then only slightly; not attached to the vagina by connective tissue, opening into dart-sac chamber, continuous with opening of proximal accessory sac. Vagina cylindrical. Bursa copulatrix duct simple, anterior half distinctly inflated. Oviduct enlarged with curled lobules. Albumen gland short and curved ligulate. Hermaphroditic duct convoluted. Measurements (average of three individuals): DS 9.6 mm in length, 2.8 mm in width; MG 4.1–9.7 mm; PS + P 17.1 mm; VD 22.6 mm; PR 7.8 mm; Va 5.6 mm; FO 6 mm; BC + BCD 12.1 mm.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:07:32.474Z"
+      }
+    ]
   }
 ]

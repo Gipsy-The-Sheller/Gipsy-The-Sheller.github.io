@@ -239,9 +239,44 @@ def main():
     localities = [sample_locality(item) for item in samples]
     zloc = []
 
+    tax_by_id = {str(t.get('id')): t for t in tax if isinstance(t, dict) and t.get('id')}
+    SPECIES_GROUP_LEVELS = {'species', 'subspecies', 'variety', 'form'}
+    NON_NAME_BEARING_TYPES = {'new synonym', 'type species designation', 'common record'}
+
+    def effective_valid_taxon_id(raw_id):
+        cur = str(raw_id or '').strip()
+        seen = set()
+        for _ in range(64):
+            if not cur or cur in seen:
+                break
+            seen.add(cur)
+            rec = tax_by_id.get(cur)
+            if not isinstance(rec, dict):
+                break
+            nxt = str(rec.get('valid_tax_id') or '').strip()
+            if not nxt or nxt == cur:
+                break
+            cur = nxt
+        return cur
+
+    def valid_species_id(raw_id):
+        tid = effective_valid_taxon_id(raw_id)
+        rec = tax_by_id.get(tid)
+        if not isinstance(rec, dict):
+            return ''
+        rtype = str(rec.get('type') or '').strip().lower()
+        if rtype in NON_NAME_BEARING_TYPES:
+            return ''
+        level = str(rec.get('level') or '').strip().lower()
+        if level not in SPECIES_GROUP_LEVELS:
+            return ''
+        return tid
+
     prov_counts = Counter()
+    prov_species = {pname: set() for pname in prov_names}
     unmatched = 0
-    for text in localities + zloc:
+    sample_locality_pairs = list(zip(samples, localities)) + [(None, text) for text in zloc]
+    for sample, text in sample_locality_pairs:
         text = (text or '').strip()
         if not text:
             continue
@@ -256,12 +291,19 @@ def main():
         if not hits:
             unmatched += 1
         else:
+            species_id = valid_species_id(sample.get('tax_id')) if isinstance(sample, dict) else ''
             for h in set(hits):
                 prov_counts[h] += 1
+                if species_id:
+                    prov_species.setdefault(h, set()).add(species_id)
 
     provinces = []
     for pname in prov_names:
-        provinces.append({'name': pname, 'count': prov_counts.get(pname, 0)})
+        provinces.append({
+            'name': pname,
+            'count': prov_counts.get(pname, 0),
+            'species_count': len(prov_species.get(pname, ())),
+        })
     provinces.sort(key=lambda x: (-x['count'], x['name']))
 
     contributor_top, contributor_total = build_contributor_overview(REPO, 10)
@@ -288,7 +330,8 @@ def main():
         'localities_source': 'registered SMPid locality / China province fields (sample.json)',
     }
     out = os.path.join(REPO, 'dctm_overview.json')
-    json.dump(overview, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(overview, fh, ensure_ascii=False, indent=2)
     print('written', out)
     print('counts', overview['counts'])
     print('families', families)

@@ -20734,5 +20734,113 @@
         "at": "2026-12-26T05:18:24.537Z"
       }
     ]
+  },
+  {
+    "id": "LIT-193b2676-2cd2-436d-9b28-e550c7efaaf5",
+    "title": "Additional new species of Diaphera Albers, 1850 from China, with notes on two species of Diaphera previously assigned to Sinoennea Kobelt, 1904 (Gastropoda: Stylommatophora: Diapheridae)",
+    "authors": "AUTH-a79fc923-7757-44fe-ab2c-ca1d9604490f; Yi-Feng Fang; Li-Wen Lin",
+    "journal": "Journal of Conchology",
+    "year": "2026",
+    "volume": "45",
+    "issue": "6",
+    "pages": "968-972",
+    "article_number": "",
+    "doi": "10.61733/jconch/4575",
+    "url": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:7A3DE705-9F54-4FDF-8BDD-E9541CFE8C92",
+    "is_oa": true,
+    "abstract": "Diaphera bagua Z.-Y. Chen, sp. nov. is described and illustrated from Guangxi, China. The new species can be distinguished from Diaphera lini Z.-Y. Chen & Páll-Gergely, 2020, also known from Guangxi, by its glossy shell and closed umbilicus. Two known species, Sinoennea atomaria (Dautzenberg, 1894) from Vietnam and Sinoennea ziminae Yang et al., 2012 from Hubei, China, are reassigned to Diaphera based on shell morphology.",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:47:06.012Z"
+      }
+    ]
+  },
+  {
+    "id": "LIT-59a5893e-e8cb-489a-8554-704ff57fda4a",
+    "title": "Two new species and one new subspecies of Cathaica Möllendorff, 1884 from the Taihang Mountains and Yimeng Mountains, northern China (Stylommatophora: Camaenidae)",
+    "authors": "Zhi-Yao Wang; Quan-Yu Zhang; Yu-Xuan Huan; Xiao-Yu Chen",
+    "journal": "CATHAICA (贝类多样性研究)",
+    "year": "2026",
+    "volume": "2",
+    "issue": "1",
+    "pages": "1-16",
+    "article_number": "",
+    "doi": "10.5281/zenodo.18368211",
+    "url": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:B014CDCF-D6A0-42FB-9DAD-4282731FB0B0",
+    "is_oa": true,
+    "abstract": "In this study, we describe two new species and one new subspecies from the Taihang Mountains and Yimeng Mountains: Cathaica heyuemingi Wang & Zhang, sp. nov., C. qiguo Wang, Huan & Zhang, sp. nov., and C. wangjiaxunae rubricliva Wang, Huan, Zhang & Chen, ssp. nov. These taxa are morphologically similar to C. fasciola (Draparnaud, 1801), and C. pyrrhozona (Philippi, 1847), but differ in several shell characters, genital structures, and ecological habits. Anatomical and phylogenetic analyses were conducted to clarify their taxonomic status, and the results support their distinctiveness. This study also expands the known species diversity of Cathaica in northern China.",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T05:57:25.092Z"
+      }
+    ]
+  },
+  {
+    "id": "LIT-b3eeae24-5829-45bc-999d-86e2db6974fa",
+    "title": "New species of Moellendorffia Ancey, 1887 and Trichelix Ancey, 1887 from China (Gastropoda: Eupulmonata: Camaenidae)",
+    "authors": "Li-Wen Lin; Ran-Xi Lin",
+    "journal": "Journal of Conchology",
+    "year": "2026",
+    "volume": "45",
+    "issue": "5",
+    "pages": "799-805",
+    "article_number": "",
+    "doi": "10.61733/jconch/4567",
+    "url": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:3033AD89-12AC-4B9A-B53B-7078500C45DD",
+    "is_oa": true,
+    "abstract": "Two new Chinese camaenid species, Moellendorffia daner sp. nov. [儋耳多粒螺] from Hainan Province and Trichelix gengqii sp. nov. [耿齐绒粒螺] from Sichuan Province, are described in this paper. Photographs of the shells and the genitalia of these two new species are provided along with a distribution map of known Moellendorffia and Trichelix species from China and adjacent areas.",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:13:26.036Z"
+      }
+    ]
+  },
+  {
+    "id": "LIT-b91ad287-87fe-4714-b98e-5469866c65e4",
+    "title": "Taxonomic review of some Chinese species of Moellendorffia, with the description of a new species from Guangdong (Gastropoda, Stylommatophora, Camaenidae) \n中国多粒螺属部分物种分类修订及广东省一新种记述 （腹足纲：柄眼目：坚齿螺科）",
+    "authors": "Ran-Xi Lin; AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a",
+    "journal": "CATHAICA (贝类多样性研究)",
+    "year": "2026",
+    "volume": "2",
+    "issue": "9",
+    "pages": "87-98",
+    "article_number": "",
+    "doi": "10.5281/zenodo.22105141",
+    "url": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:A26B8B1A-ED18-42B2-A095-246F7557730B",
+    "is_oa": true,
+    "abstract": "The rich karst topography of southern China supports a high diversity of camaenid land snails, including Moellendorffia Ancey, 1887, but the taxonomy and phylogenetic relationships of several Chinese species remain insufficiently studied. Here, we present a taxonomic review of some Chinese Moellendorffia based on shell morphology, genital anatomy, and mitochondrial COI and 16S sequences. A new species, Moellendorffia shenlong sp. nov., is described from Guangdong Province. In addition, anatomical information is provided for selected species, and the phylogenetic placement of Moellendorffia is discussed.\n本文针对多粒螺属 Moellendorffia 的分类开展修订研究，是该属首次分子系统学分析。 研究基于 2022–2024 年采集于华南地区的标本，结合线粒体 COI、16S 基因序列构建最大似 然树与贝叶斯系统发育树，结果支持多粒螺属为单系群。本文从广东阳江发现并描述新物种 神龙多粒螺（Moellendorffia shenlong sp. nov.），该新种与近缘种 M. cf. eastlakeana 互为姐妹 群，遗传距离显著，具分类独立性，其壳体形态易与其他同属物种区分。研究同时补充了伊 氏多粒螺 M. eastlakeana、苦僧多粒螺 M. kuguaheshang、三凹多粒螺雕刻亚种 M. trisinuata sculpticoncha 的解剖学特征，明确了部分类群的系统发育关系，进一步丰富了对华南岩溶地 貌陆生蜗牛多样性的认识。",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:30:47.053Z"
+      }
+    ]
   }
 ]

@@ -11,7 +11,7 @@
   <script src="../assets/js/dctm-platform.js?v=20261259"></script>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261256">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261261">
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261231">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
   <link rel="stylesheet" href="../assets/css/dctm-offline.css?v=20261252">
@@ -260,9 +260,23 @@
               <span class="sub">D3 · SMPid locality</span>
             </div>
             <div class="panel acrylic">
+              <div class="dctm-toolbar locality-map-toolbar">
+                <div class="decade-series-picker locality-metric-picker">
+                  <button type="button" class="chip-btn decade-series-toggle" :class="{ active: localityMapMenuOpen }" :aria-expanded="localityMapMenuOpen ? 'true' : 'false'" aria-haspopup="true" @click="localityMapMenuOpen = !localityMapMenuOpen">
+                    {{ L('展示指标', 'Metric') }}: {{ L(localityMetricDef.zh, localityMetricDef.en) }} ▾
+                  </button>
+                  <div v-if="localityMapMenuOpen" class="decade-series-menu locality-metric-menu" role="radiogroup" :aria-label="L('热图展示指标', 'Heatmap metric')">
+                    <label v-for="m in localityMetricDefs" :key="m.key" class="decade-series-option">
+                      <input type="radio" name="locality-map-metric" :value="m.key" v-model="localityMapMetric" @change="localityMapMenuOpen = false">
+                      <span>{{ L(m.zh, m.en) }}</span>
+                    </label>
+                  </div>
+                  <div v-if="localityMapMenuOpen" class="decade-series-backdrop" @click="localityMapMenuOpen = false"></div>
+                </div>
+              </div>
               <div id="d3-map" class="d3-chart map-chart"></div>
               <p v-if="overviewData && overviewData.counts && overviewData.counts.localities_considered === 0" class="state-line">{{ L('当前已注册 SMPid 暂无 locality 字段；登记样本产地后将自动生成省份热图（地图边界由本地 GeoJSON + D3 自行绘制）。', 'No locality field has been registered on SMPid specimens yet; the province heatmap will populate automatically once specimen localities are recorded (boundaries drawn locally with GeoJSON + D3).') }}</p>
-              <p class="form-hint">{{ L('仅使用已注册 SMPid（sample.json）的 locality 字段，按省级行政区聚合；地图由本地 GeoJSON 与 D3 自行绘制，不依赖在线瓦片。点击任意省份可跳转到 Advanced search，自动填充 [province] 查询并列出相关物种（检索同时覆盖 TAXid 的遗留产地文本与已注册 SMPid locality）。', 'Only locality fields from registered SMPid records (sample.json) are used, aggregated to provincial-level regions. The map is drawn locally from bundled GeoJSON with D3, with no online tiles. Click any province to open Advanced search with a pre-filled [province] query (search covers both legacy TAXid locality text and registered SMPid localities).') }}</p>
+              <p class="form-hint">{{ L('仅使用已注册 SMPid（sample.json）的 locality 字段，按省级行政区聚合；地图由本地 GeoJSON 与 D3 自行绘制，不依赖在线瓦片。可切换展示 SMPid 样本数或关联到的有效种数量（按 SMPid 的 tax_id 沿 valid_tax_id 链解析后，对种级/亚种级等种级分类单元按省去重计数）。点击任意省份可跳转到 Advanced search，自动填充 [province] 查询并列出相关物种（检索同时覆盖 TAXid 的遗留产地文本与已注册 SMPid locality）。', 'Only locality fields from registered SMPid records (sample.json) are used, aggregated to provincial-level regions. The map is drawn locally from bundled GeoJSON with D3, with no online tiles. Switch between SMPid sample counts and associated valid species counts (each SMPid tax_id is resolved through valid_tax_id and distinct species-group taxa are counted per province). Click any province to open Advanced search with a pre-filled [province] query (search covers both legacy TAXid locality text and registered SMPid localities).') }}</p>
             </div>
           </section>
         </div>
@@ -1831,10 +1845,22 @@
           adminAvailable: false,
           decadeChartMode: 'distribution',
           decadeSeriesMenuOpen: false,
-          decadeSeriesSelected: ['literature', 'new_taxa']
+          decadeSeriesSelected: ['literature', 'new_taxa'],
+          localityMapMetric: 'samples',
+          localityMapMenuOpen: false
         };
       },
       computed: {
+        localityMetricDefs() {
+          return [
+            { key: 'samples', zh: 'SMPid 样本数', en: 'SMPid samples' },
+            { key: 'species', zh: '有效种数量', en: 'Valid species' }
+          ];
+        },
+        localityMetricDef() {
+          const defs = this.localityMetricDefs || [];
+          return defs.find((d) => d.key === this.localityMapMetric) || defs[0];
+        },
         decadeSeriesDefs() {
           const base = [
             { key: 'literature', zh: '文献', en: 'Literature', color: '#4e699a', default: true },
@@ -2203,6 +2229,9 @@
         decadeChartMode() {
           if (this.activeTab === 'overview') this.$nextTick(() => this.drawDecadeChart());
         },
+        localityMapMetric() {
+          if (this.activeTab === 'overview') this.$nextTick(() => this.drawProvinceMap());
+        },
         decadeSeriesSelected: {
           deep: true,
           handler() {
@@ -2218,7 +2247,8 @@
         if (this.activeTab === 'tree') this.treeMounted = true;
         this._onKey = (e) => {
           if (e.key !== 'Escape') return;
-          if (this.licenseOpen) this.licenseOpen = false;
+          if (this.localityMapMenuOpen) this.localityMapMenuOpen = false;
+          else if (this.licenseOpen) this.licenseOpen = false;
           else if (this.tabsMoreOpen) this.tabsMoreOpen = false;
           else if (this.curationCreateOpen) this.closeCurationCreate();
           else if (this.modalItem) this.closeModal();
@@ -2628,6 +2658,7 @@
           this.activeTab = tab;
           this.tabsMoreOpen = false;
           this.licenseOpen = false;
+          this.localityMapMenuOpen = false;
           if (tab === 'molecular') this.ensureMolecularDatasetLoaded();
           if (tab === 'tree') this.treeMounted = true;
           if (tab !== 'links') {
@@ -3766,13 +3797,19 @@
         },
         drawProvinceMap() {
           const el = document.getElementById('d3-map');
-          if (!el || !this.chinaGeo) return;
+          if (!el || !this.chinaGeo || !this.overviewData) return;
           el.innerHTML = '';
           const width = Math.max(360, el.clientWidth || 900);
           const height = Math.max(380, Math.round(width * 0.62));
+          const useSpecies = this.localityMapMetric === 'species';
+          const metric = useSpecies ? 'species_count' : 'count';
+          const metricLabel = useSpecies
+            ? this.L('有效种数量', 'Valid species')
+            : this.L('SMPid 记录数', 'SMPid records');
+          const rows = this.overviewData.provinces || [];
           const counts = {};
-          for (const p of this.overviewData.provinces || []) counts[p.name] = p.count;
-          const max = d3.max(this.overviewData.provinces || [], (d) => d.count) || 1;
+          for (const p of rows) counts[p.name] = Number(p[metric]) || 0;
+          const max = d3.max(rows, (d) => Number(d[metric]) || 0) || 1;
           const color = d3.scaleSequential().domain([1, max])
             .interpolator(d3.interpolateRgbBasis(['#dce5f1', '#9fb3d1', '#4e699a', '#ba3e45']));
           const projection = d3.geoMercator().fitExtent([[16, 16], [width - 16, height - 16]], this.chinaGeo);
@@ -3795,7 +3832,7 @@
               tooltip.style('display', 'block')
                 .style('left', (event.clientX + 14) + 'px')
                 .style('top', (event.clientY + 14) + 'px')
-                .html('<strong>' + d.properties.name + '</strong><br>' + this.L('SMPid 记录数', 'SMPid records') + ': ' + n + '<br><span style="opacity:.8">' + this.L('点击检索该省物种', 'Click to search species') + '</span>');
+                .html('<strong>' + d.properties.name + '</strong><br>' + metricLabel + ': ' + n + '<br><span style="opacity:.8">' + this.L('点击检索该省物种', 'Click to search species') + '</span>');
             })
             .on('mouseleave', () => tooltip.style('display', 'none'));
         }

@@ -2212,6 +2212,15 @@ textarea.input {
   min-height: 420px;
 }
 
+.locality-map-toolbar {
+  align-items: center;
+  gap: 10px;
+}
+
+.locality-metric-menu {
+  min-width: 210px;
+}
+
 .contributor-chart {
   min-height: 120px;
 }

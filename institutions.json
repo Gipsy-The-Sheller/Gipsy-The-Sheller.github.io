@@ -685,5 +685,131 @@
         "at": "2026-12-22T02:44:58.151Z"
       }
     ]
+  },
+  {
+    "abbreviation": "HYX",
+    "name": "郇宇轩",
+    "name_en": "Yu-Xuan Huan private collection",
+    "aliases": [],
+    "kind": "personal",
+    "country": "中国",
+    "notes": "",
+    "id": "INST-25d343c6-a6f2-48b2-a0fc-93c5d7b3a90b",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:32:08.880Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "ZQY",
+    "name": "张权瑀",
+    "name_en": "Quan-Yu Zhang private collection",
+    "aliases": [],
+    "kind": "personal",
+    "country": "",
+    "notes": "",
+    "id": "INST-31930e71-27be-4e98-bafb-3662efb1143c",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-26T08:48:14.377Z",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:29:04.939Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "WZY",
+    "name": "王志遥",
+    "name_en": "Zhi-Yao Wang private collection",
+    "aliases": [],
+    "kind": "personal",
+    "country": "中国",
+    "notes": "",
+    "id": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:30:27.865Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "LLW",
+    "name": "林理文",
+    "name_en": "Private collection of Li-Wen Lin",
+    "aliases": [
+      "Fuzhou, China"
+    ],
+    "kind": "personal",
+    "country": "",
+    "notes": "",
+    "id": "INST-ada4d5b8-ab1e-4fa1-9e79-60cbb467b7dd",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-26T08:01:57.134Z",
+        "fields": [
+          "name_en"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-26T08:02:33.910Z",
+        "fields": [
+          "aliases"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:01:31.469Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "AM",
+    "name": "澳大利亚博物馆",
+    "name_en": "Australian Museum, Sydney",
+    "aliases": [],
+    "kind": "institution",
+    "country": "",
+    "notes": "",
+    "id": "INST-f2a4696c-df40-4f8c-9ac0-bb164ac543a6",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:03:34.205Z"
+      }
+    ]
   }
 ]

@@ -249,5 +249,227 @@
         "at": "2026-12-25T04:27:46.271Z"
       }
     ]
+  },
+  {
+    "name": "Barna Páll-Gergely",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "0000-0002-6167-7221",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-046f618f-f4c9-45de-8ec6-3f71201ebd14",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:03:02.152Z"
+      }
+    ]
+  },
+  {
+    "name": "Quan-Yu Zhang",
+    "full_name": "张权瑀",
+    "aliases": [],
+    "orcid": "0009-0006-8534-1710",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-10293f93-f41c-4a1c-b771-59ea1989840a",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-26T08:47:55.780Z",
+        "fields": [
+          "full_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:15:30.340Z"
+      }
+    ]
+  },
+  {
+    "name": "Yu-Xuan Huan",
+    "full_name": "郇宇轩",
+    "aliases": [],
+    "orcid": "0009-0001-8319-6218",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-726e1f62-5743-4373-9fcd-2d56804ab6a4",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-26T07:21:16.097Z",
+        "fields": [
+          "orcid"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-26T07:33:45.788Z",
+        "fields": [
+          "full_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:18:26.219Z"
+      }
+    ]
+  },
+  {
+    "name": "Yue-Ming He",
+    "full_name": "何岳铭",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-8e22156b-2f7d-47f0-8fb0-b51ac7e0f356",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-26T07:33:14.696Z",
+        "fields": [
+          "full_name"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:24:15.923Z"
+      }
+    ]
+  },
+  {
+    "name": "Zhi-Yao Wang",
+    "full_name": "王志遥",
+    "aliases": [],
+    "orcid": "0009-0001-3113-4058",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-9a780ee3-808d-4da1-ac1f-a640941fb3af",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:10:57.679Z"
+      }
+    ]
+  },
+  {
+    "name": "Ran-Xi Lin",
+    "full_name": "林然熙",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-9c351bba-ef07-41a4-b096-3fcfcdb346a0",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:13:07.019Z"
+      }
+    ]
+  },
+  {
+    "name": "Li-Wen Lin",
+    "full_name": "林理文",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-a70028ae-d8ff-4ad2-bfac-b2c24559b2ca",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:48:24.176Z"
+      }
+    ]
+  },
+  {
+    "name": "Han Gao",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "0009-0007-8458-7222",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-a9dd1bc8-9f63-4420-8ccd-9a0e8bf72234",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:12:18.062Z"
+      }
+    ]
+  },
+  {
+    "name": "Xiao-Yu Chen",
+    "full_name": "陈笑宇",
+    "aliases": [],
+    "orcid": "0009-0006-5774-0749",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-cf05fb2a-f1eb-4ed5-9f39-d1d18073a59b",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:19:19.212Z"
+      }
+    ]
+  },
+  {
+    "name": "Yi-Feng Fang",
+    "full_name": "方一峰",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-ec5ec3cc-79fc-45ee-a230-44ad5e8810b7",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:49:09.876Z"
+      }
+    ]
   }
 ]

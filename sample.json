@@ -4974,5 +4974,731 @@
         "at": "2026-12-26T03:13:59.410Z"
       }
     ]
+  },
+  {
+    "id": "SMP-032eb53b-77bd-44c8-b2cd-4f75807b30c2",
+    "tax_id": "TAX-13561297-b231-46d4-ac34-eb1485ecab01",
+    "collector": "Ji-Lin Jiang & Ran-Xi Lin",
+    "type_status": "non_type",
+    "country": "China",
+    "province": "广东省",
+    "voucher": [],
+    "latitude": 22.4367222222,
+    "longitude": 111.9408333333,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Tongtianlazhu [通天蜡烛], Chunwan Town [春湾镇], Yangjiang City [阳江市], Guangdong Province",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:45:23.238Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-2cba4907-7b7f-4a48-9fee-6d59bda8c111",
+    "tax_id": "TAX-6bcd8e41-906f-4970-93d4-8f11a4f160de",
+    "collector": "Zhi-Yao Wang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "山东省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "20240128D"
+      }
+    ],
+    "latitude": 36.7833333333,
+    "longitude": 118.3,
+    "altitude": "100 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shanwang Village [山王村], Linzi District [临淄区], Zibo City [淄博市], Shandong Province [山东省]",
+    "description": "exhibits considerable variation in body size and inhabits low limestone hills, typically occurring at the base of exposed rock faces or near rubble piles. Due to its habitat being close to areas of human activity, the population may be subject to some degree of threat",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:36:18.829Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-3678a255-d803-4766-b7da-3303fd898e0c",
+    "tax_id": "TAX-6bcd8e41-906f-4970-93d4-8f11a4f160de",
+    "collector": "Yu-Xuan Huan",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "山东省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10111"
+      }
+    ],
+    "latitude": 36.7833333333,
+    "longitude": 118.3,
+    "altitude": "100 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shanwang Village [山王村], Linzi District [临淄区], Zibo City [淄博市], Shandong Province [山东省]",
+    "description": "exhibits considerable variation in body size and inhabits low limestone hills, typically occurring at the base of exposed rock faces or near rubble piles. Due to its habitat being close to areas of human activity, the population may be subject to some degree of threat",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:23:14.558Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-392b4f25-1b94-473b-8162-ad792f445aa6",
+    "tax_id": "TAX-6845fc48-c95d-4a70-bab9-147b3c1e9ca6",
+    "collector": "Quan-Yu Zhang",
+    "type_status": "non_type",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "20240505A"
+      }
+    ],
+    "latitude": 35.6,
+    "longitude": 113.8,
+    "altitude": "450 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Paishitou Township [拍石头乡], Huixian City [辉县市], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits limestone crevices on low-altitude hilly ridges",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:17:46.564Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-3adf3884-4aaa-462d-993d-4aae778dd560",
+    "tax_id": "TAX-3b3dbfed-7fbc-48f9-a50b-66c6b554d71b",
+    "collector": "Hao-Fei Fan",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "voucher": [
+      {
+        "institution": "",
+        "number": ""
+      }
+    ],
+    "latitude": 25.1827777778,
+    "longitude": 110.2627777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:59:18.377Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-413cafc8-8fba-4b56-9ff4-34124b5e67a5",
+    "tax_id": "TAX-13561297-b231-46d4-ac34-eb1485ecab01",
+    "collector": "Ji-Lin Jiang & Ran-Xi Lin",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "广东省",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 206998-207003"
+      }
+    ],
+    "latitude": 22.4510555556,
+    "longitude": 111.9565277778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Chunwan Stone Forest [春湾石林], Chunwan Town [春湾镇], Yangjiang City [阳江市], Guangdong Province",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:42:27.481Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-62e4fa41-dec2-4c48-9c29-85024925ee17",
+    "tax_id": "TAX-23b9db45-61ee-48f7-946d-7bf08239487c",
+    "collector": "Hui-hui Tang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "四川省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10095"
+      }
+    ],
+    "latitude": 26.4833333333,
+    "longitude": 102.6833333333,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Yezu Township [野租乡], Huidong County [会东县], Liangshan Yi Autonomous Prefecture [凉山彝族 自治州], Sichuan Province",
+    "description": "This species was found living among rocks and soil in a bamboo forest. The bamboo forest has less humus, which in turn leads to the scarcity of this species and makes it difficult to find.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:21:23.393Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-72e671ab-eac4-475b-bb06-445149efc30d",
+    "tax_id": "TAX-6845fc48-c95d-4a70-bab9-147b3c1e9ca6",
+    "collector": "Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10109"
+      }
+    ],
+    "latitude": 35.6,
+    "longitude": 113.8,
+    "altitude": "450 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Paishitou Township [拍石头乡], Huixian City [辉县市], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits limestone crevices on low-altitude hilly ridges",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:16:01.653Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-73cdcfc9-8682-47c1-926d-ff7eab3ef585",
+    "tax_id": "TAX-23b9db45-61ee-48f7-946d-7bf08239487c",
+    "collector": "Hui-hui Tang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "四川省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10094"
+      }
+    ],
+    "latitude": 26.4833333333,
+    "longitude": 102.6833333333,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Yezu Township [野租乡], Huidong County [会东县], Liangshan Yi Autonomous Prefecture [凉山彝族 自治州], Sichuan Province",
+    "description": "This species was found living among rocks and soil in a bamboo forest. The bamboo forest has less humus, which in turn leads to the scarcity of this species and makes it difficult to find",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:19:38.365Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-7f962c5e-4783-4ee8-901d-e9b659accbca",
+    "tax_id": "TAX-6845fc48-c95d-4a70-bab9-147b3c1e9ca6",
+    "collector": "Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10108"
+      }
+    ],
+    "latitude": 35.6,
+    "longitude": 113.8,
+    "altitude": "450 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Paishitou Township [拍石头乡], Huixian City [辉县市], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits limestone crevices on low-altitude hilly ridges",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:10:47.195Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-87090378-6b48-4b5f-b7ac-868c19c09f2b",
+    "tax_id": "TAX-931f9738-a92d-4876-a8c4-16bb3ccaf2b5",
+    "collector": "Yu-Xuan Huan",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河北省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "20240213A"
+      }
+    ],
+    "latitude": 36.9666666667,
+    "longitude": 113.8833333333,
+    "altitude": "1200 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "North of Huoshui Township [活水乡北部], Wuan City [武安市], Handan City [邯郸市], Hebei Province [河北省]",
+    "description": "inhabits the Zhangshiyan landforms [嶂石岩地貌] on the eastern slopes of the Taihang Mountains, where the bedrock is composed of hard red sandstone. This subspecies is restricted to crevices in the upper portions of cliff faces.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:47:55.649Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-87697e0d-99e5-4011-a15d-fae8ba575e00",
+    "tax_id": "TAX-931f9738-a92d-4876-a8c4-16bb3ccaf2b5",
+    "collector": "Yu-Xuan Huan",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "河北省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10112"
+      }
+    ],
+    "latitude": 36.9666666667,
+    "longitude": 113.8833333333,
+    "altitude": "1200 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "North of Huoshui Township [活水乡北部], Wuan City [武安市], Handan City [邯郸市], Hebei Province [河北省]",
+    "description": "inhabits the Zhangshiyan landforms [嶂石岩地貌] on the eastern slopes of the Taihang Mountains, where the bedrock is composed of hard red sandstone. This subspecies is restricted to crevices in the upper portions of cliff faces.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:42:34.957Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-a07e9043-f932-406b-88c0-d593450cb6a9",
+    "tax_id": "TAX-931f9738-a92d-4876-a8c4-16bb3ccaf2b5",
+    "collector": "Zhi-Yao Wang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河北省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "20240422A"
+      }
+    ],
+    "latitude": 36.9666666667,
+    "longitude": 113.8833333333,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "North of Huoshui Township [活水乡北部], Wuan City [武安市], Handan City [邯郸市], Hebei Province [河北省]",
+    "description": "inhabits the Zhangshiyan landforms [嶂石岩地貌] on the eastern slopes of the Taihang Mountains, where the bedrock is composed of hard red sandstone. This subspecies is restricted to crevices in the upper portions of cliff faces.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:50:32.283Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-b7118566-4028-47b5-abea-3b3896cf984e",
+    "tax_id": "TAX-3b3dbfed-7fbc-48f9-a50b-66c6b554d71b",
+    "collector": "Hao-Fei Fan",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "voucher": [
+      {
+        "institution": "INST-ef33c953-4a9d-4517-9f92-809f084ce06a",
+        "number": "C 00201-00203"
+      }
+    ],
+    "latitude": 25.1827777778,
+    "longitude": 110.2627777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shangyue Mountain [上月山], Xiangshan District [象山区], Guilin City, Guangxi",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:57:09.208Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-be1614f3-025e-4a0e-a79e-12bb9647dfab",
+    "tax_id": "TAX-6bcd8e41-906f-4970-93d4-8f11a4f160de",
+    "collector": "Yu-Xuan Huan",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "山东省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10110"
+      }
+    ],
+    "latitude": 36.7833333333,
+    "longitude": 118.3,
+    "altitude": "100 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shanwang Village [山王村], Linzi District [临淄区], Zibo City [淄博市], Shandong Province [山东省]",
+    "description": "exhibits considerable variation in body size and inhabits low limestone hills, typically occurring at the base of exposed rock faces or near rubble piles. Due to its habitat being close to areas of human activity, the population may be subject to some degree of threat",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:20:27.944Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-c33d670f-0a6c-4b69-8b24-4e8f9588bad6",
+    "tax_id": "TAX-13561297-b231-46d4-ac34-eb1485ecab01",
+    "collector": "Ji-Lin Jiang & Ran-Xi Lin",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "广东省",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 206997"
+      }
+    ],
+    "latitude": 22.4510555556,
+    "longitude": 111.9565277778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Chunwan Stone Forest [春湾石林], Chunwan Town [春湾镇], Yangjiang City [阳江市], Guangdong Province",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:40:01.348Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-c345cfa8-4b7b-40dd-a4d9-9ca9b1181e31",
+    "tax_id": "TAX-6d288cec-d5e5-4591-a2ff-d837b0e8ffed",
+    "collector": "local residents",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "海南省",
+    "voucher": [],
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Qiongzhong Li and Miao Autonomous County [琼中黎族苗族自治县], Hainan Province",
+    "description": "This species lives under fallen tree trunks and branches in the forest",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:28:49.541Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-cbb2c9a3-c6e3-4003-9ad2-c61524982906",
+    "tax_id": "TAX-3b3dbfed-7fbc-48f9-a50b-66c6b554d71b",
+    "collector": "Hao-Fei Fan",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10116"
+      }
+    ],
+    "latitude": 25.1827777778,
+    "longitude": 110.2627777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shangyue Mountain [上月山], Xiangshan District [象山区], Guilin City, Guangxi",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:53:15.765Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-cddd47c6-7c7f-40d1-b7a9-cd633504e9ee",
+    "tax_id": "TAX-6bcd8e41-906f-4970-93d4-8f11a4f160de",
+    "collector": "Yu-Xuan Huan",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "山东省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "20240714A"
+      }
+    ],
+    "latitude": 36.7833333333,
+    "longitude": 118.3,
+    "altitude": "100 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shanwang Village [山王村], Linzi District [临淄区], Zibo City [淄博市], Shandong Province [山东省]",
+    "description": "exhibits considerable variation in body size and inhabits low limestone hills, typically occurring at the base of exposed rock faces or near rubble piles. Due to its habitat being close to areas of human activity, the population may be subject to some degree of threat",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:34:24.077Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-ce223fe1-07c5-4890-b98a-52e37b8226dc",
+    "tax_id": "TAX-6d288cec-d5e5-4591-a2ff-d837b0e8ffed",
+    "collector": "local residents",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "海南省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10093"
+      }
+    ],
+    "latitude": 19.1166666667,
+    "longitude": 109.1666666667,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Bawangling [霸王岭], Changjiang Li Autonomous County [昌江黎族自治县], Hainan Province",
+    "description": "This species lives under fallen tree trunks and branches in the forest",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:27:26.300Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-e50b4bf0-d7e9-4b20-ba63-7c41f8639527",
+    "tax_id": "TAX-931f9738-a92d-4876-a8c4-16bb3ccaf2b5",
+    "collector": "Yu-Xuan Huan",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河北省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10113"
+      }
+    ],
+    "latitude": 36.9666666667,
+    "longitude": 113.8833333333,
+    "altitude": "1200 米",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "North of Huoshui Township [活水乡北部], Wuan City [武安市], Handan City [邯郸市], Hebei Province [河北省]",
+    "description": "inhabits the Zhangshiyan landforms [嶂石岩地貌] on the eastern slopes of the Taihang Mountains, where the bedrock is composed of hard red sandstone. This subspecies is restricted to crevices in the upper portions of cliff faces.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T06:46:08.916Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-fcfc172c-2be3-4203-8391-42eafbdc1faf",
+    "tax_id": "TAX-6d288cec-d5e5-4591-a2ff-d837b0e8ffed",
+    "collector": "local residents",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "海南省",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10092"
+      }
+    ],
+    "latitude": 19.1166666667,
+    "longitude": 109.1666666667,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Bawangling [霸王岭], Changjiang Li Autonomous County [昌江黎族自治县], Hainan Province",
+    "description": "This species lives under fallen tree trunks and branches in the forest",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T08:25:48.254Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-fed66e3d-1e9a-4f3d-b494-3b92e22bd5b5",
+    "tax_id": "TAX-3b3dbfed-7fbc-48f9-a50b-66c6b554d71b",
+    "collector": "Hao-Fei Fan",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "C.607902"
+      }
+    ],
+    "latitude": 25.1827777778,
+    "longitude": 110.2627777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shangyue Mountain [上月山], Xiangshan District [象山区], Guilin City, Guangxi",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T07:55:52.594Z"
+      }
+    ]
   }
 ]

@@ -300,7 +300,12 @@ pages (`literature.json`, `taxonomy.json`, `sample.json`,
 curation ledgers, and the bundled province GeoJSON/aliases) with its SHA-256
 and byte size. `scripts/dctm/build_offline_manifest.py` regenerates it, and the
 `Update DCTM overview` GitHub Action rebuilds and commits it together with
-`dctm_overview.json` whenever canonical data changes.
+`dctm_overview.json` whenever canonical data changes. The overview China
+locality heatmap (`dctm_overview.json` → `provinces[]`) stores both `count`
+(registered SMPid records per province) and `species_count` (distinct
+species-group taxa per province after resolving each SMPid's `tax_id` through
+`valid_tax_id`); the heatmap toolbar's radio-choice combobox switches between
+these two mutually exclusive metrics.
 
 `assets/js/dctm-offline.js` (with `assets/css/dctm-offline.css`) and
 `assets/js/dctm-platform.js` are loaded by the DCTM pages. In normal browsers
