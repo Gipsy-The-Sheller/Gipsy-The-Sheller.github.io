@@ -909,5 +909,111 @@
         "at": "2026-12-26T16:41:54.556Z"
       }
     ]
+  },
+  {
+    "abbreviation": "HYM",
+    "name": "何岳铭",
+    "name_en": "private collections of Yue-Ming He",
+    "aliases": [],
+    "kind": "personal",
+    "country": "",
+    "notes": "",
+    "id": "INST-5bfa5634-caf7-462d-8ccb-124bd828a5ad",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:44:42.595Z",
+        "fields": [
+          "kind"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T03:44:02.001Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "CZG",
+    "name": "陈重光",
+    "name_en": "Zhong-Guang Chen’s private collections",
+    "aliases": [],
+    "kind": "personal",
+    "country": "",
+    "notes": "",
+    "id": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T01:14:49.375Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "NCU",
+    "name": "南昌大学",
+    "name_en": "Museum of Biology, Nanchang University",
+    "aliases": [
+      "NCUXL, NCUMB"
+    ],
+    "kind": "institution",
+    "country": "",
+    "notes": "",
+    "id": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:08:31.910Z",
+        "fields": [
+          "abbreviation"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:08:38.395Z",
+        "fields": [
+          "aliases"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:22:55.382Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "LRXC",
+    "name": "林然熙",
+    "name_en": "Ran-Xi Lin's private collection",
+    "aliases": [],
+    "kind": "personal",
+    "country": "",
+    "notes": "",
+    "id": "INST-eaea8989-f730-456d-9699-608bd8aa457c",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:17:07.120Z"
+      }
+    ]
   }
 ]

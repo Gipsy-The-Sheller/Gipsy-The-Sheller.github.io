@@ -20868,5 +20868,85 @@
         "at": "2026-12-26T16:27:10.646Z"
       }
     ]
+  },
+  {
+    "id": "LIT-71dd8334-9b2f-4f6f-ac9b-36b4e79c48ee",
+    "title": "If it walks like a duck and quacks like a duck, it is a duck: three extralimital synonyms of two Chondrula species (Gastropoda: Enidae)",
+    "authors": "Adrian Bata; Barna Páll-Gergely",
+    "journal": "Zootaxa ",
+    "year": "2026",
+    "volume": "5909",
+    "issue": "4",
+    "pages": "453-462",
+    "article_number": "",
+    "doi": "10.11646/zootaxa.5909.4.4",
+    "url": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:6F525DBD-AF46-47EE-8E5B-F13968227837",
+    "is_oa": true,
+    "abstract": "In this study, three nominal species described from localities far outside the known range of the genus Chondrula Beck, 1837 are shown to be junior synonyms of relatively widespread members of the genus. Gulella adami van Bruggen, 1994 (Côte d’Ivoire) and Pupopsis zilchi Wu & Gao, 2010 (Gansu, China) are considered junior synonyms of Chondrula tridens (Müller, 1774), and Chondrula trauseli Thach & Huber, 2021 (Myanmar) a junior synonym of Chondrula microtragus (Rossmässler, 1839). The remote localities may have contributed to the recognition of these taxa as distinct species. Their provenance is discussed: human-mediated introduction is plausible for C. trauseli, whereas for the other two taxa mislabelling, mixing of material or unrecorded populations cannot be excluded.",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T14:17:03.413Z"
+      }
+    ]
+  },
+  {
+    "title": "A new genus and new species of Bradybaeninae (Gastropoda, Camaenidae) from Yunnan Province, China",
+    "authors": "AUTH-f1cbdd65-6490-4a7d-9976-2eaf0669a722; AUTH-9a780ee3-808d-4da1-ac1f-a640941fb3af; AUTH-f7ac07d9-5310-4a25-b406-d147bfd8a985; AUTH-dc70463f-895b-49a9-92a7-66d809464f5e; AUTH-35647087-9aac-4f90-b950-e75d3ca49dff; AUTH-aa2fa0c9-4e15-4c7e-9c69-839aeadf1d0e; AUTH-9e59dc6f-0780-4d85-9216-9ee5068d224a; AUTH-95a7e88d-b68f-4848-8664-18708d941f77",
+    "journal": "Zoosystematics and Evolution",
+    "year": 2026,
+    "volume": "102",
+    "issue": "5",
+    "pages": "1159-1170",
+    "article_number": "",
+    "doi": "10.3897/zse.102.182198",
+    "url": "",
+    "zoobank": "942831C1-B438-4FC3-AA80-FFA42B10EABE",
+    "is_oa": true,
+    "abstract": "The Yunnan region of China is home to a rich diversity of species from the family Camaenidae. A new genus and species of land snail, Yuyao heyuemingi Z.-Y. Wang, H.-Q. Xiang, Y.-Z. Lu & H. Zheng, gen. et sp. nov., is described from Yuxi City, Yunnan Province, based on comparative morphological and molecular phylogenetic evidence. This species has a unique conical shell with red-brown bands and an acute keel on the periphery. It shares certain morphological similarities with some species of the genera Plectotropis Martens, 1860, Satsuma Adams, 1868, Ganesella Blanford, 1863, and Globotrochus Haas, 1935. However, significant genetic differentiation and distinctive genital morphology strongly support its establishment as a new genus and species.",
+    "id": "LIT-8e9e14b9-6992-44c9-a3f2-18329440c89b",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:49:20.739Z"
+      }
+    ]
+  },
+  {
+    "id": "LIT-bc8e34be-7d90-4148-bc9e-08b43d093701",
+    "title": "Taxonomic re-evaluation of Chinese Bradybaeninae with descriptions of four new genera, three new combinations and fiftteen new species, and comments on co-authorship ethics and taxonomic practice (Gastropoda: Camaenidae) \n对中国巴蜗牛亚科分类学的重新评估，包括描述四个新属，三个新组合和 十五个新物种，并就合著伦理与分类学实践发表评述（腹足纲：坚螺科）",
+    "authors": "AUTH-10293f93-f41c-4a1c-b771-59ea1989840a; AUTH-8e22156b-2f7d-47f0-8fb0-b51ac7e0f356; AUTH-726e1f62-5743-4373-9fcd-2d56804ab6a4; AUTH-9a780ee3-808d-4da1-ac1f-a640941fb3af",
+    "journal": "The Indochina entomologist 中南半岛昆虫学家",
+    "year": "2026",
+    "volume": "2",
+    "issue": "42",
+    "pages": "435-467",
+    "article_number": "",
+    "doi": "10.70590/ice.2026.02.42",
+    "url": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:D96A0E78-1408-4A55-8215-4C010B58E0B3",
+    "is_oa": true,
+    "abstract": "Ms. Zhang has published more than 20 taxonomy-related journal articles as the first author between 2019 and 2026, four of which involve evaluations of other scholars’ research. Reasonable and well-intentioned comments and studies contribute to the sound development of taxonomy. However, we have serious concerns about the content of her papers. We question the authenticity of the research results in some of her publications, as well as whether she has respected her co-authors and properly used materials provided by other co-authors in drafting and submitting her papers. As one of her former co-authors and the first author of this paper, we discovered that in Zhang et al. 2024a, the samples provided by us were misused without proper communication, and we were not informed of the specific content of the paper during the entire process from submission to publication. Meanwhile, we consulted the second author of Zhang et al. 2024a, who was largely unaware of the specific content of the paper. Whether an academic paper can be published without the knowledge of its co-authors is thought-provoking, and whether this practice complies with academic ethics also warrants further discussion. Besides, the names of its co-authors were also misspelled, and Ms. Zhang has not issued any public apology statement. We have re-examined some of her taxonomic articles and revised the conclusions of several papers. In this study, we describe four new genera, three new combinations and fifteen new species of Camaenidae from China.\n张女士在 2019 到 2026 期间以论文第一作者的身份发表了超过 20 篇分类学相关的期刊文章，其中 4 篇涉及对其他学者的研究评价，合理而善意的评价与研究有助于分类学良好发展，然而我们对其论文内 容感到严重担忧。对其一些论文研究结果的真实性，以及是否尊重合著者并正确使用其他合著者提供材料 进行论文撰写与提交的情况提出质疑。在本文第一作者作为其曾经的合著者之一，发现在 Zhang et al. 2024a 中，本文合著者提供的样本在未经过合理沟通的情况下被私自错误使用，并且在论文投稿至见刊期间没有 被告知文章具体内容。同时我们咨询了 Zhang et al. 2024a 中的第二作者，其对文章的具体内容几乎处于不 知情的情况，一篇学术论文能否在共著者不知情的情况下发表引人深思，这是否符合学术规范也值得探讨。 除此之外，其合著者的姓名也被写错，并且张女士没有发表任何公开声明道歉。我们重审了其部分分类学 文章，对一些错误的结论进行了重新修订。同时，在这项研究中，我们描述了来自中国的巴蜗牛科的四个 新属,十五个新种和三个新组合。",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-26T14:17:25.734Z"
+      }
+    ]
   }
 ]

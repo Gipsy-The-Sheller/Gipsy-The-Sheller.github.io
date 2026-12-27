@@ -471,5 +471,142 @@
         "at": "2026-12-26T07:49:09.876Z"
       }
     ]
+  },
+  {
+    "name": "Yi-Zhi Lu",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "0009-0005-6054-4952",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-35647087-9aac-4f90-b950-e75d3ca49dff",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:39:01.554Z"
+      }
+    ]
+  },
+  {
+    "name": "Hong-Quan Xiang",
+    "full_name": "向泓铨",
+    "aliases": [],
+    "orcid": "0009-0005-6737-3092",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-95a7e88d-b68f-4848-8664-18708d941f77",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:42:28.995Z"
+      }
+    ]
+  },
+  {
+    "name": "Jian Zheng",
+    "full_name": "",
+    "aliases": [
+      "0009-0007-6322-8247"
+    ],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-9e59dc6f-0780-4d85-9216-9ee5068d224a",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:40:23.012Z"
+      }
+    ]
+  },
+  {
+    "name": "Suo-Zhu Yang",
+    "full_name": "杨锁柱",
+    "aliases": [],
+    "orcid": "0009-0009-7129-9517",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-aa2fa0c9-4e15-4c7e-9c69-839aeadf1d0e",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:39:47.440Z"
+      }
+    ]
+  },
+  {
+    "name": "Hui Cheng",
+    "full_name": "陈辉",
+    "aliases": [
+      "Hui Zheng"
+    ],
+    "orcid": "0009-0004-5222-3975",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-dc70463f-895b-49a9-92a7-66d809464f5e",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:38:22.608Z"
+      }
+    ]
+  },
+  {
+    "name": "Ping Wang",
+    "full_name": "王萍",
+    "aliases": [],
+    "orcid": "0009-0005-0644-8636",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-f1cbdd65-6490-4a7d-9976-2eaf0669a722",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:34:34.282Z"
+      }
+    ]
+  },
+  {
+    "name": "Jin-Mei Yang",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "0009-0009-4412-0657",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-f7ac07d9-5310-4a25-b406-d147bfd8a985",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T02:35:22.698Z"
+      }
+    ]
   }
 ]

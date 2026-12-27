@@ -4311,10 +4311,15 @@
     "type_status": "holotype",
     "country": "China",
     "province": "甘肃省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "A20250701Ha"
+      }
+    ],
     "latitude": 33.4,
     "longitude": 104.7,
-    "altitude": "1200 米",
+    "altitude": 1200,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4328,20 +4333,36 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:21:21.813Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:13:56.985Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:14:04.149Z",
+        "fields": [
+          "altitude"
+        ]
       }
     ]
   },
   {
     "id": "SMP-15b853f6-4c4d-47f3-826f-070e469feb30",
-    "tax_id": "TAX-c8129478-01b7-4f7a-ad63-f66423274be5",
+    "tax_id": "TAX-5faba6ad-9461-4a6a-a2e6-41310d7dc076",
     "collector": "Yue-Ming He",
     "type_status": "holotype",
     "country": "China",
     "province": "云南省",
     "voucher": [
       {
-        "institution": "",
-        "number": "251101"
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "XL251101"
       }
     ],
     "latitude": 24.3658,
@@ -4360,6 +4381,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-25T15:01:44.668Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:51:56.758Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:56:55.737Z",
+        "fields": [
+          "tax_id"
+        ]
       }
     ]
   },
@@ -4370,10 +4407,15 @@
     "type_status": "holotype",
     "country": "China",
     "province": "四川省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "A20260513Ca"
+      }
+    ],
     "latitude": 31.8666666667,
     "longitude": 102.65,
-    "altitude": "2500 米",
+    "altitude": 2500,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4387,6 +4429,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:59:34.449Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:47:17.920Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:47:28.447Z",
+        "fields": [
+          "altitude"
+        ]
       }
     ]
   },
@@ -4399,8 +4457,8 @@
     "province": "四川省",
     "voucher": [
       {
-        "institution": "",
-        "number": "CZG/10"
+        "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+        "number": "10"
       }
     ],
     "latitude": 33.0856138889,
@@ -4419,6 +4477,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T02:59:27.824Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T01:15:08.589Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4429,7 +4495,12 @@
     "type_status": "paratype",
     "country": "China",
     "province": "云南省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-5bfa5634-caf7-462d-8ccb-124bd828a5ad",
+        "number": "20251005Aa"
+      }
+    ],
     "latitude": 24.3833333333,
     "longitude": 102.6166666667,
     "altitude": "2200 米",
@@ -4446,6 +4517,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:50:23.140Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:44:28.965Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4456,10 +4535,15 @@
     "type_status": "holotype",
     "country": "China",
     "province": "河南省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "A20240426Gc"
+      }
+    ],
     "latitude": 35.5666666667,
     "longitude": 113.5,
-    "altitude": "850 米",
+    "altitude": 850,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4473,6 +4557,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:41:03.823Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:02:02.285Z",
+        "fields": [
+          "altitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:20:01.624Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4515,10 +4615,15 @@
     "type_status": "paratype",
     "country": "China",
     "province": "甘肃省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "B20250701Ha"
+      }
+    ],
     "latitude": 33.4,
     "longitude": 104.7,
-    "altitude": "1200 米",
+    "altitude": 1200,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4532,6 +4637,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:24:31.145Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:14:29.695Z",
+        "fields": [
+          "altitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:14:38.476Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4542,10 +4663,15 @@
     "type_status": "paratype",
     "country": "China",
     "province": "四川省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "B20260513Ca"
+      }
+    ],
     "latitude": 31.8666666667,
     "longitude": 102.65,
-    "altitude": "2500 米",
+    "altitude": 2500,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4559,6 +4685,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T04:00:34.063Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:47:38.992Z",
+        "fields": [
+          "altitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:47:57.490Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4569,10 +4711,15 @@
     "type_status": "holotype",
     "country": "China",
     "province": "云南省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "A20251005Aa"
+      }
+    ],
     "latitude": 24.3833333333,
     "longitude": 102.6166666667,
-    "altitude": "2200 米",
+    "altitude": 2200,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4586,6 +4733,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:48:42.708Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:22:02.829Z",
+        "fields": [
+          "altitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:22:24.969Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4596,7 +4759,12 @@
     "type_status": "paratype",
     "country": "China",
     "province": "云南省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "B20251005Aa"
+      }
+    ],
     "latitude": 24.3833333333,
     "longitude": 102.6166666667,
     "altitude": "2200 米",
@@ -4613,6 +4781,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:51:36.288Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:45:46.204Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4625,8 +4801,8 @@
     "province": "四川省",
     "voucher": [
       {
-        "institution": "",
-        "number": "CZG/1"
+        "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+        "number": ""
       }
     ],
     "latitude": 33.0856138889,
@@ -4645,6 +4821,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T02:57:09.337Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:19:07.438Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4655,10 +4839,15 @@
     "type_status": "holotype",
     "country": "China",
     "province": "四川省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "A20250703Ea"
+      }
+    ],
     "latitude": 33.3166666667,
     "longitude": 104.3,
-    "altitude": "850 米",
+    "altitude": 850,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4672,6 +4861,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:31:13.143Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:16:33.340Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:17:55.369Z",
+        "fields": [
+          "altitude"
+        ]
       }
     ]
   },
@@ -4682,10 +4887,15 @@
     "type_status": "holotype",
     "country": "China",
     "province": "甘肃省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "A20250703Ec"
+      }
+    ],
     "latitude": 33.0166666667,
     "longitude": 104.9,
-    "altitude": "850米",
+    "altitude": 850,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4699,6 +4909,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:12:07.079Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:01:02.131Z",
+        "fields": [
+          "altitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:07:29.859Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4711,13 +4937,13 @@
     "province": "四川省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
         "number": "20250705Ca"
       }
     ],
     "latitude": 33.0833333333,
     "longitude": 104.35,
-    "altitude": "1200米",
+    "altitude": 1200,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4731,6 +4957,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:00:50.391Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:18:49.252Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:18:50.625Z",
+        "fields": [
+          "altitude"
+        ]
       }
     ]
   },
@@ -4740,11 +4982,16 @@
     "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
     "type_status": "paratype",
     "country": "China",
-    "province": "甘肃省",
-    "voucher": [],
+    "province": "四川省",
+    "voucher": [
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250703Ea"
+      }
+    ],
     "latitude": 33.3166666667,
     "longitude": 104.3,
-    "altitude": "850 米",
+    "altitude": 850,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4758,6 +5005,30 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:33:24.396Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:00:08.718Z",
+        "fields": [
+          "province"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:00:42.506Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:17:35.620Z",
+        "fields": [
+          "altitude"
+        ]
       }
     ]
   },
@@ -4768,10 +5039,15 @@
     "type_status": "paratype",
     "country": "China",
     "province": "甘肃省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250701Ha"
+      }
+    ],
     "latitude": 33.4,
     "longitude": 104.7,
-    "altitude": "1200 米",
+    "altitude": 1200,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4785,6 +5061,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:22:59.429Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:14:57.032Z",
+        "fields": [
+          "altitude"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:15:06.974Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -4795,10 +5087,15 @@
     "type_status": "paratype",
     "country": "China",
     "province": "河南省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "B20240426Gc"
+      }
+    ],
     "latitude": 35.5666666667,
     "longitude": 113.5,
-    "altitude": "850 米",
+    "altitude": 850,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4812,6 +5109,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:44:57.660Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:20:24.963Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:20:31.678Z",
+        "fields": [
+          "altitude"
+        ]
       }
     ]
   },
@@ -4822,10 +5135,15 @@
     "type_status": "paratype",
     "country": "China",
     "province": "四川省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20260513Ca"
+      }
+    ],
     "latitude": 31.8666666667,
     "longitude": 102.65,
-    "altitude": "2500 米",
+    "altitude": 2500,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4839,6 +5157,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T04:02:17.182Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:48:12.780Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:48:16.181Z",
+        "fields": [
+          "altitude"
+        ]
       }
     ]
   },
@@ -4848,11 +5182,16 @@
     "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
     "type_status": "paratype",
     "country": "China",
-    "province": "甘肃省",
-    "voucher": [],
+    "province": "四川省",
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "B20250703Ea"
+      }
+    ],
     "latitude": 33.3166666667,
     "longitude": 104.3,
-    "altitude": "850 米",
+    "altitude": 850,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4866,6 +5205,30 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:32:31.224Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:59:59.233Z",
+        "fields": [
+          "province"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:17:21.999Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:17:28.002Z",
+        "fields": [
+          "altitude"
+        ]
       }
     ]
   },
@@ -4935,15 +5298,15 @@
   },
   {
     "id": "SMP-f4a4a1dc-c4b7-4820-abcb-7dc284e2b2b8",
-    "tax_id": "TAX-c8129478-01b7-4f7a-ad63-f66423274be5",
+    "tax_id": "TAX-5faba6ad-9461-4a6a-a2e6-41310d7dc076",
     "collector": "Yue-Ming He",
     "type_status": "paratype",
     "country": "China",
     "province": "云南省",
     "voucher": [
       {
-        "institution": "",
-        "number": "250802-03"
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "XL250802-03"
       }
     ],
     "latitude": "24.3658",
@@ -4962,6 +5325,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-25T15:12:48.525Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:54:45.688Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:56:30.348Z",
+        "fields": [
+          "tax_id"
+        ]
       }
     ]
   },
@@ -4972,10 +5351,15 @@
     "type_status": "paratype",
     "country": "China",
     "province": "河南省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20240426Gc"
+      }
+    ],
     "latitude": 35.5666666667,
     "longitude": 113.5,
-    "altitude": "850 米",
+    "altitude": 850,
     "bioproject": "",
     "biosample": "",
     "images": [],
@@ -4989,6 +5373,22 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:42:11.659Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:20:54.514Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:21:10.218Z",
+        "fields": [
+          "altitude"
+        ]
       }
     ]
   },
@@ -4999,7 +5399,12 @@
     "type_status": "paratype",
     "country": "China",
     "province": "甘肃省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "B20250703Ec"
+      }
+    ],
     "latitude": 33.0166666667,
     "longitude": 104.9,
     "altitude": "850米",
@@ -5016,6 +5421,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:13:59.410Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:08:14.046Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5026,7 +5439,12 @@
     "type_status": "non_type",
     "country": "China",
     "province": "广东省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-eaea8989-f730-456d-9699-608bd8aa457c",
+        "number": ""
+      }
+    ],
     "latitude": 22.4367222222,
     "longitude": 111.9408333333,
     "altitude": "",
@@ -5043,6 +5461,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T08:45:23.238Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:17:52.053Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5055,7 +5481,7 @@
     "province": "山东省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
         "number": "20240128D"
       }
     ],
@@ -5075,6 +5501,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T06:36:18.829Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:14:52.081Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5119,7 +5553,7 @@
     "province": "河南省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-31930e71-27be-4e98-bafb-3662efb1143c",
         "number": "20240505A"
       }
     ],
@@ -5139,6 +5573,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T06:17:46.564Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:14:25.879Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5151,7 +5593,7 @@
     "province": "广西壮族自治区",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-ada4d5b8-ab1e-4fa1-9e79-60cbb467b7dd",
         "number": ""
       }
     ],
@@ -5171,6 +5613,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T07:59:18.377Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:13:40.466Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5343,7 +5793,7 @@
     "province": "河北省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-25d343c6-a6f2-48b2-a0fc-93c5d7b3a90b",
         "number": "20240213A"
       }
     ],
@@ -5363,6 +5813,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T06:47:55.649Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:13:08.843Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5407,7 +5865,7 @@
     "province": "河北省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
         "number": "20240422A"
       }
     ],
@@ -5427,6 +5885,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T06:50:32.283Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:12:38.181Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5533,7 +5999,12 @@
     "type_status": "paratype",
     "country": "China",
     "province": "海南省",
-    "voucher": [],
+    "voucher": [
+      {
+        "institution": "INST-ada4d5b8-ab1e-4fa1-9e79-60cbb467b7dd",
+        "number": ""
+      }
+    ],
     "latitude": "",
     "longitude": "",
     "altitude": "",
@@ -5550,6 +6021,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T08:28:49.541Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T03:11:56.436Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5594,7 +6073,7 @@
     "province": "山东省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-25d343c6-a6f2-48b2-a0fc-93c5d7b3a90b",
         "number": "20240714A"
       }
     ],
@@ -5614,6 +6093,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T06:34:24.077Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:11:52.514Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5722,7 +6209,7 @@
     "province": "广西壮族自治区",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-f2a4696c-df40-4f8c-9ac0-bb164ac543a6",
         "number": "C.607902"
       }
     ],
@@ -5742,6 +6229,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T07:55:52.594Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T02:05:13.167Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -5992,6 +6487,1109 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-26T16:49:19.653Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-015bb94d-d2fc-4030-a925-b949ad72f306",
+    "tax_id": "TAX-fe7a102f-13fd-4b21-872a-82d0414645e7",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260101"
+      }
+    ],
+    "latitude": 35.2166666667,
+    "longitude": 113.0666666667,
+    "altitude": 150,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Boai County [博爱县], Jiaozuo City [焦作市], Henan Province [河南省]",
+    "description": "inhabits limestone cliffs in low-altitude river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:40:42.906Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-12e21c4a-1daf-42c2-9be7-8245ac38049d",
+    "tax_id": "TAX-e18e79c5-41a4-405b-8d6f-08fbca1e51e5",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260401"
+      }
+    ],
+    "latitude": 35.6166666667,
+    "longitude": 113.4333333333,
+    "altitude": 900,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Magedang Township [马圪当乡], Lingchuan County [陵川县], Jincheng City [晋城市], Shanxi Province [山西省]",
+    "description": "inhabits shrubs at the base of limestone cliffs in valleys and moves on shaded rock surfaces or tree branches",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:29:44.693Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-17fff97c-e374-4d02-bb7c-bc984aa7aa2f",
+    "tax_id": "TAX-f8dbe093-2bb1-4dee-8bce-1615b8533458",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260902-09"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250623Ba"
+      }
+    ],
+    "latitude": 35.7,
+    "longitude": 110.85,
+    "altitude": 700,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Jishan County [稷山县], Yuncheng City [运城市], Shanxi Province [山西省]",
+    "description": "inhabits limestone cliffs in low-altitude river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:13:52.292Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-1c53e444-cd90-4aac-b0f4-583a71282bc7",
+    "tax_id": "TAX-614a3314-2eea-4069-a25c-1a012f4b26d1",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "甘肃省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261101"
+      }
+    ],
+    "latitude": 33.0333333333,
+    "longitude": 104.8666666667,
+    "altitude": 850,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Hekou Village [河口村], Jianshan Township [尖山乡], Wenxian County [文县], Longnan City [陇南市], Gansu Province [甘肃省]",
+    "description": "on limestone scree slopes along both sides of river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:04:04.459Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-2a119244-fb79-42e0-93be-240b4255c7dd",
+    "tax_id": "TAX-ec79150a-c1c2-4b19-a592-cdb1922e82ba",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260702-11"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250621Ba"
+      }
+    ],
+    "latitude": 34.7833333333,
+    "longitude": 110.6166666667,
+    "altitude": 1700,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Yuxiang Town [虞乡镇], Yongji City [永济市], Yuncheng City [运城市], Shanxi Province [山西省]",
+    "description": "inhabits high-altitude sandstone and limestone rock cliff.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:21:11.150Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-31c44cdd-2eae-488d-a028-a788affae722",
+    "tax_id": "TAX-5f7d5f85-e883-47d8-a5a4-1e8c7c0089a9",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260802-09"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250711Da"
+      }
+    ],
+    "latitude": 35.2166666667,
+    "longitude": 113.0666666667,
+    "altitude": 150,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Boai County [博爱县], Jiaozuo City [焦作市], Henan Province [河南省]",
+    "description": "inhabits limestone cliffs in low-altitude river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:17:48.949Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-32af0940-6980-48b2-b90d-78ad9264eb98",
+    "tax_id": "TAX-f8dbe093-2bb1-4dee-8bce-1615b8533458",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260901"
+      }
+    ],
+    "latitude": 35.7,
+    "longitude": 110.85,
+    "altitude": 700,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Jishan County [稷山县], Yuncheng City [运城市], Shanxi Province [山西省]",
+    "description": "inhabits limestone cliffs in low-altitude river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:12:01.495Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-353525c6-e718-4b02-ba60-1c0b45ea942e",
+    "tax_id": "TAX-a2a05a69-9f1e-40b0-8ecb-5083f241d844",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260601"
+      }
+    ],
+    "latitude": 35.6333333333,
+    "longitude": 113.9666666667,
+    "altitude": 250,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Weihui City [卫辉市], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits low-altitude limestone hills or valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:22:58.621Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-365e5d0a-cf27-47b4-9f30-eaafaa61d5a8",
+    "tax_id": "TAX-5c31ad7a-f481-4dc8-9656-823b24cf596c",
+    "collector": "Xiang-Wei Cheng & Xiao-Peng Xu",
+    "type_status": "non_type",
+    "country": "China",
+    "province": "北京市",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261401"
+      }
+    ],
+    "latitude": 39.85,
+    "longitude": 115.6,
+    "altitude": 1900,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "aihua Mountain [百花山], Qingshui Town [清水镇], Mentougou District [门头 沟区], Beijing City [北京市]",
+    "description": "inhabits high-altitude limestone scree.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T12:53:58.212Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-3cf3bf30-e151-4046-87c8-3e2b2462f199",
+    "tax_id": "TAX-3d17cce1-832d-45e5-b6d4-248850aadc0f",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260501"
+      }
+    ],
+    "latitude": 35.6166666667,
+    "longitude": 113.4333333333,
+    "altitude": 900,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Magedang Township [马圪当乡], Lingchuan County [陵川县], Jincheng City [晋城市], Shanxi Province [山西省]",
+    "description": "inhabits relatively intact limestone rock cliff.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:26:16.749Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-3fd2af7d-e4e3-4e07-aae1-616c91dc3ac1",
+    "tax_id": "TAX-c6fc8c52-1b65-4e5e-a771-4f15e0f3e8df",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "甘肃省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261201"
+      }
+    ],
+    "latitude": 33.0666666667,
+    "longitude": 104.45,
+    "altitude": 1200,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shijiba Town [石鸡坝镇], Wenxian County [文县], Longnan City [陇南市], Gansu Province [甘肃省]",
+    "description": "on limestone scree slopes along both sides of river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:00:23.067Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-9aede76a-6cc3-4eef-88b7-211835540db3",
+    "country": "China",
+    "province": "甘肃省",
+    "verbatim_locality": "",
+    "voucher": [
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250703Ec"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "latitude": 33.0166666667,
+    "longitude": 104.9,
+    "altitude": 850,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-451060ec-2ab6-4851-830a-c83819f40e99",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T03:10:51.591Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-519deb2b-b96d-408a-bf5e-505598f26d9b",
+    "tax_id": "TAX-1e0ebd4e-4368-4d09-b883-d519ae3e7c69",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260201"
+      }
+    ],
+    "latitude": 35.55,
+    "longitude": 113.5666666667,
+    "altitude": 1000,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shangbali Town [上八里镇], Huixian Shi [辉县市], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits limestone or sandstone cliffs and rock piles.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:37:25.081Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-55dfbff5-8970-43f7-b027-f61266af468e",
+    "tax_id": "TAX-cfc71c07-aeec-47aa-98b8-222d5fa3e0f3",
+    "collector": "Zhi-Yao Wang & Quan- Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261501"
+      }
+    ],
+    "latitude": 34.7833333333,
+    "longitude": 110.6166666667,
+    "altitude": 1700,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Yuxiang Town [虞乡镇], Yongji City [永济市], Yuncheng City [运城市], Shanxi Province [山西省]",
+    "description": "inhabits humid, cold limestone cliff crevices with dense vegetation at high-altitude.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T12:49:52.707Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-5d69d86f-f72b-46ca-a65e-771265c2fb08",
+    "tax_id": "TAX-cfc71c07-aeec-47aa-98b8-222d5fa3e0f3",
+    "collector": "Zhi-Yao Wang & Quan- Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261502-11"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250621Ba"
+      }
+    ],
+    "latitude": 34.7833333333,
+    "longitude": 110.6166666667,
+    "altitude": 1700,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "uxiang Town [虞乡镇], Yongji City [永济市], Yuncheng City [运城市], Shanxi Province [山西省]",
+    "description": "inhabits humid, cold limestone cliff crevices with dense vegetation at high-altitude.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T12:51:39.101Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-66a52af9-c23e-451a-b7a3-71661f713d16",
+    "tax_id": "TAX-33d746f8-9c67-4b62-bc0b-2a8f2dc144ba",
+    "collector": "Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261001"
+      }
+    ],
+    "latitude": 35.5833333333,
+    "longitude": 113.8,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Paishitou Township [ 拍石头乡], Huixian City [ 辉县市], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits rocky debris on low hills, active on the ground like other Metodontia species. Its distribution overlaps with M. huaiensis but they are not sympatric.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:08:07.818Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-6bcbe7ad-21e5-436a-90a9-de81e3d6e30a",
+    "tax_id": "TAX-5f7d5f85-e883-47d8-a5a4-1e8c7c0089a9",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260801"
+      }
+    ],
+    "latitude": 35.2166666667,
+    "longitude": 113.0666666667,
+    "altitude": 150,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Boai County [博爱县], Jiaozuo City [焦作市], Henan Province [河南省]",
+    "description": "",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:15:06.819Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-6dff9f9c-56ec-432e-a4a0-18e8b67c849c",
+    "tax_id": "TAX-ec79150a-c1c2-4b19-a592-cdb1922e82ba",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260701"
+      }
+    ],
+    "latitude": 34.7833333333,
+    "longitude": 110.6166666667,
+    "altitude": 1700,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Yuxiang Town [虞乡镇], Yongji City [永济市], Yuncheng City [运城市], Shanxi Province [山西省]",
+    "description": "inhabits high-altitude sandstone and limestone rock cliff",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:19:46.483Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-71f92cc8-1568-41ba-b0d0-6c7c6eec3f67",
+    "tax_id": "TAX-c75a8c3d-35c1-44f5-9e7f-4ce1e5b0e5f0",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "四川省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261301"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250703Eb"
+      }
+    ],
+    "latitude": 33.3166666667,
+    "longitude": 104.3,
+    "altitude": 850,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "iuzhaigou County [九寨沟县], Aba Tibetan and Qiang Autonomous Prefecture [阿坝藏族羌族自治州], Sichuan Province [四川省]",
+    "description": "occurs on limestone scree slopes along both sides of river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T12:57:07.299Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-7acae5f5-8972-405f-9b2a-758e8024e335",
+    "tax_id": "TAX-fe7a102f-13fd-4b21-872a-82d0414645e7",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260102-09"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250711Da"
+      }
+    ],
+    "latitude": 35.2166666667,
+    "longitude": 113.0666666667,
+    "altitude": 150,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Boai County [博爱县], Jiaozuo City [焦作市], Henan Province [河南省]",
+    "description": "inhabits limestone cliffs in low-altitude river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:41:55.553Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-7cb4958b-9ebc-41b5-b055-e879568fcbb1",
+    "tax_id": "TAX-c6fc8c52-1b65-4e5e-a771-4f15e0f3e8df",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "甘肃省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261202-11"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250704Ha"
+      }
+    ],
+    "latitude": 33.0666666667,
+    "longitude": 104.45,
+    "altitude": 1200,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shijiba Town [石鸡坝镇], Wenxian County [文县], Longnan City [陇南市], Gansu Province [甘肃省]",
+    "description": "on limestone scree slopes along both sides of river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:02:03.181Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-868b2e24-f7f0-46ff-9940-35e2326e5085",
+    "tax_id": "TAX-c75a8c3d-35c1-44f5-9e7f-4ce1e5b0e5f0",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "四川省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261301"
+      }
+    ],
+    "latitude": 33.3166666667,
+    "longitude": 104.3,
+    "altitude": 850,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Jiuzhaigou County [九寨沟县], Aba Tibetan and Qiang Autonomous Prefecture [阿坝藏族羌族自治州], Sichuan Province [四川省]",
+    "description": "occurs on limestone scree slopes along both sides of river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T12:55:27.677Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-88f4360e-8f8f-4a86-b6f9-d4fee595fc79",
+    "tax_id": "TAX-a2a05a69-9f1e-40b0-8ecb-5083f241d844",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260602-21"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250618Ba"
+      }
+    ],
+    "latitude": 35.6333333333,
+    "longitude": 113.9666666667,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Weihui City [卫辉市], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits low-altitude limestone hills or valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:24:15.405Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-8a6cf0c2-f233-4a40-90dd-fe3b6412e6c6",
+    "tax_id": "TAX-27aa8015-d139-4645-8e69-ade17d6463a0",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "holotype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260301"
+      }
+    ],
+    "latitude": 35.4166666667,
+    "longitude": 113.9333333333,
+    "altitude": 200,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "North of Fengquan District [凤泉区北侧], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits sandstone rock piles, occurring from mountaintops to adjacent foothill areas.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:34:50.336Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-a78f4489-63e0-4dad-a967-7a587c6f3abb",
+    "tax_id": "TAX-73d62350-709c-46ad-8a9d-ec19e7056c9d",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "non_type",
+    "country": "China",
+    "province": "甘肃省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261801"
+      }
+    ],
+    "latitude": 33.1,
+    "longitude": 104.3333333333,
+    "altitude": 1190,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shijiba Town [石鸡坝镇], Wenxian County [文县], Longnan City [陇南市], Gansu Province [甘肃省]",
+    "description": "inhabits high-altitude cliff.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T12:42:40.570Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-a804d4e5-ceed-4ab4-b5b3-173b283f567d",
+    "tax_id": "TAX-e18e79c5-41a4-405b-8d6f-08fbca1e51e5",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260402-05"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250671Aa"
+      }
+    ],
+    "latitude": 35.6166666667,
+    "longitude": 113.4333333333,
+    "altitude": 900,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Magedang Township [马圪当乡], Lingchuan County [陵川县], Jincheng City [晋城市], Shanxi Province [山西省]",
+    "description": "inhabits shrubs at the base of limestone cliffs in valleys and moves on shaded rock surfaces or tree branches.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:31:03.865Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-aee07b1f-d076-449d-b5d6-ad34ff4d5438",
+    "tax_id": "TAX-614a3314-2eea-4069-a25c-1a012f4b26d1",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "甘肃省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261102-06"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250703Eb"
+      }
+    ],
+    "latitude": 33.0333333333,
+    "longitude": 104.8666666667,
+    "altitude": 850,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Hekou Village [河口村], Jianshan Township [尖山乡], Wenxian County [文县], Longnan City [陇南市], Gansu Province [甘肃省]",
+    "description": "on limestone scree slopes along both sides of river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:05:22.337Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-b662e77a-0fe5-43b2-936e-74a295d8c760",
+    "tax_id": "TAX-33e51b32-b183-4785-a94b-ef40f77f6208",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "non_type",
+    "country": "China",
+    "province": "四川省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261601"
+      }
+    ],
+    "latitude": 30.8666666667,
+    "longitude": 101.8833333333,
+    "altitude": 2300,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Danba County [丹巴县], Aba Tibetan and Qiang Autonomous Prefecture [阿坝藏族羌族自治州], Sichuan Province [四川省]",
+    "description": "inhabits cliffs on both sides of limestone river valleys.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T12:46:47.756Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-ccf9ddcb-f46d-4884-9163-b090c02e3ab4",
+    "tax_id": "TAX-27aa8015-d139-4645-8e69-ade17d6463a0",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [],
+    "latitude": 35.4166666667,
+    "longitude": 113.9333333333,
+    "altitude": 200,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "North of Fengquan District [凤泉区北侧], Xinxiang City [新乡 市], Henan Province [河南省]",
+    "description": "inhabits sandstone rock piles, occurring from mountaintops to adjacent foothill areas.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:36:25.214Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-d31132c2-2b0c-4880-bea8-12657351e5ad",
+    "tax_id": "TAX-db017eb5-07a7-4e69-b6f7-abde829fdde6",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "non_type",
+    "country": "China",
+    "province": "甘肃省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261701"
+      }
+    ],
+    "latitude": 33.05,
+    "longitude": 104.4333333333,
+    "altitude": 1200,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shijiba Town [石鸡坝镇], Wenxian County [文县], Longnan City [陇南市], Gansu Province [甘肃省]",
+    "description": "inhabits high-altitude limestone scree.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T12:44:51.347Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-d7b69650-3627-42be-811a-4d71120162e6",
+    "tax_id": "TAX-1e0ebd4e-4368-4d09-b883-d519ae3e7c69",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260202-10"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20260407Aa"
+      }
+    ],
+    "latitude": 35.55,
+    "longitude": 113.5666666667,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Shangbali Town [上八里镇], Huixian Shi [辉县市], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits limestone or sandstone cliffs and rock piles.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:39:08.027Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-dbc65394-2f49-44a3-b2ba-b6c6005c688c",
+    "tax_id": "TAX-33d746f8-9c67-4b62-bc0b-2a8f2dc144ba",
+    "collector": "Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "河南省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ261002-09"
+      },
+      {
+        "institution": "INST-31930e71-27be-4e98-bafb-3662efb1143c",
+        "number": "20250702Aa"
+      }
+    ],
+    "latitude": 35.5833333333,
+    "longitude": 113.8,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Paishitou Township [ 拍石头乡], Huixian City [ 辉县市], Xinxiang City [新乡市], Henan Province [河南省]",
+    "description": "inhabits rocky debris on low hills, active on the ground like other Metodontia species. Its distribution overlaps with M. huaiensis but they are not sympatric.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:10:05.946Z"
+      }
+    ]
+  },
+  {
+    "id": "SMP-f08fa9dc-300e-4aa3-95d3-14dde8233c23",
+    "tax_id": "TAX-3d17cce1-832d-45e5-b6d4-248850aadc0f",
+    "collector": "Zhi-Yao Wang & Quan-Yu Zhang",
+    "type_status": "paratype",
+    "country": "China",
+    "province": "山西省",
+    "voucher": [
+      {
+        "institution": "",
+        "number": "ZZ260502-03"
+      },
+      {
+        "institution": "INST-4618f181-b2e3-4b60-be8e-a9929bba8518",
+        "number": "20250617Ab"
+      }
+    ],
+    "latitude": 35.6166666667,
+    "longitude": 113.4333333333,
+    "altitude": 900,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "verbatim_locality": "Magedang Township [马圪当乡], Lingchuan County [陵川县], Jincheng City [晋城市], Shanxi Province [山西省]",
+    "description": "inhabits relatively intact limestone rock cliff.",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-27T13:28:00.483Z"
       }
     ]
   }
