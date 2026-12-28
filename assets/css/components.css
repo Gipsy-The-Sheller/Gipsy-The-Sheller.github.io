@@ -4138,6 +4138,170 @@ textarea.input {
   text-align: center;
 }
 
+/* ---------- SMPid "all fields same as ___" copy picker ---------- */
+
+.curation-sample-copy-wrap {
+  margin-bottom: 10px;
+}
+
+.sample-copy-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(78, 105, 154, 0.18);
+  border-radius: 10px;
+  background: rgba(78, 105, 154, 0.055);
+}
+
+.sample-copy-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sample-copy-label,
+.sample-copy-tail {
+  flex: none;
+  color: var(--ink-800);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.sample-copy-picker {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.sample-copy-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--line-strong, rgba(78, 105, 154, 0.28));
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  transition: border-color var(--ease), box-shadow var(--ease), background var(--ease);
+}
+
+.sample-copy-input:focus {
+  outline: none;
+  border-color: var(--ink-600);
+  box-shadow: 0 0 0 3px rgba(78, 105, 154, 0.14);
+  background: #fff;
+}
+
+.sample-copy-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.sample-copy-applied {
+  margin: 0;
+  color: var(--seal-700);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.sample-copy-applied strong {
+  font-weight: 700;
+}
+
+/* Compact styling inside immersive maintenance entry cards */
+.m-entry-body .sample-copy-field {
+  margin-bottom: 8px;
+  padding: 7px 8px;
+  gap: 3px;
+  border-radius: 8px;
+}
+
+.m-entry-body .sample-copy-line {
+  gap: 5px;
+}
+
+.m-entry-body .sample-copy-label,
+.m-entry-body .sample-copy-tail {
+  font-size: 11px;
+}
+
+.m-entry-body .sample-copy-input {
+  height: 28px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.m-entry-body .sample-copy-hint {
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.m-entry-body .sample-copy-applied {
+  font-size: 10px;
+}
+
+@media (max-width: 880px) {
+  html.dctm-native-app .sample-copy-line {
+    align-items: stretch;
+  }
+
+  html.dctm-native-app .sample-copy-label,
+  html.dctm-native-app .sample-copy-tail {
+    align-self: center;
+    font-size: 12px;
+  }
+
+  html.dctm-native-app .sample-copy-input,
+  html.dctm-native-app .m-entry-body .sample-copy-input {
+    height: auto;
+    min-height: 40px;
+    padding: 8px 9px;
+    font-size: 16px;
+  }
+
+  html.dctm-native-app .sample-copy-hint {
+    font-size: 11px;
+  }
+
+  html.dctm-native-app .m-entry-body .sample-copy-hint {
+    font-size: 10.5px;
+  }
+
+  html.dctm-native-app .sample-copy-applied,
+  html.dctm-native-app .m-entry-body .sample-copy-applied {
+    font-size: 11.5px;
+  }
+
+  html.dctm-native-app .sample-copy-menu .mol-picker-option {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  html.dctm-native-app .sample-copy-menu .mol-picker-option-id {
+    font-size: 11px;
+  }
+
+  html.dctm-native-app .sample-copy-menu .mol-picker-option-voucher {
+    font-size: 12px;
+  }
+
+  html.dctm-native-app .sample-copy-menu .mol-picker-option-meta {
+    font-size: 11px;
+  }
+}
+
 .mol-insdc-menu-head {
   display: flex;
   align-items: baseline;

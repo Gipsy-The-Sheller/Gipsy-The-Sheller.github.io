@@ -147,6 +147,15 @@ the `smp_ids` picker can search by SMPid or by voucher format
 record Definition/title from NCBI E-utilities and shows it in a dropdown
 suggestion that fills the `title` field when clicked. The suggestion also
 shows organism and specimen voucher metadata when available.
+SMPid add/edit forms (main curation panel, create-entry modal, and immersive
+maintenance) also provide a “所有信息与 ___ 相同 / All fields same as ___”
+searchable picker. It searches all loaded SMPid records by institution
+abbreviation/name + voucher number (e.g. `NMNS 8469-010`), SMPid, collector,
+locality, locality description, taxon name/TAXid, type status, and other
+sample fields; choosing a record copies every editable SMPid field into the
+current entry or new draft while preserving the SMPid itself (in immersive
+maintenance the toast also offers an immediate Undo). This speeds up entering
+the same batch of specimens with different vouchers.
 
 Taxonomy TAXid type `new synonym` records a literature-anchored synonymy act
 rather than a new name. It stores no `name`, `chinese_name`, `level`,

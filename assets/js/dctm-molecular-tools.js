@@ -240,8 +240,15 @@
     const lookup = buildInstitutionLookup(institutions);
     const parts = [
       sample.id, sample.tax_id, sample.collector, sample.country,
-      sample.province, sample.verbatim_locality, sample.description, sample.altitude
+      sample.province, sample.verbatim_locality, sample.description, sample.altitude,
+      sample.type_status, sample.latitude, sample.longitude, sample.bioproject, sample.biosample
     ];
+    if (Array.isArray(sample.images)) {
+      sample.images.forEach((item) => {
+        if (typeof item === 'string') parts.push(item);
+        else if (item && typeof item === 'object' && item.url) parts.push(item.url);
+      });
+    }
     voucherEntriesOf(sample).forEach((entry) => {
       const partsOfEntry = voucherEntryParts(entry, lookup);
       if (partsOfEntry.code) parts.push(partsOfEntry.code);
@@ -254,11 +261,14 @@
         const aliases = Array.isArray(partsOfEntry.inst.aliases)
           ? partsOfEntry.inst.aliases
           : (partsOfEntry.inst.aliases ? String(partsOfEntry.inst.aliases).split(/[;\n]+/) : []);
-        [partsOfEntry.inst.abbreviation].concat(aliases).forEach((alias) => {
+        [partsOfEntry.inst.abbreviation, partsOfEntry.inst.name, partsOfEntry.inst.name_en].concat(aliases).forEach((alias) => {
           const a = String(alias === null || alias === undefined ? '' : alias).trim();
           if (!a) return;
           parts.push(a);
-          if (partsOfEntry.number) parts.push(a + ' ' + partsOfEntry.number);
+          if (partsOfEntry.number) {
+            parts.push(a + ' ' + partsOfEntry.number);
+            parts.push(a + partsOfEntry.number);
+          }
         });
       }
     });
@@ -271,6 +281,347 @@
     const hay = normalizeText(sampleSearchHaystack(sample, institutions));
     return q.split(' ').filter(Boolean).every((token) => hay.indexOf(token) !== -1);
   }
+
+  /* ---------- SMPid copy helpers ("all fields same as ...") ---------- */
+
+  const SAMPLE_COPY_FIELDS = [
+    'tax_id', 'collector', 'type_status', 'country', 'province', 'voucher',
+    'latitude', 'longitude', 'altitude', 'bioproject', 'biosample',
+    'images', 'verbatim_locality', 'description'
+  ];
+
+  function deepCloneValue(value) {
+    if (value === null || value === undefined) return value;
+    if (typeof value !== 'object') return value;
+    try {
+      return JSON.parse(JSON.stringify(value));
+    } catch (e) {
+      return Array.isArray(value) ? value.slice() : Object.assign({}, value);
+    }
+  }
+
+  function normalizeSampleVouchersForCopy(raw) {
+    let value = raw;
+    if (typeof value === 'string') {
+      const text = value.trim();
+      if (!text) return [];
+      if (text.charAt(0) === '[') {
+        try {
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed)) value = parsed;
+        } catch (e) { /* treat as plain string */ }
+      }
+      if (typeof value === 'string') return [{ institution: '', number: text }];
+    }
+    if (value && typeof value === 'object' && !Array.isArray(value)) value = [value];
+    if (!Array.isArray(value)) return [];
+    const out = [];
+    value.forEach((entry) => {
+      if (entry === null || entry === undefined) return;
+      if (typeof entry === 'object') {
+        const institution = String(entry.institution !== undefined
+          ? entry.institution
+          : (entry.institution_id !== undefined
+            ? entry.institution_id
+            : (entry.repository !== undefined ? entry.repository : ''))).trim();
+        const number = String(entry.number !== undefined
+          ? entry.number
+          : (entry.voucher_number !== undefined
+            ? entry.voucher_number
+            : (entry.code !== undefined ? entry.code : ''))).trim();
+        if (institution || number) out.push({ institution: institution, number: number });
+      } else {
+        const text = String(entry).trim();
+        if (text) out.push({ institution: '', number: text });
+      }
+    });
+    return out;
+  }
+
+  function normalizeSampleImagesForCopy(raw) {
+    let value = raw;
+    if (typeof value === 'string') {
+      const text = value.trim();
+      if (!text) return [];
+      if (text.charAt(0) === '[') {
+        try {
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed)) value = parsed;
+        } catch (e) { /* keep raw string */ }
+      }
+      if (typeof value === 'string') return [value];
+    }
+    if (value && typeof value === 'object' && !Array.isArray(value)) return [deepCloneValue(value)];
+    if (!Array.isArray(value)) return [];
+    return deepCloneValue(value).filter((item) => item !== null && item !== undefined && (typeof item === 'object' || String(item).trim() !== ''));
+  }
+
+  function sampleCopyValues(sample) {
+    const src = (sample && typeof sample === 'object') ? sample : {};
+    const out = {};
+    SAMPLE_COPY_FIELDS.forEach((key) => {
+      if (key === 'voucher') {
+        out[key] = normalizeSampleVouchersForCopy(src.voucher);
+      } else if (key === 'images') {
+        out[key] = normalizeSampleImagesForCopy(src.images);
+      } else {
+        const value = src[key];
+        if (value === null || value === undefined) out[key] = '';
+        else if (typeof value === 'object') out[key] = deepCloneValue(value);
+        else out[key] = value;
+      }
+    });
+    return out;
+  }
+
+  function resolveSampleTaxonLabel(taxon, taxaMap, seen) {
+    if (!taxon) return '';
+    const id = String(taxon.id || '');
+    if (id && seen[id]) return String(taxon.name || taxon.verbatim_old_name || id).trim();
+    const nextSeen = Object.assign({}, seen || {});
+    if (id) nextSeen[id] = true;
+    const own = String(taxon.name || '').trim();
+    if (own) return own + (taxon.chinese_name ? ' · ' + taxon.chinese_name : '');
+    const inheritedId = String(taxon.inherited_tax_id || '').trim();
+    if (inheritedId && taxaMap && taxaMap[inheritedId] && !nextSeen[inheritedId]) {
+      const inheritedName = resolveSampleTaxonLabel(taxaMap[inheritedId], taxaMap, nextSeen);
+      if (inheritedName) return inheritedName;
+    }
+    return String(taxon.verbatim_old_name || id || '').trim();
+  }
+
+  /* Searchable "all fields same as ___" picker used by SMPid add/edit forms. */
+  const SampleCopyField = {
+    name: 'DctmSampleCopyField',
+    props: {
+      samples: { type: Array, default: function () { return []; } },
+      institutions: { type: Array, default: function () { return []; } },
+      taxa: { type: Array, default: function () { return []; } },
+      excludeId: { type: String, default: '' },
+      lang: { type: String, default: 'zh' },
+      disabled: { type: Boolean, default: false },
+      inputClass: { type: String, default: '' }
+    },
+    emits: ['apply'],
+    data() {
+      return {
+        query: '',
+        open: false,
+        activeIndex: 0,
+        menuStyle: {},
+        appliedLabel: ''
+      };
+    },
+    computed: {
+      catalogEntries() {
+        const samples = Array.isArray(this.samples) ? this.samples : [];
+        const excluded = String(this.excludeId || '').trim();
+        const institutions = Array.isArray(this.institutions) ? this.institutions : [];
+        const taxaMap = {};
+        (Array.isArray(this.taxa) ? this.taxa : []).forEach((t) => {
+          if (t && t.id) taxaMap[String(t.id)] = t;
+        });
+        const entries = [];
+        samples.forEach((sample) => {
+          if (!sample || !sample.id) return;
+          const id = String(sample.id);
+          if (excluded && id === excluded) return;
+          const taxon = sample.tax_id ? taxaMap[String(sample.tax_id)] : null;
+          const taxonName = taxon ? resolveSampleTaxonLabel(taxon, taxaMap, {}) : '';
+          const voucher = sampleVoucherSummary(sample, institutions);
+          const hayParts = [
+            sampleSearchHaystack(sample, institutions),
+            sample.tax_id,
+            taxonName,
+            taxon ? taxon.chinese_name : '',
+            taxon ? taxon.authority : '',
+            taxon ? taxon.family : '',
+            taxon ? taxon.genus : '',
+            taxon ? taxon.level : ''
+          ];
+          const hay = normalizeText(hayParts.filter(Boolean).join(' '));
+          const locality = [sample.province, sample.verbatim_locality].filter(Boolean).join(' / ');
+          const meta = [taxonName || sample.tax_id, sample.collector, locality]
+            .filter((x) => x !== null && x !== undefined && String(x).trim() !== '')
+            .join(' · ');
+          entries.push({
+            id: id,
+            sample: sample,
+            voucher: voucher,
+            meta: meta,
+            hay: hay,
+            compactHay: hay.replace(/[\s\-_.:/]+/g, '')
+          });
+        });
+        entries.sort((a, b) => String(a.voucher || a.id).localeCompare(String(b.voucher || b.id), undefined, { numeric: true, sensitivity: 'base' }) || a.id.localeCompare(b.id));
+        return entries;
+      },
+      matches() {
+        const raw = String(this.query || '').trim();
+        if (!raw) return this.catalogEntries.slice(0, 80);
+        const tokens = normalizeText(raw).split(' ').filter(Boolean);
+        const list = this.catalogEntries.filter((entry) => tokens.every((token) => {
+          if (entry.hay.indexOf(token) !== -1) return true;
+          const compact = token.replace(/[\s\-_.:/]+/g, '');
+          return !!compact && entry.compactHay.indexOf(compact) !== -1;
+        }));
+        return list.slice(0, 80);
+      },
+      placeholderText() {
+        return this.L('搜索 INST + voucher acc / SMPid / 采集者 / 地点 / 分类…',
+          'Search INST + voucher acc / SMPid / collector / locality / taxon…');
+      }
+    },
+    watch: {
+      excludeId() {
+        this.query = '';
+        this.appliedLabel = '';
+        this.activeIndex = 0;
+        this.closeMenu();
+      },
+      disabled(val) {
+        if (val) this.closeMenu();
+      }
+    },
+    beforeUnmount() {
+      this.closeMenu();
+      if (this._blurTimer) clearTimeout(this._blurTimer);
+    },
+    methods: {
+      L(zh, en) { return this.lang === 'en' ? (en || zh || '') : (zh || en || ''); },
+      updateMenuRect() {
+        const input = this.$refs.input;
+        if (!input) return;
+        const rect = input.getBoundingClientRect();
+        const vw = window.innerWidth || 1024;
+        const vh = window.innerHeight || 768;
+        const width = Math.min(Math.max(rect.width, 320), vw - 16);
+        const left = Math.max(8, Math.min(rect.left, vw - width - 8));
+        const style = { position: 'fixed', left: left + 'px', width: width + 'px', zIndex: 650 };
+        const spaceBelow = vh - rect.bottom - 8;
+        if (spaceBelow >= 160) {
+          style.top = (rect.bottom + 4) + 'px';
+          style.maxHeight = Math.min(300, spaceBelow) + 'px';
+        } else {
+          style.bottom = (vh - rect.top + 4) + 'px';
+          style.maxHeight = Math.min(300, Math.max(120, rect.top - 12)) + 'px';
+        }
+        this.menuStyle = style;
+      },
+      bindGlobal() {
+        if (this._globalBound) return;
+        this._globalBound = true;
+        this._onDocDown = (ev) => {
+          if (!this.open) return;
+          const root = this.$el;
+          const menu = this.$refs.menu;
+          if (root && root.contains && root.contains(ev.target)) return;
+          if (menu && menu.contains && menu.contains(ev.target)) return;
+          this.closeMenu();
+        };
+        this._onViewportChange = () => {
+          if (this.open) this.updateMenuRect();
+        };
+        document.addEventListener('mousedown', this._onDocDown, true);
+        window.addEventListener('resize', this._onViewportChange, true);
+        window.addEventListener('scroll', this._onViewportChange, true);
+      },
+      unbindGlobal() {
+        if (!this._globalBound) return;
+        this._globalBound = false;
+        if (this._onDocDown) document.removeEventListener('mousedown', this._onDocDown, true);
+        if (this._onViewportChange) {
+          window.removeEventListener('resize', this._onViewportChange, true);
+          window.removeEventListener('scroll', this._onViewportChange, true);
+        }
+        this._onDocDown = null;
+        this._onViewportChange = null;
+      },
+      openMenu() {
+        if (this.disabled) return;
+        this.open = true;
+        this.bindGlobal();
+        this.$nextTick(() => this.updateMenuRect());
+      },
+      closeMenu() {
+        this.open = false;
+        this.unbindGlobal();
+      },
+      onFocus() {
+        if (this.disabled) return;
+        this.openMenu();
+        this.$nextTick(() => this.updateMenuRect());
+      },
+      onInput(ev) {
+        if (this.disabled) return;
+        this.query = ev && ev.target ? ev.target.value : '';
+        this.activeIndex = 0;
+        this.openMenu();
+        this.$nextTick(() => this.updateMenuRect());
+      },
+      onKeydown(ev) {
+        if (this.disabled) return;
+        const list = this.matches;
+        if (ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          if (!this.open) this.openMenu();
+          else if (list.length) this.activeIndex = Math.min(list.length - 1, this.activeIndex + 1);
+        } else if (ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          if (list.length) this.activeIndex = Math.max(0, this.activeIndex - 1);
+        } else if (ev.key === 'Enter') {
+          if (this.open && list.length) {
+            ev.preventDefault();
+            this.pick(list[Math.min(this.activeIndex, list.length - 1)]);
+          }
+        } else if (ev.key === 'Escape') {
+          ev.preventDefault();
+          this.closeMenu();
+        }
+      },
+      pick(entry) {
+        if (this.disabled || !entry || !entry.sample) return;
+        const source = entry.sample;
+        this.$emit('apply', source);
+        this.appliedLabel = [entry.voucher, entry.id].filter(Boolean).join(' · ');
+        this.query = '';
+        this.activeIndex = 0;
+        this.closeMenu();
+        if (this.$refs.input && this.$refs.input.blur) this.$refs.input.blur();
+      }
+    },
+    template: `
+      <div class="sample-copy-field">
+        <div class="sample-copy-line">
+          <span class="sample-copy-label">{{ L('所有信息与', 'All fields same as') }}</span>
+          <div class="sample-copy-picker">
+            <input ref="input" class="sample-copy-input" :class="inputClass" type="text" :value="query"
+                   :disabled="disabled" :placeholder="placeholderText" autocomplete="off" spellcheck="false"
+                   role="combobox" aria-autocomplete="list" :aria-expanded="open ? 'true' : 'false'"
+                   :aria-label="L('搜索用于复制全部字段的 SMPid', 'Search an SMPid to copy all fields from')"
+                   @focus="onFocus" @input="onInput" @keydown="onKeydown">
+          </div>
+          <span class="sample-copy-tail">{{ L('相同', '') }}</span>
+        </div>
+        <p class="sample-copy-hint">{{ L('搜索 INST + voucher acc（如 NMNS 8469-010）、SMPid、采集者、地点或分类；选择后复制该 SMPid 的全部字段（保留当前 SMPid，voucher 可随后修改）。', 'Search INST + voucher acc (e.g. NMNS 8469-010), SMPid, collector, locality or taxon; selecting copies all fields from that SMPid (this SMPid is kept; edit the voucher afterwards).') }}</p>
+        <p v-if="appliedLabel" class="sample-copy-applied" role="status">{{ L('已复制自 ', 'Copied from ') }}<strong>{{ appliedLabel }}</strong></p>
+        <teleport to="body">
+          <div v-if="open && !disabled" ref="menu" class="mol-picker-menu sample-copy-menu" :style="menuStyle" role="listbox" :aria-label="L('可复制的 SMPid', 'SMPids to copy from')">
+            <button v-for="(entry, idx) in matches" :key="entry.id" type="button" class="mol-picker-option"
+                    :class="{ active: idx === activeIndex }" role="option"
+                    @mousedown.prevent @mouseenter="activeIndex = idx" @click="pick(entry)">
+              <span class="mol-picker-option-head">
+                <strong class="mol-picker-option-id">{{ entry.id }}</strong>
+                <span v-if="entry.voucher" class="mol-picker-option-voucher">{{ entry.voucher }}</span>
+              </span>
+              <span v-if="entry.meta" class="mol-picker-option-meta">{{ entry.meta }}</span>
+            </button>
+            <div v-if="!matches.length" class="mol-picker-empty">{{ query ? L('没有匹配的 SMPid', 'No matching SMPid') : L('暂无可复制的 SMPid', 'No SMPid to copy from') }}</div>
+          </div>
+        </teleport>
+      </div>
+    `
+  };
 
   const SampleRefPicker = {
     name: 'MoleculeSampleRefPicker',
@@ -723,7 +1074,9 @@
     sampleVoucherSummary: sampleVoucherSummary,
     sampleSearchHaystack: sampleSearchHaystack,
     sampleMatchesQuery: sampleMatchesQuery,
+    sampleCopyValues: sampleCopyValues,
     SampleRefPicker: SampleRefPicker,
+    SampleCopyField: SampleCopyField,
     InsdcAccessionField: InsdcAccessionField
   };
 })();

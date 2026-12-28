@@ -13,6 +13,7 @@
     : null;
   const MolecularTools = window.DctmMolecularTools || {};
   const SampleRefPicker = MolecularTools.SampleRefPicker || null;
+  const SampleCopyField = MolecularTools.SampleCopyField || null;
   const InsdcAccessionField = MolecularTools.InsdcAccessionField || null;
   const PhotoTools = window.DctmPhotoTools || {};
   const PhotoField = PhotoTools.PhotoField || null;
@@ -925,7 +926,7 @@
   /* ---------- App ---------- */
 
   const app = createApp({
-    components: { 'field-box': FieldBox, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField },
+    components: { 'field-box': FieldBox, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'sample-copy-field': SampleCopyField, 'insdc-accession-field': InsdcAccessionField },
     data() {
       return {
         lang: 'zh',
@@ -2596,13 +2597,46 @@
         this.setActiveTarget(dataset, entry, field);
         this.scheduleSave();
       },
-      parseListValue(raw, separator) {
-        if (Array.isArray(raw)) return raw.slice();
-        const s = String(raw === null || raw === undefined ? '' : raw);
-        if (separator === '\n') return s.split(/\r?\n+/).map((x) => x.trim()).filter(Boolean);
-        return s.split(/[\s,;，；]+/).map((x) => x.trim()).filter(Boolean);
+      copySampleFields(target, source) {
+        if (!target || !target.id || !source || !source.id) return;
+        if (String(target.id) === String(source.id)) return;
+        const values = typeof MolecularTools.sampleCopyValues === 'function'
+          ? MolecularTools.sampleCopyValues(source)
+          : {};
+        const keys = Object.keys(values);
+        if (!keys.length) return;
+        keys.forEach((key) => {
+          if (key === 'images') values[key] = normalizePhotoFieldValue(values[key]);
+        });
+        const snapshot = {};
+        keys.forEach((key) => { snapshot[key] = clone(target[key]); });
+        const changed = keys.some((key) => !this.workspaceValuesEqual(target[key], values[key]));
+        let voucher = '';
+        if (typeof MolecularTools.sampleVoucherSummary === 'function') {
+          voucher = MolecularTools.sampleVoucherSummary(source, this.institutionCatalog) || '';
+        }
+        const sourceLabel = [voucher, String(source.id)].filter(Boolean).join(' · ');
+        if (!changed) {
+          this.notify(this.L('当前 SMPid 的全部信息已与所选条目相同：', 'All fields already match the selected SMPid: ') + sourceLabel);
+          return;
+        }
+        this.recordEntryOrigin('sample', target);
+        keys.forEach((key) => { target[key] = clone(values[key]); });
+        this.expandedEntries[this.entryKey('sample', target)] = true;
+        this.scheduleSave();
+        const undo = () => {
+          if (!this.workspace || !Array.isArray(this.workspace.sample)) return;
+          if (!this.workspace.sample.some((x) => x && x.id === target.id)) return;
+          keys.forEach((key) => {
+            if (snapshot[key] === undefined) delete target[key];
+            else target[key] = clone(snapshot[key]);
+          });
+          this.scheduleSave();
+          this.notify(this.L('已撤销 SMPid 复制', 'Reverted SMPid copy'));
+        };
+        this.notify(this.L('已复制 SMPid 全部信息：', 'Copied all fields from ') + sourceLabel, undo);
       },
-      appendSeparator(dataset, field) {
+      parseListValue(raw, separator) {
         if (field.key === 'authors') return '; ';
         if (field.type === 'list') return field.listSeparator === '\n' ? '\n' : ', ';
         if (TEXTAREA_APPEND_FIELDS.indexOf(field.key) !== -1) return '\n';

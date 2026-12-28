@@ -34,6 +34,7 @@
     : null;
   const MolecularTools = window.DctmMolecularTools || {};
   const SampleRefPicker = MolecularTools.SampleRefPicker || null;
+  const SampleCopyField = MolecularTools.SampleCopyField || null;
   const InsdcAccessionField = MolecularTools.InsdcAccessionField || null;
   const PhotoTools = window.DctmPhotoTools || {};
   const PhotoField = PhotoTools.PhotoField || null;
@@ -2208,6 +2209,55 @@
         this.syncEntryView(dataset, id);
         this.persistCurationOverlay();
       },
+      applySampleCopyToEntry(targetId, source) {
+        const id = String(targetId === null || targetId === undefined ? '' : targetId).trim();
+        if (!id || !source || !source.id || String(source.id) === id) return false;
+        const baseMap = this._curationBase && this._curationBase.sample;
+        const base = baseMap && baseMap.get(id);
+        if (!base) return false;
+        if (typeof MolecularTools.sampleCopyValues !== 'function') return false;
+        const values = MolecularTools.sampleCopyValues(source);
+        const schema = this.curationFields('sample') || [];
+        const allowed = {};
+        schema.forEach((field) => { if (field && field.key) allowed[field.key] = field; });
+        const editKey = this.curationKey('sample', id);
+        const existing = this.curationOverlay.edits[editKey] || { fields: {} };
+        const fields = Object.assign({}, existing.fields || {});
+        const now = nowIso();
+        Object.keys(values).forEach((fieldKey) => {
+          if (!allowed[fieldKey]) return;
+          let value = clone(values[fieldKey]);
+          const field = allowed[fieldKey];
+          if (field.type === 'voucher') {
+            value = this.parseVoucherEntries(value);
+          } else if (field.type === 'photos') {
+            value = normalizePhotoFieldValue(value);
+          } else if (field.type === 'number') {
+            if (value === '' || value === null || value === undefined) value = '';
+            else {
+              const n = Number(value);
+              if (!Number.isNaN(n)) value = n;
+            }
+          }
+          const baseVal = base[fieldKey];
+          const same = normalizeValue(baseVal) === normalizeValue(value);
+          if (same) {
+            delete fields[fieldKey];
+          } else {
+            fields[fieldKey] = {
+              op: 'set',
+              old_value: baseVal === undefined ? null : baseVal,
+              new_value: value,
+              updated_at: now
+            };
+          }
+        });
+        if (Object.keys(fields).length) this.curationOverlay.edits[editKey] = { fields: fields };
+        else delete this.curationOverlay.edits[editKey];
+        this.syncEntryView('sample', id);
+        this.persistCurationOverlay();
+        return true;
+      },
 
       /* ---------- new entry creation & duplicate assistance ---------- */
 
@@ -3996,7 +4046,7 @@
 
   const CreateModal = {
     name: 'CurationCreateModal',
-    components: Object.assign({ 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField }, PhotoField ? { 'photo-field': PhotoField } : {}),
+    components: Object.assign({ 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'sample-copy-field': SampleCopyField, 'insdc-accession-field': InsdcAccessionField }, PhotoField ? { 'photo-field': PhotoField } : {}),
     data() {
       return {
         dataset: 'literature',
@@ -4282,6 +4332,30 @@
         if (!title) return;
         this.form.title = title;
       },
+      applySampleCopy(source) {
+        if (!source || !source.id || this.dataset !== 'sample') return;
+        const values = typeof MolecularTools.sampleCopyValues === 'function'
+          ? MolecularTools.sampleCopyValues(source)
+          : {};
+        const schema = this.$root.curationFields('sample') || [];
+        schema.forEach((field) => {
+          if (!field || !field.key || !Object.prototype.hasOwnProperty.call(values, field.key)) return;
+          let value = clone(values[field.key]);
+          if (field.type === 'photos') value = normalizePhotoFieldValue(value);
+          else if (field.type === 'voucher') value = this.$root.parseVoucherEntries ? this.$root.parseVoucherEntries(value) : value;
+          else if (field.type === 'number') {
+            if (value === '' || value === null || value === undefined) value = '';
+            else {
+              const n = Number(value);
+              if (!Number.isNaN(n)) value = n;
+            }
+          }
+          this.form[field.key] = value;
+        });
+        this.taxonQuery = '';
+        this.taxonPickerOpen = false;
+        this.taxonPickerField = '';
+      },
       formTaxonFor(field) {
         const value = String((this.form && this.form[field.key]) || '').trim();
         if (!value) return null;
@@ -4503,6 +4577,16 @@
               </div>
 
               <template v-else>
+                <div v-if="dataset === 'sample'" class="curation-sample-copy-wrap">
+                  <sample-copy-field
+                    :samples="sampleCatalog"
+                    :institutions="institutionCatalog"
+                    :taxa="taxonCatalog"
+                    :exclude-id="String(recordId || '')"
+                    :lang="$root.lang"
+                    input-class="input curation-input"
+                    @apply="applySampleCopy"></sample-copy-field>
+                </div>
                 <div class="curation-create-grid">
                   <div class="curation-field full">
                     <div class="curation-field-label"><label>{{ $root.L('条目 ID', 'Entry ID') }}</label></div>
@@ -4654,7 +4738,7 @@
 
   const Panel = {
     name: 'CurationPanel',
-    components: Object.assign({ 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'insdc-accession-field': InsdcAccessionField }, PhotoField ? { 'photo-field': PhotoField } : {}),
+    components: Object.assign({ 'author-field': AuthorField, 'voucher-field': VoucherField, 'dms-coordinate': DmsCoordinate, 'sample-ref-picker': SampleRefPicker, 'sample-copy-field': SampleCopyField, 'insdc-accession-field': InsdcAccessionField }, PhotoField ? { 'photo-field': PhotoField } : {}),
     props: {
       dataset: { type: String, required: true },
       entry: { type: Object, required: true }
@@ -4842,6 +4926,20 @@
       onVoucherChange(field, value) {
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, value);
       },
+      applySampleCopy(source) {
+        if (this.dataset !== 'sample' || !this.entry || !source || !source.id) return;
+        if (String(source.id) === String(this.entry.id)) return;
+        const ok = typeof this.$root.applySampleCopyToEntry === 'function'
+          ? this.$root.applySampleCopyToEntry(this.entry.id, source)
+          : false;
+        if (ok) {
+          const voucher = typeof MolecularTools.sampleVoucherSummary === 'function'
+            ? MolecularTools.sampleVoucherSummary(source, this.institutionCatalog)
+            : '';
+          const label = [voucher, String(source.id)].filter(Boolean).join(' · ');
+          this.$root.notifyCuration(this.$root.L('已复制 SMPid 全部信息：', 'Copied all fields from ') + label);
+        }
+      },
       onRadioChange(field, value) {
         this.$root.setFieldEdit(this.dataset, this.entry.id, field.key, value);
       },
@@ -4984,6 +5082,16 @@
           <div class="curation-section-head">
             <h4>{{ $root.L('编辑字段', 'Edit fields') }}</h4>
             <button type="button" class="btn btn-ghost btn-sm" :disabled="dirtyCount === 0" @click.stop="resetEntry">{{ $root.L('重置本条目修改', 'Reset entry edits') }}</button>
+          </div>
+          <div v-if="dataset === 'sample'" class="curation-sample-copy-wrap">
+            <sample-copy-field
+              :samples="sampleCatalog"
+              :institutions="institutionCatalog"
+              :taxa="taxonCatalog"
+              :exclude-id="entry && entry.id ? String(entry.id) : ''"
+              :lang="$root.lang"
+              input-class="input curation-input"
+              @apply="applySampleCopy"></sample-copy-field>
           </div>
           <div class="curation-fields">
             <div class="curation-field" v-for="field in fields" :key="field.key" :class="{ dirty: fieldDirty(field), full: field.full, required: $root.curationFieldRequired(dataset, field, entry) }">
@@ -5192,6 +5300,7 @@
       'curation-card-actions': CardActions,
       'curation-panel': Panel,
       'sample-ref-picker': SampleRefPicker,
+      'sample-copy-field': SampleCopyField,
       'insdc-accession-field': InsdcAccessionField,
       'author-field': AuthorField,
       'voucher-field': VoucherField,
