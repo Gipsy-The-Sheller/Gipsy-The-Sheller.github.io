@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "kind": "dctm-web",
-  "version": "web-1dd51457345f",
+  "version": "web-639059c8328d",
   "min_app_version_code": 6,
   "bundle": {
     "url": "https://gipsy-the-sheller.github.io/android-web-update/dctm-web.zip",
-    "sha256": "sha256:1d944112cf49cde7522d50392a44a74ae9bfd0954436ab034c5170bce2339e11",
-    "bytes": 2756377,
+    "sha256": "sha256:d753ace87d559a58a2c54d1c51c132e7caf745d5a5f5af778564fa61831c26cc",
+    "bytes": 2760721,
     "file_count": 62
   }
 }
