@@ -10042,8 +10042,8 @@
   },
   {
     "id": "LIT-17c14e93-a63d-559f-b055-75dd541b8962",
-    "title": "Seven new species of Synprosphyma Wagner, 1920 from Southwest China, with notes on two little-known species (Stylommatophora: Clausiliidae)",
-    "authors": "Liu, Y.-F. [Yi-Feng] & Qiao, L.-M. [Li-Min]",
+    "title": "Seven new species of Synprosphyma Wagner, 1920 from Southwest China, with notes on two little-known species (Stylommatophora: Clausiliidae)\n中国西南地区瘤管螺属七新种记述及两已知种附记（柄眼目：烟管螺科）",
+    "authors": "AUTH-15e0c374-0236-46b0-8178-337a5a38f1ca; AUTH-1e11c970-4097-4341-aee8-465e2db896c4",
     "journal": "Cathaica",
     "year": "2026",
     "volume": "2",
@@ -10051,7 +10051,7 @@
     "pages": "19-31",
     "doi": "10.5281/zenodo.19144514",
     "url": "https://www.cathaica.com/article0202.html",
-    "abstract": "",
+    "abstract": "In this study, seven new species of the genus Synprosphyma are described from Southwest China, namely S. abiens sp. nov., S. jinhuo sp. nov., S. muzzybbep sp. nov., S. subserrata sp. nov., S. wumeng sp. nov. from Yunnan, S. longmen sp. nov., from Sichuan and S. yuanqini sp. nov. from Guizhou. All species have significant morphological differences that clearly distinguish them from congeners. Additionally, S. imperatrix (Boettger & Schmacker, 1894) and S. suilla (Bavay & Dautzenberg, 1909) are redescribed based on newly collected materials.\n本文报道了产自中国西南地区的瘤管螺属 Synprosphyma Wagner, 1920 七个新种：裂褶瘤管螺 Synprosphyma abiens sp. nov.、金火瘤管螺 Synprosphyma jinhuo sp. nov.、目则山瘤管螺 Synprosphyma muzzybbep sp. nov.、锯齿瘤管螺 Synprosphyma subserrata sp. nov. 和乌蒙瘤管螺 Synprosphyma wumeng sp. nov. 均产自云南省；龙门瘤管螺 Synprosphyma longmen sp. nov. 产自四川省；愿琴瘤管螺 Synprosphyma yuanqini sp. nov. 产自贵州省。上述新种在贝壳形态上与已知瘤管螺属物种存在显著差异，可与同属其他种类明确区分。此外，本文基于新采集材料对首要瘤管螺 Synprosphyma imperatrix (Boettger & Schmacker, 1894) 和壮硕瘤管螺 Synprosphyma suilla (Bavay & Dautzenberg, 1909) 进行了重新描述。",
     "is_oa": true,
     "source": "molluscabase",
     "molluscabase_source_id": 560609,
@@ -10060,11 +10060,40 @@
     "link": "https://www.cathaica.com/article0202.html",
     "fulltext": "",
     "zoobank": "",
-    "year_int": 2026
+    "year_int": 2026,
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:30:19.302Z",
+        "fields": [
+          "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:30:37.079Z",
+        "fields": [
+          "title"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T05:54:56.458Z",
+        "fields": [
+          "abstract"
+        ]
+      }
+    ]
   },
   {
     "id": "LIT-96e66cb3-4eb6-5d48-a682-7112d7950e6e",
-    "title": "Taxonomic review of some Chinese species of Moellendorffia, with the description of a new species from Guangdong (Gastropoda, Stylommatophora, Camaenidae)",
+    "title": "Taxonomic review of some Chinese species of Moellendorffia, with the description of a new species from Guangdong (Gastropoda, Stylommatophora, Camaenidae)\n",
     "authors": "Lin, R.-X. [Ran-Xi] & Chen, Z.-G, [Zhong-Guang]",
     "journal": "Cathaica",
     "year": "2026",
@@ -10082,12 +10111,25 @@
     "link": "https://zenodo.org/records/22105141",
     "fulltext": "",
     "zoobank": "",
-    "year_int": 2026
+    "year_int": 2026,
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:31:39.487Z",
+        "fields": [
+          "title"
+        ]
+      }
+    ]
   },
   {
     "id": "LIT-a02723dd-be8e-53d4-8d5a-2d866d96890c",
     "title": "A new species of Grandinenia Minato & Chen, 1984 from Guangxi, China (Stylommatophora, Clausiliidae, Garnieriinae)",
-    "authors": "Jiang, J. [Jiao], Ge, Y.-X. [Yu-Xin], Li, M.-H. [Meng-Hua], Zhao, X.-X. [Xing-Xing], Fang, Y.-F. [Yi-Feng] & Chen, Z.-G. [Zhong-Guang]",
+    "authors": "AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a; AUTH-ec5ec3cc-79fc-45ee-a230-44ad5e8810b7; AUTH-3647063e-17e1-4dbe-955a-defbac1064ff; AUTH-6405c43d-9388-4aba-8e83-ba81b2d3e60d; AUTH-50997c10-7618-4510-a8ec-45dc98df0d31; AUTH-5d77f9b6-eca1-4a65-a13d-4d393a0f33d5",
     "journal": "Animal Taxonomy and Ecology",
     "year": "2026",
     "volume": "72",
@@ -10107,6 +10149,19 @@
     "year_int": 2026,
     "local_files": [
       "文献/未整理/杂/TWO NEW TROPIDAUCHENIA SPECIES (GASTROPODA CLAUSILIIDAE GARNIERIINAE) FROM GUANGXI, CHINA.pdf"
+    ],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:42:26.032Z",
+        "fields": [
+          "authors"
+        ]
+      }
     ]
   },
   {
@@ -20630,7 +20685,7 @@
   {
     "id": "LIT-030851a4-38d0-4422-b3aa-12e04043209f",
     "title": "A new genus and new species of Bradybaeninae (Gastropoda, Camaenidae) from Yunnan Province, China",
-    "authors": "Ping Wang; Zhi-Yao Wang; Jin-Mei Yang; Hui Zheng; Yi-Zhi Lu; Suo-Zhu Yang; Jian Zheng; Hong-Quan Xiang",
+    "authors": "AUTH-f1cbdd65-6490-4a7d-9976-2eaf0669a722; AUTH-9a780ee3-808d-4da1-ac1f-a640941fb3af; AUTH-f7ac07d9-5310-4a25-b406-d147bfd8a985; AUTH-dc70463f-895b-49a9-92a7-66d809464f5e; AUTH-35647087-9aac-4f90-b950-e75d3ca49dff; AUTH-aa2fa0c9-4e15-4c7e-9c69-839aeadf1d0e; AUTH-9e59dc6f-0780-4d85-9216-9ee5068d224a; AUTH-95a7e88d-b68f-4848-8664-18708d941f77",
     "journal": "Zoosystematics and Evolution",
     "year": "2026",
     "volume": "102",
@@ -20651,13 +20706,21 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-25T14:31:58.188Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:34:06.419Z",
+        "fields": [
+          "authors"
+        ]
       }
     ]
   },
   {
     "id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
-    "title": "Two new genera and six new species of Enidae Woodward, 1903 (Gastropoda: Stylommatophora) from China, with taxonomic and nomenclatural notes",
-    "authors": "Zhi-Yao WANG; Zhong-Guang CHEN; Yue-Ming HE; Han GAO",
+    "title": "Two new genera and six new species of Enidae Woodward, 1903 (Gastropoda: Stylommatophora) from China, with taxonomic and nomenclatural notes\n中国艾纳螺科（腹足纲：柄眼目）两新属、六新种以及分类与命名评注",
+    "authors": "AUTH-9a780ee3-808d-4da1-ac1f-a640941fb3af; AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a; AUTH-8e22156b-2f7d-47f0-8fb0-b51ac7e0f356; AUTH-a9dd1bc8-9f63-4420-8ccd-9a0e8bf72234",
     "journal": "The Indochina Entomologist 中南半岛昆虫学家",
     "year": "2026",
     "volume": "2",
@@ -20678,13 +20741,29 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:04:12.206Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:32:04.742Z",
+        "fields": [
+          "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:32:40.070Z",
+        "fields": [
+          "title"
+        ]
       }
     ]
   },
   {
     "id": "LIT-69cffaae-e99d-41f5-bc46-72b1517281b9",
-    "title": "A new enid genus and species from northern Sichuan, China (Gastropoda: Stylommatophora: Enidae)",
-    "authors": "Zhe-Yu CHEN; Zhong-Guang CHEN",
+    "title": "A new enid genus and species from northern Sichuan, China (Gastropoda: Stylommatophora: Enidae) 四川省北部艾纳螺科一新属新种记述（腹足纲：柄眼目：艾纳螺科）",
+    "authors": "AUTH-a79fc923-7757-44fe-ab2c-ca1d9604490f; AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a",
     "journal": "The Indochina Entomologist 中南半岛昆虫学家",
     "year": "2026",
     "volume": "2",
@@ -20705,13 +20784,29 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T01:59:45.500Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:33:53.764Z",
+        "fields": [
+          "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:35:05.727Z",
+        "fields": [
+          "title"
+        ]
       }
     ]
   },
   {
     "id": "LIT-f0077c3a-d4d0-4a62-b7d8-65d7d36516a0",
     "title": "Plectopylidae (Gastropoda: Stylommatophora) from Zhejiang Province, China, with description of a new species",
-    "authors": "Barna Páll-Gergely; Zhanwen Wang; Zhongguang Chen",
+    "authors": "AUTH-046f618f-f4c9-45de-8ec6-3f71201ebd14; Zhanwen Wang; AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a",
     "journal": "Zoological Systematics",
     "year": "2026",
     "volume": "51",
@@ -20732,13 +20827,21 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T05:18:24.537Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:24:57.265Z",
+        "fields": [
+          "authors"
+        ]
       }
     ]
   },
   {
     "id": "LIT-193b2676-2cd2-436d-9b28-e550c7efaaf5",
     "title": "Additional new species of Diaphera Albers, 1850 from China, with notes on two species of Diaphera previously assigned to Sinoennea Kobelt, 1904 (Gastropoda: Stylommatophora: Diapheridae)",
-    "authors": "AUTH-a79fc923-7757-44fe-ab2c-ca1d9604490f; Yi-Feng Fang; Li-Wen Lin",
+    "authors": "AUTH-a79fc923-7757-44fe-ab2c-ca1d9604490f; AUTH-ec5ec3cc-79fc-45ee-a230-44ad5e8810b7; AUTH-a70028ae-d8ff-4ad2-bfac-b2c24559b2ca",
     "journal": "Journal of Conchology",
     "year": "2026",
     "volume": "45",
@@ -20759,13 +20862,21 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T07:47:06.012Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:23:59.866Z",
+        "fields": [
+          "authors"
+        ]
       }
     ]
   },
   {
     "id": "LIT-59a5893e-e8cb-489a-8554-704ff57fda4a",
-    "title": "Two new species and one new subspecies of Cathaica Möllendorff, 1884 from the Taihang Mountains and Yimeng Mountains, northern China (Stylommatophora: Camaenidae)",
-    "authors": "Zhi-Yao Wang; Quan-Yu Zhang; Yu-Xuan Huan; Xiao-Yu Chen",
+    "title": "Two new species and one new subspecies of Cathaica Möllendorff, 1884 from the Taihang Mountains and Yimeng Mountains, northern China (Stylommatophora: Camaenidae)\n太行山脉和沂蒙山脉华蜗牛属二新种和一新亚种（腹足纲：柄眼目：坚螺科）",
+    "authors": "AUTH-9a780ee3-808d-4da1-ac1f-a640941fb3af; AUTH-10293f93-f41c-4a1c-b771-59ea1989840a; AUTH-726e1f62-5743-4373-9fcd-2d56804ab6a4; AUTH-cf05fb2a-f1eb-4ed5-9f39-d1d18073a59b",
     "journal": "CATHAICA (贝类多样性研究)",
     "year": "2026",
     "volume": "2",
@@ -20786,13 +20897,29 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T05:57:25.092Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:33:04.554Z",
+        "fields": [
+          "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:33:12.771Z",
+        "fields": [
+          "title"
+        ]
       }
     ]
   },
   {
     "id": "LIT-b3eeae24-5829-45bc-999d-86e2db6974fa",
     "title": "New species of Moellendorffia Ancey, 1887 and Trichelix Ancey, 1887 from China (Gastropoda: Eupulmonata: Camaenidae)",
-    "authors": "Li-Wen Lin; Ran-Xi Lin",
+    "authors": "AUTH-a70028ae-d8ff-4ad2-bfac-b2c24559b2ca; AUTH-9c351bba-ef07-41a4-b096-3fcfcdb346a0",
     "journal": "Journal of Conchology",
     "year": "2026",
     "volume": "45",
@@ -20813,13 +20940,21 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T08:13:26.036Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:24:11.579Z",
+        "fields": [
+          "authors"
+        ]
       }
     ]
   },
   {
     "id": "LIT-b91ad287-87fe-4714-b98e-5469866c65e4",
     "title": "Taxonomic review of some Chinese species of Moellendorffia, with the description of a new species from Guangdong (Gastropoda, Stylommatophora, Camaenidae) \n中国多粒螺属部分物种分类修订及广东省一新种记述 （腹足纲：柄眼目：坚齿螺科）",
-    "authors": "Ran-Xi Lin; AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a",
+    "authors": "AUTH-9c351bba-ef07-41a4-b096-3fcfcdb346a0; AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a",
     "journal": "CATHAICA (贝类多样性研究)",
     "year": "2026",
     "volume": "2",
@@ -20840,11 +20975,19 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T08:30:47.053Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:31:53.354Z",
+        "fields": [
+          "authors"
+        ]
       }
     ]
   },
   {
-    "title": "A new species of Macrophaedusa Möllendorff 1883 from Fujian, China (Gastropoda: Stylommatophora: Clausiliidae)",
+    "title": "A new species of Macrophaedusa Möllendorff 1883 from Fujian, China (Gastropoda: Stylommatophora: Clausiliidae)\n福建省长管螺属一新种（腹足纲：柄眼目：烟管螺科）",
     "authors": "AUTH-a79fc923-7757-44fe-ab2c-ca1d9604490f",
     "journal": "Cathaica",
     "year": 2026,
@@ -20856,23 +20999,40 @@
     "url": "https://cathaica.com/article0203.html",
     "zoobank": "urn:lsid:zoobank.org:pub:6B85A78A-C7D7-4AB3-A592-6C3874294200",
     "is_oa": true,
-    "abstract": "A new species of Macrophaedusa Möllendorff, 1883 is described from Fujian, China. It is distinguished from all congeners by a divided inferior lamella, the presence of a basal crest and the absence of the lower palatal plica.",
+    "abstract": "A new species of Macrophaedusa Möllendorff, 1883 is described from Fujian, China. It is distinguished from all congeners by a divided inferior lamella, the presence of a basal crest and the absence of the lower palatal plica.\n本文报道了产自福建省的长管螺属 Macrophaedusa Möllendorff, 1883 一新种：列缺长管螺 Macrophaedusa lieque sp. nov.。该新种系长管螺属在福建省的首次报道。列缺长管螺可通过下板分歧、具基底龙骨且缺失下腭褶等特征与同属其他物种区分。",
     "id": "LIT-dbce8522-e2ff-4fdc-9e6d-14d8b0f5c74e",
     "contributors": [
-      "C-0001"
+      "C-0001",
+      "C-0002"
     ],
     "provenance": [
       {
         "contributor_id": "C-0001",
         "action": "create",
         "at": "2026-12-26T16:27:10.646Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T05:51:45.083Z",
+        "fields": [
+          "title"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T05:52:42.464Z",
+        "fields": [
+          "abstract"
+        ]
       }
     ]
   },
   {
     "id": "LIT-71dd8334-9b2f-4f6f-ac9b-36b4e79c48ee",
     "title": "If it walks like a duck and quacks like a duck, it is a duck: three extralimital synonyms of two Chondrula species (Gastropoda: Enidae)",
-    "authors": "Adrian Bata; Barna Páll-Gergely",
+    "authors": "Adrian Bata; AUTH-046f618f-f4c9-45de-8ec6-3f71201ebd14",
     "journal": "Zootaxa ",
     "year": "2026",
     "volume": "5909",
@@ -20893,6 +21053,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T14:17:03.413Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:24:06.023Z",
+        "fields": [
+          "authors"
+        ]
       }
     ]
   },

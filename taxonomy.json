@@ -30088,5 +30088,72 @@
         "at": "2026-12-27T11:49:16.254Z"
       }
     ]
+  },
+  {
+    "name": "Streptodera",
+    "chinese_name": "绞管螺属",
+    "level": "Genus",
+    "type": "new taxon",
+    "type_species_mode": "original_designation",
+    "type_species_id": "TAX-f84fb73b-dc74-4215-bc08-530f1c4d8719",
+    "rank": "",
+    "authority": "Lindholm, 1925",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-e6aa368a-6e1d-5d2a-a1f9-19c50cf46f65",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-8acc6488-a099-448a-862a-8bedc037e9b1",
+    "genus": "Streptodera",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T05:45:33.058Z",
+        "fields": [
+          "type_species_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-28T05:44:28.452Z"
+      }
+    ]
+  },
+  {
+    "name": "Clausilia trachelostropha",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "von Möllendorff, 1885",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-f84fb73b-dc74-4215-bc08-530f1c4d8719",
+    "genus": "Clausilia",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-28T05:45:05.682Z"
+      }
+    ]
   }
 ]

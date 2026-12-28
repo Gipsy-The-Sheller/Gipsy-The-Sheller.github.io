@@ -4452,7 +4452,7 @@
     "id": "SMP-26a80633-9e7f-4da4-8377-6bbaa011da13",
     "tax_id": "TAX-bb8365be-9b02-4132-8c5a-50755d962e6f",
     "collector": "Zhong-Guang Chen & Meng-Hua Li",
-    "type_status": "non_type",
+    "type_status": "paratype",
     "country": "China",
     "province": "四川省",
     "voucher": [
@@ -4484,6 +4484,14 @@
         "at": "2026-12-27T01:15:08.589Z",
         "fields": [
           "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:22:33.333Z",
+        "fields": [
+          "type_status"
         ]
       }
     ]
@@ -4802,7 +4810,7 @@
     "voucher": [
       {
         "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
-        "number": ""
+        "number": "/1"
       }
     ],
     "latitude": 33.0856138889,
@@ -4826,6 +4834,14 @@
         "contributor_id": "C-0002",
         "action": "edit",
         "at": "2026-12-27T03:19:07.438Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:22:26.732Z",
         "fields": [
           "voucher"
         ]
@@ -5548,7 +5564,7 @@
     "id": "SMP-392b4f25-1b94-473b-8162-ad792f445aa6",
     "tax_id": "TAX-6845fc48-c95d-4a70-bab9-147b3c1e9ca6",
     "collector": "Quan-Yu Zhang",
-    "type_status": "non_type",
+    "type_status": "paratype",
     "country": "China",
     "province": "河南省",
     "voucher": [
@@ -5580,6 +5596,14 @@
         "at": "2026-12-27T02:14:25.879Z",
         "fields": [
           "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T04:14:55.265Z",
+        "fields": [
+          "type_status"
         ]
       }
     ]
@@ -6499,7 +6523,7 @@
     "province": "河南省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ260101"
       }
     ],
@@ -6519,6 +6543,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:40:42.906Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T15:08:30.249Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6531,7 +6563,7 @@
     "province": "山西省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ260401"
       }
     ],
@@ -6551,6 +6583,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:29:44.693Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T15:11:29.438Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6599,7 +6639,7 @@
     "province": "甘肃省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ261101"
       }
     ],
@@ -6619,6 +6659,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:04:04.459Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:41:18.287Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6703,7 +6751,7 @@
     "province": "山西省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ260901"
       }
     ],
@@ -6723,6 +6771,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:12:01.495Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:06:01.336Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6735,7 +6791,7 @@
     "province": "河南省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ260601"
       }
     ],
@@ -6755,6 +6811,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:22:58.621Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:11:32.929Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6767,7 +6831,7 @@
     "province": "北京市",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ261401"
       }
     ],
@@ -6787,6 +6851,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:53:58.212Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:41:11.601Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6799,7 +6871,7 @@
     "province": "山西省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ260501"
       }
     ],
@@ -6819,6 +6891,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:26:16.749Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:05:26.462Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6895,7 +6975,7 @@
     "province": "河南省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ260201"
       }
     ],
@@ -6915,6 +6995,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:37:25.081Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T15:15:52.738Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6927,7 +7015,7 @@
     "province": "山西省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ261501"
       }
     ],
@@ -6947,6 +7035,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:49:52.707Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T15:17:51.028Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6959,7 +7055,7 @@
     "province": "山西省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ261502-11"
       },
       {
@@ -6983,6 +7079,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:51:39.101Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T15:18:04.116Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -6995,7 +7099,7 @@
     "province": "河南省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ261001"
       }
     ],
@@ -7015,6 +7119,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:08:07.818Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:41:03.791Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -7027,7 +7139,7 @@
     "province": "河南省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ260801"
       }
     ],
@@ -7047,6 +7159,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:15:06.819Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:05:15.594Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -7059,7 +7179,7 @@
     "province": "山西省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ260701"
       }
     ],
@@ -7079,6 +7199,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:19:46.483Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T02:49:13.946Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -7199,7 +7327,7 @@
     "province": "四川省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ261301"
       }
     ],
@@ -7219,6 +7347,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:55:27.677Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:40:50.082Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -7267,7 +7403,7 @@
     "province": "河南省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ260301"
       }
     ],
@@ -7287,6 +7423,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:34:50.336Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T15:15:16.433Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -7299,7 +7443,7 @@
     "province": "甘肃省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ261801"
       }
     ],
@@ -7319,6 +7463,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:42:40.570Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:16:26.043Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -7403,7 +7555,7 @@
     "province": "四川省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ261601"
       }
     ],
@@ -7423,6 +7575,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:46:47.756Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:16:00.208Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },
@@ -7440,7 +7600,7 @@
     "bioproject": "",
     "biosample": "",
     "images": [],
-    "verbatim_locality": "North of Fengquan District [凤泉区北侧], Xinxiang City [新乡 市], Henan Province [河南省]",
+    "verbatim_locality": "North of Fengquan District [凤泉区北侧], Xinxiang City [新乡市], Henan Province [河南省]",
     "description": "inhabits sandstone rock piles, occurring from mountaintops to adjacent foothill areas.",
     "contributors": [
       "C-0002"
@@ -7450,6 +7610,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T13:36:25.214Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-28T03:12:55.640Z",
+        "fields": [
+          "verbatim_locality"
+        ]
       }
     ]
   },
@@ -7462,7 +7630,7 @@
     "province": "甘肃省",
     "voucher": [
       {
-        "institution": "",
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
         "number": "ZZ261701"
       }
     ],
@@ -7482,6 +7650,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:44:51.347Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-27T15:07:59.892Z",
+        "fields": [
+          "voucher"
+        ]
       }
     ]
   },

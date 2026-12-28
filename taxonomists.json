@@ -608,5 +608,119 @@
         "at": "2026-12-27T02:35:22.698Z"
       }
     ]
+  },
+  {
+    "name": "Yi-feng Liu",
+    "full_name": "刘屹峰",
+    "aliases": [],
+    "orcid": "0000-0001-5792-8481",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-15e0c374-0236-46b0-8178-337a5a38f1ca",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-28T04:28:00.496Z"
+      }
+    ]
+  },
+  {
+    "name": "Li-Min Qiao",
+    "full_name": "乔俐敏",
+    "aliases": [],
+    "orcid": "0000-0001-5792-8481",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-1e11c970-4097-4341-aee8-465e2db896c4",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-28T04:29:29.407Z"
+      }
+    ]
+  },
+  {
+    "name": "Xing-Xing Zhao",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-3647063e-17e1-4dbe-955a-defbac1064ff",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-28T04:39:55.040Z"
+      }
+    ]
+  },
+  {
+    "name": "Yu-Xin Ge",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-50997c10-7618-4510-a8ec-45dc98df0d31",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-28T04:41:23.827Z"
+      }
+    ]
+  },
+  {
+    "name": "Jiao Jiang",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-5d77f9b6-eca1-4a65-a13d-4d393a0f33d5",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-28T04:41:41.737Z"
+      }
+    ]
+  },
+  {
+    "name": "Meng-Hua Li",
+    "full_name": "黎孟桦",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-6405c43d-9388-4aba-8e83-ba81b2d3e60d",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-28T04:41:08.682Z"
+      }
+    ]
   }
 ]
