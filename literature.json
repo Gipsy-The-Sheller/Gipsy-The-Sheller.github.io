@@ -21147,5 +21147,32 @@
         "at": "2026-12-27T17:07:08.410Z"
       }
     ]
+  },
+  {
+    "id": "LIT-9a50b7c5-b337-4ebc-87ed-84c823951907",
+    "title": "The genus Dicharax in Taiwan and South Korea (Gastropoda, Cyclophoridae, Alycaeinae)",
+    "authors": "Frank Walther; AUTH-046f618f-f4c9-45de-8ec6-3f71201ebd14; AUTH-f5969043-87dd-4b88-b49c-08007bca24b8",
+    "journal": "ZOOTAXA",
+    "year": "2026",
+    "volume": "5884",
+    "issue": "3",
+    "pages": "491-504",
+    "article_number": "",
+    "doi": "10.11646/zootaxa.5884.3.4",
+    "url": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:D8A187B9-D0FB-4BFF-8936-23769E622FF9",
+    "is_oa": "",
+    "abstract": "The genus Dicharax in South Korea and Taiwan is reviewed, with four species recognised in the region. Chamalycaeus cyclophoroides koshuensis Kuroda, 1936 is treated as a junior synonym of Dicharax cyclophoroides. The latter species is reported from five new localities in South Korea. Dicharax duplicatus (Kuroda & Miyanaga, 1943) is treated as a species of its own right. Dicharax kurozumitaijii H. Matsuda & Yano, 2024 (originally described from Iriomote Island, Japan) is reported from a few northern Taiwanese localities for the first time.",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-30T02:49:36.903Z"
+      }
+    ]
   }
 ]

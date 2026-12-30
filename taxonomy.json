@@ -29762,7 +29762,7 @@
     "verbatim_old_name": "",
     "type_species_mode": "original_designation",
     "type_species_id": "TAX-5c31ad7a-f481-4dc8-9656-823b24cf596c",
-    "parent_tax_id": "",
+    "parent_tax_id": "TAX-6181ce68-a3db-5070-ac34-32954423ec77",
     "description": "Shell ovate-conic, very thin, fragile, dextral. Spire low to conoid. Whorls convex. Suture impressed. Umbilicus broad. Shell gently transitioning into umbilicus. Columella oblique. Columellar lip dilated. Spiral furrows present. Both young and adult shells smooth and rounded. Body whorl not distinctly swollen, basally convex. Aperture roundedly quadrate, internally with ring-like thickening. Peristome slightly expanded, oblique, not continuous. Parietal callus very indistinct. Shell glossy, with one narrow color bands above periphery and usually with irregular white thickened textures. Peristome white.",
     "distribution": "",
     "images": [],
@@ -29774,6 +29774,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:22:30.456Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-29T11:35:06.194Z",
+        "fields": [
+          "parent_tax_id"
+        ]
       }
     ]
   },
