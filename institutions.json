@@ -350,7 +350,9 @@
     "abbreviation": "GR",
     "name": "Jozef Grego",
     "name_en": "Jozef Grego",
-    "aliases": [],
+    "aliases": [
+      "JG"
+    ],
     "kind": "personal",
     "country": "Slovensko",
     "notes": "",
@@ -368,6 +370,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-22T01:34:55.175Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-30T00:14:20.140Z",
+        "fields": [
+          "aliases"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:14:21.309Z"
       }
     ]
   },
@@ -942,12 +957,15 @@
     "abbreviation": "CZG",
     "name": "陈重光",
     "name_en": "Zhong-Guang Chen’s private collections",
-    "aliases": [],
+    "aliases": [
+      "ZGCP"
+    ],
     "kind": "personal",
     "country": "",
     "notes": "",
     "id": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
     "contributors": [
+      "C-0001",
       "C-0002"
     ],
     "provenance": [
@@ -955,6 +973,19 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T01:14:49.375Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-30T00:32:39.441Z",
+        "fields": [
+          "aliases"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:32:44.020Z"
       }
     ]
   },
@@ -1013,6 +1044,31 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T02:17:07.120Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "SNHM",
+    "name": "上海自然历史博物馆",
+    "name_en": "Shanghai Natural History Museum",
+    "aliases": [],
+    "kind": "institution",
+    "country": "China: Shanghai",
+    "notes": "",
+    "id": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:26:14.619Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:26:19.763Z"
       }
     ]
   }

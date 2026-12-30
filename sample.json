@@ -7768,5 +7768,428 @@
         "at": "2026-12-27T13:28:00.483Z"
       }
     ]
+  },
+  {
+    "tax_id": "TAX-aca68173-affd-4304-a92c-00645185d45c",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "Shaanxi Province, Xian Shi, Zhuozhi Xian, valley of the Hongshui (红水河) WNW of Damanghe Cun (大蟒河村)",
+    "voucher": [
+      {
+        "institution": "INST-ab024805-3b94-4911-a9b7-2cdee844dc0d",
+        "number": "C3172"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.9016,
+    "longitude": 107.8456,
+    "altitude": 1440,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-06cdbef4-7e57-4f3c-bea1-5d94613da102",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:30:25.688Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:30:48.756Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-aca68173-affd-4304-a92c-00645185d45c",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "Shaanxi Province, Xian Shi, Zhuozhi Xian, valley of the Hongshui (红水河) WNW of Damanghe Cun (大蟒河村)",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": "22092206"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.9016,
+    "longitude": 107.8456,
+    "altitude": 1440,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-205a187c-a04c-435f-8971-7c51aeb45717",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:32:06.465Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:32:09.369Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-aca68173-affd-4304-a92c-00645185d45c",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "Shaanxi Province, Xian Shi, Zhuozhi Xian, valley of the Hongshui (红水河) WNW of Damanghe Cun (大蟒河村)",
+    "voucher": [
+      {
+        "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+        "number": "26001"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.9016,
+    "longitude": 107.8456,
+    "altitude": 1440,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-3f9f901e-954d-446e-aa72-92f59987fe25",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:33:16.498Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:33:19.810Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-aea50a55-fb52-43b4-87c3-d4eac715e8b2",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "China, Shaanxi Province, Xian Shi, Huyi Qu, valley of the Sandao River (三道河) near Xiaogangkou (小干沟口)",
+    "voucher": [
+      {
+        "institution": "INST-61637e06-8e65-4a85-9997-ac9eb1555f7e",
+        "number": "IM-2018-1807"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.9618,
+    "longitude": 108.7647,
+    "altitude": 780,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-577e8b3b-75b9-48de-bf29-81e70ee321d4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:10:26.612Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:10:30.657Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-c145222c-3e26-483e-b8d5-e06688f29b3a",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "China, Shaanxi Province, Xian Shi, Huyi Qu, mountain slope SE of Dasi Cun (大寺村)",
+    "voucher": [
+      {
+        "institution": "INST-61637e06-8e65-4a85-9997-ac9eb1555f7e",
+        "number": "IM-2018-1808"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.8784,
+    "longitude": 108.7698,
+    "altitude": 2300,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-74e1df37-c1e7-4b39-9dfa-2a6e1cb10437",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-30T00:11:28.283Z",
+        "fields": [
+          "province"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-30T00:11:32.859Z",
+        "fields": [
+          "type_status"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-27T17:11:20.886Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:11:37.396Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-aca68173-affd-4304-a92c-00645185d45c",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "China, Shaanxi Province, Xian Shi, Huyi Qu, valley of the Xilao River (西涝河) 1 km upstream of Dongyue Temple (东岳庙)",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": "22092205"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.846,
+    "longitude": 108.4618,
+    "altitude": 1230,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-a3c2c4b6-6903-4f33-8051-0a7038f0a7d2",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:28:50.087Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:28:52.671Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-aea50a55-fb52-43b4-87c3-d4eac715e8b2",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "China, Shaanxi Province, Xian Shi, Huyi Qu, valley of the Sandao River (三道河) near Xiaogangkou (小干沟口)",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": "22092203"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.9618,
+    "longitude": 108.7647,
+    "altitude": 780,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-cbe99dc2-96bb-4774-a77b-7a849b2694d5",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:15:09.522Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:15:12.294Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-aca68173-affd-4304-a92c-00645185d45c",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "China, Shaanxi Province, Xian Shi, Huyi Qu, valley of the Xilao River (西涝河) 1 km upstream of Dongyue Temple (东岳庙)",
+    "voucher": [
+      {
+        "institution": "INST-ab024805-3b94-4911-a9b7-2cdee844dc0d",
+        "number": "C3147"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.846,
+    "longitude": 108.4618,
+    "altitude": 1230,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-e00f38ee-2a68-49c9-8d9a-44d75e13ec29",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:27:52.405Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:27:55.142Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-aea50a55-fb52-43b4-87c3-d4eac715e8b2",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "China, Shaanxi Province, Xian Shi, Huyi Qu, valley of the Sandao River (三道河) near Xiaogangkou (小干沟口)",
+    "voucher": [
+      {
+        "institution": "INST-ab024805-3b94-4911-a9b7-2cdee844dc0d",
+        "number": "C3173"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.9618,
+    "longitude": 108.7647,
+    "altitude": 780,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-e9b926dd-49a5-475e-aafb-fd4049e3b421",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:13:55.802Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:13:58.564Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-aca68173-affd-4304-a92c-00645185d45c",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "China, Shaanxi Province, Xian Shi, Huyi Qu, valley of the Xilao River (西涝河) 1 km upstream of Dongyue Temple (东岳庙)",
+    "voucher": [
+      {
+        "institution": "INST-61637e06-8e65-4a85-9997-ac9eb1555f7e",
+        "number": "IM-2018-1806"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.846,
+    "longitude": 108.4618,
+    "altitude": 1230,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-f7e92d39-b898-48a0-8187-525c8f121b08",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:24:15.187Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:24:18.071Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-aca68173-affd-4304-a92c-00645185d45c",
+    "country": "China",
+    "province": "陕西省",
+    "verbatim_locality": "China, Shaanxi Province, Xian Shi, Huyi Qu, valley of the Xilao River (西涝河) 1 km upstream of Dongyue Temple (东岳庙)",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17583"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "M.V. Chertoprud and D.M. Palatov",
+    "latitude": 33.846,
+    "longitude": 108.4618,
+    "altitude": 1230,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-fec47b06-92e2-4cd8-9941-2330894ab3d0",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:27:00.201Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:27:03.339Z"
+      }
+    ]
   }
 ]

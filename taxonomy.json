@@ -30155,5 +30155,122 @@
         "at": "2026-12-28T05:45:05.682Z"
       }
     ]
+  },
+  {
+    "name": "Streptodera chertoprudi",
+    "chinese_name": "车氏绞管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Palatov, Grego & Szekeres, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:D5A37B4C-77ED-48F4-9F08-A75C44441285",
+    "lit_id": "LIT-7862fe3e-4072-46a3-a488-bf89990c9e1d",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-8acc6488-a099-448a-862a-8bedc037e9b1",
+    "description": "Shell pale brownish, slender, spindle-shaped, with gradually widening apical part. Whorls 9.3–9.5, glossy, with fine, blunt ribs that become indistinct toward base. Ribs on last half whorl with increasing sharpness and strength toward aperture. Base rounded. Aperture pear-shaped, strongly projecting forward. Peristome broad, swollen, its rim reflexed. Superior lamella highest at its centre, inwardly connected to strong, outwardly bent spiral lamella by a trough. Inferior lamella descending parallel to spiral lamella, bent toward columella (Fig. 3A), and ending at ¾ of aperture height behind peristome. Subcolumellar lamella barely visible within aperture. Principal plica initiating ventrolaterally and ending near aperture. Upper plica short, fused near its outer end to dorsolateral lunella. Lunella weakly bent, basally fused to residual lower plica. Clausilium plate not visible within aperture.\n\nMeasurements: holotype: shell height 12.4 mm, spire width 2.3 mm, aperture height 1.9 mm, aperture width 1.6 mm. Paratypes (n = 5): shell height 11.8–13.1 mm, spire width 2.3–3.0 mm, aperture height 1.6–2.2 mm, aperture width 1.3–1.8 mm.",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-aca68173-affd-4304-a92c-00645185d45c",
+    "genus": "Streptodera",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-30T00:05:51.962Z",
+        "fields": [
+          "parent_tax_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:02:44.801Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:05:58.411Z"
+      }
+    ]
+  },
+  {
+    "name": "Streptodera qinlingensis",
+    "chinese_name": "秦岭绞管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Palatov, Grego & Szekeres, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:38E8623C-CDCB-4F84-8CAE-76B77341F676",
+    "lit_id": "LIT-7862fe3e-4072-46a3-a488-bf89990c9e1d",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-8acc6488-a099-448a-862a-8bedc037e9b1",
+    "description": "Shell chestnut-brown, slender, spindle-shaped, sinistral, with elongate apex. Whorls 11.5 (in paratype SZ 22092203), their dense surface striae gradually strengthen to fine ribs toward base. Base rounded. Aperture pearshaped, projecting forward. Peristome swollen, its margin strongly reflexed. Superior lamella strong, highest at its centre, connected to the much less emerged spiral lamella. Inferior lamella descending in an arch, forming a vertical plate parallel to spiral lamella, and ending marginally at ½ aperture height. Subcolumellar lamella barely visible within aperture. Principal plica initiating ventrolaterally and ending near aperture. Upper plica separate from lunella. Lunella dorsolateral, weakly bent, somewhat diffuse; basal end of lunella fused to a long lower plica with equal anterior and posterior branches (Fig. 4B). Lower edge of clausilium plate partly visible within aperture.\n\nMeasurements: holotype: shell height 14.6 mm (tip broken), spire width 3.1 mm, aperture height 2.6, aperture width 2.2 mm. Paratypes: SZ 22092203: shell height 15.8 mm, spire width 3.2 mm, aperture height 2.8 mm, aperture width 2.2 mm; JG C3173: shell height 13.1 mm (tip broken), spire width 3.0 mm, aperture height 2.2 mm, aperture width 1.8 mm.",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-aea50a55-fb52-43b4-87c3-d4eac715e8b2",
+    "genus": "Streptodera",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-30T00:05:34.208Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-30T00:05:44.284Z"
+      }
+    ]
+  },
+  {
+    "name": "Euphaedusa vitrea",
+    "chinese_name": "透明真管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Palatov, Grego & Szekeres, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:A09A051A-91BF-4DEC-98D0-4372F9477CA0",
+    "lit_id": "LIT-7862fe3e-4072-46a3-a488-bf89990c9e1d",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-867323b2-3193-5f57-abd9-4da8409a3424",
+    "description": "Shell sinistral, very small, almost colourless, slightly fusiform with relatively thick apex. Whorls 8, glossy and bulging, with fine and densely spaced blunt ribs that become wider-spaced and sharper on last quarter whorl. Base rounded. Aperture pear-shaped; peristome with detached, slightly thickened margin. Superior lamella weak, highest at its centre, widely separate from spiral lamella. Inferior lamella reaches columella in an arch, remains invisible in apertural view. Subcolumellar lamella retracted, not visible through the aperture. Half-whorl-long principal plica spans from lateral to left-lateral side. Upper plica dorsolateral, short, parallel to principal plica. Clausilium plate partly visible within aperture.\nMeasurements: holotype: shell height 8.2 mm, spire width 1.9 mm, aperture height 1.5 mm, aperture width 1.1\nmm.",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-c145222c-3e26-483e-b8d5-e06688f29b3a",
+    "genus": "Euphaedusa",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-27T17:07:39.709Z",
+        "fields": [
+          "lit_id"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-27T17:02:57.520Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-27T17:07:57.530Z"
+      }
+    ]
   }
 ]

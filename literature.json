@@ -21116,5 +21116,36 @@
         "at": "2026-12-26T14:17:25.734Z"
       }
     ]
+  },
+  {
+    "title": "Three new species of Clausiliidae (Gastropoda: Stylommatophora) from Shaanxi Province, China",
+    "authors": "AUTH-1816980a-f43e-497d-9d30-d29aa0cdf79b; AUTH-0d9f85b3-8362-4e3d-b037-8cfaecca8ede; AUTH-fa2e7334-789e-4103-b0ed-944634931cfd",
+    "journal": "Journal of Conchology",
+    "year": 2026,
+    "volume": "45",
+    "issue": "",
+    "pages": "795-801",
+    "article_number": "",
+    "doi": "https://doi.org/10.61733/jconch/4577",
+    "url": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:F906CCA9-4079-4AA2-8634-337D30D42B44",
+    "is_oa": true,
+    "abstract": "Shaanxi Province is divided by the transition line between the vegetation zones of subtropical evergreen and temperate deciduous broadleaf forests, which sets a limit to northward expansion for members of the clausiliid subfamily Phaedusinae. Due to this constraint and a modest interest of malacologists only eight, mostly widespread clausiliid species have been recorded reliably from this province. Here we introduce Euphaedusa vitrea sp. nov., Streptodera chertoprudi sp. nov., and Streptodera qinlingensis sp. nov., which were found during a 2010 trip to the Qinling Mountains in southern Shaanxi. Intriguingly, the new Streptodera species are sinistral members of a genus that previously was considered monotypic and dextral. The three new, apparently narrow endemic species suggest a higher-than-expected diversity of clausiliids in the forested areas of southern Shaanxi.",
+    "id": "LIT-7862fe3e-4072-46a3-a488-bf89990c9e1d",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-27T17:07:03.090Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-27T17:07:08.410Z"
+      }
+    ]
   }
 ]

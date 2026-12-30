@@ -722,5 +722,29 @@
         "at": "2026-12-28T04:41:08.682Z"
       }
     ]
+  },
+  {
+    "name": "Dimitry Palatov",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-1816980a-f43e-497d-9d30-d29aa0cdf79b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-27T17:04:28.169Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-27T17:04:32.575Z"
+      }
+    ]
   }
 ]
