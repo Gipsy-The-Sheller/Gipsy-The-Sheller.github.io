@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "app": "dctm",
-  "generated_at": "2026-12-31T10:24:38Z",
-  "dataset_version": "330a4b8b312c-20261231T102437Z",
-  "commit": "330a4b8b312c",
+  "generated_at": "2026-12-31T10:32:02Z",
+  "dataset_version": "203a72562280-20261231T103202Z",
+  "commit": "203a72562280",
   "cloud_base": "https://gipsy-the-sheller.github.io/",
   "datasets": {
     "literature.json": {
@@ -12,13 +12,13 @@
       "json": true
     },
     "taxonomy.json": {
-      "sha256": "sha256:b402f90983b2ae5a7946189279ccd68373dcebdc87575e4c9f3604bee44f146e",
-      "bytes": 2184568,
+      "sha256": "sha256:059f9b58baf244a68bbfe8c900bc17aba60f1c601a5a9b860d2258eb061b4244",
+      "bytes": 2198437,
       "json": true
     },
     "sample.json": {
-      "sha256": "sha256:70816e372015d0f80c2c6854d0d9d13731b21ba5d85274b1a774cf91692c3d14",
-      "bytes": 251619,
+      "sha256": "sha256:15babe268b7ea9e3b84e97dcab5108ea695e1c7aa3c841c057092ada2e3a7474",
+      "bytes": 268269,
       "json": true
     },
     "molecular_resources.json": {
@@ -52,8 +52,8 @@
       "json": true
     },
     "dctm_overview.json": {
-      "sha256": "sha256:e1d059280dcb0e6aabebd4e0571762404f1ed16774d7ecb0a6177f7e86545816",
-      "bytes": 8129,
+      "sha256": "sha256:155b3fd07667a8b02eff99dc6977d663713ffaff4a5fab30cbee1f664e9d51b8",
+      "bytes": 8132,
       "json": true
     },
     "curation/verifications.json": {
@@ -67,8 +67,8 @@
       "json": true
     },
     "curation/reviews.jsonl": {
-      "sha256": "sha256:dbaaaa79f8b04ee45e9bb208ec75d30bce4ee7f870e4ebdb461b1ae3b96131f2",
-      "bytes": 61679,
+      "sha256": "sha256:caa59822d094d98549c57a72d5023d5ce129be10f43fc467e72779cfc0a3b658",
+      "bytes": 64871,
       "json": false
     },
     "assets/data/china-provinces.json": {
