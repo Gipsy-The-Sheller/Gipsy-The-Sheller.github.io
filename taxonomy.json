@@ -29470,7 +29470,7 @@
     "inherited_tax_id": "",
     "verbatim_old_name": "",
     "type_species_mode": "original_designation",
-    "type_species_id": "TAX-73d62350-709c-46ad-8a9d-ec19e7056c9d",
+    "type_species_id": "TAX-b0d98ea9-2c74-4b66-bbb3-7d09317a38ec",
     "parent_tax_id": "",
     "description": "Shell extremely depressed, lens-shaped, thin, dextral. Spire low. Whorls flattish. Suture superficial. Umbilicus broad. Shell gently transitioning into umbilicus. Columellar lip dilated, partially covering umbilicus. Protoconch finely granulated. Spiral furrows ventral. Growth lines distinct. Both young and adult shells smooth and keeled; keel projecting and forming sharply carinate, slightly sawtoothed. Body whorl indistinctly convex basally. Aperture peach-shaped, internally without ring-like thickening. Peristome slightly expanded below, oblique, continuous. Parietal callus distinct. Shell dull, unbanded.",
     "distribution": "",
@@ -29483,6 +29483,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:36:56.559Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-31T03:49:20.424Z",
+        "fields": [
+          "type_species_id"
+        ]
       }
     ]
   },
@@ -29631,7 +29639,7 @@
     "authority": "(Deshayes, 1874)",
     "zoobank": "",
     "lit_id": "LIT-bc8e34be-7d90-4148-bc9e-08b43d093701",
-    "inherited_tax_id": "TAX-b1eec0a7-221f-5451-af56-d4239ce511c0",
+    "inherited_tax_id": "TAX-092fde93-1187-4409-9ea1-41e615cf2098",
     "verbatim_old_name": "",
     "parent_tax_id": "",
     "description": "Shell (Fig. 14A) ovate-conic, very thin, fragile. Spire very low. Whorls convex. Suture impressed. Umbilicus broad, approximately 1/4 of diameter, protoconch visible through umbilicus. Shell gently transitioning into umbilicus. Columella oblique. Columellar lip slightly dilated, umbilicus unobscured. Spiral furrows present, indistinct. Shell surface with dense, low ribs, about 70 in number (Type specimen). Growth lines indistinct. Both young and adult shells smooth and rounded. Body whorl basally convex, not strongly inflated, final part slightly descending. Aperture semilunar, internally with ring-like thickening; with low basal tooth near columella. Peristome narrowly expanded, oblique, slightly sinuate, not continuous. Parietal callus indistinct. Shell glossy, pale yellow, somewhat transparent; surface with few, irregular white transverse streaks on ribs. One reddish- brown bands above periphery. Peristome white. \nMeasurements: Shell width: 13.7 mm; shell height: 6.8 mm.",
@@ -29645,6 +29653,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:26:44.252Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-31T03:45:17.499Z",
+        "fields": [
+          "inherited_tax_id"
+        ]
       }
     ],
     "status": "accepted",
@@ -29798,7 +29814,7 @@
     "inherited_tax_id": "",
     "verbatim_old_name": "",
     "type_species_mode": "original_designation",
-    "type_species_id": "TAX-b1eec0a7-221f-5451-af56-d4239ce511c0",
+    "type_species_id": "TAX-a68abd12-8810-4157-b2f3-2d1686e9b747",
     "parent_tax_id": "",
     "description": "Shell conic, thin, dextral. Spire high. Whorls flattish, lightly convex below suture. Suture superficial. Umbilicus narrow. Shell gently transitioning into umbilicus. Columellar lip dilated, partially covering umbilicus. Spiral furrows absent. Growth lines indistinct. Both young and adult shells smooth and angulate below periphery. Body whorl indistinctly convex basally, abruptly descending in front, periphery slightly constricted near aperture; with a indistinct tooth near columella. Peristome expanded, oblique, continuous. Parietal callus distinct. Shell glossy, brown, unbanded.",
     "distribution": "",
@@ -29811,6 +29827,14 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T12:33:02.217Z"
+      },
+      {
+        "contributor_id": "C-0002",
+        "action": "edit",
+        "at": "2026-12-31T04:05:47.030Z",
+        "fields": [
+          "type_species_id"
+        ]
       }
     ]
   },
@@ -30856,6 +30880,596 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-31T07:52:10.918Z"
+      }
+    ]
+  },
+  {
+    "name": "Helix pekinensis",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Deshayes, 1874",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-092fde93-1187-4409-9ea1-41e615cf2098",
+    "genus": "Helix",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T03:45:05.348Z"
+      }
+    ],
+    "status": "unaccepted",
+    "valid_tax_id": "TAX-5c31ad7a-f481-4dc8-9656-823b24cf596c"
+  },
+  {
+    "name": "Alycaeus neglectus",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-1ce722de-a6ed-4728-978e-3d9e828589c8",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:57:24.493Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus oakesi",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-2420f1bb-bfb2-4eaf-8dbf-cf2d1217098e",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:56:49.378Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus toruputuensis",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-2d09b6c9-44a3-4438-8fc7-e552e71cb841",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:55:38.331Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus chanjukensis",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-2fcbc101-b07a-4422-9662-c2c1c5c1276b",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:51:43.724Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus dikrangensis",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-39935ff6-f033-4450-b737-932f62c77eff",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:46:20.181Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus panggiana",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-57b8afa2-3620-476d-a646-782154700a99",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:56:06.212Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus yamneyensis",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-5da59390-119b-409b-8676-5b9918ec4e4a",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T10:00:39.853Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus oglei",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-5ffea9b6-8fe1-44d8-95bb-02514a15fab5",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:54:10.316Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus luyorensis",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-6bb9c870-0bf9-4abd-8b6e-edd02cf7a6dc",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:49:20.076Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus mundulus",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-6c682a6e-39ad-4c79-9449-bdd4bc2ac0e1",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:55:20.028Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus macgregori",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-7c3eb502-a2b0-4fbe-b2b9-931257408cac",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:45:20.482Z"
+      }
+    ]
+  },
+  {
+    "name": "Platypetasus strophostoma",
+    "chinese_name": "扭口拟蛇蜗牛",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "von Möllendorff, 1899",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-a68abd12-8810-4157-b2f3-2d1686e9b747",
+    "genus": "Platypetasus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T04:05:32.987Z"
+      }
+    ]
+  },
+  {
+    "name": "Pseudiberus liuae",
+    "chinese_name": "刘氏拟蛇蜗牛",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "M. Wu, 2017",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-b0d98ea9-2c74-4b66-bbb3-7d09317a38ec",
+    "genus": "Pseudiberus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T03:49:08.725Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus vesica",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-b1984d92-e4d4-4d8d-baaf-40a11d0c974d",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T10:00:58.504Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus burtii var. yetayensis",
+    "chinese_name": "",
+    "level": "Variety",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-bea3e8cb-e5a6-41b4-9e74-122d9f62e0f0",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:45:43.765Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus aborensis",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-c421926a-c63d-4a88-a8c1-5899a200c900",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:41:52.473Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus sibbumensis",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-c7b2e3f2-9189-45e8-81e0-4c9fd60c0513",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:44:19.768Z"
+      }
+    ]
+  },
+  {
+    "name": "Dicharax kurozumitaijii",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "H. Matsuda & Yano, 2024",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-eb5147f3-d330-4c60-b2a6-c806ecb957e7",
+    "genus": "Dicharax",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:39:36.495Z"
+      }
+    ]
+  },
+  {
+    "name": "Chamalycaeus zayuensis",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "W.-H. Zhang, D.-N. Chen & W.-C. Zhou, 2008",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-f4d5bf30-4d1a-4f6e-9314-2dbdce8f380e",
+    "genus": "Chamalycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:40:39.160Z"
+      }
+    ]
+  },
+  {
+    "name": "Alycaeus rotundatus",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Godwin-Austen, 1914",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-f884472b-67c8-4dca-b057-c571974b0828",
+    "genus": "Alycaeus",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-31T09:58:15.523Z"
       }
     ]
   }
