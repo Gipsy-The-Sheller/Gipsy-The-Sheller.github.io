@@ -3,10 +3,11 @@
  * For an accepted TAXid:
  * - its own direct description/SMPid content is isolated in a collapsible
  *   "仅本次分类学行为" (Only this taxonomic act) block;
- * - the main description, SMPid and geographic distribution sections combine
- *   the current entry's own content together with all inherited TAXids
- *   (following inherited_tax_id), common records ("CR") extending those
- *   inherited TAXids, and common records extending the current accepted TAXid;
+ * - the main description, photo gallery, SMPid and geographic distribution
+ *   sections combine the current entry's own content together with all
+ *   inherited TAXids (following inherited_tax_id), common records ("CR") and
+ *   re-descriptions ("RD") extending those inherited TAXids, the current
+ *   accepted TAXid, and synonym old-name TAXids;
  * - descriptions are tagged as original descriptions or re-descriptions with
  *   an interactive APA-style literature citation;
  * - specimens from synonym names that were labelled holotype or paratype are
@@ -23,7 +24,12 @@
   // keep their original type status (e.g. holotype stays holotype).
   const SYNONYM_TYPE_KINDS = {
     synonym: true,
-    synonym_cr: true
+    synonym_cr: true,
+    synonym_rd: true
+  };
+  const EXTENSION_RECORD_TYPES = {
+    'common record': true,
+    're-description': true
   };
 
   function trim(value) {
@@ -76,6 +82,14 @@
 
   function recordType(rec) {
     return lower(rec && rec.type);
+  }
+
+  function isExtensionRecord(rec) {
+    return !!EXTENSION_RECORD_TYPES[recordType(rec)];
+  }
+
+  function extensionKind(rec) {
+    return recordType(rec) === 're-description' ? 'rd' : 'cr';
   }
 
   function isAcceptedTaxon(taxon) {
@@ -140,8 +154,11 @@
         inherited: [],
         inheritedCommonRecords: [],
         currentCommonRecords: [],
+        inheritedExtensionRecords: [],
+        currentExtensionRecords: [],
+        synonymExtensionRecords: [],
         direct: { descriptions: [], samples: [] },
-        aggregated: { descriptions: [], samples: [], inherited: [], inheritedCommonRecords: [], currentCommonRecords: [], synonymTaxa: [] }
+        aggregated: { descriptions: [], samples: [], inherited: [], inheritedCommonRecords: [], currentCommonRecords: [], inheritedExtensionRecords: [], currentExtensionRecords: [], synonymExtensionRecords: [], synonymTaxa: [] }
       };
     }
 
@@ -165,10 +182,11 @@
       inheritedOrder.set(id, idx);
     });
 
-    /* 2) Common records (CRs) indexed by the TAXid they extend. */
+    /* 2) Extension records (common records + re-descriptions) indexed by the
+       TAXid they extend. */
     const crsByTarget = new Map();
     taxMap.forEach((rec) => {
-      if (recordType(rec) !== 'common record') return;
+      if (!isExtensionRecord(rec)) return;
       const targetId = trim(rec.inherited_tax_id);
       if (!targetId) return;
       if (!crsByTarget.has(targetId)) crsByTarget.set(targetId, []);
@@ -183,10 +201,11 @@
       });
     }
 
-    /* 3) Descriptions: inherited records + their CRs + current entry + its CRs. */
-    function pushDescription(list, seen, rec, sourceKind, explicitRole) {
+    /* 3) Descriptions: inherited records + their extension records + current
+       entry + its extension records. */
+    function pushDescription(list, seen, rec, sourceKind, explicitRole, allowEmpty) {
       const text = trim(rec && rec.description);
-      if (!text) return;
+      if (!text && !allowEmpty) return;
       const recId = trim(rec && rec.id);
       const role = explicitRole || descriptionRole(rec);
       const key = (recId || 'record') + '|' + sourceKind;
@@ -195,6 +214,7 @@
       list.push({
         key: key,
         text: text,
+        empty: !text,
         role: role,
         sourceKind: sourceKind,
         sourceTaxonId: recId,
@@ -207,41 +227,49 @@
     const aggregatedDescriptions = [];
     const aggregatedDescriptionSeen = new Set();
     const inheritedCommonRecords = [];
+    const inheritedExtensionRecords = [];
     inherited.forEach((ancestor) => {
       pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, ancestor, 'inherited', descriptionRole(ancestor));
-      sortedCrsFor(ancestor.id).forEach((cr) => {
-        inheritedCommonRecords.push(cr);
-        pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, cr, 'inherited_cr', 'redescription');
+      sortedCrsFor(ancestor.id).forEach((ext) => {
+        const kind = extensionKind(ext);
+        inheritedExtensionRecords.push(ext);
+        if (kind === 'cr') inheritedCommonRecords.push(ext);
+        pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, ext, 'inherited_' + kind, 'redescription', kind === 'rd');
       });
     });
     // The main aggregate includes this entry's own content (A) together with
-    // all inherited/CR content (B); the "Only this taxonomic act" block below
-    // keeps A isolated.
+    // all inherited/CR/RD content (B); the "Only this taxonomic act" block
+    // below keeps A isolated.
     pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, current, 'direct', descriptionRole(current));
-    const currentCommonRecords = sortedCrsFor(currentId);
-    currentCommonRecords.forEach((cr) => {
-      pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, cr, 'current_cr', 'redescription');
+    const currentExtensions = sortedCrsFor(currentId);
+    const currentCommonRecords = currentExtensions.filter((ext) => extensionKind(ext) === 'cr');
+    const currentExtensionRecords = currentExtensions.slice();
+    currentExtensions.forEach((ext) => {
+      const kind = extensionKind(ext);
+      pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, ext, 'current_' + kind, 'redescription', kind === 'rd');
     });
 
     const directDescriptions = [];
     pushDescription(directDescriptions, new Set(), current, 'direct', descriptionRole(current));
 
-    /* 4) Samples for inherited records / CRs / synonyms. */
+    /* 4) Samples for inherited records / extension records / synonyms. */
     const crMeta = new Map();
     inherited.forEach((ancestor, idx) => {
-      sortedCrsFor(ancestor.id).forEach((cr, crIdx) => {
-        crMeta.set(String(cr.id), {
-          kind: 'inherited_cr',
+      sortedCrsFor(ancestor.id).forEach((ext, extIdx) => {
+        const kind = extensionKind(ext);
+        crMeta.set(String(ext.id), {
+          kind: 'inherited_' + kind,
           sourceTaxonId: String(ancestor.id),
-          order: [0, idx, 1 + crIdx]
+          order: [0, idx, 1 + extIdx]
         });
       });
     });
-    currentCommonRecords.forEach((cr, crIdx) => {
-      crMeta.set(String(cr.id), {
-        kind: 'current_cr',
+    currentExtensions.forEach((ext, extIdx) => {
+      const kind = extensionKind(ext);
+      crMeta.set(String(ext.id), {
+        kind: 'current_' + kind,
         sourceTaxonId: currentId,
-        order: [2, 0, crIdx]
+        order: [2, 0, extIdx]
       });
     });
 
@@ -265,7 +293,7 @@
       const id = trim(rec.id);
       if (!id || id === currentId || inheritedById.has(id) || synonymOldIds.has(id)) return;
       const recType = recordType(rec);
-      if (recType === 'common record' || recType === 'new synonym' || recType === 'type species designation') return;
+      if (isExtensionRecord(rec) || recType === 'new synonym' || recType === 'type species designation') return;
       if (recType === 'new combination' || recType === 'new status' || recType === 'new nomen') return;
       if (effectiveValidId(id) === currentId) synonymOldIds.set(id, rec);
     });
@@ -288,12 +316,21 @@
       return cur;
     }
 
-    // CRs that extend synonym old-name TAXids are included as synonym_cr.
+    // Extension records (CR / RD) that extend synonym old-name TAXids are
+    // included as synonym_cr / synonym_rd (descriptions + samples).
     const synonymCrsByTarget = new Map();
+    const synonymExtensionRecords = [];
     if (synonymIds.length) {
       synonymIds.forEach((oldId) => {
         const crs = sortedCrsFor(oldId);
         if (crs.length) synonymCrsByTarget.set(oldId, crs);
+      });
+      synonymCrsByTarget.forEach((exts) => {
+        exts.forEach((ext) => {
+          const kind = extensionKind(ext);
+          synonymExtensionRecords.push(ext);
+          pushDescription(aggregatedDescriptions, aggregatedDescriptionSeen, ext, 'synonym_' + kind, 'redescription', kind === 'rd');
+        });
       });
     }
 
@@ -317,14 +354,15 @@
         if (cr) return { kind: meta.kind, sourceTaxon: cr, order: meta.order };
       }
       const rec = taxMap.get(taxId);
-      if (rec && recordType(rec) === 'common record') {
+      if (rec && isExtensionRecord(rec)) {
+        const kind = extensionKind(rec);
         const targetId = trim(rec.inherited_tax_id);
         if (targetId === currentId) {
-          return { kind: 'current_cr', sourceTaxon: rec, order: [2, 0, 0] };
+          return { kind: 'current_' + kind, sourceTaxon: rec, order: [2, 0, 0] };
         }
         if (inheritedById.has(targetId)) {
           return {
-            kind: 'inherited_cr',
+            kind: 'inherited_' + kind,
             sourceTaxon: rec,
             order: [0, inheritedOrder.get(targetId), 0]
           };
@@ -333,7 +371,7 @@
           const crs = synonymCrsByTarget.get(targetId) || [];
           const crIdx = Math.max(0, crs.findIndex((item) => String(item.id) === taxId));
           return {
-            kind: 'synonym_cr',
+            kind: 'synonym_' + kind,
             sourceTaxon: rec,
             order: [3, synonymOldOrder.get(targetId), 1 + crIdx]
           };
@@ -403,7 +441,7 @@
     const synonymTaxa = [];
     const synonymSeen = new Set();
     aggregatedSamples.forEach((row) => {
-      if (row.sourceKind !== 'synonym' && row.sourceKind !== 'synonym_cr') return;
+      if (row.sourceKind !== 'synonym' && row.sourceKind !== 'synonym_cr' && row.sourceKind !== 'synonym_rd') return;
       if (row.sourceTaxon && row.sourceTaxon.id && !synonymSeen.has(String(row.sourceTaxon.id))) {
         synonymSeen.add(String(row.sourceTaxon.id));
         synonymTaxa.push(row.sourceTaxon);
@@ -416,6 +454,9 @@
       inherited: inherited,
       inheritedCommonRecords: inheritedCommonRecords,
       currentCommonRecords: currentCommonRecords,
+      inheritedExtensionRecords: inheritedExtensionRecords,
+      currentExtensionRecords: currentExtensionRecords,
+      synonymExtensionRecords: synonymExtensionRecords,
       synonymTaxa: synonymTaxa,
       direct: {
         descriptions: directDescriptions,
@@ -427,6 +468,9 @@
         inherited: inherited,
         inheritedCommonRecords: inheritedCommonRecords,
         currentCommonRecords: currentCommonRecords,
+        inheritedExtensionRecords: inheritedExtensionRecords,
+        currentExtensionRecords: currentExtensionRecords,
+        synonymExtensionRecords: synonymExtensionRecords,
         synonymTaxa: synonymTaxa
       }
     };
@@ -499,7 +543,10 @@
           this.aggregatedSamples.length ||
           this.inherited.length ||
           this.inheritedCommonRecords.length ||
-          this.currentCommonRecords.length
+          this.currentCommonRecords.length ||
+          ((this.model && this.model.inheritedExtensionRecords) || []).length ||
+          ((this.model && this.model.currentExtensionRecords) || []).length ||
+          ((this.model && this.model.synonymExtensionRecords) || []).length
         );
       },
       hasAggregatedVisibleContent() {
@@ -507,7 +554,7 @@
       },
       directOpen() {
         // The main sections always include the current entry's direct content
-        // (A) alongside inherited/CR content (B), so the isolated direct-only
+        // (A) alongside inherited/CR/RD content (B), so the isolated direct-only
         // block starts collapsed whenever there is aggregated content to show.
         return !this.hasAggregatedVisibleContent;
       },
@@ -518,7 +565,30 @@
         return this.directSamples.map((row) => row.sample);
       },
       taxonPhotos() {
-        return normalizePhotoEntries(this.taxon && this.taxon.images);
+        const out = [];
+        const seen = {};
+        const addEntries = (value) => {
+          normalizePhotoEntries(value).forEach((entry) => {
+            if (!entry || !entry.url) return;
+            const crop = entry.crop || null;
+            const key = entry.url + '|' + (crop ? [crop.x, crop.y, crop.w, crop.h].join(',') : '');
+            if (seen[key]) return;
+            seen[key] = true;
+            out.push(entry);
+          });
+        };
+        addEntries(this.taxon && this.taxon.images);
+        const inheritedRecords = (this.model && this.model.inherited) || [];
+        inheritedRecords.forEach((rec) => {
+          if (rec) addEntries(rec.images);
+        });
+        const inheritedExt = (this.model && this.model.inheritedExtensionRecords) || [];
+        const currentExt = (this.model && this.model.currentExtensionRecords) || [];
+        const synonymExt = (this.model && this.model.synonymExtensionRecords) || [];
+        inheritedExt.concat(currentExt, synonymExt).forEach((rec) => {
+          if (rec) addEntries(rec.images);
+        });
+        return out;
       },
       taxonTitle() {
         if (!this.taxon) return '';
@@ -609,8 +679,11 @@
         if (kind === 'inherited') return this.L('被继承项目', 'inherited');
         if (kind === 'inherited_cr') return this.L('被继承项目延伸 CR', 'inherited CR');
         if (kind === 'current_cr') return this.L('本条目延伸 CR', 'extending CR');
+        if (kind === 'inherited_rd') return this.L('被继承项目延伸 RD', 'inherited RD');
+        if (kind === 'current_rd') return this.L('本条目延伸 RD', 'extending RD');
         if (kind === 'synonym') return this.L('异名', 'synonym');
         if (kind === 'synonym_cr') return this.L('异名延伸 CR', 'synonym CR');
+        if (kind === 'synonym_rd') return this.L('异名延伸 RD', 'synonym RD');
         return '';
       },
       sourceFallbackLabel(row) {
@@ -719,7 +792,7 @@
             {{ L('照片画廊', 'Photo gallery') }}
             <span class="taxon-content-count">{{ taxonPhotos.length }}</span>
           </h3>
-          <p class="form-hint taxon-content-hint">{{ L('主要为非 voucher 的生态照 / 活体照片；默认仅加载第一张，可点击“全部加载”后使用 ‹ › 或左右滑动浏览。', 'Mainly non-voucher ecological / live photos; only the first photo is loaded initially — click “Load all”, then browse with ‹ › or swipe.') }}</p>
+          <p class="form-hint taxon-content-hint">{{ L('主要为非 voucher 的生态照 / 活体照片（含被继承项目与本条目延伸 CR / RD 记录的照片）；默认仅加载第一张，可点击“全部加载”后使用 ‹ › 或左右滑动浏览。', 'Mainly non-voucher ecological / live photos (including photos from extending CR / RD records attached to inherited entries and this entry); only the first photo is loaded initially — click “Load all”, then browse with ‹ › or swipe.') }}</p>
           <photo-gallery :photos="taxonPhotos" :info-title="taxonTitle" :info-id="taxon ? taxon.id : ''" :lang="lang"></photo-gallery>
         </div>
         <details v-if="hasDirectContent" class="taxon-act-scope" :open="directOpen">
@@ -787,7 +860,7 @@
               {{ L('描述', 'Description') }}
               <span v-if="aggregatedDescriptions.length" class="taxon-content-count">{{ aggregatedDescriptions.length }}</span>
             </h3>
-            <p class="form-hint taxon-content-hint">{{ L('叠加自本条目自身、所有被继承项目、被继承项目的延伸 CR，以及本条目延伸 CR。', 'Aggregated from this entry itself, all inherited entries, their extending CRs, and CRs extending this entry.') }}</p>
+            <p class="form-hint taxon-content-hint">{{ L('叠加自本条目自身、所有被继承项目、被继承项目的延伸 CR / RD、本条目延伸 CR / RD 以及异名延伸 CR / RD。', 'Aggregated from this entry itself, all inherited entries, their extending CRs / RDs, CRs / RDs extending this entry, and CRs / RDs extending synonym old names.') }}</p>
             <div v-if="aggregatedDescriptions.length" class="taxon-description-list">
               <div class="taxon-description-item" v-for="d in aggregatedDescriptions" :key="d.key">
                 <div class="taxon-description-meta">
@@ -803,10 +876,11 @@
                   </template>
                   <span v-if="sourceKindLabel(d.sourceKind)" class="form-hint taxon-description-origin">{{ sourceKindLabel(d.sourceKind) }}</span>
                 </div>
-                <p class="taxon-description-text">{{ d.text }}</p>
+                <p v-if="d.text" class="taxon-description-text">{{ d.text }}</p>
+                <p v-else class="taxon-description-text taxon-description-placeholder">{{ L('已登记重新描述文献，尚未录入描述文本。', 'Re-description recorded; no description text entered yet.') }}</p>
               </div>
             </div>
-            <p v-else class="state-line taxon-content-empty">{{ L('暂无来自被继承项目或延伸 CR 的叠加描述。', 'No aggregated description from inherited entries or extending CRs yet.') }}</p>
+            <p v-else class="state-line taxon-content-empty">{{ L('暂无来自被继承项目或延伸 CR / RD 的叠加描述。', 'No aggregated description from inherited entries or extending CRs / RDs yet.') }}</p>
           </div>
 
           <div v-if="aggregatedSamples.length" class="detail-block taxon-content-block taxon-aggregate-sample-block taxon-specimen-media">
@@ -814,7 +888,7 @@
               {{ L('样本 SMPid 与地理分布', 'SMPid & geographic distribution') }}
               <span v-if="aggregatedSamples.length" class="taxon-content-count">{{ aggregatedSamples.length }}</span>
             </h3>
-            <p class="form-hint taxon-content-hint">{{ L('叠加自本条目自身、被继承项目、被继承项目延伸 CR 与本条目延伸 CR 的 SMPid。', 'SMPid combined from this entry itself, inherited entries, CRs extending inherited entries, and CRs extending this entry.') }}</p>
+            <p class="form-hint taxon-content-hint">{{ L('叠加自本条目自身、被继承项目、被继承项目延伸 CR / RD、本条目延伸 CR / RD 与异名延伸 CR / RD 的 SMPid。', 'SMPid combined from this entry itself, inherited entries, CRs / RDs extending inherited entries, CRs / RDs extending this entry, and CRs / RDs extending synonym old names.') }}</p>
             <div v-if="aggregatedSamples.length" class="taxon-sample-links">
               <div class="taxon-sample-row taxon-sample-aggregate-row" v-for="row in aggregatedSamples" :key="row.key">
                 <button type="button" class="sample-id-ring" :title="row.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + row.id" @click.stop="copySampleId(row.id)">SMP</button>
@@ -833,7 +907,7 @@
                 </div>
               </div>
             </div>
-            <p v-else class="state-line taxon-content-empty">{{ L('暂无来自被继承项目或延伸 CR 的叠加 SMPid。', 'No aggregated SMPid from inherited entries or extending CRs yet.') }}</p>
+            <p v-else class="state-line taxon-content-empty">{{ L('暂无来自被继承项目或延伸 CR / RD 的叠加 SMPid。', 'No aggregated SMPid from inherited entries or extending CRs / RDs yet.') }}</p>
             <div v-if="aggregatedImageItems.length" class="taxon-modal-media-block">
               <h4>{{ L('样本图片', 'Specimen images') }}</h4>
               <sample-gallery :items="aggregatedImageItems" :show-sample-id="true" :lang="lang" @open-sample="openSample"></sample-gallery>

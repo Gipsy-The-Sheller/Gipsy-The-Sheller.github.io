@@ -417,14 +417,14 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             { key: 'name', label: 'Name *', required: true },
             { key: 'chinese_name', label: '中文名' },
             { key: 'level', label: 'Level', type: 'select', options: [['Species', 'Species'], ['Subspecies', 'Subspecies'], ['Variety', 'Variety'], ['Genus', 'Genus'], ['Subgenus', 'Subgenus'], ['Tribe', 'Tribe'], ['Subfamily', 'Subfamily'], ['Family', 'Family'], ['Superfamily', 'Superfamily'], ['Order', 'Order'], ['Subclass', 'Subclass']] },
-            { key: 'type', label: 'Type', type: 'select', options: [['new taxon', 'new taxon'], ['new combination', 'new combination'], ['new status', 'new status'], ['new nomen', 'new nomen'], ['new synonym', 'new synonym'], ['type species designation', 'type species designation'], ['common record', 'common record']] },
+            { key: 'type', label: 'Type', type: 'select', options: [['new taxon', 'new taxon'], ['new combination', 'new combination'], ['new status', 'new status'], ['new nomen', 'new nomen'], ['new synonym', 'new synonym'], ['type species designation', 'type species designation'], ['common record', 'common record'], ['re-description', 're-description']] },
             { key: 'type_species_mode', label: 'Type species designation mode', type: 'select', options: [['', '—'], ['monotypy', '单型 / Monotypy'], ['original_designation', '原始指定（人工指定）/ Original designation'], ['tautonymy', '属种同名 / Absolute tautonymy']], hint: '仅 Genus + new taxon 时必填。' },
             { key: 'type_species_id', label: 'Type species TAXid', type: 'taxon-ref', hint: '属级 new taxon 与 type species designation 必填；允许 Species 或 Subspecies。' },
             { key: 'authority', label: 'Authority' },
             { key: 'zoobank', label: 'ZooBank LSID', placeholder: 'urn:lsid:zoobank.org:act:...' },
-            { key: 'valid_tax_id', label: 'Designated new taxon TAXid', type: 'taxon-ref', hint: '仅 new synonym 必填：指定的新分类 TAXid（不能是 common record / new synonym / 行为记录）；其他类型已隐藏禁用。' },
-            { key: 'lit_id', label: 'Mother literature LITid', type: 'lit-ref', hint: '输入题名/作者/年份/LITid 搜索并点选；只有点选有效 LITid 才会保存（new synonym / type species designation 必填）' },
-            { key: 'inherited_tax_id', label: 'Inherited / old-name / genus TAXid', type: 'taxon-ref', hint: 'new combination / new status / new nomen / common record 必填；只能继承 new taxon / new combination / new status / new nomen。new synonym 时为旧名 TAXid（可留空，但留空时禁止星标为 validated）；type species designation 时继承属级 new taxon / new status / new nomen TAXid（level 必须为 Genus）。' },
+            { key: 'valid_tax_id', label: 'Designated new taxon TAXid', type: 'taxon-ref', hint: '仅 new synonym 必填：指定的新分类 TAXid（不能是 common record / re-description / new synonym / 行为记录）；其他类型已隐藏禁用。' },
+            { key: 'lit_id', label: 'Mother literature LITid', type: 'lit-ref', hint: '输入题名/作者/年份/LITid 搜索并点选；只有点选有效 LITid 才会保存（new synonym / type species designation / re-description 必填）' },
+            { key: 'inherited_tax_id', label: 'Inherited / old-name / genus TAXid', type: 'taxon-ref', hint: 'new combination / new status / new nomen / common record / re-description 必填；只能继承 new taxon / new combination / new status / new nomen（不能继承 common record / re-description）。new synonym 时为旧名 TAXid（可留空，但留空时禁止星标为 validated）；type species designation 时继承属级 new taxon / new status / new nomen TAXid（level 必须为 Genus）。re-description 的 level 由继承 TAXid 派生并仅显示。' },
             { key: 'verbatim_old_name', label: 'Verbatim old name (placeholder)', placeholder: '旧名 TAXid 尚未关联时用于占位/搜索' },
             { key: 'parent_tax_id', label: 'Parent TAXid', type: 'taxon-ref', hint: '输入学名/中文名/TAXid 搜索并点选；只有点选有效 TAXid 才会保存' },
             { key: 'description', label: 'Description', type: 'textarea' },
@@ -695,14 +695,15 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
               const curType = typeSel.value;
               const curLevel = levelSel ? String(levelSel.value || '').trim().toLowerCase() : '';
               const isCommon = curType === 'common record';
+              const isRd = curType === 're-description';
               const isSyn = curType === 'new synonym';
               const isDes = curType === 'type species designation';
               const isGenusNewTaxon = curType === 'new taxon' && curLevel === 'genus';
-              const isDerivedDisabled = isCommon || isSyn || isDes;
+              const isDerivedDisabled = isCommon || isRd || isSyn || isDes;
               const nameInp = form.querySelector('[data-field="name"]');
               if (nameInp) {
                 nameInp.disabled = isDerivedDisabled;
-                nameInp.placeholder = isCommon ? '名称从继承 TAXid 自动读取，不保存' : (isSyn ? 'new synonym 名称由两端 TAXid 自动派生' : (isDes ? 'type species designation 名称由继承属 TAXid 自动派生' : ''));
+                nameInp.placeholder = isCommon ? '名称从继承 TAXid 自动读取，不保存' : (isRd ? 're-description 名称由继承 TAXid 自动派生' : (isSyn ? 'new synonym 名称由两端 TAXid 自动派生' : (isDes ? 'type species designation 名称由继承属 TAXid 自动派生' : '')));
                 if (isDerivedDisabled) nameInp.value = '';
               }
               ['chinese_name', 'authority', 'zoobank', 'parent_tax_id', 'valid_tax_id'].forEach(function (key) {
@@ -723,7 +724,13 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
               if (validTaxWrap) validTaxWrap.style.display = isSyn ? '' : 'none';
               if (levelSel) {
                 if (isDes) levelSel.value = 'Genus';
-                levelSel.disabled = isSyn || isDes;
+                if (isRd) {
+                  const inhHidden = form.querySelector('input[type="hidden"][data-field="inherited_tax_id"]');
+                  const inhId = inhHidden ? String(inhHidden.value || '').trim() : '';
+                  const inhTarget = (state.data.taxonomy || []).find(function (t) { return String(t.id) === inhId; });
+                  levelSel.value = inhTarget ? String(inhTarget.level || '') : '';
+                }
+                levelSel.disabled = isSyn || isDes || isRd;
               }
               ['chinese_name', 'authority'].forEach(function (key) {
                 const inp = form.querySelector('[data-field="' + key + '"]');
@@ -751,7 +758,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
               const oldHint = form.querySelector('.admin-synonym-hint');
               const hintText = isDes
                 ? 'type species designation 展示为「属名 — 模式种：种名（后续指定）」。继承属级 new taxon / new status / new nomen TAXid（level 必须为 Genus）；type_species_id 允许 Species 或 Subspecies；lit_id 必填；学名、中文名、级别、命名人禁用。'
-                : (isSyn ? 'new synonym 展示为「旧名 = 新名 (syn)」。旧名 TAXid（inherited_tax_id）可留空待补，但留空时禁止星标为 validated；valid_tax_id 为指定的新分类 TAXid；lit_id 必填；旧名与新名级别须一致（Species 与 Subspecies 可互相异名）。' : '');
+                : (isSyn ? 'new synonym 展示为「旧名 = 新名 (syn)」。旧名 TAXid（inherited_tax_id）可留空待补，但留空时禁止星标为 validated；valid_tax_id 为指定的新分类 TAXid；lit_id 必填；旧名与新名级别须一致（Species 与 Subspecies 可互相异名）。' : (isRd ? 're-description 展示为「学名 [RD: 引文]」。不保存学名与级别（级别由继承 TAXid 仅显示派生）；inherited_tax_id 与 lit_id 必填；描述可留空。' : ''));
               if (hintText && !oldHint) {
                 const desc = form.querySelector('[data-field="description"]');
                 const wrap = desc ? desc.closest('.field') : null;
@@ -849,7 +856,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
               if (!t || !t.id) return false;
               if (selfRecord && String(t.id) === String(selfRecord.id)) return false;
               const tType = String(t.type || '').trim();
-              const forbidden = ['common record', 'new synonym', 'type species designation'];
+              const forbidden = ['common record', 're-description', 'new synonym', 'type species designation'];
               if (key === 'inherited_tax_id') {
                 if (isDesType) {
                   if (String(t.level || '').trim().toLowerCase() !== 'genus') return false;
@@ -898,6 +905,15 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             ev.preventDefault();
             hidden.value = btn.getAttribute('data-taxid');
             if (current) current.textContent = '当前：' + btn.getAttribute('data-taxlabel') + ' · ' + hidden.value;
+            if (key === 'inherited_tax_id') {
+              const formEl = document.getElementById('editorForm');
+              const typeSel = formEl ? formEl.querySelector('select[data-field="type"]') : null;
+              if (typeSel && typeSel.value === 're-description') {
+                const levelSel = formEl.querySelector('select[data-field="level"]');
+                const target = (state.data.taxonomy || []).find(function (t) { return String(t.id) === hidden.value; });
+                if (levelSel) levelSel.value = target ? String(target.level || '') : '';
+              }
+            }
             inp.value = '';
             menu.hidden = true;
           });
@@ -1043,10 +1059,10 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
           const isDesignation = taxType === 'type species designation';
           const isGenusNewTaxon = taxType === 'new taxon' && String(payload.level || '').trim().toLowerCase() === 'genus';
           const selfId = state.isNew ? '' : String((state.editing && state.editing.id) || payload.id || '');
-          const inheritRequired = ['new combination', 'new status', 'new nomen', 'common record'];
+          const inheritRequired = ['new combination', 'new status', 'new nomen', 'common record', 're-description'];
           const inheritableTypes = ['new taxon', 'new combination', 'new status', 'new nomen'];
           const typeSpeciesHostTypes = ['new taxon', 'new status', 'new nomen'];
-          const forbiddenTypes = ['common record', 'new synonym', 'type species designation'];
+          const forbiddenTypes = ['common record', 're-description', 'new synonym', 'type species designation'];
           function levelsCompatible(a, b) {
             const la = String(a || '').trim().toLowerCase();
             const lb = String(b || '').trim().toLowerCase();
@@ -1058,7 +1074,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             if (!typeSpeciesId) return '必须填写模式种 TAXid（type_species_id）';
             const sp = (state.data.taxonomy || []).find(function (t) { return String(t.id) === typeSpeciesId; });
             if (!sp || typeSpeciesId === selfId) return '模式种 TAXid 必须从下拉列表点选有效的已有 TAXid，且不能是自身';
-            if (forbiddenTypes.indexOf(String(sp.type || '').trim()) !== -1) return '模式种不能是 common record / new synonym / 行为记录';
+            if (forbiddenTypes.indexOf(String(sp.type || '').trim()) !== -1) return '模式种不能是 common record / re-description / new synonym / 行为记录';
             if (['species', 'subspecies'].indexOf(String(sp.level || '').trim().toLowerCase()) === -1) return '模式种级别必须为 Species 或 Subspecies';
             return '';
           }
@@ -1098,7 +1114,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
               return;
             }
             if (forbiddenTypes.indexOf(String(newTarget.type || '').trim()) !== -1) {
-              setMsg('指定的新分类不能是 common record / new synonym / 行为记录', true);
+              setMsg('指定的新分类不能是 common record / re-description / new synonym / 行为记录', true);
               return;
             }
             if (!String(payload.lit_id || '').trim()) {
@@ -1113,7 +1129,7 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
                 return;
               }
               if (forbiddenTypes.indexOf(String(oldTarget.type || '').trim()) !== -1) {
-                setMsg('旧名不能是 common record / new synonym / 行为记录', true);
+                setMsg('旧名不能是 common record / re-description / new synonym / 行为记录', true);
                 return;
               }
               if (!levelsCompatible(oldTarget.level, newTarget.level)) {
@@ -1133,14 +1149,17 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
               return;
             }
             if (inheritableTypes.indexOf(String(target.type || '').trim()) === -1) {
-              setMsg('被继承的 TAXid 类型必须为 new taxon / new combination / new status / new nomen（不能继承 common record）', true);
+              setMsg('被继承的 TAXid 类型必须为 new taxon / new combination / new status / new nomen（不能继承 common record / re-description）', true);
               return;
             }
           }
           if (taxType === 'common record') {
             payload.name = '';
+          } else if (taxType === 're-description') {
+            payload.name = '';
+            delete payload.level;
           } else if (!isSynonym && !isDesignation && !String(payload.name || '').trim()) {
-            setMsg('学名不能为空（common record / new synonym / type species designation 除外）', true);
+            setMsg('学名不能为空（common record / re-description / new synonym / type species designation 除外）', true);
             return;
           } else if (!isSynonym && !isDesignation && !String(payload.level || '').trim()) {
             setMsg('请选择 Level', true);
@@ -1154,6 +1173,10 @@ DCTM_ADMIN_HTML = r"""<!DOCTYPE html>
             }
           }
           const litVal = String(payload.lit_id || '').trim();
+          if (taxType === 're-description' && !litVal) {
+            setMsg('re-description 必须填写重新描述文献的 LITid', true);
+            return;
+          }
           if (litVal) {
             const validLit = (state.data.literature || []).some(function (l) { return String(l.id) === litVal; });
             if (!validLit) {

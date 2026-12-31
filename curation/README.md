@@ -129,21 +129,25 @@ present (or `pages` is a single code), it is written to `SP` and `EP` is
 omitted. `scripts/backfill_literature_pages.py` can conservatively backfill
 these fields from reference text and Crossref without overwriting existing
 values.
-Taxonomy TAXid types `new combination`, `new status`, `new nomen`, and
-`common record` must inherit an existing TAXid via `inherited_tax_id`
-(enforced in the curation UI, TSV validation, `scripts/merge_overlay.py`, and
-the local admin API). The inherited TAXid must itself be one of `new taxon`
-(n. tax.), `new combination` (n. comb.), `new status` (n. stat.), or
-`new nomen` (n. nom.); `common record` cannot be inherited because it carries
-no taxonomic claim. `parent_tax_id` remains the taxonomic hierarchy parent
-(e.g., genus for a species) and is optional when not established. A
-`common record` stores no `name`: its displayed scientific name is derived
-from the inherited TAXid. In pickers and lists a common record is disambiguated
-by its literature citation, e.g. `Acusta ravida [CR: Zhang, 2013]`,
-`Acusta ravida [CR: Zhang & Li, 2014]`, or `Acusta ravida [CR: Zhang et al., 2015]`,
+Taxonomy TAXid types `new combination`, `new status`, `new nomen`,
+`common record`, and `re-description` must inherit an existing TAXid via
+`inherited_tax_id` (enforced in the curation UI, TSV validation,
+`scripts/merge_overlay.py`, and the local admin API). The inherited TAXid must
+itself be one of `new taxon` (n. tax.), `new combination` (n. comb.),
+`new status` (n. stat.), or `new nomen` (n. nom.); `common record` and
+`re-description` cannot be inherited because they carry no taxonomic claim.
+`parent_tax_id` remains the taxonomic hierarchy parent (e.g., genus for a
+species) and is optional when not established. A `common record` or
+`re-description` stores no `name`: its displayed scientific name is derived
+from the inherited TAXid. A `re-description` additionally stores no `level`
+(the level field is disabled/read-only and derived from the inherited TAXid)
+and requires `lit_id`; its `description` may be empty. In pickers and lists a
+common record / re-description is disambiguated by its literature citation,
+e.g. `Acusta ravida [CR: Zhang, 2013]` or `Acusta ravida [RD: Zhang, 2013]`
+(and corresponding `[CR: Zhang & Li, 2014]`, `[RD: Zhang et al., 2015]` forms),
 using the first author(s) and year of its `lit_id`. Specimen `tax_id` values may
-point to common record TAXids, and the pickers search by taxon name as well as
-the CR author/year/citation terms.
+point to common record or re-description TAXids, and the pickers search by
+taxon name as well as the CR / RD author/year/citation terms.
 Molecular resource editing (main curation forms, create modal, and immersive
 maintenance) includes two helpers from `assets/js/dctm-molecular-tools.js`:
 the `smp_ids` picker can search by SMPid or by voucher format
@@ -227,12 +231,19 @@ automatically by chain resolution.
 On accepted TAXid detail views (side panel and full-detail modal),
 `assets/js/dctm-taxon-content.js` isolates the entry's own direct content
 (description, SMPid, provincial distribution/map) in a collapsible
-`仅本次分类学行为 / Only this taxonomic act` block. The main description,
-SMPid and geographic-distribution sections aggregate that same direct content
-together with all inherited TAXids following `inherited_tax_id`, the `common
-record` (CR) entries extending those inherited TAXids, and the CR entries
-extending the current accepted TAXid; synonym-linked old-name samples are also
-collected and deduplicated.
+`仅本次分类学行为 / Only this taxonomic act` block. The main photo gallery,
+description, SMPid and geographic-distribution sections aggregate that same
+direct content together with all inherited TAXids following `inherited_tax_id`,
+the `common record` (CR) and `re-description` (RD) entries extending those
+inherited TAXids, the CR / RD entries extending the current accepted TAXid, and
+CR / RD entries extending synonym old-name TAXids; synonym-linked old-name
+samples are also collected and deduplicated. Extension record images are
+merged into the accepted taxon's photo gallery. An empty RD `description` still
+appears as a `重新描述（引文）/ Re-description (citation)` entry with a
+placeholder, and RD events are marked on the accepted taxon's taxonomic
+timeline (with `重新描述 / re-description`). Samples attached to CR / RD
+TAXids resolve through `inherited_tax_id` before `valid_tax_id` for valid
+species counts and `[province]` search.
 Descriptions are prefixed as `原始描述 / original description` or
 `重新描述（APA 引证）/ Re-description (APA citation)` with clickable
 literature citations. Holotype/paratype specimens originating from true

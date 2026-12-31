@@ -11,12 +11,14 @@
 
   const CHANGE_TYPES = ['new taxon', 'new combination', 'new status', 'new nomen', 'new synonym'];
   const LINEAGE_TYPES = ['new taxon', 'new combination', 'new status', 'new nomen'];
+  const EXTENSION_TYPES = ['common record', 're-description'];
   const TYPE_ORDER = {
     'new taxon': 0,
     'new combination': 1,
     'new status': 2,
     'new nomen': 3,
-    'new synonym': 4
+    'new synonym': 4,
+    're-description': 5
   };
 
   function trim(value) {
@@ -78,7 +80,7 @@
         let newName = newRec && newRec.id !== rec.id ? displayNameInternal(newRec, nextSeen) : '';
         if (!newName) newName = trim(rec.valid_tax_id) || '[valid name pending]';
         out = oldName + ' = ' + newName + ' (syn)';
-      } else if (rec.type === 'common record') {
+      } else if (rec.type === 'common record' || rec.type === 're-description') {
         const target = rec.inherited_tax_id ? taxMap.get(trim(rec.inherited_tax_id)) : null;
         const targetName = target && target.id !== rec.id ? displayNameInternal(target, nextSeen) : '';
         out = targetName || own || id;
@@ -130,7 +132,14 @@
         return [ownName || oldName].filter(Boolean);
       }
       if (type === 'new taxon') return [ownName].filter(Boolean);
-      // common record / legacy / action records
+      // common record / re-description extend an existing name; show the base
+      // taxon chain without appending the citation suffix.
+      if (EXTENSION_TYPES.indexOf(type) !== -1) {
+        const target = rec.inherited_tax_id ? taxMap.get(trim(rec.inherited_tax_id)) : null;
+        const targetName = target && target.id !== rec.id ? displayName(target) : '';
+        return [targetName || ownName].filter(Boolean);
+      }
+      // legacy / action records
       const target = rec.inherited_tax_id ? taxMap.get(trim(rec.inherited_tax_id)) : null;
       const targetName = target && target.id !== rec.id ? displayName(target) : '';
       if (targetName && ownName && targetName !== ownName) return [targetName, ownName];
@@ -146,6 +155,7 @@
         lit_id: trim(rec && rec.lit_id),
         chains: chain.length ? [chain] : [],
         taxonName: displayName(rec),
+        isRedescription: type === 're-description',
         isChange: CHANGE_TYPES.indexOf(type) !== -1 || /original description|taxonomic change/i.test(type)
       };
     }
@@ -188,7 +198,7 @@
         const sid = trim(id);
         if (sid && taxMap.has(sid) && seeds.indexOf(sid) === -1) seeds.push(sid);
       };
-      if (trim(targetRec.type) === 'common record') {
+      if (EXTENSION_TYPES.indexOf(trim(targetRec.type)) !== -1) {
         if (targetRec.inherited_tax_id) addSeed(targetRec.inherited_tax_id);
         else addSeed(targetRec.id);
       } else if (trim(targetRec.type) === 'new synonym') {
@@ -231,14 +241,25 @@
       });
       // Include synonym acts that point to any member of this lineage, even
       // though they live under a separate synonym-record TAXid.
+      const relatedIds = new Set(component);
       taxMap.forEach((rec) => {
         if (trim(rec.type) !== 'new synonym') return;
         if (seenIds.has(String(rec.id))) return;
         const oldId = trim(rec.inherited_tax_id);
         const newId = trim(rec.valid_tax_id);
         if ((oldId && component.has(oldId)) || (newId && component.has(newId))) {
+          if (oldId) relatedIds.add(oldId);
+          if (newId) relatedIds.add(newId);
           addEventForRecord(rec);
         }
+      });
+      // Re-description events are important literature milestones (often
+      // accompanying lectotype designations); mark them on the timeline.
+      taxMap.forEach((rec) => {
+        if (trim(rec.type) !== 're-description') return;
+        if (seenIds.has(String(rec.id))) return;
+        const targetId = trim(rec.inherited_tax_id);
+        if (targetId && relatedIds.has(targetId)) addEventForRecord(rec);
       });
       if (!events.length && targetRec) {
         events.push(makeEvent(targetRec, targetRec.type || 'taxonomic change'));
@@ -294,6 +315,7 @@
   window.DctmTaxonomyTimeline = {
     CHANGE_TYPES: CHANGE_TYPES,
     LINEAGE_TYPES: LINEAGE_TYPES,
+    EXTENSION_TYPES: EXTENSION_TYPES,
     createSolver: createSolver,
     timelineForTaxon: function (taxon, taxonomy, litById, options) {
       return createSolver(taxonomy, litById, options).timelineForTaxon(taxon);

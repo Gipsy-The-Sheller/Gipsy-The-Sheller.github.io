@@ -241,6 +241,7 @@
     if (fieldKey === 'source_uses') return true;
     if (fieldKey === 'valid_tax_id' && isTaxonomyValidTaxIdDisabledType(t)) return true;
     if (t === 'common record' && fieldKey === 'name') return true;
+    if (t === 're-description' && (fieldKey === 'name' || fieldKey === 'level')) return true;
     if (t === 'new synonym' && TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
     if (t === 'type species designation' && TAXONOMY_TYPE_SPECIES_DISABLED_FIELDS.indexOf(fieldKey) !== -1) return true;
     return false;
@@ -253,6 +254,9 @@
     delete out.source_uses;
     if (type === 'common record') {
       delete out.name;
+    } else if (type === 're-description') {
+      delete out.name;
+      delete out.level;
     } else if (type === 'new synonym') {
       TAXONOMY_NEW_SYNONYM_DISABLED_FIELDS.forEach((key) => { delete out[key]; });
     } else if (type === 'type species designation') {

@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="../../assets/img/dctm-apple-touch-icon.png">
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261231">
   <link rel="stylesheet" href="../../assets/css/base.css?v=20261231">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261264">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261265">
   <link rel="stylesheet" href="../../assets/css/dctm-offline.css?v=20261252">
   <link rel="stylesheet" href="maintain.css?v=20261261">
   <link rel="stylesheet" href="../../assets/css/dctm-mobile.css?v=20261260">
@@ -229,7 +229,7 @@
                 </select>
                 <button type="button" class="m-add-btn" @click="addEntry('taxonomy')">＋ {{ L('新建 TAXid', 'New TAXid') }}</button>
               </div>
-              <p class="m-section-note">{{ L('仅列出 lit_id 或 lit_ids 关联本文献的 TAXid。点击条目或字段框选中目标；common record 的学名由继承 TAXid 派生，不可直接编辑。', 'Lists TAXids linked to this paper through lit_id or lit_ids. Click an entry or field to target it; a common record name is derived from its inherited TAXid and is not directly editable.') }}</p>
+              <p class="m-section-note">{{ L('仅列出 lit_id 或 lit_ids 关联本文献的 TAXid。点击条目或字段框选中目标；common record 的学名由继承 TAXid 派生，re-description 的学名与级别均由继承 TAXid 派生并仅显示，均不可直接编辑。', 'Lists TAXids linked to this paper through lit_id or lit_ids. Click an entry or field to target it; a common record name and a re-description name/level are derived from the inherited TAXid (display-only) and are not directly editable.') }}</p>
               <div v-if="!filteredTaxa.length" class="m-section-empty">{{ workspace.taxonomy.length ? L('没有匹配的 TAXid 条目', 'No matching TAXid records') : L('本文献下暂无 TAXid 条目', 'No TAXid records under this paper') }}</div>
               <div v-for="entry in visibleTaxa" :key="entry.id" class="m-entry" :class="{ 'is-active': isActiveRecord('taxonomy', entry), 'is-collapsed': !expandedEntries[entryKey('taxonomy', entry)], 'is-new': entry._isNew }" :data-entry-key="entryKey('taxonomy', entry)">
                 <div class="m-entry-head" @click="selectEntry('taxonomy', entry)">
@@ -436,12 +436,12 @@
   <script src="../../assets/js/dms-coordinate.js?v=20261233"></script>
   <script src="../../assets/js/dctm-photo-tools.js?v=20261259"></script>
   <script src="../../assets/js/dctm-molecular-tools.js?v=20261248"></script>
-  <script src="../../assets/js/dctm-overlay-store.js?v=20261242"></script>
+  <script src="../../assets/js/dctm-overlay-store.js?v=20261265"></script>
   <script src="../../assets/js/dctm-profile.js?v=20261255"></script>
   <script src="../../assets/js/dctm-zoobank.js?v=20261255"></script>
   <script src="../../assets/js/dctm-offline.js?v=20261259"></script>
   <script src="../../assets/js/dctm-hotupdate.js?v=20261259"></script>
   <script src="../../assets/js/dctm-pdf-library.js?v=20261259"></script>
-  <script src="maintain.js?v=20261263"></script>
+  <script src="maintain.js?v=20261265"></script>
 </body>
 </html>

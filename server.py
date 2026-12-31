@@ -702,15 +702,15 @@ def dctm_admin_save(entity):
         elif entity == 'taxonomy':
             record.pop('source_uses', None)
             tax_type = str(record.get('type') or '').strip()
-            allowed_types = ('new taxon', 'new combination', 'new status', 'new nomen', 'new synonym', 'type species designation', 'common record')
+            allowed_types = ('new taxon', 'new combination', 'new status', 'new nomen', 'new synonym', 'type species designation', 'common record', 're-description')
             if tax_type not in allowed_types:
-                return jsonify({'error': 'type must be new taxon, new combination, new status, new nomen, new synonym, type species designation or common record'}), 400
+                return jsonify({'error': 'type must be new taxon, new combination, new status, new nomen, new synonym, type species designation, common record or re-description'}), 400
             is_synonym = tax_type == 'new synonym'
             is_designation = tax_type == 'type species designation'
             is_genus_new_taxon = tax_type == 'new taxon' and str(record.get('level') or '').strip().lower() == 'genus'
-            if not is_synonym and not is_designation and tax_type != 'common record' and not str(record.get('name') or '').strip():
+            if not is_synonym and not is_designation and tax_type not in ('common record', 're-description') and not str(record.get('name') or '').strip():
                 return jsonify({'error': 'name is required'}), 400
-            if not is_synonym and not is_designation and tax_type not in ('common record',) and str(record.get('level') or '').strip() not in (
+            if not is_synonym and not is_designation and tax_type not in ('common record', 're-description') and str(record.get('level') or '').strip() not in (
                 'Species', 'Subspecies', 'Variety', 'Genus', 'Subgenus', 'Tribe',
                 'Subfamily', 'Family', 'Superfamily', 'Order', 'Subclass'
             ):
@@ -721,7 +721,7 @@ def dctm_admin_save(entity):
             inherited_id = str(record.get('inherited_tax_id') or '').strip()
             valid_tax_id = str(record.get('valid_tax_id') or '').strip()
             type_species_id = str(record.get('type_species_id') or '').strip()
-            forbidden_types = ('common record', 'new synonym', 'type species designation')
+            forbidden_types = ('common record', 're-description', 'new synonym', 'type species designation')
             def is_type_species_level(level):
                 return str(level or '').strip().lower() in ('species', 'subspecies')
             def type_species_id_error(sp_id):
@@ -733,7 +733,7 @@ def dctm_admin_save(entity):
                 if not isinstance(sp, dict):
                     return 'type species TAXid must be an existing TAXid'
                 if str(sp.get('type') or '').strip() in forbidden_types:
-                    return 'type species cannot be a common record, new synonym or an action record'
+                    return 'type species cannot be a common record, re-description, new synonym or an action record'
                 if not is_type_species_level(sp.get('level')):
                     return 'type species must be Species or Subspecies'
                 return None
@@ -743,7 +743,7 @@ def dctm_admin_save(entity):
                 if not la or not lb or la == lb:
                     return True
                 return (la == 'species' and lb == 'subspecies') or (la == 'subspecies' and lb == 'species')
-            if tax_type in ('new combination', 'new status', 'new nomen', 'common record') and not inherited_id:
+            if tax_type in ('new combination', 'new status', 'new nomen', 'common record', 're-description') and not inherited_id:
                 return jsonify({'error': 'type %s requires an inherited_tax_id' % tax_type}), 400
             if is_designation:
                 for k in ('name', 'chinese_name', 'level', 'authority', 'rank', 'aphia_id', 'valid_aphia_id',
@@ -773,7 +773,7 @@ def dctm_admin_save(entity):
                 if not new_target or valid_tax_id == self_id:
                     return jsonify({'error': 'valid_tax_id must be an existing TAXid and cannot be itself'}), 400
                 if str(new_target.get('type') or '').strip() in forbidden_types:
-                    return jsonify({'error': 'valid_tax_id cannot reference common record, new synonym or action record'}), 400
+                    return jsonify({'error': 'valid_tax_id cannot reference common record, re-description, new synonym or action record'}), 400
                 if not str(record.get('lit_id') or '').strip():
                     return jsonify({'error': 'new synonym requires a literature LITid'}), 400
                 if inherited_id:
@@ -781,7 +781,7 @@ def dctm_admin_save(entity):
                     if not old_target or inherited_id == self_id or inherited_id == valid_tax_id:
                         return jsonify({'error': 'inherited_tax_id must be an existing old-name TAXid different from self and valid_tax_id'}), 400
                     if str(old_target.get('type') or '').strip() in forbidden_types:
-                        return jsonify({'error': 'old-name TAXid cannot reference common record, new synonym or action record'}), 400
+                        return jsonify({'error': 'old-name TAXid cannot reference common record, re-description, new synonym or action record'}), 400
                     if not synonym_levels_compatible(old_target.get('level'), new_target.get('level')):
                         return jsonify({'error': 'old and new names must have the same level (Species and Subspecies may synonymize each other)'}), 400
                     old_valid = str(old_target.get('valid_tax_id') or '').strip()
@@ -792,7 +792,7 @@ def dctm_admin_save(entity):
                     return jsonify({'error': 'inherited_tax_id must be an existing TAXid selected from suggestions'}), 400
                 target = taxonomy_map.get(inherited_id) or {}
                 if str(target.get('type') or '').strip() not in ('new taxon', 'new combination', 'new status', 'new nomen'):
-                    return jsonify({'error': 'inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record cannot be inherited)'}), 400
+                    return jsonify({'error': 'inherited_tax_id must reference new taxon, new combination, new status or new nomen (common record / re-description cannot be inherited)'}), 400
             if is_designation:
                 record.pop('type_species_mode', None)
             elif is_genus_new_taxon:
@@ -821,10 +821,15 @@ def dctm_admin_save(entity):
                     return jsonify({'error': 'valid_tax_id must be an existing TAXid'}), 400
             if tax_type == 'common record':
                 record.pop('name', None)
+            elif tax_type == 're-description':
+                record.pop('name', None)
+                record.pop('level', None)
             if not is_synonym and not is_designation and parent_id:
                 if parent_id == self_id or parent_id not in taxonomy_map:
                     return jsonify({'error': 'parent_tax_id must be an existing TAXid selected from suggestions'}), 400
             lit_id = str(record.get('lit_id') or '').strip()
+            if tax_type == 're-description' and not lit_id:
+                return jsonify({'error': 're-description requires a literature LITid'}), 400
             if lit_id:
                 literature_ids = {
                     str(x.get('id')) for x in load_dctm_admin_entity('literature')

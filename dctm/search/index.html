@@ -11,7 +11,7 @@
   <script src="../../assets/js/dctm-platform.js?v=20261259"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261254">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261265">
   <link rel="stylesheet" href="../../assets/css/dctm-offline.css?v=20261252">
   <link rel="stylesheet" href="../../assets/css/dctm-mobile.css?v=20261260">
   <script src="../../assets/js/vendor/vue.global.prod.js?v=20261217"></script>
@@ -73,7 +73,7 @@
             <p class="adv-syntax"><code>[tag]"value"</code> · <code>AND</code> / <code>OR</code> / <code>NOT</code> · <code>( ... )</code></p>
             <p class="adv-syntax"><strong>{{ L('标签', 'Tags') }} ({{ database }}):</strong> {{ currentTagList }}</p>
             <p class="adv-syntax">{{ L('不带标签的词会在全部字段中匹配。', 'Terms without a tag match across all fields.') }}</p>
-            <p class="adv-syntax">{{ L('[province] 仅基于已注册 SMPid 标本的产地，并按 valid_tax_id 解析为有效种地理分布；[locality] / [distribution] 仍检索 legacy 文本。', '[province] resolves geographic distribution only from registered SMPid specimens through valid_tax_id; [locality] / [distribution] still search legacy text.') }}</p>
+            <p class="adv-syntax">{{ L('[province] 仅基于已注册 SMPid 标本的产地，并按 valid_tax_id（common record / re-description 先沿 inherited_tax_id 归属）解析为有效种地理分布；[locality] / [distribution] 仍检索 legacy 文本。', '[province] resolves geographic distribution only from registered SMPid specimens through valid_tax_id (common record / re-description first follow inherited_tax_id); [locality] / [distribution] still search legacy text.') }}</p>
           </div>
         </aside>
 
@@ -104,7 +104,7 @@
               <a v-for="entry in pagedEntries" :key="entry.record.id" class="adv-result" :href="detailHref(entry)">
                 <div class="adv-result-head">
                   <div class="adv-result-title">{{ taxonomyDisplayName(entry.record) }}<span v-if="entry.record.chinese_name"> · {{ entry.record.chinese_name }}</span></div>
-                  <span class="tag sm accent">{{ entry.record.level }}</span>
+                  <span class="tag sm accent">{{ entry.fields.level || entry.record.level }}</span>
                 </div>
                 <div class="adv-result-meta">TAXid: {{ entry.record.id }} · {{ L('科', 'Family') }}: {{ entry.record.family || 'Other' }}<span v-if="entry.record.genus"> · {{ L('属', 'Genus') }}: {{ entry.record.genus }}</span><span v-if="entry.record.authority"> · {{ entry.record.authority }}</span></div>
                 <div class="adv-result-tags" v-if="entry.provinces.length || entry.localityText">
@@ -227,19 +227,22 @@
         filteredEntries() {
           let list = this.matchedEntries.slice();
           if (this.database === 'taxonomy' && this.resultLevel !== 'all') {
+            const levelOf = (e) => String((e.fields && e.fields.level) || e.record.level || '');
             if (this.resultLevel === 'species') {
-              list = list.filter((e) => ['Species', 'Subspecies', 'Variety'].includes(e.record.level));
+              list = list.filter((e) => ['Species', 'Subspecies', 'Variety'].includes(levelOf(e)));
             } else if (this.resultLevel === 'genus') {
-              list = list.filter((e) => e.record.level === 'Genus');
+              list = list.filter((e) => levelOf(e) === 'Genus');
             } else if (this.resultLevel === 'higher') {
-              list = list.filter((e) => !['Species', 'Subspecies', 'Variety', 'Genus', 'Subgenus'].includes(e.record.level));
+              list = list.filter((e) => !['Species', 'Subspecies', 'Variety', 'Genus', 'Subgenus'].includes(levelOf(e)));
             }
           }
           if (this.database === 'taxonomy') {
-            const rank = { Species: 0, Subspecies: 1, Variety: 2, Subgenus: 3, Genus: 4, Tribe: 5, Subfamily: 6, Family: 7 };
+            const rank = { Species: 0, Subspecies: 1, Variety: 2, Genus: 3, Subgenus: 4, Tribe: 5, Subfamily: 6, Family: 7 };
             list.sort((a, b) => {
-              const ra = rank[a.record.level] === undefined ? 20 : rank[a.record.level];
-              const rb = rank[b.record.level] === undefined ? 20 : rank[b.record.level];
+              const la = (a.fields && a.fields.level) || a.record.level;
+              const lb = (b.fields && b.fields.level) || b.record.level;
+              const ra = rank[la] === undefined ? 20 : rank[la];
+              const rb = rank[lb] === undefined ? 20 : rank[lb];
               return ra - rb || String(this.taxonomyDisplayName(a.record) || '').localeCompare(String(this.taxonomyDisplayName(b.record) || ''));
             });
           } else if (this.database === 'literature') {
@@ -394,7 +397,8 @@
             samplesByTaxId[s.tax_id].push(s);
           }
           const speciesGroupLevels = { species: true, subspecies: true, variety: true, form: true };
-          const nonNameBearingTypes = { 'new synonym': true, 'type species designation': true, 'common record': true };
+          const extensionTypes = { 'common record': true, 're-description': true };
+          const nonNameBearingTypes = { 'new synonym': true, 'type species designation': true, 'common record': true, 're-description': true };
           const effectiveValidTaxonId = (rawId) => {
             let cur = String(rawId || '').trim();
             const seen = new Set();
@@ -403,11 +407,32 @@
               seen.add(cur);
               const rec = taxonById[cur];
               if (!rec) break;
-              const next = String(rec.valid_tax_id || '').trim();
+              const recType = String(rec.type || '').trim().toLowerCase();
+              let next = '';
+              if (extensionTypes[recType] && rec.inherited_tax_id) {
+                next = String(rec.inherited_tax_id || '').trim();
+              } else {
+                next = String(rec.valid_tax_id || '').trim();
+              }
               if (!next || next === cur) break;
               cur = next;
             }
             return cur;
+          };
+          const displayLevelOf = (rec) => {
+            let cur = rec;
+            const seen = new Set();
+            for (let i = 0; i < 64 && cur; i++) {
+              const key = String(cur.id || '');
+              if (key && seen.has(key)) break;
+              if (key) seen.add(key);
+              if (String(cur.type || '').trim() === 're-description' && cur.inherited_tax_id) {
+                cur = taxonById[String(cur.inherited_tax_id).trim()] || null;
+                continue;
+              }
+              break;
+            }
+            return String((cur && cur.level) || rec.level || '');
           };
           const validSpeciesId = (rawId) => {
             const tid = effectiveValidTaxonId(rawId);
@@ -478,16 +503,18 @@
             const provincesText = provinces.join(' ');
             const synonymsText = (t.synonyms || []).map((s) => s.name || '').filter(Boolean).join(' ');
             const linkedLitText = linkedLits.map((l) => [l.title, l.authors, this.authorDisplay(l.authors), this.authorKeyFields(l.authors), l.journal, l.year, l.doi].filter(Boolean).join(' ')).join(' ');
+            const levelText = displayLevelOf(t);
+            const targetTaxon = t.inherited_tax_id ? taxonById[t.inherited_tax_id] : null;
             const fields = {
-              family: t.family || 'Other',
-              genus: t.genus || '',
+              family: t.family || (targetTaxon && targetTaxon.family) || 'Other',
+              genus: t.genus || (targetTaxon && targetTaxon.genus) || '',
               species: this.taxonomyDisplayName(t, taxonById),
               chinese: t.chinese_name || '',
               taxid: t.id || '',
               litid: [t.lit_id].concat(t.lit_ids || []).filter(Boolean).join(' '),
               locality: localityText,
               distribution: t.distribution || '',
-              level: t.level || '',
+              level: levelText,
               type: t.type || '',
               authority: t.authority || '',
               aphia: t.aphia_id ? String(t.aphia_id) : '',
@@ -496,7 +523,7 @@
               lit: linkedLitText
             };
             const allText = [
-              this.taxonomySearchText(t, taxonById, litById), t.name, t.chinese_name, t.family, t.genus, t.level, t.type, t.authority, t.id, t.aphia_id, t.description, t.distribution,
+              this.taxonomySearchText(t, taxonById, litById), t.name, t.chinese_name, t.family, t.genus, t.level, levelText, t.type, t.authority, t.id, t.aphia_id, t.description, t.distribution,
               legacy.locality, legacy.type_locality, legacy.original_literature_text, legacy.synonyms_text, legacy.classification_change,
               provincesText, synonymsText, linkedLitText
             ].filter(Boolean).join(' ').toLowerCase();
@@ -659,12 +686,13 @@
             if (!newName) newName = newId || this.L('[有效名待关联]', '[valid name pending]');
             return oldName + ' = ' + newName + ' (syn)';
           }
-          if (taxon.type === 'common record') {
+          if (taxon.type === 'common record' || taxon.type === 're-description') {
             const target = taxon.inherited_tax_id ? byId[taxon.inherited_tax_id] : null;
             const base = (target && target.id !== taxon.id) ? this._taxonomyDisplayNameInternal(target, byId, litMap, nextSeen) : own;
             const lit = taxon.lit_id ? ((litMap && litMap[taxon.lit_id]) || (this.literature || []).find((l) => l.id === taxon.lit_id)) : null;
             const cite = lit ? this.literatureShortCitation(lit) : '';
-            return [base, '[CR: ' + (cite || taxon.lit_id || taxon.id || '?') + ']'].filter(Boolean).join(' ').trim();
+            const tag = taxon.type === 're-description' ? 'RD' : 'CR';
+            return [base, '[' + tag + ': ' + (cite || taxon.lit_id || taxon.id || '?') + ']'].filter(Boolean).join(' ').trim();
           }
           if (own) return own;
           const target = taxon.inherited_tax_id ? byId[taxon.inherited_tax_id] : null;
@@ -677,7 +705,9 @@
         taxonomySearchText(taxon, map, litMap) {
           if (!taxon) return '';
           const lit = taxon.lit_id ? ((litMap && litMap[taxon.lit_id]) || (this.literature || []).find((l) => l.id === taxon.lit_id)) : null;
-          const cite = taxon.type === 'common record' && lit ? this.literatureShortCitation(lit) : '';
+          const isExt = taxon.type === 'common record' || taxon.type === 're-description';
+          const cite = isExt && lit ? this.literatureShortCitation(lit) : '';
+          const citeTag = taxon.type === 're-description' ? 'RD' : 'CR';
           const tokens = lit ? this.citationAuthorTokens(lit.authors) : [];
           const ym = lit ? String(lit.year || lit.year_int || '').match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/) : null;
           const year = ym ? ym[1] : '';
@@ -685,9 +715,11 @@
             this.taxonomyDisplayName(taxon, map, litMap), taxon.name, taxon.chinese_name, taxon.family, taxon.genus,
             taxon.authority, taxon.level, taxon.type, taxon.id, taxon.inherited_tax_id, taxon.valid_tax_id,
             taxon.verbatim_old_name, taxon.type_species_id, taxon.type_species_mode, taxon.description, taxon.distribution,
-            cite, cite ? cite.replace(/,/g, ' ') : '', cite ? ('CR ' + cite) : '',
+            cite, cite ? cite.replace(/,/g, ' ') : '', cite ? (citeTag + ' ' + cite) : '',
             lit ? lit.id : '', lit ? lit.title : '', lit ? lit.journal : '', lit ? lit.authors : '', lit ? this.authorDisplay(lit.authors) : '', lit ? this.authorKeyFields(lit.authors) : '', lit ? lit.year : '', lit ? lit.year_int : ''
           ];
+          if (taxon.type === 're-description') parts.push('RD', '重新描述');
+          if (taxon.type === 'common record') parts.push('CR');
           if (tokens.length) {
             parts.push(tokens.join(' '), tokens.join(' & '));
             if (year) parts.push(tokens[0] + ' ' + year, tokens[0] + ' et al ' + year, tokens.join(' & ') + ' ' + year);

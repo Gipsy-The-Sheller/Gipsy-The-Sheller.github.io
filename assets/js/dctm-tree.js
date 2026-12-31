@@ -161,7 +161,8 @@
         'new name': ['新名称', 'new name'],
         'new synonym': ['新异名', 'new synonym'],
         'type species designation': ['模式种指定', 'type species designation'],
-        'common record': ['普通记录', 'common record']
+        'common record': ['普通记录', 'common record'],
+        're-description': ['重新描述', 're-description']
       };
 
       function rankPriority(level) {
@@ -247,13 +248,13 @@
         var allById = new Map();
         records.forEach(function (r) { if (r && r.id) allById.set(r.id, r); });
         var accepted = records.filter(function (r) {
-          return r && r.status === 'accepted' && r.id && r.type !== 'new synonym' && r.type !== 'type species designation';
+          return r && r.status === 'accepted' && r.id && r.type !== 'new synonym' && r.type !== 'type species designation' && r.type !== 'common record' && r.type !== 're-description';
         });
         var nodes = accepted.map(function (r) {
           var displayName = r.name || '';
-          if ((!displayName || r.type === 'common record') && r.inherited_tax_id) {
+          if ((!displayName || r.type === 'common record' || r.type === 're-description') && r.inherited_tax_id) {
             var src = allById.get(r.inherited_tax_id);
-            if (src && src.name && src.type !== 'common record') displayName = src.name;
+            if (src && src.name && src.type !== 'common record' && src.type !== 're-description') displayName = src.name;
           }
           return {
             id: r.id,

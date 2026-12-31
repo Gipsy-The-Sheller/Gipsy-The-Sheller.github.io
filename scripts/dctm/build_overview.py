@@ -199,7 +199,7 @@ def main():
 
     # Every TAXid type (new taxon / new combination / higher taxon / ...) is
     # exposed as its own series instead of collapsing "other new treatments".
-    type_priority = ['new taxon', 'new combination', 'new status', 'new nomen', 'new synonym', 'type species designation', 'higher taxon', 'common record']
+    type_priority = ['new taxon', 'new combination', 'new status', 'new nomen', 'new synonym', 'type species designation', 'higher taxon', 'common record', 're-description']
     ordered_types = [t for t in type_priority if t in taxa_type_dec]
     ordered_types += sorted(t for t in taxa_type_dec if t not in type_priority and t != '')
     if '' in taxa_type_dec:
@@ -241,7 +241,9 @@ def main():
 
     tax_by_id = {str(t.get('id')): t for t in tax if isinstance(t, dict) and t.get('id')}
     SPECIES_GROUP_LEVELS = {'species', 'subspecies', 'variety', 'form'}
-    NON_NAME_BEARING_TYPES = {'new synonym', 'type species designation', 'common record'}
+    NON_NAME_BEARING_TYPES = {'new synonym', 'type species designation', 'common record', 're-description'}
+
+    EXTENSION_TYPES = {'common record', 're-description'}
 
     def effective_valid_taxon_id(raw_id):
         cur = str(raw_id or '').strip()
@@ -253,7 +255,11 @@ def main():
             rec = tax_by_id.get(cur)
             if not isinstance(rec, dict):
                 break
-            nxt = str(rec.get('valid_tax_id') or '').strip()
+            rtype = str(rec.get('type') or '').strip().lower()
+            if rtype in EXTENSION_TYPES and str(rec.get('inherited_tax_id') or '').strip():
+                nxt = str(rec.get('inherited_tax_id') or '').strip()
+            else:
+                nxt = str(rec.get('valid_tax_id') or '').strip()
             if not nxt or nxt == cur:
                 break
             cur = nxt

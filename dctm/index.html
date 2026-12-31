@@ -11,7 +11,7 @@
   <script src="../assets/js/dctm-platform.js?v=20261259"></script>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261264">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261265">
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261232">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
   <link rel="stylesheet" href="../assets/css/dctm-offline.css?v=20261252">
@@ -29,13 +29,13 @@
   <script src="../assets/js/dctm-photo-tools.js?v=20261259"></script>
   <script src="../assets/js/taxon-media.js?v=20261258"></script>
   <script src="../assets/js/dctm-molecular-tools.js?v=20261248"></script>
-  <script src="../assets/js/dctm-overlay-store.js?v=20261242"></script>
-  <script src="../assets/js/dctm-curation.js?v=20261263"></script>
-  <script src="../assets/js/dctm-taxonomy-timeline.js?v=20261245"></script>
-  <script src="../assets/js/dctm-taxon-content.js?v=20261262"></script>
+  <script src="../assets/js/dctm-overlay-store.js?v=20261265"></script>
+  <script src="../assets/js/dctm-curation.js?v=20261265"></script>
+  <script src="../assets/js/dctm-taxonomy-timeline.js?v=20261265"></script>
+  <script src="../assets/js/dctm-taxon-content.js?v=20261265"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
-  <script src="../assets/js/dctm-tree.js?v=20261247"></script>
+  <script src="../assets/js/dctm-tree.js?v=20261265"></script>
 </head>
 <body>
   <div id="app" v-cloak>
@@ -550,9 +550,9 @@
                 <div v-if="taxonTimeline(selected_item).length" class="timeline">
                   <div class="timeline-item" v-for="(ev, ti) in taxonTimeline(selected_item)" :key="ti">
                     <div class="timeline-year">{{ ev.year || '—' }}</div>
-                    <div class="timeline-dot" :class="{ accent: ev.isChange }"></div>
+                    <div class="timeline-dot" :class="{ accent: ev.isChange || ev.isRedescription, redescription: ev.isRedescription }"></div>
                     <div class="timeline-card">
-                      <span class="tag sm" :class="{ accent: ev.isChange }">{{ ev.use }}</span>
+                      <span class="tag sm" :class="{ accent: ev.isChange || ev.isRedescription, redescription: ev.isRedescription }">{{ timelineEventLabel(ev) }}</span>
                       <template v-if="ev.chains.length">
                         <div class="tl-meta" v-for="(chain, ci) in ev.chains" :key="ci">
                           <span class="tl-chain">{{ chain.join(' → ') }}</span>
@@ -1331,9 +1331,9 @@
               <div v-if="taxonTimeline(modalItem).length" class="timeline">
                 <div class="timeline-item" v-for="(ev, ti) in taxonTimeline(modalItem)" :key="ti">
                   <div class="timeline-year">{{ ev.year || '—' }}</div>
-                  <div class="timeline-dot" :class="{ accent: ev.isChange }"></div>
+                  <div class="timeline-dot" :class="{ accent: ev.isChange || ev.isRedescription, redescription: ev.isRedescription }"></div>
                   <div class="timeline-card">
-                    <span class="tag sm" :class="{ accent: ev.isChange }">{{ ev.use }}</span>
+                    <span class="tag sm" :class="{ accent: ev.isChange || ev.isRedescription, redescription: ev.isRedescription }">{{ timelineEventLabel(ev) }}</span>
                     <template v-if="ev.chains.length">
                       <div class="tl-meta" v-for="(chain, ci) in ev.chains" :key="ci">
                         <span class="tl-chain">{{ chain.join(' → ') }}</span>
@@ -1885,6 +1885,7 @@
             'new synonym': ['新异名', 'new synonym'],
             'type species designation': ['模式种指定', 'type species designation'],
             'common record': ['普通记录', 'common record'],
+            're-description': ['重新描述', 're-description'],
             '': ['未指定类型', 'Unspecified type']
           };
           const typeColors = {
@@ -1896,6 +1897,7 @@
             'new synonym': '#8a5a44',
             'type species designation': '#5c5470',
             'common record': '#6b7c93',
+            're-description': '#7a5195',
             '': '#6c7a89'
           };
           const extraColors = ['#b56576', '#c44536', '#2e86ab', '#8d5b4c', '#5e548e', '#6b9080', '#bc6c25', '#457b9d', '#9b6a9e', '#d1495b'];
@@ -2846,21 +2848,36 @@
           }
           const groups = {};
           for (const t of Object.values(taxonMap)) {
-            const fam = t.family || this.L('其他', 'Other');
+            const targetTaxon = t.inherited_tax_id ? this.taxaById[t.inherited_tax_id] : null;
+            const fam = t.family || (targetTaxon && targetTaxon.family) || this.L('其他', 'Other');
             const tname = this.taxonomyDisplayName(t);
-            const gen = t.genus || (tname ? String(tname).split(' ')[0] : '');
+            const gen = t.genus || (targetTaxon && targetTaxon.genus) || (tname ? String(tname).split(' ')[0] : '');
             if (!groups[fam]) groups[fam] = {};
             if (!groups[fam][gen]) groups[fam][gen] = [];
             const use = edgeUse[t.id] || '';
             let badge, isNew;
             if (t.lit_id === litId) {
-              isNew = true;
-              if (t.type === 'new combination') badge = this.L('新组合', 'new comb.');
-              else if (t.level === 'Species' || t.level === 'Subspecies') badge = this.L('新种', 'new species');
-              else badge = this.L('新分类单元', 'new taxon');
+              if (t.type === 're-description') {
+                isNew = false;
+                badge = this.L('重新描述', 're-description');
+              } else if (t.type === 'common record') {
+                isNew = false;
+                badge = this.L('普通记录', 'common record');
+              } else {
+                isNew = true;
+                if (t.type === 'new combination') badge = this.L('新组合', 'new comb.');
+                else if (this.taxonomyDisplayLevel(t) === 'Species' || this.taxonomyDisplayLevel(t) === 'Subspecies') badge = this.L('新种', 'new species');
+                else badge = this.L('新分类单元', 'new taxon');
+              }
             } else if (/new combination/i.test(use)) {
               isNew = true;
               badge = this.L('新组合', 'new comb.');
+            } else if (t.type === 're-description') {
+              isNew = false;
+              badge = this.L('重新描述', 're-description');
+            } else if (t.type === 'common record') {
+              isNew = false;
+              badge = this.L('普通记录', 'common record');
             } else {
               isNew = false;
               badge = this.L('老种', 'existing');
@@ -2886,6 +2903,11 @@
           return window.DctmTaxonomyTimeline.timelineForTaxon(
             taxon, this.taxonomy || [], this.litById || {}, this.taxonomyTimelineOptions()
           );
+        },
+        timelineEventLabel(ev) {
+          const use = String((ev && ev.use) || '');
+          if (use === 're-description') return this.L('重新描述', 're-description');
+          return use;
         },
         nameChangesForLit(litId) {
           if (!litId || !window.DctmTaxonomyTimeline) return [];
@@ -3049,6 +3071,13 @@
             visited[current] = true;
             const taxon = this.taxaById[current];
             if (!taxon) break;
+            const recType = String(taxon.type || '').trim();
+            if ((recType === 'common record' || recType === 're-description') && taxon.inherited_tax_id) {
+              const inherited = String(taxon.inherited_tax_id).trim();
+              if (!inherited || inherited === current) break;
+              current = inherited;
+              continue;
+            }
             const nextRaw = taxon.valid_tax_id;
             const next = String(nextRaw === null || nextRaw === undefined ? '' : nextRaw).trim();
             if (!next || next === current) break;

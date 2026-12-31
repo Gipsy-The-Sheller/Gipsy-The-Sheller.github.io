@@ -1992,6 +1992,11 @@ textarea.input {
   box-shadow: 0 0 0 2px rgba(186, 62, 69, 0.25);
 }
 
+.timeline-dot.redescription {
+  background: var(--seal-600);
+  box-shadow: 0 0 0 3px rgba(186, 62, 69, 0.32);
+}
+
 .timeline-card {
   padding: 9px 13px;
   border: 1px solid var(--glass-border);
@@ -5698,4 +5703,9 @@ button.sample-image-link:focus-visible,
   .photo-lightbox-raw-link {
     margin-left: 0;
   }
+}
+
+.taxon-description-text.taxon-description-placeholder {
+  color: var(--text-muted);
+  font-style: italic;
 }
