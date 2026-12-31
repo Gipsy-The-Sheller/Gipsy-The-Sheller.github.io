@@ -1,17 +1,17 @@
 {
   "counts": {
     "literature": 334,
-    "taxa": 627,
-    "samples": 199,
+    "taxa": 628,
+    "samples": 204,
     "zjxc_specimens": 145,
-    "localities_considered": 199,
+    "localities_considered": 204,
     "localities_unmatched": 0
   },
   "families": [
     {
       "family": "Clausiliidae",
       "label_zh": "烟管螺科",
-      "count": 262
+      "count": 263
     },
     {
       "family": "Camaenidae",
@@ -159,12 +159,12 @@
       "1990": 17,
       "2000": 67,
       "2010": 77,
-      "2020": 159
+      "2020": 160
     },
     "samples": {
       "2000": 17,
       "2010": 11,
-      "2020": 169
+      "2020": 174
     },
     "new_taxa": {
       "1840": 2,
@@ -183,7 +183,7 @@
       "1990": 5,
       "2000": 32,
       "2010": 45,
-      "2020": 143
+      "2020": 144
     },
     "new_combination": {
       "1770": 1,
@@ -223,7 +223,7 @@
         "1990": 5,
         "2000": 32,
         "2010": 45,
-        "2020": 143
+        "2020": 144
       },
       "new combination": {
         "1770": 1,
@@ -287,9 +287,9 @@
       "id": "C-0001",
       "name": "Zhi-Jie Xu",
       "orcid": "0009-0003-3855-0921",
-      "edit": 371,
-      "add": 168,
-      "total": 539,
+      "edit": 374,
+      "add": 175,
+      "total": 549,
       "affiliation": "Donghua University"
     }
   ],
@@ -306,8 +306,8 @@
     },
     {
       "name": "广西壮族自治区",
-      "count": 31,
-      "species_count": 6
+      "count": 36,
+      "species_count": 7
     },
     {
       "name": "山西省",

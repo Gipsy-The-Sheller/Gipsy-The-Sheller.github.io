@@ -8336,5 +8336,200 @@
         "at": "2026-12-31T04:52:37.613Z"
       }
     ]
+  },
+  {
+    "tax_id": "TAX-23f82e22-f5b8-4901-8cc2-4ef698b34012",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Jinniu Cave [金牛洞], Baixu Town [白圩镇], Shanglin County [上林县], Nanning City [南宁市], Guangxi Zhuang Autonomous Region [广西壮族自治区]",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17581"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 23.4533333333,
+    "longitude": 108.7480555556,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-2887c212-6d53-4a10-a911-b08a78710773",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:18:59.919Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:19:03.108Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-23f82e22-f5b8-4901-8cc2-4ef698b34012",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Jinniu Cave [金牛洞], Baixu Town [白圩镇], Shanglin County [上林县], Nanning City [南宁市], Guangxi Zhuang Autonomous Region [广西壮族自治区]",
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "YG2604001"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 23.4533333333,
+    "longitude": 108.7480555556,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://www.akjournals.com/view/journals/1777/72/3/full-1777.2026.00161_f002.jpg",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.4793
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-718d038b-f7fa-4a8c-a144-4252b333c64d",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:16:59.256Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:17:02.821Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-23f82e22-f5b8-4901-8cc2-4ef698b34012",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Jinniu Cave [金牛洞], Baixu Town [白圩镇], Shanglin County [上林县], Nanning City [南宁市], Guangxi Zhuang Autonomous Region [广西壮族自治区]",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 23.4533333333,
+    "longitude": 108.7480555556,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-c19b11e6-1cfb-410e-9124-03a565c1aa19",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:23:28.434Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:23:32.276Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-23f82e22-f5b8-4901-8cc2-4ef698b34012",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Jinniu Cave [金牛洞], Baixu Town [白圩镇], Shanglin County [上林县], Nanning City [南宁市], Guangxi Zhuang Autonomous Region [广西壮族自治区]",
+    "voucher": [
+      {
+        "institution": "INST-bb8c6f2e-caf2-4198-ba28-a352b79e0710",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 23.4533333333,
+    "longitude": 108.7480555556,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-ed84d059-b9bf-46ca-9067-fcfa8336aa52",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:23:12.630Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:23:15.360Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-23f82e22-f5b8-4901-8cc2-4ef698b34012",
+    "country": "China",
+    "province": "广西壮族自治区",
+    "verbatim_locality": "Jinniu Cave [金牛洞], Baixu Town [白圩镇], Shanglin County [上林县], Nanning City [南宁市], Guangxi Zhuang Autonomous Region [广西壮族自治区]",
+    "voucher": [
+      {
+        "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 23.4533333333,
+    "longitude": 108.7480555556,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-f672ad6d-34b9-4297-9919-d0602d5fe9ff",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:23:47.895Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:23:51.209Z"
+      }
+    ]
   }
 ]

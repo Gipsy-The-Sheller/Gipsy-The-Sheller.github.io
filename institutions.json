@@ -1015,6 +1015,7 @@
     "notes": "",
     "id": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
     "contributors": [
+      "C-0001",
       "C-0002"
     ],
     "provenance": [
@@ -1038,6 +1039,11 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T02:22:55.382Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:06:41.118Z"
       }
     ]
   },
@@ -1083,6 +1089,31 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-30T00:26:19.763Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "ZNHM",
+    "name": "浙江自然历史博物馆",
+    "name_en": "Zhejiang Natural History Museum",
+    "aliases": [],
+    "kind": "institution",
+    "country": "China: Zhejiang",
+    "notes": "",
+    "id": "INST-bb8c6f2e-caf2-4198-ba28-a352b79e0710",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:22:26.813Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:22:31.734Z"
       }
     ]
   }

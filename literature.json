@@ -10129,7 +10129,7 @@
   {
     "id": "LIT-a02723dd-be8e-53d4-8d5a-2d866d96890c",
     "title": "A new species of Grandinenia Minato & Chen, 1984 from Guangxi, China (Stylommatophora, Clausiliidae, Garnieriinae)",
-    "authors": "AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a; AUTH-ec5ec3cc-79fc-45ee-a230-44ad5e8810b7; AUTH-3647063e-17e1-4dbe-955a-defbac1064ff; AUTH-6405c43d-9388-4aba-8e83-ba81b2d3e60d; AUTH-50997c10-7618-4510-a8ec-45dc98df0d31; AUTH-5d77f9b6-eca1-4a65-a13d-4d393a0f33d5",
+    "authors": "AUTH-5d77f9b6-eca1-4a65-a13d-4d393a0f33d5; AUTH-50997c10-7618-4510-a8ec-45dc98df0d31; AUTH-6405c43d-9388-4aba-8e83-ba81b2d3e60d; AUTH-3647063e-17e1-4dbe-955a-defbac1064ff; AUTH-ec5ec3cc-79fc-45ee-a230-44ad5e8810b7; AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a",
     "journal": "Animal Taxonomy and Ecology",
     "year": "2026",
     "volume": "72",
@@ -10137,7 +10137,7 @@
     "pages": "300-309",
     "doi": "10.1556/1777.2026.00161",
     "url": "https://www.akjournals.com/view/journals/1777/aop/article-10.1556-1777.2026.00161/article-10.1556-1777.2026.00161.xml?fbclid=IwY2xjawUHYA5wZG9mAWV4dG4DYWVtAjEwAGJyaWQRMDRpSkNJR1p2d1ZXWlhwS25zcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEe_eEZQjLDPgXQ9g41y0NPRCpZysnD1cwUS1Z_-Z7WZ1VHtxEKxljxXMA9k8M_aem_UXF2berLFfHXrooKd8RU-w",
-    "abstract": "",
+    "abstract": "A new species of door snail, Grandinenia jinniu Chen & Jiang sp. n., is described from Shanglin, Guangxi, China. It can be distinguished from all other congeners by a decollated, fusiform, thick-walled, solid, and white to light brown shell; a thin apex; a thick, strongly expanded and reflexed peristome; and the weak inferior and subcolumellar lamellae.",
     "is_oa": true,
     "source": "molluscabase",
     "molluscabase_source_id": 568769,
@@ -10151,6 +10151,7 @@
       "文献/未整理/杂/TWO NEW TROPIDAUCHENIA SPECIES (GASTROPODA CLAUSILIIDAE GARNIERIINAE) FROM GUANGXI, CHINA.pdf"
     ],
     "contributors": [
+      "C-0001",
       "C-0002"
     ],
     "provenance": [
@@ -10161,6 +10162,27 @@
         "fields": [
           "authors"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T07:34:30.843Z",
+        "fields": [
+          "authors"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T07:35:47.252Z",
+        "fields": [
+          "abstract"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:35:49.589Z"
       }
     ]
   },

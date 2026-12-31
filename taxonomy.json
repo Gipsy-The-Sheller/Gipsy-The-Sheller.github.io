@@ -30476,5 +30476,49 @@
         "at": "2026-12-31T04:47:24.934Z"
       }
     ]
+  },
+  {
+    "name": "Grandinenia jinniu",
+    "chinese_name": "金牛斜管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Chen & Jiang, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:58BCE51A-C94D-4985-8BBE-E63BDBDED15D",
+    "lit_id": "LIT-a02723dd-be8e-53d4-8d5a-2d866d96890c",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-296d0c45-770e-4bb2-8304-5d6e717d36c3",
+    "description": "Shell decollated, fusiform, sinistral, thick-walled, solid, white to light brown, with 7.5–10.5 whorls after decollation. Whorls opaque, with narrow, dense growth lines. Apex thin. Aperture projecting, wide, and rounded. Peristome thick, strongly expanded, and reflexed. Neck narrowed, with strong ribs. Superior lamella strong, highest near its outer end, extending to peristome margin. Inferior and subcolumellar lamellae weak, descending to near peristome margin. Principal plica short, beginning dorsolateral and not extending to the aperture. Lunella dorsolateral and lunate. The tip of clausilium plate visible within aperture in oblique view.\n\nAtrium short and relatively broad. Penis slender medially and swollen distally and proximally, shortly narrower at transition to epiphallus. Penial caecum absent. Epiphallus slender with a narrowed middle section, shorter and thinner than penis. Penial retractor relatively thick and long, inserted at the middle part of penis. Vas deferens slender and short. Vagina thin, cylindrical, almost as long as the free oviduct. Diverticulum thin and short, diverged directly from the spermoviduct. Spermoviduct thick and long. Pedunculus of bursa copulatrix slender and long. Bursa copulatrix large and rounded.",
+    "distribution": "",
+    "images": [
+      "https://www.akjournals.com/view/journals/1777/72/3/inline-1777.2026.00161_f003.jpg"
+    ],
+    "id": "TAX-23f82e22-f5b8-4901-8cc2-4ef698b34012",
+    "genus": "Grandinenia",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T07:19:41.876Z",
+        "fields": [
+          "images"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:05:58.392Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:06:02.248Z"
+      }
+    ]
   }
 ]
