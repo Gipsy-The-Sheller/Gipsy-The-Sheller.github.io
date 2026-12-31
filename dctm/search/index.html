@@ -73,6 +73,7 @@
             <p class="adv-syntax"><code>[tag]"value"</code> · <code>AND</code> / <code>OR</code> / <code>NOT</code> · <code>( ... )</code></p>
             <p class="adv-syntax"><strong>{{ L('标签', 'Tags') }} ({{ database }}):</strong> {{ currentTagList }}</p>
             <p class="adv-syntax">{{ L('不带标签的词会在全部字段中匹配。', 'Terms without a tag match across all fields.') }}</p>
+            <p class="adv-syntax">{{ L('[province] 仅基于已注册 SMPid 标本的产地，并按 valid_tax_id 解析为有效种地理分布；[locality] / [distribution] 仍检索 legacy 文本。', '[province] resolves geographic distribution only from registered SMPid specimens through valid_tax_id; [locality] / [distribution] still search legacy text.') }}</p>
           </div>
         </aside>
 
@@ -392,15 +393,66 @@
             if (!samplesByTaxId[s.tax_id]) samplesByTaxId[s.tax_id] = [];
             samplesByTaxId[s.tax_id].push(s);
           }
+          const speciesGroupLevels = { species: true, subspecies: true, variety: true, form: true };
+          const nonNameBearingTypes = { 'new synonym': true, 'type species designation': true, 'common record': true };
+          const effectiveValidTaxonId = (rawId) => {
+            let cur = String(rawId || '').trim();
+            const seen = new Set();
+            for (let i = 0; i < 64; i++) {
+              if (!cur || seen.has(cur)) break;
+              seen.add(cur);
+              const rec = taxonById[cur];
+              if (!rec) break;
+              const next = String(rec.valid_tax_id || '').trim();
+              if (!next || next === cur) break;
+              cur = next;
+            }
+            return cur;
+          };
+          const validSpeciesId = (rawId) => {
+            const tid = effectiveValidTaxonId(rawId);
+            const rec = taxonById[tid];
+            if (!rec) return '';
+            if (nonNameBearingTypes[String(rec.type || '').trim().toLowerCase()]) return '';
+            if (!speciesGroupLevels[String(rec.level || '').trim().toLowerCase()]) return '';
+            return tid;
+          };
+          // Geography for the heatmap and [province] search comes only from SMPid
+          // specimen records, resolved to valid species via valid_tax_id. Legacy
+          // TAXid locality/distribution text is intentionally not used here.
+          const smpidLocalityText = (sample) => {
+            if (!sample || typeof sample !== 'object') return '';
+            if (String(sample.country || '') === 'China' && String(sample.province || '').trim()) {
+              return String(sample.province).trim();
+            }
+            for (const key of ['locality', 'location', 'loc', 'site']) {
+              const value = sample[key];
+              if (typeof value === 'string' && value.trim()) return value.trim();
+            }
+            return '';
+          };
+          const smpidProvinces = (sample) => {
+            const text = smpidLocalityText(sample);
+            return text ? this.detectProvinces(text) : [];
+          };
           const taxonProvinces = {};
-          for (const t of this.taxonomy) {
-            const legacy = t.legacy || {};
-            const sampleLocs = (samplesByTaxId[t.id] || [])
-              .map((s) => [s.locality, s.location, s.loc].filter(Boolean).join(' '))
-              .join(' ');
-            const text = [legacy.locality || '', legacy.type_locality || '', t.distribution || '', sampleLocs].join(' ');
-            taxonProvinces[t.id] = this.detectProvinces(text);
+          for (const t of this.taxonomy) taxonProvinces[t.id] = [];
+          for (const s of this.samples) {
+            if (!s || typeof s !== 'object') continue;
+            const provinces = smpidProvinces(s);
+            if (!provinces.length) continue;
+            const validId = validSpeciesId(s.tax_id);
+            if (!validId) continue;
+            const list = taxonProvinces[validId] || (taxonProvinces[validId] = []);
+            for (const p of provinces) {
+              if (!list.includes(p)) list.push(p);
+            }
           }
+          const provincesForLinkedTaxon = (t) => {
+            if (!t) return [];
+            const validId = validSpeciesId(t.id);
+            return (validId ? taxonProvinces[validId] : taxonProvinces[t.id]) || [];
+          };
           const litTaxa = {};
           for (const t of this.taxonomy) {
             const ids = new Set([t.lit_id].concat(t.lit_ids || []).filter(Boolean));
@@ -454,7 +506,7 @@
             const linkedTaxa = litTaxa[lit.id] || [];
             const provinces = [];
             for (const t of linkedTaxa) {
-              for (const p of taxonProvinces[t.id] || []) {
+              for (const p of provincesForLinkedTaxon(t)) {
                 if (!provinces.includes(p)) provinces.push(p);
               }
             }
@@ -504,11 +556,7 @@
             const tLegacy = t && t.legacy ? t.legacy : {};
             const ownLocality = [s.locality, s.location, s.loc].filter(Boolean).join(' ');
             const localityText = [ownLocality, [tLegacy.locality, tLegacy.type_locality].filter(Boolean).join(' ')].filter((x) => String(x).trim()).join(' | ');
-            const provinces = [];
-            if (String(s.country || '') === 'China' && s.province) provinces.push(s.province);
-            for (const p of (taxonProvinces[s.tax_id] || []).concat(this.detectProvinces(ownLocality + ' ' + (s.description || '')))) {
-              if (!provinces.includes(p)) provinces.push(p);
-            }
+            const provinces = smpidProvinces(s).slice();
             const voucherSearch = this.voucherText(s);
             const typeStatusLabels = { holotype: ['正模', 'Holotype'], paratype: ['副模', 'Paratype'], syntype: ['综模', 'Syntype'], non_type: ['非模式标本', 'Non-type'], lectotype: ['选模', 'Lectotype'] };
             const typeStatusKey = String(s.type_status || '').trim();

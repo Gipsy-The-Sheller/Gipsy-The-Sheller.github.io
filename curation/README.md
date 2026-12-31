@@ -313,8 +313,12 @@ and byte size. `scripts/dctm/build_offline_manifest.py` regenerates it, and the
 locality heatmap (`dctm_overview.json` → `provinces[]`) stores both `count`
 (registered SMPid records per province) and `species_count` (distinct
 species-group taxa per province after resolving each SMPid's `tax_id` through
-`valid_tax_id`); the heatmap toolbar's radio-choice combobox switches between
-these two mutually exclusive metrics.
+`valid_tax_id`); the heatmap toolbar's radio-choice combobox defaults to valid
+species and can switch to SMPid records. Advanced Search's `[province]` filter
+(and the heatmap's province-click search) resolves distribution from registered
+SMPid specimens via `valid_tax_id`, rather than from legacy TAXid locality or
+distribution text; `[locality]` and `[distribution]` remain available for
+legacy text searches.
 
 `assets/js/dctm-offline.js` (with `assets/css/dctm-offline.css`) and
 `assets/js/dctm-platform.js` are loaded by the DCTM pages. In normal browsers

@@ -276,7 +276,7 @@
               </div>
               <div id="d3-map" class="d3-chart map-chart"></div>
               <p v-if="overviewData && overviewData.counts && overviewData.counts.localities_considered === 0" class="state-line">{{ L('当前已注册 SMPid 暂无 locality 字段；登记样本产地后将自动生成省份热图（地图边界由本地 GeoJSON + D3 自行绘制）。', 'No locality field has been registered on SMPid specimens yet; the province heatmap will populate automatically once specimen localities are recorded (boundaries drawn locally with GeoJSON + D3).') }}</p>
-              <p class="form-hint">{{ L('仅使用已注册 SMPid（sample.json）的 locality 字段，按省级行政区聚合；地图由本地 GeoJSON 与 D3 自行绘制，不依赖在线瓦片。可切换展示 SMPid 样本数或关联到的有效种数量（按 SMPid 的 tax_id 沿 valid_tax_id 链解析后，对种级/亚种级等种级分类单元按省去重计数）。点击任意省份可跳转到 Advanced search，自动填充 [province] 查询并列出相关物种（检索同时覆盖 TAXid 的遗留产地文本与已注册 SMPid locality）。', 'Only locality fields from registered SMPid records (sample.json) are used, aggregated to provincial-level regions. The map is drawn locally from bundled GeoJSON with D3, with no online tiles. Switch between SMPid sample counts and associated valid species counts (each SMPid tax_id is resolved through valid_tax_id and distinct species-group taxa are counted per province). Click any province to open Advanced search with a pre-filled [province] query (search covers both legacy TAXid locality text and registered SMPid localities).') }}</p>
+              <p class="form-hint">{{ L('仅使用已注册 SMPid（sample.json）的 locality 字段，按省级行政区聚合；地图由本地 GeoJSON 与 D3 自行绘制，不依赖在线瓦片。默认展示关联到的有效种数量（按 SMPid 的 tax_id 沿 valid_tax_id 链解析后，对种级/亚种级等种级分类单元按省去重计数），也可切换为 SMPid 样本数。点击任意省份可跳转到 Advanced search，自动填充 [province] 查询，并基于已注册 SMPid 标本沿 valid_tax_id 解析出该省分布的有效种（不使用 TAXid legacy 产地文本）。', 'Only locality fields from registered SMPid records (sample.json) are used, aggregated to provincial-level regions. The map is drawn locally from bundled GeoJSON with D3, with no online tiles. Associated valid species counts are shown by default (each SMPid tax_id is resolved through valid_tax_id and distinct species-group taxa are counted per province); switch to SMPid sample counts if needed. Click any province to open Advanced search with a pre-filled [province] query; results resolve valid species distributed in that province from registered SMPid specimens through valid_tax_id (legacy TAXid locality text is not used).') }}</p>
             </div>
           </section>
         </div>
@@ -1846,15 +1846,15 @@
           decadeChartMode: 'distribution',
           decadeSeriesMenuOpen: false,
           decadeSeriesSelected: ['literature', 'new_taxa'],
-          localityMapMetric: 'samples',
+          localityMapMetric: 'species',
           localityMapMenuOpen: false
         };
       },
       computed: {
         localityMetricDefs() {
           return [
-            { key: 'samples', zh: 'SMPid 样本数', en: 'SMPid samples' },
-            { key: 'species', zh: '有效种数量', en: 'Valid species' }
+            { key: 'species', zh: '有效种数量', en: 'Valid species' },
+            { key: 'samples', zh: 'SMPid 样本数', en: 'SMPid samples' }
           ];
         },
         localityMetricDef() {
