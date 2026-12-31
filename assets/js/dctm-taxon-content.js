@@ -520,6 +520,11 @@
       taxonPhotos() {
         return normalizePhotoEntries(this.taxon && this.taxon.images);
       },
+      taxonTitle() {
+        if (!this.taxon) return '';
+        if (typeof this.$root.taxonomyDisplayName === 'function') return this.$root.taxonomyDisplayName(this.taxon) || '';
+        return String(this.taxon.name || '').trim();
+      },
       aggregatedImageItems() {
         return this.buildImageItems(this.aggregatedSamples, 'agg');
       },
@@ -662,6 +667,13 @@
             : normalizePhotoEntries(sample.images);
           const voucherLabel = this.voucherSummary(sample);
           const sourceText = row.sourceLitId ? this.citationLabel(row.sourceLitId) : '';
+          const localityParts = [];
+          if (sample.country === 'China') {
+            if (sample.province) localityParts.push(sample.province);
+          } else if (sample.country) {
+            localityParts.push(sample.country === 'Other' ? this.L('其他国家', 'Other countries / regions') : sample.country);
+          }
+          if (sample.verbatim_locality) localityParts.push(sample.verbatim_locality);
           for (let i = 0; i < entries.length; i++) {
             items.push({
               key: scope + '-' + row.id + '-' + i,
@@ -669,7 +681,11 @@
               crop: entries[i].crop || null,
               sampleId: row.id,
               sampleLabel: voucherLabel || sample.collector || this.L('样本', 'Specimen'),
-              meta: [sample.collector, sourceText].filter(Boolean).join(' · ')
+              meta: [sample.collector, sourceText].filter(Boolean).join(' · '),
+              taxonLabel: this.taxonTitle,
+              voucherLabel: voucherLabel,
+              collector: sample.collector || '',
+              locality: localityParts.join(' · ')
             });
           }
         });
@@ -704,7 +720,7 @@
             <span class="taxon-content-count">{{ taxonPhotos.length }}</span>
           </h3>
           <p class="form-hint taxon-content-hint">{{ L('主要为非 voucher 的生态照 / 活体照片；默认仅加载第一张，可点击“全部加载”后使用 ‹ › 或左右滑动浏览。', 'Mainly non-voucher ecological / live photos; only the first photo is loaded initially — click “Load all”, then browse with ‹ › or swipe.') }}</p>
-          <photo-gallery :photos="taxonPhotos" :lang="lang"></photo-gallery>
+          <photo-gallery :photos="taxonPhotos" :info-title="taxonTitle" :info-id="taxon ? taxon.id : ''" :lang="lang"></photo-gallery>
         </div>
         <details v-if="hasDirectContent" class="taxon-act-scope" :open="directOpen">
           <summary class="taxon-act-scope-summary">

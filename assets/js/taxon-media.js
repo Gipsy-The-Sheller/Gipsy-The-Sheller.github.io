@@ -70,10 +70,12 @@
   }
 
   const CroppedPhoto = (window.DctmPhotoTools && window.DctmPhotoTools.CroppedPhoto) || null;
+  const PhotoLightbox = (window.DctmPhotoTools && window.DctmPhotoTools.PhotoLightbox) || null;
+  const sourcePageUrl = (window.DctmPhotoTools && window.DctmPhotoTools.sourcePageUrl) || function (url) { return url || ''; };
 
   const SampleGallery = {
     name: 'SampleGallery',
-    components: Object.assign({}, CroppedPhoto ? { 'cropped-photo': CroppedPhoto } : {}),
+    components: Object.assign({}, CroppedPhoto ? { 'cropped-photo': CroppedPhoto } : {}, PhotoLightbox ? { 'photo-lightbox': PhotoLightbox } : {}),
     props: {
       items: { type: Array, default: function () { return []; } },
       compact: { type: Boolean, default: false },
@@ -81,9 +83,15 @@
       lang: { type: String, default: 'zh' }
     },
     emits: ['open-sample'],
+    data() {
+      return { lightboxOpen: false, lightboxIndex: 0 };
+    },
     computed: {
       useCroppedPhoto() {
         return !!(this.$options.components && this.$options.components['cropped-photo']);
+      },
+      usePhotoLightbox() {
+        return !!(this.$options.components && this.$options.components['photo-lightbox']);
       },
       displayItems() {
         const items = Array.isArray(this.items) ? this.items : [];
@@ -103,6 +111,37 @@
         const base = item && (item.sampleLabel || item.sampleId) ? (item.sampleLabel || item.sampleId) : this.L('样本图片', 'Specimen image');
         return base + ' #' + (idx + 1);
       },
+      pageUrl(url) {
+        return sourcePageUrl(url);
+      },
+      openLightbox(idx) {
+        const items = Array.isArray(this.items) ? this.items : [];
+        if (!items.length) return;
+        this.lightboxIndex = Math.min(Math.max(0, Number(idx) || 0), items.length - 1);
+        this.lightboxOpen = true;
+      },
+      closeLightbox() {
+        this.lightboxOpen = false;
+      },
+      lightboxInfo(idx) {
+        const items = Array.isArray(this.items) ? this.items : [];
+        const item = items[idx] || {};
+        const lines = [];
+        if (item.sampleId) lines.push({ label: this.L('SMPid', 'SMPid'), value: item.sampleId });
+        if (item.taxonLabel) lines.push({ label: this.L('分类', 'Taxon'), value: item.taxonLabel });
+        if (item.voucherLabel && item.voucherLabel !== item.sampleLabel) lines.push({ label: this.L('凭证', 'Voucher'), value: item.voucherLabel });
+        if (item.collector) lines.push({ label: this.L('采集者', 'Collector'), value: item.collector });
+        if (item.locality) lines.push({ label: this.L('采集地', 'Locality'), value: item.locality });
+        let subtitle = String(item.meta || '').trim();
+        if (subtitle && item.collector && subtitle === String(item.collector).trim()) subtitle = '';
+        const title = item.sampleLabel || item.voucherLabel || item.sampleId || this.L('样本图片', 'Specimen image');
+        return {
+          title: title,
+          subtitle: subtitle,
+          lines: lines,
+          pageUrl: sourcePageUrl(item.url)
+        };
+      },
       onImageError(event) {
         const img = event && event.target;
         const fig = img && img.closest ? img.closest('.sample-image-item') : null;
@@ -112,12 +151,12 @@
     template: `
       <div v-if="items && items.length" class="sample-gallery" :class="{ 'is-compact': compact }" @click.stop>
         <figure v-for="(item, idx) in displayItems" :key="(item.key || item.url) + '-' + idx" class="sample-image-item">
-          <a class="sample-image-link"
-             :href="item.url"
-             target="_blank"
-             rel="noopener noreferrer"
-             :title="item.url"
-             :data-fallback="L('图片加载失败', 'Image failed to load') + ' · ' + host(item.url)">
+          <button type="button"
+                  class="sample-image-link"
+                  :title="L('点击查看大图', 'Click to enlarge') + ' · ' + item.url"
+                  :aria-label="L('查看大图', 'View larger image') + ': ' + altText(item, idx)"
+                  :data-fallback="L('图片加载失败', 'Image failed to load') + ' · ' + host(item.url)"
+                  @click.stop="openLightbox(idx)">
             <cropped-photo v-if="useCroppedPhoto"
                            :photo="{ url: item.url, crop: item.crop || null }"
                            :alt="altText(item, idx)"
@@ -129,14 +168,21 @@
                  decoding="async"
                  referrerpolicy="no-referrer"
                  @error="onImageError">
-          </a>
+          </button>
           <figcaption v-if="!compact" class="sample-image-caption">
             <button v-if="showSampleId && item.sampleId" type="button" class="sample-image-sample-link" :title="item.sampleId" @click.stop="$emit('open-sample', item.sampleId)">{{ item.sampleLabel || L('样本', 'Specimen') }}</button>
             <span v-if="item.meta" class="sample-image-meta">{{ item.meta }}</span>
-            <a class="sample-image-source" :href="item.url" target="_blank" rel="noopener noreferrer">{{ host(item.url) }}</a>
+            <a class="sample-image-source" :href="pageUrl(item.url)" target="_blank" rel="noopener noreferrer">{{ host(pageUrl(item.url)) }}</a>
           </figcaption>
         </figure>
         <span v-if="compact && extraCount" class="sample-gallery-more">+{{ extraCount }}</span>
+        <photo-lightbox v-if="lightboxOpen && usePhotoLightbox"
+                        :photos="items"
+                        :index="lightboxIndex"
+                        :info="lightboxInfo(lightboxIndex)"
+                        :lang="lang"
+                        @update:index="lightboxIndex = $event"
+                        @close="closeLightbox"></photo-lightbox>
       </div>
     `
   };

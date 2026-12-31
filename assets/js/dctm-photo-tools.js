@@ -93,6 +93,26 @@
     }
   }
 
+  function sourcePageUrl(rawUrl) {
+    const url = normalizeUrlText(rawUrl);
+    if (!url) return '';
+    try {
+      const u = new URL(url);
+      const host = u.hostname.toLowerCase();
+      if (/(^|\.)gbif\.org$/.test(host)) {
+        const m = u.pathname.match(/\/occurrence\/(\d+)(?:\/|$)/);
+        if (m) return 'https://www.gbif.org/occurrence/' + m[1];
+      }
+      if (/(^|\.)researchgate\.net$/.test(host)) {
+        const m = u.pathname.match(/\/publication\/(\d+)(?:\/|$)/);
+        if (m) return 'https://www.researchgate.net/publication/' + m[1];
+      }
+      return url;
+    } catch (e) {
+      return url;
+    }
+  }
+
   function cropSignature(crop) {
     return crop ? [crop.x, crop.y, crop.w, crop.h].join(',') : '';
   }
@@ -296,17 +316,174 @@
     `
   };
 
+  /* ---------- photo lightbox (large preview + info + source link) ---------- */
+
+  const PhotoLightbox = {
+    name: 'PhotoLightbox',
+    components: { 'cropped-photo': CroppedPhoto },
+    props: {
+      photos: { type: [Array, String], default: function () { return []; } },
+      index: { type: Number, default: 0 },
+      info: { type: Object, default: function () { return {}; } },
+      lang: { type: String, default: 'zh' }
+    },
+    emits: ['close', 'update:index'],
+    data() {
+      return { _touchStartX: 0, _touchStartY: 0 };
+    },
+    computed: {
+      entries() { return normalizeEntries(this.photos); },
+      safeIndex() {
+        if (!this.entries.length) return 0;
+        const n = Number(this.index);
+        if (!isFinite(n) || n < 0) return 0;
+        return Math.min(Math.floor(n), this.entries.length - 1);
+      },
+      current() { return this.entries[this.safeIndex] || null; },
+      subtitleText() {
+        const info = this.info || {};
+        return String(info.subtitle || info.caption || '').trim();
+      },
+      infoLines() {
+        const info = this.info || {};
+        const lines = Array.isArray(info.lines) ? info.lines.slice() : [];
+        lines.push({ label: this.L('图片', 'Image'), value: (this.safeIndex + 1) + ' / ' + (this.entries.length || 1) });
+        return lines.filter((line) => line && String(line.value === undefined || line.value === null ? '' : line.value).trim() !== '');
+      },
+      sourceUrl() {
+        const info = this.info || {};
+        if (info.pageUrl) return normalizeUrlText(info.pageUrl) || String(info.pageUrl);
+        return this.current ? sourcePageUrl(this.current.url) : '';
+      },
+      sourceLabel() {
+        const url = this.sourceUrl;
+        if (!url) return '';
+        try {
+          const u = new URL(url);
+          const path = u.pathname && u.pathname !== '/' ? u.pathname : '';
+          return u.hostname.replace(/^www\./, '') + (path.length > 72 ? path.slice(0, 69) + '…' : path);
+        } catch (e) {
+          return url;
+        }
+      }
+    },
+    mounted() {
+      this._onKeyDown = (ev) => this.onKeyDown(ev);
+      window.addEventListener('keydown', this._onKeyDown, true);
+    },
+    beforeUnmount() {
+      window.removeEventListener('keydown', this._onKeyDown, true);
+    },
+    methods: {
+      L(zh, en) { return this.lang === 'en' ? en : zh; },
+      altText() {
+        const info = this.info || {};
+        return info.title || this.L('图片预览', 'Image preview');
+      },
+      close() {
+        this.$emit('close');
+      },
+      prev() {
+        if (this.entries.length <= 1) return;
+        this.$emit('update:index', (this.safeIndex - 1 + this.entries.length) % this.entries.length);
+      },
+      next() {
+        if (this.entries.length <= 1) return;
+        this.$emit('update:index', (this.safeIndex + 1) % this.entries.length);
+      },
+      onKeyDown(ev) {
+        if (!ev) return;
+        const target = ev.target;
+        const tag = target && target.tagName ? String(target.tagName).toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
+        if (ev.key === 'Escape') {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          this.close();
+        } else if (ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          this.prev();
+        } else if (ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          this.next();
+        }
+      },
+      onTouchStart(ev) {
+        const t = ev && ev.touches && ev.touches[0];
+        if (!t) return;
+        this._touchStartX = t.clientX;
+        this._touchStartY = t.clientY;
+      },
+      onTouchEnd(ev) {
+        const t = ev && ev.changedTouches && ev.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - this._touchStartX;
+        const dy = t.clientY - this._touchStartY;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        if (dx > 0) this.prev();
+        else this.next();
+      }
+    },
+    template: `
+      <teleport to="body">
+        <div v-if="current" class="photo-lightbox-backdrop" @click.self="close">
+          <div class="photo-lightbox-panel" role="dialog" aria-modal="true" :aria-label="L('图片预览', 'Image preview')">
+            <div class="photo-lightbox-head">
+              <button type="button" class="photo-lightbox-back" @click="close">{{ L('← 返回主条目', '← Back to entry') }}</button>
+              <div class="photo-lightbox-head-title">{{ L('图片预览', 'Image preview') }}</div>
+              <button type="button" class="photo-lightbox-close" :aria-label="L('关闭', 'Close')" :title="L('关闭', 'Close')" @click="close">×</button>
+            </div>
+            <div class="photo-lightbox-stage"
+                 @touchstart.passive="onTouchStart"
+                 @touchend.passive="onTouchEnd">
+              <div class="photo-lightbox-media">
+                <cropped-photo :photo="current" :lang="lang" :alt="altText()" fit="meet" :eager="true"></cropped-photo>
+              </div>
+              <template v-if="entries.length > 1">
+                <button type="button" class="photo-lightbox-nav is-prev" :aria-label="L('上一张', 'Previous photo')" :title="L('上一张', 'Previous photo')" @click.stop="prev">‹</button>
+                <button type="button" class="photo-lightbox-nav is-next" :aria-label="L('下一张', 'Next photo')" :title="L('下一张', 'Next photo')" @click.stop="next">›</button>
+                <span class="photo-lightbox-counter">{{ safeIndex + 1 }} / {{ entries.length }}</span>
+              </template>
+            </div>
+            <div class="photo-lightbox-info">
+              <div v-if="(info && info.title) || subtitleText" class="photo-lightbox-summary">
+                <div v-if="info && info.title" class="photo-lightbox-title">{{ info.title }}</div>
+                <div v-if="subtitleText" class="photo-lightbox-subtitle">{{ subtitleText }}</div>
+              </div>
+              <dl v-if="infoLines.length" class="photo-lightbox-lines">
+                <div class="photo-lightbox-line" v-for="(line, li) in infoLines" :key="'photo-info-' + li">
+                  <dt>{{ line.label }}</dt>
+                  <dd>{{ line.value }}</dd>
+                </div>
+              </dl>
+              <div v-if="sourceUrl" class="photo-lightbox-source">
+                <span class="photo-lightbox-source-label">{{ L('原始发布页', 'Original source page') }}</span>
+                <a :href="sourceUrl" target="_blank" rel="noopener noreferrer">{{ sourceLabel }}</a>
+                <a v-if="current && sourceUrl !== current.url" :href="current.url" target="_blank" rel="noopener noreferrer" class="photo-lightbox-raw-link">{{ L('原始图片链接', 'Original image URL') }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </teleport>
+    `
+  };
+
   /* ---------- accepted TAXid gallery ---------- */
 
   const PhotoGallery = {
     name: 'PhotoGallery',
-    components: { 'cropped-photo': CroppedPhoto },
+    components: { 'cropped-photo': CroppedPhoto, 'photo-lightbox': PhotoLightbox },
     props: {
       photos: { type: [Array, String], default: function () { return []; } },
-      lang: { type: String, default: 'zh' }
+      lang: { type: String, default: 'zh' },
+      infoTitle: { type: String, default: '' },
+      infoId: { type: String, default: '' },
+      infoIdLabel: { type: String, default: 'TAXid' }
     },
     data() {
-      return { activeIndex: 0, allLoaded: false, _touchStartX: 0, _touchStartY: 0 };
+      return { activeIndex: 0, allLoaded: false, lightboxOpen: false, lightboxIndex: 0, _touchStartX: 0, _touchStartY: 0, _swiped: false };
     },
     computed: {
       entries() { return normalizeEntries(this.photos); },
@@ -322,7 +499,15 @@
         const idx = this.activeIndex < this.loadedCount ? this.activeIndex : 0;
         return this.entries[idx] || this.entries[0];
       },
-      hasMore() { return !this.allLoaded && this.entries.length > 1; }
+      hasMore() { return !this.allLoaded && this.entries.length > 1; },
+      lightboxInfo() {
+        const lines = [];
+        if (this.infoId) lines.push({ label: this.infoIdLabel || 'TAXid', value: this.infoId });
+        return {
+          title: this.infoTitle || this.L('照片', 'Photo'),
+          lines: lines
+        };
+      }
     },
     watch: {
       signature() {
@@ -342,6 +527,23 @@
       loadAll() {
         this.allLoaded = true;
       },
+      pageUrl(url) {
+        return sourcePageUrl(url);
+      },
+      openLightbox(index) {
+        this.lightboxIndex = index === undefined ? this.activeIndex : index;
+        this.lightboxOpen = true;
+      },
+      closeLightbox() {
+        this.lightboxOpen = false;
+      },
+      onStageClick() {
+        if (this._swiped) {
+          this._swiped = false;
+          return;
+        }
+        this.openLightbox(this.activeIndex);
+      },
       prev() {
         if (this.loadedCount <= 1) return;
         this.activeIndex = (this.activeIndex - 1 + this.loadedCount) % this.loadedCount;
@@ -353,6 +555,7 @@
       onTouchStart(ev) {
         const t = ev && ev.touches && ev.touches[0];
         if (!t) return;
+        this._swiped = false;
         this._touchStartX = t.clientX;
         this._touchStartY = t.clientY;
       },
@@ -362,6 +565,7 @@
         const dx = t.clientX - this._touchStartX;
         const dy = t.clientY - this._touchStartY;
         if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        this._swiped = true;
         if (dx > 0) this.prev();
         else this.next();
       }
@@ -371,11 +575,17 @@
         <div class="photo-gallery-stage"
              @touchstart.passive="onTouchStart"
              @touchend.passive="onTouchEnd">
-          <cropped-photo v-if="current"
-                         :photo="current"
-                         :lang="lang"
-                         :alt="altText(current)"
-                         :eager="true"></cropped-photo>
+          <button v-if="current"
+                  type="button"
+                  class="photo-gallery-open"
+                  :title="L('点击查看大图', 'Click to enlarge')"
+                  :aria-label="L('查看大图', 'View larger image')"
+                  @click.stop="onStageClick">
+            <cropped-photo :photo="current"
+                           :lang="lang"
+                           :alt="altText(current)"
+                           :eager="true"></cropped-photo>
+          </button>
           <template v-if="loadedCount > 1">
             <button type="button" class="photo-gallery-nav is-prev" :aria-label="L('上一张', 'Previous photo')" :title="L('上一张', 'Previous photo')" @click.stop="prev">‹</button>
             <button type="button" class="photo-gallery-nav is-next" :aria-label="L('下一张', 'Next photo')" :title="L('下一张', 'Next photo')" @click.stop="next">›</button>
@@ -401,8 +611,15 @@
           </button>
         </div>
         <div v-if="current" class="photo-gallery-source">
-          <a :href="current.url" target="_blank" rel="noopener noreferrer">{{ host(current.url) }}</a>
+          <a :href="pageUrl(current.url)" target="_blank" rel="noopener noreferrer">{{ L('原始发布页', 'Original source page') }} · {{ host(pageUrl(current.url)) }}</a>
         </div>
+        <photo-lightbox v-if="lightboxOpen"
+                        :photos="entries"
+                        :index="lightboxIndex"
+                        :info="lightboxInfo"
+                        :lang="lang"
+                        @update:index="lightboxIndex = $event"
+                        @close="closeLightbox"></photo-lightbox>
       </div>
     `
   };
@@ -822,7 +1039,9 @@
     getCachedCrop: getCachedCrop,
     setCachedCrop: setCachedCrop,
     clearCachedCrop: clearCachedCrop,
+    sourcePageUrl: sourcePageUrl,
     CroppedPhoto: CroppedPhoto,
+    PhotoLightbox: PhotoLightbox,
     PhotoGallery: PhotoGallery,
     PhotoCropEditor: PhotoCropEditor,
     PhotoField: PhotoField

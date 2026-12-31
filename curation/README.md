@@ -106,7 +106,13 @@ saves crop parameters with the photo, and applies the saved crop automatically
 whenever the photo is displayed again; identical URLs also remember their last
 crop locally. SMPid images are lazy-loaded (`loading="lazy"` +
 `decoding="async"`) and displayed on the SMPid card/detail window as well as
-on its direct parent TAXid and effective `valid_tax_id` TAXid pages. The same
+on its direct parent TAXid and effective `valid_tax_id` TAXid pages. Clicking
+any taxon or specimen photo opens a lightbox (`PhotoLightbox`) with the large
+image, image metadata (taxon, SMPid, voucher, collector, locality), and an
+original source-page link (GBIF occurrence and ResearchGate publication pages
+are resolved from their image URLs; other hosts fall back to the original URL);
+the “返回主条目 / Back to entry” button closes the overlay without leaving the
+current entry detail/modal. The same
 TAXid detail panels draw a local GeoJSON + D3 map of the linked SMPid
 coordinate points and province-level counts (zero/zero placeholder coordinates
 are ignored). Coordinate points are binned into a regular hexagonal grid
