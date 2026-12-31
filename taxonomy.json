@@ -30520,5 +30520,343 @@
         "at": "2026-12-31T07:06:02.248Z"
       }
     ]
+  },
+  {
+    "name": "Synprosphyma wumeng",
+    "chinese_name": "乌蒙瘤管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Liu & Qiao, 2026",
+    "zoobank": "",
+    "lit_id": "",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "description": "Shell large, sinistral, light yellowish, cylindrical, with 8–9 whorls. Apical part obtuse and slightly more slender than the remaining turgid shell. Body whorls with dense rib-like striae. Basal keel of neck present but weak. Peristome white, detached, thickened. Superior lamella strong, smoothly continuous with spiral lamella. Inferior lamella ascending straight and reaching aperture. Subcolumellar lamella not reaching aperture. Principal plica starting dorsolaterally and ending near peristome. Lunella dorsolateral and straight, its uppermost part curved and fused with upper palatal plica, forming a distinct portion of lunella and not reaching principal plica. Lower palatal plica absent. Clausilium plate visible through aperture. Measurements. Shell height 31.7–34.8 mm, shell width 9.1–9.6 mm; aperture height: 8.4–8.8 mm; aperture width: 6.6–7.2 mm (n=3).",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-1cfb73a4-dc63-4494-b0ce-615c1d536b08",
+    "genus": "Synprosphyma",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:59:48.262Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:59:51.530Z"
+      }
+    ]
+  },
+  {
+    "name": "Synprosphyma muzzybbep",
+    "chinese_name": "目则山瘤管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Liu & Qiao, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-17c14e93-a63d-559f-b055-75dd541b8962",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "description": "Shell medium-sized, sinistral, light yellowish, consisting of 6.5–7.0 swollen whorls. Apex obtuse. Teleoconch ventricose. Shell surface smooth, with dense, twisted rib-like striae on body whorls, much stronger on neck and forming several ridges near aperture. Basal keel of neck distinct. Aperture elliptical. Peristome strongly duplicated, inner peristome close to outer one. Superior lamella strong, its portion linking to spiral lamella abruptly reduced, spiral lamella nearly absent. Inferior lamella visible through aperture, its margin expanded toward aperture. Subcolumellar lamella not reaching aperture, deeply situated within shell. Principal plica initiating dorsolaterally and not reaching peristome margin. Lunella dorsolateral, bent and not reaching principal plica. Lunella fused with lower palatal plica; posterior lower palatal plica longer than anterior one. Clausilium plate visible through aperture. Measurements. Shell height 18.6–20.7 mm, shell width 5.7–6.6 mm; aperture height 5.2–5.6 mm; aperture width 4.6–5.0 mm (n=7).",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-1feabe09-c6b1-4323-8761-38a5c42d82c7",
+    "genus": "Synprosphyma",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:54:50.099Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:54:52.504Z"
+      }
+    ]
+  },
+  {
+    "name": "Synprosphyma jinhuo",
+    "chinese_name": "金火瘤管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Liu & Qiao, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-17c14e93-a63d-559f-b055-75dd541b8962",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "description": "Shell small, sinistral, light yellowish, spindle-shaped, consisting of 7.5–9.5 whorls. Apex more slender than lower teleoconch. Teleoconch with dense, twisted rib-like striae, much stronger on neck. Basal keel of neck distinct, expanding lower columellar margin of aperture. Aperture oval-piriform. Peristome detached, expanded. Superior lamella strong, its height gradually decreasing toward smooth transition into spiral lamella. Inferior lamella visible through aperture, its margin expanded to aperture. Subcolumellar lamella not visible through aperture, deeply situated. Principal plica started ventrolaterally and reaching peristome margin. Superior lamella and principal plica forming respiratory tube (sinulus). Lunella dorsolateral, uppermost part bent and not reaching principal plica, remaining part straight. Lunella fused with lower palatal plica; posterior lower palatal plica longer than anterior one. Clausilium plate visible through aperture. Measurements. Shell height 13.6–15.0 mm, shell width 3.2–3.7 mm; aperture height 3.0–3.3 mm; aperture width 2.3–2.5 mm (n=4).",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-573fae0a-eb42-4619-8db6-c2a624616f55",
+    "genus": "Synprosphyma",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T07:49:47.951Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:49:15.141Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:49:51.751Z"
+      }
+    ]
+  },
+  {
+    "chinese_name": "",
+    "type": "re-description",
+    "rank": "",
+    "authority": "",
+    "zoobank": "",
+    "lit_id": "LIT-17c14e93-a63d-559f-b055-75dd541b8962",
+    "inherited_tax_id": "TAX-aa3be009-806b-5c36-80b9-db8cc4e86ce0",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell large, sinistral, light yellowish, cylindrical, consisting of 9.5–10 whorls. Apical part obtuse and broad, or slightly more slender than the remaining shell. Rib-like striae dense and twisted on body whorls. Basal keel of neck distinct or weak. Peristome white, detached, thickened. Superior lamella strong, its portion linking with spiral lamella smooth. Inferior lamella ascending straight and reaching aperture. Subcolumellar lamella projecting beyond the aperture. Principal plica starting dorsolaterally and ending near peristome. Lunella dorsolateral and straight, its uppermost part fused with upper palatal plica, forming a distinct, unbent portion of lunella and not reaching principal plica. Lower palatal plica absent. Clausilium plate visible through aperture.",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-5dc5fed7-4e1b-40ea-b9f8-2eb0a0d816bb",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:48:48.728Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:48:51.669Z"
+      }
+    ]
+  },
+  {
+    "chinese_name": "",
+    "type": "re-description",
+    "rank": "",
+    "authority": "",
+    "zoobank": "",
+    "lit_id": "LIT-17c14e93-a63d-559f-b055-75dd541b8962",
+    "inherited_tax_id": "TAX-c61a849d-884b-59d4-b779-100370595064",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell medium-sized, sinistral, light yellowish, spindle-shaped, consisting of 9–9.5 whorls. Apical part slender. Rib-like striae dense and twisted on body whorls. Basal keel of neck distinct or weak. Peristome white, detached, thickened. Superior lamella strong, its portion linking with spiral lamella smooth. Inferior lamella ascending straight and reaching aperture. Subcolumellar lamella not reaching aperture. Principal plica starting dorsolaterally and ending near peristome. Lunella dorsolateral and curved, its uppermost part fused with upper palatal plica, forming a bent portion of lunella and not reaching principal plica. Short lower palatal plica connected with lunella. Clausilium plate visible through aperture.\nMeasurements. Shell height 25.9–30.2 mm, shell width 7.3–9.2 mm, aperture height: 6.9–7.6mm, aperture width: 5.2–6.0 mm (n=3).",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-5ee3bc64-59d9-4e4b-ab52-49a94b1bd09f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T09:46:45.348Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T09:47:40.119Z",
+        "fields": [
+          "type"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:44:22.118Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:47:51.390Z"
+      }
+    ]
+  },
+  {
+    "name": "Synprosphyma yuanqini",
+    "chinese_name": "愿琴瘤管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Liu & Qiao, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-17c14e93-a63d-559f-b055-75dd541b8962",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "description": "Shell medium-sized, sinistral, light yellowish, spindle-shaped, with 8.5–9 whorls. Apical part rounded. Body whorls with slightly prominent, dense rib-like striae. Basal keel of neck distinct. Peristome white, not detached, only central part in contact with body whorl. Superior lamella strong, connected with spiral lamella. Inferior lamella ascending straight and not reaching aperture. Subcolumellar lamella not reaching aperture. Principal plica starting dorsolaterally and ending near peristome. Dorsolateral lunella curved. Lower palatal plica reaching lunella. Clausilium plate visible through aperture. Measurements. Shell height 21.9–22.3 mm, shell width 6.5–6.9 mm; aperture height: 5.3–5.5 mm; aperture width: 4.5–5.0 mm (n=2).",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-957f6948-45aa-4ac8-994a-0f7cece93113",
+    "genus": "Synprosphyma",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:02:17.407Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:02:20.313Z"
+      }
+    ]
+  },
+  {
+    "name": "Synprosphyma subserrata",
+    "chinese_name": "锯齿瘤管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Liu & Qiao, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-17c14e93-a63d-559f-b055-75dd541b8962",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "description": "Shell small, sinistral, light yellowish, spindle-shaped, with 8.5–9 whorls. Apical part slender. Shell surface coarse, with dense rib-like striae, twisted on body whorls and much stronger on neck. Basal keel of neck distinct and well developed. Peristome white, detached. Upper peristome margin bearing several small denticles. Superior lamella connected with spiral lamella. Inferior lamella ascending straight and reaching aperture, forming a respiratory tube with superior lamella. Subcolumellar lamella not visible through aperture. Principal plica starting ventrolaterally and reaching peristome. Lunella dorsolateral and straight, uppermost part bent and not reaching principal plica. Lower palatal plica fused with lunella. Posterior lower palatal plica as long as anterior upper palatal plica. Clausilium plate visible through aperture. Measurements. Shell height 16.0–19.4 mm, shell width 4.2–4.7 mm; aperture height 3.8–4.5 mm; aperture width 2.9–3.4 mm (n=7).",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-a77eae82-747e-47a9-a123-4e2a9107eb0c",
+    "genus": "Synprosphyma",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T07:58:14.006Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:57:39.651Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:58:15.063Z"
+      }
+    ]
+  },
+  {
+    "name": "Synprosphyma abiens",
+    "chinese_name": "裂褶瘤管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Liu & Qiao, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-17c14e93-a63d-559f-b055-75dd541b8962",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "description": "Shell medium-sized, sinistral, light yellowish, spindle-shaped, consisting of 8.5–9.5 whorls. Apical part slender. Protoconch smooth, with 1.5–2.25 whorls. Teleoconch with dense, irregular growth lines, much stronger from neck to behind aperture. Suture depressed. Basal keel present, weak. Aperture elliptical. Peristome white, expanded but not reflexed, detached from body whorl. Superior lamella strong, smoothly continuous with spiral lamella, forming a single line. Inferior lamella ascending straight and reaching aperture. Subcolumellar lamella not reaching aperture but visible through it. Principal plica starting dorsolaterally and ending just behind peristome. Dorsolateral lunella shaped like a reversed “S”. Lower palatal plica separated from lunella. Clausilium plate partly visible through aperture. Measurements. Shell height 23.3–27.3 mm, shell width 6.9–7.2 mm; aperture height 6.7–7.1 mm; aperture width 5.4–5.8 mm (n=5).",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-a7c5ac6e-0ccd-4d47-9f8d-29dce1208135",
+    "genus": "Synprosphyma",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T07:50:23.509Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:47:47.872Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:50:26.475Z"
+      }
+    ]
+  },
+  {
+    "name": "Synprosphyma longmen",
+    "chinese_name": "龙门瘤管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Liu & Qiao, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-17c14e93-a63d-559f-b055-75dd541b8962",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "description": "Shell small, sinistral, light yellowish, spindle-shaped, with 8.5–9 whorls. Apical part obtuse and slightly enlarged. Shell surface with fine, dense striation. Basal keel weak. Aperture elliptical. Peristome white, expanded but not reflexed, detached from body whorl. Superior lamella strong, smoothly continuous with spiral lamella. Inferior lamella ascending straight and not reaching aperture. Subcolumellar lamella deeply situated, only terminal part visible through aperture. Principal plica starting dorsolaterally and ending near peristome. Lunella straight, reaching upper palatal plica and forming a “T”-shaped structure. Lower palatal plica absent. Clausilium plate invisible through aperture. Measurements. Shell height 16.1–16.5 mm, shell width 4.1–4.5 mm; aperture height: 3.5–3.9 mm; aperture width: 3.1–3.5 mm (n=3).",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-d5806a57-83f5-4733-84d6-629dcf70fda0",
+    "genus": "Synprosphyma",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T07:52:07.800Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T07:52:10.918Z"
+      }
+    ]
   }
 ]

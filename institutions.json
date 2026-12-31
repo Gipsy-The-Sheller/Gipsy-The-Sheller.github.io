@@ -1116,5 +1116,50 @@
         "at": "2026-12-31T07:22:31.734Z"
       }
     ]
+  },
+  {
+    "abbreviation": "LYFC",
+    "name": "刘屹峰",
+    "name_en": "Yi-Feng Liu’s private collection",
+    "aliases": [],
+    "kind": "personal",
+    "country": "China",
+    "notes": "",
+    "id": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:07:50.737Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:07:52.627Z"
+      }
+    ]
+  },
+  {
+    "abbreviation": "SWU",
+    "name": "<!-- placeholder -->",
+    "name_en": "",
+    "aliases": [],
+    "kind": "institution",
+    "country": "China",
+    "notes": "",
+    "id": "INST-c08a1996-2222-4c31-b5e4-25f55ed6c927",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:26:32.037Z"
+      }
+    ]
   }
 ]

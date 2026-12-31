@@ -8531,5 +8531,998 @@
         "at": "2026-12-31T07:23:51.209Z"
       }
     ]
+  },
+  {
+    "tax_id": "TAX-1cfb73a4-dc63-4494-b0ce-615c1d536b08",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Xiaocaoba Provincial Scenic Area [小草坝省级风景名胜区], Yiliang County [彝良县], Zhaotong city [昭通市], Yunnan Province [云南省]",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10105"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://cathaica.com/cover-images/C0202.jpg",
+        "crop": {
+          "x": 0.5251,
+          "y": 0.4228,
+          "w": 0.1898,
+          "h": 0.5488
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-006fea6d-5284-40f8-9a81-6c2489c3bdc2",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:29:00.305Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:29:09.855Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1feabe09-c6b1-4323-8761-38a5c42d82c7",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Ying Mountain [阴山], Gejiu city [个旧市], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10101"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Yi-Feng Liu",
+    "latitude": 23.3571,
+    "longitude": 103.1849,
+    "altitude": 2100,
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://cathaica.com/cover-images/C0202.jpg",
+        "crop": {
+          "x": 0.3008,
+          "y": 0.4259,
+          "w": 0.1898,
+          "h": 0.5488
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-00e13116-4f57-481a-a349-8101f93571ef",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:45:27.012Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:45:30.040Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-573fae0a-eb42-4619-8db6-c2a624616f55",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Wulao Mountain [五老峰], Jianshui County [建水县], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng-Liu",
+    "latitude": 23.4461,
+    "longitude": 102.8939,
+    "altitude": 2350,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-020419aa-18e2-49d2-a598-b6c350cb778f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:31:39.887Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:31:42.427Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-5dc5fed7-4e1b-40ea-b9f8-2eb0a0d816bb",
+    "country": "China",
+    "province": "四川省",
+    "verbatim_locality": "Longcanggou Town [龙苍沟镇], Yingjing County [荥经县], Ya’an City [雅安市], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-05b3989b-1f15-448d-91b2-29a245bd9fa7",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T10:18:33.271Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T10:18:38.052Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1feabe09-c6b1-4323-8761-38a5c42d82c7",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Ying Mountain [阴山], Gejiu city [个旧市], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10102"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng Liu",
+    "latitude": 23.3571,
+    "longitude": 103.1849,
+    "altitude": 2100,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-0ac59c13-bba2-4e17-b16e-63a2271aa22f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:46:31.921Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:46:34.527Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-a7c5ac6e-0ccd-4d47-9f8d-29dce1208135",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Mount Daxueshan [大雪山], Yongde County [永德县], Lincang City [临沧市], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10098"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Hua-Chang Li",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-0d7ed506-3f4e-48b9-b9fd-4bd3c636b34f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:05:43.867Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d5806a57-83f5-4733-84d6-629dcf70fda0",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Kecha [壳查], Mao County [茂县], Aba Tibetan and Qiang Autonomous Prefecture [阿坝藏族羌族自治州], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10100"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Lu Qiu & Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://cathaica.com/cover-images/C0202.jpg",
+        "crop": {
+          "x": 0.6475,
+          "y": 0.0179,
+          "w": 0.1898,
+          "h": 0.5741
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-114c2c35-7eb4-4fa6-8796-9099e2a94ffe",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:39:12.151Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:39:15.965Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-957f6948-45aa-4ac8-994a-0f7cece93113",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Jianbao [捡宝], Guiding County [贵定县], Qiannan Buyi and Miao Autonomous Prefecture [黔南布依族苗族自治州], Guizhou Province [贵州省]",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Xiao-Bo Qian",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-1b4bfb97-4407-4763-bf14-b862d5aad72d",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:42:31.165Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:42:33.449Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-a7c5ac6e-0ccd-4d47-9f8d-29dce1208135",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Mount Daxueshan [大雪山], Yongde County [永德县], Lincang City [临沧市], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10097"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Hua-Chang Li",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://cathaica.com/cover-images/C0202.jpg",
+        "crop": {
+          "x": 0.1596,
+          "y": 0,
+          "w": 0.2086,
+          "h": 0.5779
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-287a418d-4660-4788-b0b9-2a7ee3f79482",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:05:01.545Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:05:05.597Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-a77eae82-747e-47a9-a123-4e2a9107eb0c",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Mount Dawei [大围山], Pingbian Miao Autonomous County [屏边苗族自治县], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-2cd4b37a-1247-4362-a109-ba96a2ec7f9b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:20:02.664Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:20:07.907Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-a77eae82-747e-47a9-a123-4e2a9107eb0c",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Mount Dawei [大围山], Pingbian Miao Autonomous County [屏边苗族自治县], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10104"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-434ba8e2-b1fb-429f-8253-dcc4c7d927af",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:18:51.121Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:18:53.757Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-a77eae82-747e-47a9-a123-4e2a9107eb0c",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Mount Dawei [大围山], Pingbian Miao Autonomous County [屏边苗族自治县], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10103"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://cathaica.com/cover-images/C0202.jpg",
+        "crop": {
+          "x": 0.773,
+          "y": 0.429,
+          "w": 0.1898,
+          "h": 0.5488
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-4ea5a2b5-cf77-4292-b669-a3b935b7bf2d",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:18:00.626Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:18:07.751Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-5ee3bc64-59d9-4e4b-ab52-49a94b1bd09f",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Mount Xilong [西隆山], Jinping Miao, Yao and Dai Autonomous County [金平苗族瑶族傣族自治县], Yunnan Province [云南省], China",
+    "voucher": [],
+    "type_status": "non_type",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-65cc696c-c597-4221-978d-791d6dc6fecb",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:46:16.284Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:46:18.832Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-5dc5fed7-4e1b-40ea-b9f8-2eb0a0d816bb",
+    "country": "China",
+    "province": "四川省",
+    "verbatim_locality": "Mount Emei [峨眉山], Leshan City [乐山市], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-68245912-8a46-4641-867b-2902dfb1a674",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T10:19:21.151Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T10:19:23.808Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1feabe09-c6b1-4323-8761-38a5c42d82c7",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Ying Mountain [阴山], Gejiu city [个旧市], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng Liu",
+    "latitude": 23.3571,
+    "longitude": 103.1849,
+    "altitude": 2100,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-8f32c29e-6a08-49a7-bd7d-19e9a95a2ae4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T08:50:13.970Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:49:08.003Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:50:15.093Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-573fae0a-eb42-4619-8db6-c2a624616f55",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Shangzhichang Village [上纸厂村], Jianshui County [建水县], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10099"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Yi-Feng-Liu",
+    "latitude": 23.4664,
+    "longitude": 103.0117,
+    "altitude": 2070,
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://cathaica.com/cover-images/C0202.jpg",
+        "crop": {
+          "x": 0.4294,
+          "y": 0.0094,
+          "w": 0.1679,
+          "h": 0.5779
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-9484bada-68c5-441f-8228-89478d8bb1b6",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:14:05.700Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:14:08.963Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-573fae0a-eb42-4619-8db6-c2a624616f55",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Ying Mountain [阴山], Gejiu city [个旧市], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng-Liu",
+    "latitude": 23.3571,
+    "longitude": 103.1849,
+    "altitude": 2412,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-a832f673-44d8-4429-af0f-400c7fd017db",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:29:35.246Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:29:38.329Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-5ee3bc64-59d9-4e4b-ab52-49a94b1bd09f",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Baohua Town [宝华镇], Honghe County [红河县], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "non_type",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-aad13fd2-c546-4821-91b4-5ee8f5347774",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:45:37.429Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:45:41.134Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1cfb73a4-dc63-4494-b0ce-615c1d536b08",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Xiaocaoba Provincial Scenic Area [小草坝省级风景名胜区], Yiliang County [彝良县], Zhaotong city [昭通市], Yunnan Province [云南省]",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-b471d4cf-62bf-4f12-bf2a-dcbb7a0dfaba",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:39:41.845Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:39:44.368Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1feabe09-c6b1-4323-8761-38a5c42d82c7",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Baiyun Village [白云村], Gejiu city [个旧市], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng Liu",
+    "latitude": 23.3571,
+    "longitude": 103.1849,
+    "altitude": 2200,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-be695aed-58a5-4d1b-a988-6dd9ec171484",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:15:41.925Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:15:45.336Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-a7c5ac6e-0ccd-4d47-9f8d-29dce1208135",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Mount Daxueshan [大雪山], Yongde County [永德县], Lincang City [临沧市], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Hua-Chang Li",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-c9662c08-285b-40f1-850b-7397d39e4711",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:10:20.291Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:10:28.300Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1cfb73a4-dc63-4494-b0ce-615c1d536b08",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Xiaocaoba Provincial Scenic Area [小草坝省级风景名胜区], Yiliang County [彝良县], Zhaotong city [昭通市], Yunnan Province [云南省]",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10106"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-c9e75a1c-cafc-4745-bdea-9c0a54910aa6",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:39:15.978Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:39:18.776Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d5806a57-83f5-4733-84d6-629dcf70fda0",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Kecha [壳查], Mao County [茂县], Aba Tibetan and Qiang Autonomous Prefecture [阿坝藏族羌族自治州], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-14c45f22-f15e-4175-8fcb-4ca2839d3239",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Lu Qiu & Yi-Feng Liu",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-e29cbca4-38ec-4b9c-be7f-08b68f0d44f1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:40:39.011Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:40:41.512Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-573fae0a-eb42-4619-8db6-c2a624616f55",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Shangzhichang Village [上纸厂村], Jianshui County [建水县], Honghe Hani and Yi Autonomous Prefecture [红河哈尼族彝族自治州], Yunnan Province [云南省], China",
+    "voucher": [
+      {
+        "institution": "INST-c08a1996-2222-4c31-b5e4-25f55ed6c927",
+        "number": "000005"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yi-Feng-Liu",
+    "latitude": 23.4664,
+    "longitude": 103.0117,
+    "altitude": 2070,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-f34bea27-cf6d-4a2a-97d8-363da2fd4546",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T08:27:12.365Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T08:27:15.312Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-957f6948-45aa-4ac8-994a-0f7cece93113",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Jianbao [捡宝], Guiding County [贵定县], Qiannan Buyi and Miao Autonomous Prefecture [黔南布依族苗族自治州], Guizhou Province [贵州省]",
+    "voucher": [
+      {
+        "institution": "INST-fe6cea20-7386-432b-8f1e-620e1726dbbc",
+        "number": "10107"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Xiao-Bo Qian",
+    "latitude": "",
+    "longitude": "",
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://cathaica.com/cover-images/C0202.jpg",
+        "crop": {
+          "x": 0.042,
+          "y": 0.4197,
+          "w": 0.1898,
+          "h": 0.5488
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-fe03001a-23b4-4794-b89e-b5aeccb025b2",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T09:42:05.905Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T09:42:08.728Z"
+      }
+    ]
   }
 ]
