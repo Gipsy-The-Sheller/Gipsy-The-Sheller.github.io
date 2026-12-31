@@ -161,7 +161,7 @@
                            :photo="{ url: item.url, crop: item.crop || null }"
                            :alt="altText(item, idx)"
                            :lang="lang"
-                           fit="cover"></cropped-photo>
+                           fit="meet"></cropped-photo>
             <img v-else :src="item.url"
                  :alt="altText(item, idx)"
                  loading="lazy"

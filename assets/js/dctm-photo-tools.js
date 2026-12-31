@@ -621,7 +621,7 @@
                   :class="{ active: i === activeIndex }"
                   :aria-label="L('查看第', 'View photo') + ' ' + (i + 1)"
                   @click.stop="activeIndex = i">
-            <cropped-photo :photo="p" :lang="lang" :alt="altText(p, i)" fit="cover" :eager="true"></cropped-photo>
+            <cropped-photo :photo="p" :lang="lang" :alt="altText(p, i)" fit="meet" :eager="true"></cropped-photo>
           </button>
         </div>
         <div v-if="current" class="photo-gallery-source">
