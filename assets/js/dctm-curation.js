@@ -3588,6 +3588,15 @@
         list.splice(idx, 1);
         this.emitTokens(list);
       },
+      moveToken(idx, delta) {
+        const list = this.tokens.map((t) => t.raw);
+        const target = idx + delta;
+        if (target < 0 || target >= list.length) return;
+        const moved = list[idx];
+        list[idx] = list[target];
+        list[target] = moved;
+        this.emitTokens(list);
+      },
       onFreeChange(idx, event) {
         const pieces = String(event.target.value || '').split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
         const list = this.tokens.map((t) => t.raw);
@@ -3655,7 +3664,11 @@
               <span class="author-token-badge auth">AUTHid</span>
               <span v-if="tok.known" class="author-token-name">{{ tok.name }}</span>
               <span v-else class="author-token-unknown">{{ $root.L('未登记 AUTHid（临时）', 'Unregistered AUTHid (temp)') }}</span>
-              <button type="button" class="author-token-remove" @click="removeToken(idx)" :title="$root.L('移除', 'Remove')">×</button>
+              <span class="author-token-actions">
+                <button type="button" class="author-token-move" :disabled="idx === 0" @click="moveToken(idx, -1)" :title="$root.L('上移作者', 'Move author up')" :aria-label="$root.L('上移作者', 'Move author up')">↑</button>
+                <button type="button" class="author-token-move" :disabled="idx === tokens.length - 1" @click="moveToken(idx, 1)" :title="$root.L('下移作者', 'Move author down')" :aria-label="$root.L('下移作者', 'Move author down')">↓</button>
+                <button type="button" class="author-token-remove" @click="removeToken(idx)" :title="$root.L('移除', 'Remove')">×</button>
+              </span>
             </template>
             <template v-else>
               <span class="author-token-badge free">Free</span>
@@ -3667,11 +3680,15 @@
                 @change="onFreeChange(idx, $event)"
                 @keydown.enter.prevent="$event.target.blur()"
               >
+              <span class="author-token-actions">
+                <button type="button" class="author-token-move" :disabled="idx === 0" @click="moveToken(idx, -1)" :title="$root.L('上移作者', 'Move author up')" :aria-label="$root.L('上移作者', 'Move author up')">↑</button>
+                <button type="button" class="author-token-move" :disabled="idx === tokens.length - 1" @click="moveToken(idx, 1)" :title="$root.L('下移作者', 'Move author down')" :aria-label="$root.L('下移作者', 'Move author down')">↓</button>
+                <button type="button" class="author-token-remove" @click="removeToken(idx)" :title="$root.L('移除', 'Remove')">×</button>
+              </span>
               <div v-if="tokenSuggestions(tok.raw).length" class="author-token-suggest">
                 <span class="form-hint">{{ $root.L('匹配到标准作者：', 'Matches standard author:') }}</span>
                 <button type="button" class="btn btn-ghost btn-sm" v-for="t in tokenSuggestions(tok.raw)" :key="t.id" @click="convertToAuth(idx, t)">{{ t.name }} · {{ t.id }}</button>
               </div>
-              <button type="button" class="author-token-remove" @click="removeToken(idx)" :title="$root.L('移除', 'Remove')">×</button>
             </template>
           </div>
         </div>

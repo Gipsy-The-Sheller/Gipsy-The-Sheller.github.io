@@ -430,6 +430,15 @@
         list.splice(idx, 1);
         this.emitTokens(list);
       },
+      moveToken(idx, delta) {
+        const list = this.tokens.map((t) => t.raw);
+        const target = idx + delta;
+        if (target < 0 || target >= list.length) return;
+        const moved = list[idx];
+        list[idx] = list[target];
+        list[target] = moved;
+        this.emitTokens(list);
+      },
       onFreeChange(idx, event) {
         const pieces = String(event && event.target ? event.target.value : '').split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
         const list = this.tokens.map((t) => t.raw);
@@ -491,7 +500,11 @@
               <span class="m-author-badge free">Free</span>
               <input class="m-author-free-input" type="text" :value="tok.raw" :placeholder="$root.L('非标准作者字符串', 'Free-text author')" @change="onFreeChange(idx, $event)" @keydown.enter.prevent="$event.target.blur()">
             </template>
-            <button type="button" class="m-author-remove" :title="$root.L('移除', 'Remove')" :aria-label="$root.L('移除作者', 'Remove author')" @click="removeToken(idx)">×</button>
+            <span class="m-author-actions">
+              <button type="button" class="m-author-move" :disabled="idx === 0" :title="$root.L('上移作者', 'Move author up')" :aria-label="$root.L('上移作者', 'Move author up')" @click="moveToken(idx, -1)">↑</button>
+              <button type="button" class="m-author-move" :disabled="idx === tokens.length - 1" :title="$root.L('下移作者', 'Move author down')" :aria-label="$root.L('下移作者', 'Move author down')" @click="moveToken(idx, 1)">↓</button>
+              <button type="button" class="m-author-remove" :title="$root.L('移除', 'Remove')" :aria-label="$root.L('移除作者', 'Remove author')" @click="removeToken(idx)">×</button>
+            </span>
           </div>
         </div>
         <p v-else class="m-author-empty">{{ $root.L('暂无作者；可搜索 AUTHid 添加标准作者，或直接输入作者名后用 ; 分隔。', 'No authors yet; search an AUTHid to add a standard author, or type names separated by ;.') }}</p>
