@@ -21174,5 +21174,32 @@
         "at": "2026-12-30T02:49:36.903Z"
       }
     ]
+  },
+  {
+    "id": "LIT-5db68f8e-b2d7-4fb7-9edf-4158579f83d8",
+    "title": "Revision of the genus Metalycaeus Pilsbry, 1900 in the Himalayan region with description of five new species (Gastropoda, Cyclophoridae, Alycaeinae)",
+    "authors": "AUTH-046f618f-f4c9-45de-8ec6-3f71201ebd14; Vukašin Gojšina; Sheikh Sajan; Meng Kaibayier; Neelavar Ananthram Aravind",
+    "journal": "European Journal of Taxonomy",
+    "year": "2026",
+    "volume": "1108",
+    "issue": "",
+    "pages": "1-66",
+    "article_number": "",
+    "doi": "10.5852/ejt.2026.1108.3342",
+    "url": "",
+    "zoobank": "urn:lsid:zoobank.org:pub:10450CFB-C91E-4D3D-B45E-13B22369A350",
+    "is_oa": "",
+    "abstract": "The Metalycaeus species of the Himalaya and Myanmar are revised. Five new species are described: Dicharax zayai Páll-Gergely & Meng sp. nov., Metalycaeus gittenbergeri Páll-Gergely & Aravind sp. nov., M. tuyae Páll-Gergely & Meng sp. nov., M. kempi Páll-Gergely & Aravind sp. nov. and Metalycaeus adiorum Páll-Gergely & Aravind sp. nov. Ten taxa are moved to synonymy: Alycaeus macgregori Godwin-Austen, 1914 and A. burtii var. yetayensis Godwin-Austen, 1914 are synonyms of M. bhutanensis (Godwin-Austen, 1914); A. luyorensis Godwin-Austen, 1914 is a synonym of M. dikrangensis (Godwin-Austen, 1914); A. lohitensis Godwin-Austen, 1914 is a synonym of Metalycaeus brahma (Godwin-Austen, 1886); M. karmademaae Gittenberger, Choki Gyeltshen & Kezang Tobgay, 2024 is a synonym of M. crenulatus (Benson, 1859); A. subinflatus Godwin-Austen, 1914 and A. varius Godwin-Austen, 1914 (replacement name: M. suhajdai Páll-Gergely, 2020) are synonyms of M. beddomei (Godwin-Austen, 1914); A. toruputuensis Godwin-Austen, 1914 is a synonym of M. mundulus (Godwin-Austen, 1914); and A. polygonoma Blanford, 1862 and A. neglectus Godwin-Austen, 1914 are synonyms of M. stylifer (Benson, 1857). A neotype is designated for Dicharax zayuensis (Zhang, Chen & Zhou, 2008).",
+    "source": "maintenance",
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-30T05:01:58.704Z"
+      }
+    ]
   }
 ]

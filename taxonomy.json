@@ -30280,5 +30280,167 @@
         "at": "2026-12-27T17:07:57.530Z"
       }
     ]
+  },
+  {
+    "id": "TAX-0aacd8e8-d5fd-42d7-8703-db7049d638cd",
+    "name": "Metalycaeus gittenbergeri ",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Páll-Gergely & Aravind, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:4A16143C-8C7A-48CF-97DA-CA59F30D2B7C",
+    "lit_id": "LIT-5db68f8e-b2d7-4fb7-9edf-4158579f83d8",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Description Shell large, off-white, strongly depressed, with only the apex protruding above the dorsal surface. Protoconch consists of ca 1.5–1.75 whorls, practically smooth, with fine spirally striation. R1 with ca 2–2.25 whorls, with very dense, irregular ribs (ca 20 ribs on last half whorl) and denser, finer spiral striation. Shell surface relatively worn even in living specimens, therefore the spiral striation not clearly visible on last R1 whorl. R1–R2 boundary clearly visible due to strongly swollen R2, although no conspicuous change in rib density. R2 ca as long as R3, together they reach ca a quarter whorl. R2 with dense, blunt ribs. Number of R2 ribs ca 80. Constriction rather deep, long. R3 irregularly wrinkled, with a blunt, low, central swelling. Aperture strongly oblique to shell axis (strongly declines). Inner peristome slightly protruding, blunt, inner surface of the palatal part slightly fringed (3 slight chevrons demarcate 2 bays), and there is an additional, very slight incision at the meeting point of the columellar and parietal regions. Outer surface of inner peristome almost circular, with some signs of undulation on the parietal side. Outer peristome strongly expanded and reflected, with the exception of the parietal-umbilical area. Umbilicus relatively wide, oval, its outline straighter on the R2 side than elsewhere. Operculum Inner wall with a central, blunt, slightly elevated nipple, which gradually increases in height from the edge to the centre. Outer side with a multispiral, white, calcareous, wrinkled lamina, starting from the edge of the nucleus, and forming a funnel-shape structure parallel to the operculum surface. Measurements D = 8.1–8.4 mm, H = 4.2–4.9 mm (n = 3).",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-30T12:25:19.204Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-396836cb-f48b-46bb-aa72-b5b712bfb6ff",
+    "name": "Metalycaeus adiorum ",
+    "chinese_name": "阿迪后阿氏螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Páll-Gergely & Aravind, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:0013C234-22B7-4C20-B3A3-4AE71152B0CB",
+    "lit_id": "LIT-5db68f8e-b2d7-4fb7-9edf-4158579f83d8",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell medium-sized, white, conical, entire shell dominated by last whorl. Protoconch consists of ca 1.5– 1.75 whorls, finely, densely spirally striated. R1 with ca 2.25 whorls, with rather irregular, widely-spaced ribs and denser, finer spiral striation (ca 20 ribs on last half whorl). R1–R2 boundary clearly visible due to the abrupt change of rib density, and swollen R2. Length of R2 almost half a whorl. R2 with dense ribs of triangular cross section. Number of ribs is ca 80, including the ones situated posterior to the deepest point of the constriction. Constriction rather shallow, long. R3 irregularly wrinkled, of ca 30–45 degrees long, with a blunt, low, central swelling. Distance between inner and outer peristomes small (ca 1 mm). Surface between the inner and outer peristomes is irregularly, densely wrinkled, due to multiple calcareous layers. Outer peristome strongly expanded, sharp, disappears at the basal/columellar region (not reaching the umbilicus). Inner peristome strongly expanded (with the exception of the parietal-umbilical area), forms an almost flat surface. Outer perimeter mostly rounded, with the exception of a slight projection above the parieto-palatal transition and one on the basal-columellar transition due to the abrupt reduction in peristome height at the umbilical region. Inner side of the outer peristome fringed, with 4 main knobs (termed chevrons by Gittenberger et al. 2024) on the palatal side, separating 3 U-shaped bays. There is an additional, small upper incision immediately below the projection above the parieto-palatal transition. Umbilicus very narrow, open, shows all whorls, its shape is determined by the nearly straight line of R2. Operculum Inner wall with a central, blunt, slightly elevated nipple. Outer side with a multispiral, white, calcareous, wrinkled lamina, starting from the edge of the nucleus, and forming a funnel-shaped structure parallel to the operculum surface.\nMeasurements\nD = 7.9–8.5 mm, H = 6.3–6.5 mm (n = 3).",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-30T13:53:55.829Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-4a088852-1119-4a47-a31c-e715c1b8b576",
+    "name": "Metalycaeus stylifer",
+    "chinese_name": "",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": " (W. H. Benson, 1857)",
+    "zoobank": "",
+    "lit_id": "LIT-5db68f8e-b2d7-4fb7-9edf-4158579f83d8",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "This is a widespread, variable species, which is characterized by a conical shape (shell usually wider than high), R2+R3 ca 150 degrees, and of the same length, R2 with elevated, bent ribs, R3 with a conical central swelling, aperture comparatively large, peristome undulating, basal incision present.",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-30T13:41:11.936Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-4cf53aef-7d75-4f31-baed-195cb7959403",
+    "name": " Metalycaeus tuyae ",
+    "chinese_name": "图雅后阿氏螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Páll-Gergely & K. Meng, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:EFC74C87-C3A0-4951-A905-496D5A73EEDD",
+    "lit_id": "LIT-5db68f8e-b2d7-4fb7-9edf-4158579f83d8",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell large, off-white, depressed, apical whorls conical, entire shell dominated by last whorl. Shell outline slightly oval in dorsal view. Protoconch consists of ca 1.5–1.75 whorls, finely spirally striated. R1 with ca 1.75–2 whorls, regularly, finely ribbed. Ribs elevated, mostly straight (or sometimes bent, mostly close to the suture), lamella-like, widely-spaced (ca 25 ribs on last half whorl). Spiral striation slightly denser than radial ribs, much weaker than the lamella-like ribs, although stronger than that of the congeners. R1–R2 boundary obscure due to the similar rib morphology and density on the two regions, although the swollen R2 makes the boundary obvious. Combined length of R2 and R3 reaches half a whorl, R2 being slightly longer than R3. R2 with ca 20–25 ribs. Constriction after R2 deep, long. R3 rather regularly ribbed, rib density increases towards the aperture, generally it is ca twice as dense as that of R1 and R2, and the ribs are lower than on R1 and R2. Spiral striation prominent between the ribs on R3 as well. R3 swelling prominent, situated closer to the posterior end of R3, its anterior part with a central, trapezoid depression. Aperture strongly oblique to shell axis. Distance between inner and outer peristomes large. Surface between the inner and outer peristomes irregularly, densely wrinkled, due to multiple calcareous layers. Outer peristome expanded, slightly elongated basally and at the parietal-palatal meeting point, reduced towards umbilicus. Inner peristome protruding, sharp. Aperture mostly rounded, inside aperture there is a small and a large tooth-like projection, corresponding with the depression of the R3 swelling. Umbilicus very narrow, open, shows all the whorls, elliptical. Umbilical side of R3 with a slight groove.\n\nMeasurements\nD = 3.9–5.2 mm, H = 3.2–4.4 mm (n = 11).",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-30T13:37:29.782Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-6b2b3d9b-1fe1-4777-b0ce-14de1d9c7d30",
+    "name": "Metalycaeus kempi ",
+    "chinese_name": "肯普后阿氏螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Páll-Gergely & Aravind, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:E4BE872F-FB07-45B8-BBC1-A3794248077E",
+    "lit_id": "LIT-5db68f8e-b2d7-4fb7-9edf-4158579f83d8",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell large, off-white (although both shells are corroded), depressed, apical whorls conical, entire shell dominated by last whorl. Protoconch consists of ca 1.5 whorls, its sculpture is not discernible as both available shells are corroded. R1 with ca 2.25 whorls, rather regularly, finely ribbed (ca 50 ribs on last half whorl). Due to the corroded state of both shells, fine sculpture of R1 is not clearly visible. However, fine spiral striation is visible inside the umbilicus, where the sculpture is most intact. R1–R2 boundary clearly visible because of the denser ribs of R2, and R2 is conspicuously swollen. Length of R2 nearly reaches a half whorl. R2 sculpture also not visible clearly, although almost smooth with blunt ribs. Number of ribs is ca 90–96, including the ones situated posterior to the deepest point of the constriction. Constriction rather shallow, long. R3 irregularly wrinkled, of ca 60 degrees long, with a blunt, low swelling situated close to the constriction. Distance between inner and outer peristomes conspicuously large, outer peristome situated close to the centre of R3. Surface between the inner and outer peristomes irregularly, densely wrinkled, due to multiple calcareous layers. Outer peristome slightly expanded, sharp, only reflected towards the umbilicus at the meeting point of the last and penultimate whorl. Inner peristome strongly expanded (with the exception of the parietal-umbilical area), tuba-like. Outer perimeter mostly rounded, with the exception of a slight projection above the parieto-palatal transitionand a slight undulation at the lower palatal region (where there are the two strongest denticles inside the peristome). Inner side of the outer peristome slightly fringed, with 6 blunt, longitudinal ridges on the inner edge of the peristome, separating 5 shallow bays, which are elongated between the position of the inner peristome (visible from inside the peristome) and the edge of the outer peristome. There is an additional upper incision just below the projection above the parieto-palatal transition. Umbilicus very narrow, open, shows all whorls, its shape is determined by the nearly straight line of R2.\nMeasurements\nD = 10.3–10.6 mm, H = 6.9–7.2 mm (n = 2).",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-30T13:56:26.292Z"
+      }
+    ]
+  },
+  {
+    "id": "TAX-ec53179b-9627-4454-8f15-89e981ddd1ad",
+    "name": "Dicharax zayai ",
+    "chinese_name": "扎雅垒螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Páll-Gergely & K. Meng, 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:6B295457-2373-496C-A05E-22E720BCA85E",
+    "lit_id": "LIT-5db68f8e-b2d7-4fb7-9edf-4158579f83d8",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "",
+    "description": "Shell medium-sized, light grey to off-white, body colour dark. Shell depressed, apical whorls conical, dorsal outline rounded. Protoconch consists of ca 1.5 whorls, smooth. R1 with ca 2–2.25 whorls, rather regularly, finely ribbed/wrinkled (ca 50 ribs on last half whorl). R1–R2 boundary clearly visible because of the more widely-spaced and elevated ribs of R2, and that R2 is swollen. R2+R3 nearly reaching half a whorl, R2 is longer than R3. R2 with ca 30–35 widely-spaced, curved ribs. Constriction deep, followed by a centrally located, elevated, rather sharp swelling. Swelling parallel with peristome. R3 more densely and finely ribbed than R2. Inner peristome only slightly protruding, outer peristome expanded, the boundary between the two peristomes visible but not conspicuous. Aperture relatively large, strongly oblique to shell axis in lateral view, the upper part of peristome strongly protruding. Peristome slightly fringed. Umbilicus narrower than one third of shell width, rather asymmetrical (oval due to nearly straight R2 side). Measurements D = 3.8–4.3 mm, H = 2.8–3.2 mm (n = 3).",
+    "distribution": "",
+    "images": [],
+    "contributors": [
+      "C-0002"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0002",
+        "action": "create",
+        "at": "2026-12-30T05:21:41.023Z"
+      }
+    ]
   }
 ]
