@@ -3652,14 +3652,13 @@
         <div v-if="tokens.length" class="author-field-list">
           <div class="author-token" v-for="(tok, idx) in tokens" :key="idx" :class="tok.kind === 'auth' ? 'is-auth' : 'is-free'">
             <template v-if="tok.kind === 'auth'">
-              <span class="author-token-badge auth">{{ $root.L('标准', 'AUTH') }}</span>
-              <span class="author-token-id lit-id-code">{{ tok.id }}</span>
+              <span class="author-token-badge auth">AUTHid</span>
               <span v-if="tok.known" class="author-token-name">{{ tok.name }}</span>
               <span v-else class="author-token-unknown">{{ $root.L('未登记 AUTHid（临时）', 'Unregistered AUTHid (temp)') }}</span>
               <button type="button" class="author-token-remove" @click="removeToken(idx)" :title="$root.L('移除', 'Remove')">×</button>
             </template>
             <template v-else>
-              <span class="author-token-badge free">{{ $root.L('非标准', 'Free') }}</span>
+              <span class="author-token-badge free">Free</span>
               <input
                 class="input author-token-input"
                 type="text"

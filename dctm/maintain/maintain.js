@@ -483,8 +483,7 @@
         <div v-if="tokens.length" class="m-author-list">
           <div class="m-author-token" v-for="(tok, idx) in tokens" :key="tok.raw + '|' + idx" :class="tok.kind === 'auth' ? 'is-auth' : 'is-free'">
             <template v-if="tok.kind === 'auth'">
-              <span class="m-author-badge auth">AUTH</span>
-              <span class="m-author-id">{{ tok.id }}</span>
+              <span class="m-author-badge auth">AUTHid</span>
               <span v-if="tok.known" class="m-author-name">{{ tok.name }}</span>
               <span v-else class="m-author-unknown">{{ $root.L('未登记 AUTHid', 'Unregistered AUTHid') }}</span>
             </template>
