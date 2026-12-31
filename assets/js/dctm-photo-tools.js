@@ -20,6 +20,7 @@
 
   const CROP_CACHE_KEY = 'dctm-photo-crops-v1';
   const MIN_CROP = 0.02;
+  let photoClipSeq = 0;
 
   function clamp(value, min, max) {
     const n = Number(value);
@@ -212,7 +213,8 @@
       eager: { type: Boolean, default: false }
     },
     data() {
-      return { natW: 0, natH: 0, failed: false, imgLoaded: false };
+      photoClipSeq += 1;
+      return { natW: 0, natH: 0, failed: false, imgLoaded: false, clipId: 'cropped-photo-clip-' + photoClipSeq };
     },
     computed: {
       normalized() {
@@ -223,14 +225,21 @@
       crop() { return this.normalized.crop; },
       hasCrop() { return !!this.crop; },
       photoKey() { return this.url + '|' + cropSignature(this.crop); },
-      viewBox() {
-        if (!this.crop || !this.natW || !this.natH) return '';
-        const x = this.crop.x * this.natW;
-        const y = this.crop.y * this.natH;
-        const w = this.crop.w * this.natW;
-        const h = this.crop.h * this.natH;
-        return [round4(x), round4(y), round4(w), round4(h)].map(function (v) { return String(v); }).join(' ');
+      cropBox() {
+        if (!this.crop || !this.natW || !this.natH) return null;
+        return {
+          x: round4(this.crop.x * this.natW),
+          y: round4(this.crop.y * this.natH),
+          w: round4(this.crop.w * this.natW),
+          h: round4(this.crop.h * this.natH)
+        };
       },
+      viewBox() {
+        const box = this.cropBox;
+        if (!box) return '';
+        return [box.x, box.y, box.w, box.h].map(function (v) { return String(v); }).join(' ');
+      },
+      clipUrl() { return 'url(#' + this.clipId + ')'; },
       preserve() {
         return this.fit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet';
       }
@@ -299,7 +308,12 @@
              :preserveAspectRatio="preserve"
              role="img"
              :aria-label="alt || L('照片', 'Photo')">
-          <image :href="url" x="0" y="0" :width="natW" :height="natH" preserveAspectRatio="none"></image>
+          <defs v-if="cropBox">
+            <clipPath :id="clipId">
+              <rect :x="cropBox.x" :y="cropBox.y" :width="cropBox.w" :height="cropBox.h"></rect>
+            </clipPath>
+          </defs>
+          <image :href="url" x="0" y="0" :width="natW" :height="natH" preserveAspectRatio="none" :clip-path="clipUrl"></image>
         </svg>
         <img v-else-if="!hasCrop"
              :src="url"
