@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "app": "dctm",
-  "generated_at": "2026-12-31T04:56:14Z",
-  "dataset_version": "354e20d6913f-20261231T045614Z",
-  "commit": "354e20d6913f",
+  "generated_at": "2026-12-31T07:38:54Z",
+  "dataset_version": "7d8a3d2af201-20261231T073854Z",
+  "commit": "7d8a3d2af201",
   "cloud_base": "https://gipsy-the-sheller.github.io/",
   "datasets": {
     "literature.json": {
-      "sha256": "sha256:714adb42247f7c770b29038952e92644f012d9becd8fb2b88c06c57fc0458a6f",
-      "bytes": 1255687,
+      "sha256": "sha256:319b457885f30b3baffff5022a99aef68d9bc58f4ba99bf8b123505ba9985d56",
+      "bytes": 1256523,
       "json": true
     },
     "taxonomy.json": {
-      "sha256": "sha256:b491c553e3988b1c59fdba8a9422c62233b29a2693ccecf76899aecfddb36c99",
-      "bytes": 2165476,
+      "sha256": "sha256:b4dd5a711bcb279f12249ab0969c0109178462d76088ce6fc592b5cc6e965e8b",
+      "bytes": 2167938,
       "json": true
     },
     "sample.json": {
-      "sha256": "sha256:bf667a52f1d7e1a4ddb08424a0ff346d09133ba19382d838f9479f846a239409",
-      "bytes": 219476,
+      "sha256": "sha256:05fc55bd7b1ddd4a3a5cf2712590b010b1bff274f0bdc16117df83b83e4327b3",
+      "bytes": 224979,
       "json": true
     },
     "molecular_resources.json": {
@@ -32,8 +32,8 @@
       "json": true
     },
     "institutions.json": {
-      "sha256": "sha256:a9998ee360819851a8301ec5bb87cad8cba976ba4345b79a54f6ce19ef364b56",
-      "bytes": 24467,
+      "sha256": "sha256:16e4c2ac5aa4e48e1605f9b4ef3da0a40ddda61da310dfdad7a2c527c7250f1d",
+      "bytes": 25200,
       "json": true
     },
     "orthologs.json": {
@@ -52,13 +52,13 @@
       "json": true
     },
     "dctm_overview.json": {
-      "sha256": "sha256:b0d1c5a8fcd6ca27a5f2cd7a181f64dec32758ddd1f28e915c7adcfb4ca37cbf",
+      "sha256": "sha256:2c6ed16d6956f09df8e968dafbc8806fda3c47e2cfaf4c802a384e42ceb0ca7a",
       "bytes": 8074,
       "json": true
     },
     "curation/verifications.json": {
-      "sha256": "sha256:eae486f7ab5a22646f718112c48201afac04a6396eb04b3dc7b401efc8345793",
-      "bytes": 53079,
+      "sha256": "sha256:7a0b79a0c86a4dc6f790138224bd417e63638e3b6eda22187c7aa7d03a3f811f",
+      "bytes": 55473,
       "json": true
     },
     "curation/contributors.json": {
