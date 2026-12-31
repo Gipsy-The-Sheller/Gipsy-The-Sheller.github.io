@@ -500,6 +500,7 @@
     "notes": "",
     "id": "AUTH-95a7e88d-b68f-4848-8664-18708d941f77",
     "contributors": [
+      "C-0001",
       "C-0002"
     ],
     "provenance": [
@@ -507,6 +508,11 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-27T02:42:28.995Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:37:40.854Z"
       }
     ]
   },
@@ -744,6 +750,102 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-27T17:04:32.575Z"
+      }
+    ]
+  },
+  {
+    "name": "Hui Zheng",
+    "full_name": "郑辉",
+    "aliases": [],
+    "orcid": "https://orcid.org/0009-0004-5222-3975",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-39f0024c-9efa-4a4b-b97d-8c06f88d6c61",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:37:03.279Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:37:06.111Z"
+      }
+    ]
+  },
+  {
+    "name": "Xiao-Ping Wu",
+    "full_name": "吴小平",
+    "aliases": [],
+    "orcid": "https://orcid.org/0000-0002-8037-5640",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-5be1b8f5-3cd9-448b-ace5-a54431f0e2a4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:38:10.427Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:38:11.982Z"
+      }
+    ]
+  },
+  {
+    "name": "Li-Min Qiao",
+    "full_name": "乔俐敏",
+    "aliases": [],
+    "orcid": "https://orcid.org/0009-0008-0951-7002",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-d1e5ac29-7a45-48e4-b9be-93806e634719",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:36:10.568Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:36:12.320Z"
+      }
+    ]
+  },
+  {
+    "name": "Yi-Feng Liu",
+    "full_name": "刘屹峰",
+    "aliases": [],
+    "orcid": "https://orcid.org/0000-0001-5792-8481",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-e3fc5b94-12b8-4cbf-b542-93bd1f74005e",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:35:11.348Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:35:13.760Z"
       }
     ]
   }

@@ -30442,5 +30442,39 @@
         "at": "2026-12-30T05:21:41.023Z"
       }
     ]
+  },
+  {
+    "name": "Synprosphyma heyuemingi",
+    "chinese_name": "何氏瘤管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "H. Zheng, Z.-G. Chen, Z.-Y. Wang & H.-Q. Xiang, 2026",
+    "zoobank": "",
+    "lit_id": "LIT-8e84185a-927b-4bb1-83de-935619dda1bf",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "description": "Shell fusiform, sinistral, solid, light yellowish, with 10–10.5 whorls. Whorls surface smooth with thin and dense growth lines. Apex thick. Aperture projected, oblong. Peristome thick and reflexed. Superior lamella strong. Inferior lamella strong, extending to the peristome, steeply ascending. Subcolumellar lamella weakly retracted, oblique view not visible. Principal plica ending deep in the aperture. Lower palatal plica short, fused with lunella vertically. Upper palatal plica short, fused with lunella by a arch. Lunella long, shallow arc-shaped, lateral. Basal keel prominent, basal furrow distinct; teleoconch whorls densely and regularly rib-striated, neck before peristome more stronger and densely again. Shell height: 23.8–25.5 mm, shell width: 6.3–6.8 mm (3 specimens).\n\nGenitalia. Atrium short. Penis slender and externally simple. Epiphallus distinctly thickened, with no clear boundary between it and the penis. Penial retractor muscle relatively thick, attached at the middle of the epiphallus. Vas deferens long, thickened near penial-retractor muscle. Bursa copulatrix duct very short. Bursa copulatrix elongate-ovoid, extremely inflated, simply coiled with the spermoviduct, and nearly equal to it in length. Diverticulum arises from the distal end of the bursa copulatrix duct, about 13 mm long, with uninflated end, and attached to the spermoviduct by connective tissue. Albumen gland relatively small. Hermaphroditic duct convoluted.",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-055c6264-f27f-403c-b2fd-759ab0a1657e",
+    "genus": "Synprosphyma",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:47:21.519Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:47:24.934Z"
+      }
+    ]
   }
 ]

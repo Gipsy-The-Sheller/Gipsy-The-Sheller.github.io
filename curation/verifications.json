@@ -1216,9 +1216,9 @@
     "institution:INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0": {
       "verified": true,
       "by": "C-0001",
-      "at": "2026-12-30T00:32:44.020Z",
+      "at": "2026-12-31T04:53:59.833Z",
       "basis": "",
-      "record_hash": "sha256:c52fc792610e538a4f284d07dba116ad197863bf097b3a981d3ef2e4caf363da"
+      "record_hash": "sha256:fa874eccb787362be78f91b78a8c289b7fab463ca152e80ca76218486c59595c"
     },
     "literature:LIT-7862fe3e-4072-46a3-a488-bf89990c9e1d": {
       "verified": true,
@@ -1331,6 +1331,76 @@
       "at": "2026-12-27T17:07:57.530Z",
       "basis": "",
       "record_hash": "sha256:fbc07b85a3c3aa4c4d3e6946cdfba6a860afaf22398456c6e3f6127a86dc691e"
+    },
+    "literature:LIT-8e84185a-927b-4bb1-83de-935619dda1bf": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:41:59.966Z",
+      "basis": "",
+      "record_hash": "sha256:0fe8f8bd8542008a96ff7eccc2a473ac443d45435ddd8cd0bd332a1bfd579ea5"
+    },
+    "sample:SMP-58de89a0-b2bd-4ba1-b295-805ed2eb94dd": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:53:41.308Z",
+      "basis": "",
+      "record_hash": "sha256:18bf6b2b77e44253a0be52ea99fa9817bb63720b95fd0dbaaca7a552a244d401"
+    },
+    "sample:SMP-8bfc7258-c62f-45ff-8d64-776d45632b27": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:51:08.060Z",
+      "basis": "",
+      "record_hash": "sha256:67226290aab2ad896827b5554c18594c3e24bfd5499352ccecd5efc2d61d0da1"
+    },
+    "sample:SMP-9d4dac8b-e9fb-44c7-9683-052470531b02": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:51:42.214Z",
+      "basis": "",
+      "record_hash": "sha256:441df395d9260b00acbbf4b864236c0a233f73297dd616052fb6a5df1903ddf0"
+    },
+    "taxonomist:AUTH-39f0024c-9efa-4a4b-b97d-8c06f88d6c61": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:37:06.111Z",
+      "basis": "",
+      "record_hash": "sha256:956eaef7db86d84b867e1fc2570b3c7fc4e5606ae6f577f81b7f7c6343eaf2ee"
+    },
+    "taxonomist:AUTH-5be1b8f5-3cd9-448b-ace5-a54431f0e2a4": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:38:11.982Z",
+      "basis": "",
+      "record_hash": "sha256:36a469f3e7cbd0d449e1b95b22c1eeb4d1a60b110da959208a29a602e48aaf5f"
+    },
+    "taxonomist:AUTH-95a7e88d-b68f-4848-8664-18708d941f77": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:37:40.854Z",
+      "basis": "",
+      "record_hash": "sha256:c074e8d52608bbf9394721f9b53cad0ed08a7d5022de47a1d9105dc622c8d9d3"
+    },
+    "taxonomist:AUTH-d1e5ac29-7a45-48e4-b9be-93806e634719": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:36:12.320Z",
+      "basis": "",
+      "record_hash": "sha256:02bd82c5250fb05032c6c54d318729709840a605c5308a618d372a24bd539480"
+    },
+    "taxonomist:AUTH-e3fc5b94-12b8-4cbf-b542-93bd1f74005e": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:35:13.760Z",
+      "basis": "",
+      "record_hash": "sha256:8007ab1e0906ab8eafa906290c3c6d83edc910ad65925d9084c1593df83f2237"
+    },
+    "taxonomy:TAX-055c6264-f27f-403c-b2fd-759ab0a1657e": {
+      "verified": true,
+      "by": "C-0001",
+      "at": "2026-12-31T04:47:24.934Z",
+      "basis": "",
+      "record_hash": "sha256:db68943751df35d8a671b49bd2b4d4efef84b6bea108c0282996df65686e588d"
     }
   }
 }

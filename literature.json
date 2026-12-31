@@ -21201,5 +21201,36 @@
         "at": "2026-12-30T05:01:58.704Z"
       }
     ]
+  },
+  {
+    "title": "A new species of Synprosphyma A. J. Wagner, 1920 from the Ailao Mountains, Yunnan, China (Stylommatophora: Clausiliidae) 云南省哀牢山脉瘤管螺属一新种（柄眼目：烟管螺科）",
+    "authors": "AUTH-39f0024c-9efa-4a4b-b97d-8c06f88d6c61; AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a; AUTH-9a780ee3-808d-4da1-ac1f-a640941fb3af; AUTH-95a7e88d-b68f-4848-8664-18708d941f77; AUTH-5be1b8f5-3cd9-448b-ace5-a54431f0e2a4",
+    "journal": "Cathaica",
+    "year": 2026,
+    "volume": "2",
+    "issue": "6",
+    "pages": "63-68",
+    "article_number": "",
+    "doi": "https://doi.org/10.5281/zenodo.20581903",
+    "url": "https://cathaica.com/article0206.html",
+    "zoobank": "urn:lsid:zoobank.org:pub:BACE53AE-0CE1-4211-BCFE-BFABACF96D64",
+    "is_oa": true,
+    "abstract": "A new species of the clausiliid genus Synprosphyma A. J. Wagner, 1920 was identified from land snail specimens collected in the Ailao Mountains, Yuxi City, Yunnan Province, China, and is described herein as Synprosphyma heyuemingi sp. nov. The new species is characterized by a spindle-shaped shell, a strong inferior lamella extending to the peristome, a weakly emerging subcolumellar lamella not visible in oblique view of the aperture. This discovery further enriches the known diversity of Synprosphyma in Yunnan.\n\n从采自中国云南省玉溪市哀牢山的陆生贝类标本中发现一瘤管螺属 Synprosphyma A. J. Wagner, 1920 新物种，本文将其描述为何氏瘤管螺 Synprosphyma heyuemingi sp. nov.。该新种以纺锤形贝壳、下板强壮并延伸至唇缘、下轴板弱显且在壳口斜视时不可见为主要特征。该发现进一步丰富了云南省瘤管螺属的多样性。",
+    "id": "LIT-8e84185a-927b-4bb1-83de-935619dda1bf",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:41:56.762Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:41:59.966Z"
+      }
+    ]
   }
 ]

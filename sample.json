@@ -8191,5 +8191,150 @@
         "at": "2026-12-30T00:27:03.339Z"
       }
     ]
+  },
+  {
+    "tax_id": "TAX-055c6264-f27f-403c-b2fd-759ab0a1657e",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Ailao Mountains [哀牢山], Shimenxia [石门峡], Xinping Yi and Dai Autonomous County [新平彝族傣族自治县], Yuxi City [玉溪市], Yunnan Province, China",
+    "voucher": [
+      {
+        "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yue-Ming He, Hong-Quan Xiang, Yu-Feng Zhou",
+    "latitude": 23.9666666667,
+    "longitude": 101.5166666667,
+    "altitude": 2190,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-58de89a0-b2bd-4ba1-b295-805ed2eb94dd",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:53:37.132Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:53:41.308Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-055c6264-f27f-403c-b2fd-759ab0a1657e",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Ailao Mountains [哀牢山], Shimenxia [石门峡], Xinping Yi and Dai Autonomous County [新平彝族傣族自治县], Yuxi City [玉溪市], Yunnan Province, China",
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "LG251201"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Yue-Ming He",
+    "latitude": 23.9666666667,
+    "longitude": 101.5166666667,
+    "altitude": 2190,
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      "https://cathaica.com/cover-images/C0206.jpg?v=20260826"
+    ],
+    "description": "",
+    "id": "SMP-8bfc7258-c62f-45ff-8d64-776d45632b27",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:51:05.077Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:51:08.060Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-055c6264-f27f-403c-b2fd-759ab0a1657e",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Ailao Mountains [哀牢山], Shimenxia [石门峡], Xinping Yi and Dai Autonomous County [新平彝族傣族自治县], Yuxi City [玉溪市], Yunnan Province, China",
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "LG251202"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yue-Ming He",
+    "latitude": 23.9666666667,
+    "longitude": 101.5166666667,
+    "altitude": 2190,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-9d4dac8b-e9fb-44c7-9683-052470531b02",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:51:39.474Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:51:42.214Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-055c6264-f27f-403c-b2fd-759ab0a1657e",
+    "country": "China",
+    "province": "云南省",
+    "verbatim_locality": "Ailao Mountains [哀牢山], Shimenxia [石门峡], Xinping Yi and Dai Autonomous County [新平彝族傣族自治县], Yuxi City [玉溪市], Yunnan Province, China",
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "LG251203"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Yue-Ming He, Hong-Quan Xiang, Yu-Feng Zhou",
+    "latitude": 23.9666666667,
+    "longitude": 101.5166666667,
+    "altitude": 2190,
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-de9c8ab1-20fd-4477-93bd-f49d6daac4c9",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T04:52:37.613Z"
+      }
+    ]
   }
 ]

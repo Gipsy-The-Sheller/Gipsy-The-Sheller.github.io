@@ -958,7 +958,8 @@
     "name": "陈重光",
     "name_en": "Zhong-Guang Chen’s private collections",
     "aliases": [
-      "ZGCP"
+      "ZGCP",
+      "ZGC"
     ],
     "kind": "personal",
     "country": "",
@@ -986,6 +987,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-30T00:32:44.020Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T04:53:57.944Z",
+        "fields": [
+          "aliases"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T04:53:59.833Z"
       }
     ]
   },
