@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "app": "dctm",
-  "generated_at": "2026-12-31T07:38:54Z",
-  "dataset_version": "7d8a3d2af201-20261231T073854Z",
-  "commit": "7d8a3d2af201",
+  "generated_at": "2026-12-31T09:43:38Z",
+  "dataset_version": "e2450ea2bd34-20261231T094337Z",
+  "commit": "e2450ea2bd34",
   "cloud_base": "https://gipsy-the-sheller.github.io/",
   "datasets": {
     "literature.json": {
