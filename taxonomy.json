@@ -29048,7 +29048,7 @@
   },
   {
     "id": "TAX-5fadeb8f-7e4e-43e3-998f-a7932ff78158",
-    "name": "Serina xianghongquani ",
+    "name": "Serina xianghongquani",
     "chinese_name": "向氏金丝雀螺",
     "level": "Species",
     "type": "new taxon",
@@ -29058,18 +29058,35 @@
     "lit_id": "LIT-412944bf-3f86-42f7-92b4-054f880ba23f",
     "inherited_tax_id": "",
     "verbatim_old_name": "",
-    "parent_tax_id": "",
+    "parent_tax_id": "TAX-eddf48da-753f-51c1-8b62-a00606640786",
     "description": "Shell conic; apex not abruptly pointed; dextral; shell most swollen at body whorl; slightly thick, solid, opaque, sub-glossy; spiral furrows absent; growth lines indistinct; with 7.75–8.25 whorls. Protoconch whorls smooth; teleoconch whorls smooth, with weak, irregular ribs. Suture deep, with narrow band beneath it. Body whorl gradually ascending towards aperture; angulate below periphery; with a spiral periphery depression, about three- quarters of body whorl. Aperture in a plane and straight, ovate or subcircular; slightly oblique; completely adnate to body whorl; armed. Aperture not duplicated. Palatal margin rounded; toothless. Peristome and parietal callus almost completely fused except for a channel at upper insertion of peristome. Reflexed part of peristome straight and not curved backward. Parietal callus distinct. Parietal tooth very small to absent. Palatal wall without deep depression or tooth of irregular shape. Columellar margin reflexed; with a developed spiral tooth. Columellar arched. Umbilicus widely open. Shell dark brown, aperture white.\n\nMeasurements. Shell height = 10.7 mm, shell width = 5.1 mm, aperture height = 4.0 mm, aperture width = 3.3 mm (holotype); shell height = 10.6–11.2 mm, shell width = 4.9–5.3 mm, aperture height = 3.9–4.2 mm, aperture width = 3.3–3.4 mm (paratypes, n = 5).\n\nGenitalia. Vas deferens long, proximally not swollen, with distinct demarcation at junction with epiphallus. Flagellum short, tubular, with blunt distal end. Epiphallus very long, cylindrical, externally smooth. Epiphallic caecum absent. Penis slightly swollen at insertion of penial retractor muscle and distally; epiphallus entering penis terminally; penial wall with two longitudinal pilasters forming a V-shaped pilaster; proximal free end of V-shaped pilaster reaching insertion of penial retractor; distal ends not fused to form papilla; V-shaped pilaster weakly connected distally and becoming sinuous proximally, forming W-shaped configuration. Penial process absent. Penial appendix branching from penis at a certain distance from atrium; A-1 fused with A-2, A-3, A-4 and A-5 fused; inner walls of A-1 and A-2 with fine, evenly arranged longitudinal pilasters; junction between A-2 and A-3 without papilla; A-5 slightly long, simply coiled. Penial retractor biramous; two arms arising closely from body wall; penial branch attaching to medial penis; appendical branch attaching to fused A-1 + A-2. Atrium short; atrial retractor muscle well-developed. Vagina short; not swollen; nearly straight. Free oviduct long; approximately twice length of vagina. Bursa copulatrix duct extremely long, coiled along lateral side of vagina, basal portion swollen. Bursa copulatrix pyriform; long-stalked. Diverticle longer than bursa copulatrix, similar in shape, long-stalked; branching point between bursa copulatrix stalk and diverticle slightly fused.",
     "distribution": "",
     "images": [],
     "contributors": [
-      "C-0002"
+      "C-0002",
+      "C-0003"
     ],
     "provenance": [
       {
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T03:15:27.525Z"
+      },
+      {
+        "contributor_id": "C-0003",
+        "action": "edit",
+        "at": "2026-12-31T23:08:00Z",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "contributor_id": "C-0003",
+        "action": "edit",
+        "at": "2026-12-31T23:08:00Z",
+        "fields": [
+          "parent_tax_id"
+        ]
       }
     ]
   },

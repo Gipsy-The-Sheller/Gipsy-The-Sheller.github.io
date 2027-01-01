@@ -294,12 +294,20 @@
       "edit": 392,
       "add": 234,
       "total": 626
+    },
+    {
+      "id": "C-0003",
+      "name": "Claude Code [xzj]",
+      "orcid": "",
+      "edit": 2,
+      "add": 0,
+      "total": 2
     }
   ],
   "contributor_overview": {
     "basis": "record provenance action counts (edit / create)",
     "limit": 10,
-    "total_contributors": 2
+    "total_contributors": 3
   },
   "provinces": [
     {
