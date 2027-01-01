@@ -16,6 +16,16 @@
  *   holotype / paratype annotations because a combination change does not
  *   synonymize the name;
  * - every SMPid row carries "来源于 / from" plus an interactive source citation.
+ *
+ * For an accepted higher-rank TAXid (family / genus / ..., i.e. level outside
+ * Species / Subspecies / Variety / Form):
+ * - all accepted species-group descendants are resolved through the
+ *   parent_tax_id hierarchy (including through unaccepted intermediate taxa);
+ * - the main photo gallery, description list, SMPid list, specimen images,
+ *   province summary and locality map aggregate the higher taxon's own base
+ *   content together with the aggregated content of every descendant species;
+ * - aggregated descriptions and SMPid rows keep a clickable descendant-species
+ *   tag for jumping to that species.
  */
 (function () {
   'use strict';
@@ -30,6 +40,12 @@
   const EXTENSION_RECORD_TYPES = {
     'common record': true,
     're-description': true
+  };
+  const SPECIES_GROUP_LEVELS = {
+    species: true,
+    subspecies: true,
+    variety: true,
+    form: true
   };
 
   function trim(value) {
@@ -96,6 +112,68 @@
     return lower(taxon && taxon.status) === 'accepted';
   }
 
+  function isSpeciesGroupLevel(level) {
+    return !!SPECIES_GROUP_LEVELS[lower(level)];
+  }
+
+  function isHigherRankTaxon(taxon) {
+    if (!isAcceptedTaxon(taxon)) return false;
+    const level = lower(taxon && taxon.level);
+    return !!level && !isSpeciesGroupLevel(level);
+  }
+
+  function photoEntryKey(entry) {
+    const crop = entry && entry.crop ? entry.crop : null;
+    return String(entry && entry.url || '') + '|' + (crop ? [crop.x, crop.y, crop.w, crop.h].join(',') : '');
+  }
+
+  function appendPhotoEntries(out, seen, value) {
+    normalizePhotoEntries(value).forEach((entry) => {
+      if (!entry || !entry.url) return;
+      const key = photoEntryKey(entry);
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push(entry);
+    });
+  }
+
+  function resolveDescendantSpecies(higher, taxMap, displayNameFn) {
+    const rootId = trim(higher && higher.id);
+    if (!rootId) return [];
+    const childrenByParent = new Map();
+    taxMap.forEach((rec) => {
+      const parentId = trim(rec && rec.parent_tax_id);
+      if (!parentId) return;
+      const list = childrenByParent.get(parentId);
+      if (list) list.push(rec);
+      else childrenByParent.set(parentId, [rec]);
+    });
+    const descendants = [];
+    const visited = new Set([rootId]);
+    const stack = [rootId];
+    while (stack.length) {
+      const parentId = stack.pop();
+      const children = childrenByParent.get(parentId) || [];
+      for (let i = 0; i < children.length; i += 1) {
+        const rec = children[i];
+        const id = trim(rec && rec.id);
+        if (!id || visited.has(id)) continue;
+        visited.add(id);
+        if (isAcceptedTaxon(rec) && isSpeciesGroupLevel(rec.level)) descendants.push(rec);
+        stack.push(id);
+      }
+    }
+    const labelOf = (rec) => {
+      const viaHook = displayNameFn ? String(displayNameFn(rec) || '').trim() : '';
+      return viaHook || trim(rec && rec.name) || trim(rec && rec.id);
+    };
+    descendants.sort((a, b) => (
+      labelOf(a).localeCompare(labelOf(b), undefined, { numeric: true, sensitivity: 'base' }) ||
+      String(a.id || '').localeCompare(String(b.id || ''))
+    ));
+    return descendants;
+  }
+
   function sourceLitId(rec) {
     const direct = trim(rec && rec.lit_id);
     if (direct) return direct;
@@ -141,9 +219,11 @@
 
   function buildTaxonContent(taxon, taxonomy, samples, options) {
     const opts = options || {};
-    const taxMap = toTaxonMap(taxonomy);
-    const litMap = toLitMap(opts.litById);
-    const sampleList = toSampleList(samples);
+    const shared = opts._ctx || null;
+    const taxMap = shared ? shared.taxMap : toTaxonMap(taxonomy);
+    const litMap = shared ? shared.litMap : toLitMap(opts.litById);
+    const sampleList = shared ? shared.sampleList : toSampleList(samples);
+    const sharedCtx = shared || { taxMap: taxMap, litMap: litMap, sampleList: sampleList };
     const current = taxon && typeof taxon === 'object' ? taxon : null;
     const currentId = trim(current && current.id);
 
@@ -157,8 +237,12 @@
         inheritedExtensionRecords: [],
         currentExtensionRecords: [],
         synonymExtensionRecords: [],
+        isHigher: false,
+        descendantTaxa: [],
+        descendantCount: 0,
+        photos: [],
         direct: { descriptions: [], samples: [] },
-        aggregated: { descriptions: [], samples: [], inherited: [], inheritedCommonRecords: [], currentCommonRecords: [], inheritedExtensionRecords: [], currentExtensionRecords: [], synonymExtensionRecords: [], synonymTaxa: [] }
+        aggregated: { descriptions: [], samples: [], inherited: [], inheritedCommonRecords: [], currentCommonRecords: [], inheritedExtensionRecords: [], currentExtensionRecords: [], synonymExtensionRecords: [], synonymTaxa: [], descendantTaxa: [] }
       };
     }
 
@@ -448,6 +532,63 @@
       }
     });
 
+    /* 5) Photos for this entry (own + inherited lineage + extending CR / RD). */
+    const photos = [];
+    const photoSeen = {};
+    appendPhotoEntries(photos, photoSeen, current && current.images);
+    inherited.forEach((rec) => appendPhotoEntries(photos, photoSeen, rec && rec.images));
+    inheritedExtensionRecords.forEach((rec) => appendPhotoEntries(photos, photoSeen, rec && rec.images));
+    currentExtensionRecords.forEach((rec) => appendPhotoEntries(photos, photoSeen, rec && rec.images));
+    synonymExtensionRecords.forEach((rec) => appendPhotoEntries(photos, photoSeen, rec && rec.images));
+
+    /* 6) Accepted higher-rank taxa (family / genus / ...): resolve all valid
+       descendant species-group taxa through parent_tax_id and merge their
+       descriptions, photos, specimens and distribution data. */
+    const isHigher = isHigherRankTaxon(current);
+    const descendantTaxa = isHigher ? resolveDescendantSpecies(current, taxMap, opts.displayName) : [];
+    if (isHigher && descendantTaxa.length) {
+      const displayNameFn = typeof opts.displayName === 'function' ? opts.displayName : null;
+      descendantTaxa.forEach((child) => {
+        const childId = trim(child && child.id);
+        const childModel = buildTaxonContent(child, taxonomy, samples, Object.assign({}, opts, { _ctx: sharedCtx }));
+        if (!childModel || !childModel.active) return;
+        const childLabel = (displayNameFn ? String(displayNameFn(child) || '').trim() : '') || trim(child && child.name) || childId;
+        appendPhotoEntries(photos, photoSeen, childModel.photos || []);
+        const childDescriptions = (childModel.aggregated && childModel.aggregated.descriptions) || [];
+        childDescriptions.forEach((d) => {
+          const key = 'desc:' + childId + ':' + d.key;
+          if (aggregatedDescriptionSeen.has(key)) return;
+          aggregatedDescriptionSeen.add(key);
+          aggregatedDescriptions.push(Object.assign({}, d, {
+            key: key,
+            descendant: true,
+            taxonId: childId,
+            taxonName: childLabel,
+            taxonRecord: child
+          }));
+        });
+        const childSamples = (childModel.aggregated && childModel.aggregated.samples) || [];
+        childSamples.forEach((row) => {
+          const sid = trim(row && row.id);
+          if (!sid || aggregatedSeen.has(sid)) return;
+          aggregatedSeen.add(sid);
+          aggregatedSamples.push(Object.assign({}, row, {
+            key: 'desc:' + childId + ':' + row.key,
+            descendant: true,
+            taxonId: childId,
+            taxonName: childLabel,
+            taxonRecord: child
+          }));
+        });
+        (childModel.synonymTaxa || []).forEach((taxonRec) => {
+          const tid = trim(taxonRec && taxonRec.id);
+          if (!tid || synonymSeen.has(tid)) return;
+          synonymSeen.add(tid);
+          synonymTaxa.push(taxonRec);
+        });
+      });
+    }
+
     return {
       active: true,
       current: current,
@@ -458,6 +599,10 @@
       currentExtensionRecords: currentExtensionRecords,
       synonymExtensionRecords: synonymExtensionRecords,
       synonymTaxa: synonymTaxa,
+      isHigher: isHigher,
+      descendantTaxa: descendantTaxa,
+      descendantCount: descendantTaxa.length,
+      photos: photos,
       direct: {
         descriptions: directDescriptions,
         samples: directSamples
@@ -471,7 +616,8 @@
         inheritedExtensionRecords: inheritedExtensionRecords,
         currentExtensionRecords: currentExtensionRecords,
         synonymExtensionRecords: synonymExtensionRecords,
-        synonymTaxa: synonymTaxa
+        synonymTaxa: synonymTaxa,
+        descendantTaxa: descendantTaxa
       }
     };
   }
@@ -508,10 +654,26 @@
     emits: ['open-literature', 'open-sample', 'jump-taxon'],
     computed: {
       model() {
-        return buildTaxonContent(this.taxon, this.taxonomy, this.samples, { litById: this.litById });
+        const root = this.$root;
+        return buildTaxonContent(this.taxon, this.taxonomy, this.samples, {
+          litById: this.litById,
+          displayName: function (rec) {
+            if (root && typeof root.taxonomyDisplayName === 'function') return root.taxonomyDisplayName(rec) || '';
+            return rec && rec.name ? String(rec.name).trim() : '';
+          }
+        });
       },
       active() {
         return !!(this.model && this.model.active);
+      },
+      isHigher() {
+        return !!(this.model && this.model.isHigher);
+      },
+      descendantTaxa() {
+        return (this.model && this.model.descendantTaxa) || [];
+      },
+      descendantCount() {
+        return this.descendantTaxa.length;
       },
       inherited() {
         return (this.model && this.model.inherited) || [];
@@ -544,6 +706,7 @@
           this.inherited.length ||
           this.inheritedCommonRecords.length ||
           this.currentCommonRecords.length ||
+          this.descendantCount ||
           ((this.model && this.model.inheritedExtensionRecords) || []).length ||
           ((this.model && this.model.currentExtensionRecords) || []).length ||
           ((this.model && this.model.synonymExtensionRecords) || []).length
@@ -565,30 +728,7 @@
         return this.directSamples.map((row) => row.sample);
       },
       taxonPhotos() {
-        const out = [];
-        const seen = {};
-        const addEntries = (value) => {
-          normalizePhotoEntries(value).forEach((entry) => {
-            if (!entry || !entry.url) return;
-            const crop = entry.crop || null;
-            const key = entry.url + '|' + (crop ? [crop.x, crop.y, crop.w, crop.h].join(',') : '');
-            if (seen[key]) return;
-            seen[key] = true;
-            out.push(entry);
-          });
-        };
-        addEntries(this.taxon && this.taxon.images);
-        const inheritedRecords = (this.model && this.model.inherited) || [];
-        inheritedRecords.forEach((rec) => {
-          if (rec) addEntries(rec.images);
-        });
-        const inheritedExt = (this.model && this.model.inheritedExtensionRecords) || [];
-        const currentExt = (this.model && this.model.currentExtensionRecords) || [];
-        const synonymExt = (this.model && this.model.synonymExtensionRecords) || [];
-        inheritedExt.concat(currentExt, synonymExt).forEach((rec) => {
-          if (rec) addEntries(rec.images);
-        });
-        return out;
+        return (this.model && this.model.photos) || [];
       },
       taxonTitle() {
         if (!this.taxon) return '';
@@ -669,6 +809,45 @@
         if (sampleId && typeof this.$root.copyWithToast === 'function') {
           this.$root.copyWithToast(sampleId, 'SMPid');
         }
+      },
+      galleryHint() {
+        if (this.isHigher && this.descendantCount) {
+          const n = this.descendantCount;
+          return this.L(
+            '主要为非 voucher 的生态照 / 活体照片（含本条目、被继承项目、延伸 CR / RD 记录，以及其下 ' + n + ' 个有效种的照片）；默认仅加载第一张，可点击“全部加载”后使用 ‹ › 或左右滑动浏览。',
+            'Mainly non-voucher ecological / live photos (including this entry, inherited entries, extending CR / RD records, and all ' + n + ' valid descendant species); only the first photo is loaded initially — click “Load all”, then browse with ‹ › or swipe.'
+          );
+        }
+        return this.L(
+          '主要为非 voucher 的生态照 / 活体照片（含被继承项目与本条目延伸 CR / RD 记录的照片）；默认仅加载第一张，可点击“全部加载”后使用 ‹ › 或左右滑动浏览。',
+          'Mainly non-voucher ecological / live photos (including photos from extending CR / RD records attached to inherited entries and this entry); only the first photo is loaded initially — click “Load all”, then browse with ‹ › or swipe.'
+        );
+      },
+      aggregateDescriptionHint() {
+        if (this.isHigher && this.descendantCount) {
+          const n = this.descendantCount;
+          return this.L(
+            '叠加自本条目自身、被继承项目、延伸 CR / RD，以及其下 ' + n + ' 个有效种的全部描述。',
+            'Aggregated from this entry itself, inherited entries, extending CRs / RDs, and all descriptions of the ' + n + ' valid descendant species.'
+          );
+        }
+        return this.L(
+          '叠加自本条目自身、所有被继承项目、被继承项目的延伸 CR / RD、本条目延伸 CR / RD 以及异名延伸 CR / RD。',
+          'Aggregated from this entry itself, all inherited entries, their extending CRs / RDs, CRs / RDs extending this entry, and CRs / RDs extending synonym old names.'
+        );
+      },
+      aggregateSampleHint() {
+        if (this.isHigher && this.descendantCount) {
+          const n = this.descendantCount;
+          return this.L(
+            '叠加自本条目自身、被继承项目、延伸 CR / RD，以及其下 ' + n + ' 个有效种的 SMPid。',
+            'SMPid combined from this entry itself, inherited entries, extending CRs / RDs, and the ' + n + ' valid descendant species.'
+          );
+        }
+        return this.L(
+          '叠加自本条目自身、被继承项目、被继承项目延伸 CR / RD、本条目延伸 CR / RD 与异名延伸 CR / RD 的 SMPid。',
+          'SMPid combined from this entry itself, inherited entries, CRs / RDs extending inherited entries, CRs / RDs extending this entry, and CRs / RDs extending synonym old names.'
+        );
       },
       descriptionKindLabel(desc) {
         if (!desc) return '';
@@ -755,7 +934,7 @@
               sampleId: row.id,
               sampleLabel: voucherLabel || sample.collector || this.L('样本', 'Specimen'),
               meta: [sample.collector, sourceText].filter(Boolean).join(' · '),
-              taxonLabel: this.taxonTitle,
+              taxonLabel: row.descendant && row.taxonName ? row.taxonName : this.taxonTitle,
               voucherLabel: voucherLabel,
               collector: sample.collector || '',
               locality: localityParts.join(' · ')
@@ -792,7 +971,7 @@
             {{ L('照片画廊', 'Photo gallery') }}
             <span class="taxon-content-count">{{ taxonPhotos.length }}</span>
           </h3>
-          <p class="form-hint taxon-content-hint">{{ L('主要为非 voucher 的生态照 / 活体照片（含被继承项目与本条目延伸 CR / RD 记录的照片）；默认仅加载第一张，可点击“全部加载”后使用 ‹ › 或左右滑动浏览。', 'Mainly non-voucher ecological / live photos (including photos from extending CR / RD records attached to inherited entries and this entry); only the first photo is loaded initially — click “Load all”, then browse with ‹ › or swipe.') }}</p>
+          <p class="form-hint taxon-content-hint">{{ galleryHint }}</p>
           <photo-gallery :photos="taxonPhotos" :info-title="taxonTitle" :info-id="taxon ? taxon.id : ''" :lang="lang"></photo-gallery>
         </div>
         <details v-if="hasDirectContent" class="taxon-act-scope" :open="directOpen">
@@ -860,10 +1039,11 @@
               {{ L('描述', 'Description') }}
               <span v-if="aggregatedDescriptions.length" class="taxon-content-count">{{ aggregatedDescriptions.length }}</span>
             </h3>
-            <p class="form-hint taxon-content-hint">{{ L('叠加自本条目自身、所有被继承项目、被继承项目的延伸 CR / RD、本条目延伸 CR / RD 以及异名延伸 CR / RD。', 'Aggregated from this entry itself, all inherited entries, their extending CRs / RDs, CRs / RDs extending this entry, and CRs / RDs extending synonym old names.') }}</p>
+            <p class="form-hint taxon-content-hint">{{ aggregateDescriptionHint }}</p>
             <div v-if="aggregatedDescriptions.length" class="taxon-description-list">
               <div class="taxon-description-item" v-for="d in aggregatedDescriptions" :key="d.key">
                 <div class="taxon-description-meta">
+                  <button v-if="d.descendant && d.taxonRecord" type="button" class="tag sm taxon-descendant-tag" :title="L('打开该种', 'Open this species')" @click.stop="openTaxon(d.taxonRecord)">{{ d.taxonName }}</button>
                   <span v-if="d.role === 'original'" class="tag sm taxon-description-kind is-original">{{ L('原始描述', 'original description') }}</span>
                   <span v-else class="tag sm accent taxon-description-kind is-redescription">
                     <template v-if="d.litId && hasLit(d.litId)">{{ L('重新描述（', 'Re-description (') }}<button type="button" class="taxon-citation-link" :title="citationTitle(d.litId)" @click.stop="openLiterature(d.litId)">{{ citationLabel(d.litId) }}</button>{{ L('）', ')') }}</template>
@@ -888,11 +1068,12 @@
               {{ L('样本 SMPid 与地理分布', 'SMPid & geographic distribution') }}
               <span v-if="aggregatedSamples.length" class="taxon-content-count">{{ aggregatedSamples.length }}</span>
             </h3>
-            <p class="form-hint taxon-content-hint">{{ L('叠加自本条目自身、被继承项目、被继承项目延伸 CR / RD、本条目延伸 CR / RD 与异名延伸 CR / RD 的 SMPid。', 'SMPid combined from this entry itself, inherited entries, CRs / RDs extending inherited entries, CRs / RDs extending this entry, and CRs / RDs extending synonym old names.') }}</p>
+            <p class="form-hint taxon-content-hint">{{ aggregateSampleHint }}</p>
             <div v-if="aggregatedSamples.length" class="taxon-sample-links">
               <div class="taxon-sample-row taxon-sample-aggregate-row" v-for="row in aggregatedSamples" :key="row.key">
                 <button type="button" class="sample-id-ring" :title="row.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + row.id" @click.stop="copySampleId(row.id)">SMP</button>
                 <div class="taxon-sample-row-main">
+                  <button v-if="row.descendant && row.taxonRecord" type="button" class="tag sm taxon-descendant-tag taxon-sample-descendant-tag" :title="L('打开该种', 'Open this species')" @click.stop="openTaxon(row.taxonRecord)">{{ row.taxonName }}</button>
                   <button type="button" class="taxon-sample-voucher" :title="sampleRowTitle(row)" @click="openSample(row.id)">
                     <span class="sample-voucher-text">{{ voucherSummary(row.sample) || row.sample.collector || L('无凭证标本', 'No voucher') }}</span>
                     <span v-if="row.typeStatus" class="tag sm accent taxon-type-status-tag">{{ typeStatusLabel(row.typeStatus) }}</span>

@@ -243,7 +243,14 @@ appears as a `重新描述（引文）/ Re-description (citation)` entry with a
 placeholder, and RD events are marked on the accepted taxon's taxonomic
 timeline (with `重新描述 / re-description`). Samples attached to CR / RD
 TAXids resolve through `inherited_tax_id` before `valid_tax_id` for valid
-species counts and `[province]` search.
+species counts and `[province]` search. Accepted higher-rank TAXids (for
+example family / genus, levels outside the species group) resolve all accepted
+descendant species-group TAXids through the `parent_tax_id` hierarchy
+(including through unaccepted intermediates) and aggregate their descriptions,
+photos, specimens, specimen images, province summary and locality map; each
+aggregated description and SMPid row carries a clickable descendant species
+tag. Aggregated SMPid rows are rendered as compact fit-content items that wrap
+multiple per row in TAXid detail side panels and modals.
 Descriptions are prefixed as `原始描述 / original description` or
 `重新描述（APA 引证）/ Re-description (APA citation)` with clickable
 literature citations. Holotype/paratype specimens originating from true
