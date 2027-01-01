@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "app": "dctm",
-  "generated_at": "2027-01-01T09:52:55Z",
-  "dataset_version": "5b5d6a0bbc95-20270101T095254Z",
-  "commit": "5b5d6a0bbc95",
+  "generated_at": "2027-01-01T10:07:54Z",
+  "dataset_version": "f6bd9a9c38ed-20270101T100753Z",
+  "commit": "f6bd9a9c38ed",
   "cloud_base": "https://gipsy-the-sheller.github.io/",
   "datasets": {
     "literature.json": {
@@ -12,8 +12,8 @@
       "json": true
     },
     "taxonomy.json": {
-      "sha256": "sha256:edbb6a21945b86af2b2bc9df2d0518c43b2a3f53a4b71516853946f928c6d43e",
-      "bytes": 2207581,
+      "sha256": "sha256:e2ad266f9069817f3822af0bf37debffa9d59d1487244a84d1a9a3c5c47df175",
+      "bytes": 2207973,
       "json": true
     },
     "sample.json": {
@@ -52,8 +52,8 @@
       "json": true
     },
     "dctm_overview.json": {
-      "sha256": "sha256:9f230fc3d924ce49dd59c56c15320349513110b96ca6b0697b4ba7037b095336",
-      "bytes": 8135,
+      "sha256": "sha256:41c1f21f38ff71b46168c225a04f93173efddae210a2230379799b0bd5d0509e",
+      "bytes": 8274,
       "json": true
     },
     "curation/verifications.json": {
@@ -62,8 +62,8 @@
       "json": true
     },
     "curation/contributors.json": {
-      "sha256": "sha256:b8790957e7964cdf247cd786b70b463a5e624bb4dbf231926ef9eeb2d7ea5462",
-      "bytes": 270,
+      "sha256": "sha256:23dc43ac8003934e5479e0eb0097bcf1869483938a87ea4cdad87a0d15d4f54d",
+      "bytes": 327,
       "json": true
     },
     "curation/reviews.jsonl": {
