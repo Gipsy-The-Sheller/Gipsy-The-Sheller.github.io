@@ -11,7 +11,7 @@
   <script src="../assets/js/dctm-platform.js?v=20261259"></script>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261217">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20270101">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20270103">
   <link rel="stylesheet" href="../assets/css/curation.css?v=20261232">
   <link rel="stylesheet" href="../assets/css/dctm-tree.css?v=20261230">
   <link rel="stylesheet" href="../assets/css/dctm-offline.css?v=20261252">
@@ -32,7 +32,7 @@
   <script src="../assets/js/dctm-overlay-store.js?v=20261265"></script>
   <script src="../assets/js/dctm-curation.js?v=20261265"></script>
   <script src="../assets/js/dctm-taxonomy-timeline.js?v=20261265"></script>
-  <script src="../assets/js/dctm-taxon-content.js?v=20270101"></script>
+  <script src="../assets/js/dctm-taxon-content.js?v=20270104"></script>
   <script src="../assets/js/dctm-data-loader.js?v=20261218"></script>
   <script src="../assets/js/vendor/d3.v7.min.js"></script>
   <script src="../assets/js/dctm-tree.js?v=20261265"></script>
@@ -523,10 +523,9 @@
                   <h3>{{ L('样本图片与地理分布', 'Specimen images & locality map') }}</h3>
                   <div class="taxon-sample-links">
                     <div class="taxon-sample-row" v-for="sample in samplesByTaxId[selected_item.id]" :key="'side-' + sample.id">
-                      <button type="button" class="sample-id-ring" :title="sample.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + sample.id" @click.stop="copyWithToast(sample.id, 'SMPid')">SMP</button>
-                      <button type="button" class="taxon-sample-voucher" :title="L('点击打开样本预览', 'Click to open specimen preview')" @click="openModal(sample, 'sample')">
+                      <button type="button" class="taxon-sample-voucher" :title="L('SMPid：', 'SMPid: ') + sample.id + ' · ' + L('点击打开样本预览', 'Click to open specimen preview')" @click="openModal(sample, 'sample')">
                         <span class="sample-voucher-text">{{ sampleVoucherSummary(sample) || sample.collector || L('无凭证标本', 'No voucher') }}</span>
-                        <span v-if="sample.type_status" class="tag sm accent">{{ sampleTypeStatusLabel(sample.type_status) }}</span>
+                        <span v-if="sample.type_status" class="tag sm accent taxon-sample-type-inline">{{ sampleTypeStatusLabel(sample.type_status) }}</span>
                       </button>
                     </div>
                   </div>
@@ -1389,10 +1388,9 @@
               <label>{{ L('关联 SMPid（直接上级或有效 TAXid）', 'Linked SMPid (direct parent or valid TAXid)') }}:</label>
               <div class="taxon-sample-links">
                 <div class="taxon-sample-row" v-for="sample in samplesByTaxId[modalItem.id]" :key="'modal-' + sample.id">
-                  <button type="button" class="sample-id-ring" :title="sample.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + sample.id" @click.stop="copyWithToast(sample.id, 'SMPid')">SMP</button>
-                  <button type="button" class="taxon-sample-voucher" :title="L('点击打开样本预览', 'Click to open specimen preview')" @click="openModal(sample, 'sample')">
+                  <button type="button" class="taxon-sample-voucher" :title="L('SMPid：', 'SMPid: ') + sample.id + ' · ' + L('点击打开样本预览', 'Click to open specimen preview')" @click="openModal(sample, 'sample')">
                     <span class="sample-voucher-text">{{ sampleVoucherSummary(sample) || sample.collector || L('无凭证标本', 'No voucher') }}</span>
-                    <span v-if="sample.type_status" class="tag sm accent">{{ sampleTypeStatusLabel(sample.type_status) }}</span>
+                    <span v-if="sample.type_status" class="tag sm accent taxon-sample-type-inline">{{ sampleTypeStatusLabel(sample.type_status) }}</span>
                   </button>
                 </div>
               </div>

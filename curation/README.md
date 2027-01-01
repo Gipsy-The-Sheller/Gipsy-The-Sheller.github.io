@@ -244,13 +244,23 @@ placeholder, and RD events are marked on the accepted taxon's taxonomic
 timeline (with `重新描述 / re-description`). Samples attached to CR / RD
 TAXids resolve through `inherited_tax_id` before `valid_tax_id` for valid
 species counts and `[province]` search. Accepted higher-rank TAXids (for
-example family / genus, levels outside the species group) resolve all accepted
+example family / genus, levels outside the species group) resolve all valid
 descendant species-group TAXids through the `parent_tax_id` hierarchy
-(including through unaccepted intermediates) and aggregate their descriptions,
-photos, specimens, specimen images, province summary and locality map; each
-aggregated description and SMPid row carries a clickable descendant species
-tag. Aggregated SMPid rows are rendered as compact fit-content items that wrap
-multiple per row in TAXid detail side panels and modals.
+(including through unaccepted intermediates), and aggregate their descriptions,
+photos, specimens, specimen images, province summary and locality map; newly
+created taxa with a blank status are treated as valid for this resolution, and
+a missing `parent_tax_id` is inferred from the `genus` field or the
+scientific-name genus / subgenus prefix (for example `Cathaica danqin` resolves
+under `Cathaica`). Each aggregated description carries a clickable descendant
+species tag. TAXid SMPid lists (in accepted-content blocks, non-accepted side
+panels and modals) render each SMPid as a single-line chip without a separate
+SMP ball: the chip shows the voucher abbreviation / number followed by the
+original red rounded type-status tag when present (`voucher abbr + type inf
+tag`). Chips
+keep their natural content width, wrap to the next line when the remaining row
+width is insufficient, and are left-aligned with no column limit; SMPid,
+species, source citation and type-status details remain available in the chip
+tooltip, and clicking the chip opens the specimen preview.
 Descriptions are prefixed as `原始描述 / original description` or
 `重新描述（APA 引证）/ Re-description (APA citation)` with clickable
 literature citations. Holotype/paratype specimens originating from true
@@ -258,8 +268,7 @@ synonym names (linked through `new synonym`) are re-annotated as
 `综模 / Syntype` for display only (stored `type_status` is not changed);
 specimens inherited through a combination change (`new combination` /
 `new status`) keep their original holotype/paratype annotations because
-changing the combination does not synonymize the name. Each aggregated SMPid
-row is labelled `来源于 / from` with an interactive source-literature citation.
+changing the combination does not synonymize the name.
 
 Genus-level `new taxon` records require a type-species designation mode
 (`type_species_mode`: `monotypy`, `original_designation`, or `tautonymy`) and a

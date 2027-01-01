@@ -19,8 +19,11 @@
  *
  * For an accepted higher-rank TAXid (family / genus / ..., i.e. level outside
  * Species / Subspecies / Variety / Form):
- * - all accepted species-group descendants are resolved through the
+ * - all valid species-group descendants are resolved through the
  *   parent_tax_id hierarchy (including through unaccepted intermediate taxa);
+ *   newly added taxa with a blank status are treated as valid, and missing
+ *   parent_tax_id links are inferred from the genus field or the scientific
+ *   name's genus / subgenus prefix (e.g. Cathaica danqin -> Cathaica);
  * - the main photo gallery, description list, SMPid list, specimen images,
  *   province summary and locality map aggregate the higher taxon's own base
  *   content together with the aggregated content of every descendant species;
@@ -108,8 +111,20 @@
     return recordType(rec) === 're-description' ? 'rd' : 'cr';
   }
 
+  function isNameBearingTaxonRecord(taxon) {
+    if (!taxon) return false;
+    const type = recordType(taxon);
+    return type !== 'new synonym' && type !== 'type species designation' && type !== 'common record' && type !== 're-description';
+  }
+
   function isAcceptedTaxon(taxon) {
-    return lower(taxon && taxon.status) === 'accepted';
+    if (!taxon) return false;
+    const status = lower(taxon.status);
+    if (status === 'accepted') return true;
+    if (status) return false;
+    // Newly created taxa may not carry a resolved status yet; treat blank
+    // status on name-bearing records as valid for display/aggregation.
+    return !!lower(taxon.level) && isNameBearingTaxonRecord(taxon);
   }
 
   function isSpeciesGroupLevel(level) {
@@ -120,6 +135,80 @@
     if (!isAcceptedTaxon(taxon)) return false;
     const level = lower(taxon && taxon.level);
     return !!level && !isSpeciesGroupLevel(level);
+  }
+
+  function normalizeTaxonLookupName(value) {
+    return trim(value).replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  function buildParentLookupIndex(taxMap) {
+    const index = new Map();
+    taxMap.forEach((rec) => {
+      if (!rec || !rec.id || !isNameBearingTaxonRecord(rec)) return;
+      const level = lower(rec.level);
+      if (level !== 'genus' && level !== 'subgenus' && !isSpeciesGroupLevel(level)) return;
+      const key = normalizeTaxonLookupName(rec.name);
+      if (!key) return;
+      const list = index.get(key);
+      if (list) list.push(rec);
+      else index.set(key, [rec]);
+    });
+    return index;
+  }
+
+  function inferParentTaxonId(rec, lookupIndex) {
+    const recId = trim(rec && rec.id);
+    if (!rec || !recId || !isSpeciesGroupLevel(rec.level)) return '';
+    const level = lower(rec.level);
+    const name = trim(rec.name).replace(/\s+/g, ' ');
+    if (!name) return '';
+    const candidates = [];
+    let genus = '';
+    let subgenusFull = '';
+    let rest = '';
+    const parenMatch = name.match(/^([^\s(]+)\s+\(([^)]+)\)\s+(.+)$/);
+    if (parenMatch) {
+      genus = parenMatch[1];
+      subgenusFull = parenMatch[1] + ' (' + parenMatch[2] + ')';
+      rest = parenMatch[3];
+    } else {
+      const parts = name.split(' ');
+      genus = parts[0] || '';
+      rest = parts.slice(1).join(' ');
+    }
+    // Subspecies / variety / form: prefer the parent species binomial first.
+    if (level !== 'species') {
+      const epithet = (rest.split(' ')[0] || '').trim();
+      if (epithet) {
+        const speciesName = subgenusFull ? (subgenusFull + ' ' + epithet) : (genus + ' ' + epithet);
+        candidates.push({ name: speciesName, levels: { species: true } });
+      }
+    }
+    if (subgenusFull) candidates.push({ name: subgenusFull, levels: { subgenus: true } });
+    const recGenus = trim(rec.genus).replace(/\s+/g, ' ');
+    if (recGenus && (!genus || normalizeTaxonLookupName(recGenus) !== normalizeTaxonLookupName(genus))) {
+      candidates.push({ name: recGenus, levels: { genus: true, subgenus: true } });
+    }
+    if (genus) candidates.push({ name: genus, levels: { genus: true } });
+    for (let ci = 0; ci < candidates.length; ci += 1) {
+      const candidate = candidates[ci];
+      const hits = lookupIndex.get(normalizeTaxonLookupName(candidate.name)) || [];
+      let best = null;
+      for (let hi = 0; hi < hits.length; hi += 1) {
+        const hit = hits[hi];
+        if (!hit || !hit.id || String(hit.id) === recId) continue;
+        if (!candidate.levels[lower(hit.level)]) continue;
+        if (!isAcceptedTaxon(hit)) continue;
+        if (!best) best = hit;
+        else {
+          const bestAccepted = lower(best.status) === 'accepted';
+          const hitAccepted = lower(hit.status) === 'accepted';
+          if (hitAccepted && !bestAccepted) best = hit;
+        }
+      }
+      if (best) return String(best.id);
+    }
+    return '';
   }
 
   function photoEntryKey(entry) {
@@ -140,10 +229,16 @@
   function resolveDescendantSpecies(higher, taxMap, displayNameFn) {
     const rootId = trim(higher && higher.id);
     if (!rootId) return [];
+    const parentLookup = buildParentLookupIndex(taxMap);
     const childrenByParent = new Map();
     taxMap.forEach((rec) => {
-      const parentId = trim(rec && rec.parent_tax_id);
-      if (!parentId) return;
+      const id = trim(rec && rec.id);
+      if (!id) return;
+      let parentId = trim(rec.parent_tax_id);
+      if (!parentId || parentId === id || !taxMap.has(parentId)) {
+        parentId = inferParentTaxonId(rec, parentLookup);
+      }
+      if (!parentId || parentId === id) return;
       const list = childrenByParent.get(parentId);
       if (list) list.push(rec);
       else childrenByParent.set(parentId, [rec]);
@@ -962,6 +1057,29 @@
         return row.typeStatusAnnotated
           ? this.L('点击打开样本预览（异名模式标本在此显示为综模 Syntype）', 'Click to open specimen preview (synonym type shown here as Syntype)')
           : this.L('点击打开样本预览', 'Click to open specimen preview');
+      },
+      sampleChipTitle(row) {
+        if (!row) return '';
+        const parts = [];
+        if (row.id) parts.push('SMPid: ' + row.id);
+        if (row.descendant && row.taxonName) {
+          parts.push(this.L('物种：', 'Species: ') + row.taxonName);
+        }
+        if (row.typeStatus) {
+          parts.push(this.L('模式状态：', 'Type status: ') + this.typeStatusLabel(row.typeStatus));
+        }
+        let sourceText = '';
+        if (row.sourceLitId) {
+          sourceText = this.citationLabel(row.sourceLitId);
+        } else {
+          sourceText = this.sourceFallbackLabel(row);
+        }
+        if (sourceText && sourceText !== '—') {
+          const kind = this.sourceKindLabel(row.sourceKind);
+          parts.push(this.L('来源于：', 'From: ') + sourceText + (kind ? ' (' + kind + ')' : ''));
+        }
+        parts.push(this.sampleRowTitle(row));
+        return parts.join(' · ');
       }
     },
     template: `
@@ -1002,20 +1120,11 @@
               </div>
             </div>
             <div v-if="directSamples.length" class="taxon-sample-links">
-              <div class="taxon-sample-row taxon-sample-aggregate-row" v-for="row in directSamples" :key="'direct-' + row.key">
-                <button type="button" class="sample-id-ring" :title="row.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + row.id" @click.stop="copySampleId(row.id)">SMP</button>
-                <div class="taxon-sample-row-main">
-                  <button type="button" class="taxon-sample-voucher" :title="sampleRowTitle(row)" @click="openSample(row.id)">
-                    <span class="sample-voucher-text">{{ voucherSummary(row.sample) || row.sample.collector || L('无凭证标本', 'No voucher') }}</span>
-                    <span v-if="row.typeStatus" class="tag sm accent taxon-type-status-tag">{{ typeStatusLabel(row.typeStatus) }}</span>
-                  </button>
-                  <div class="taxon-sample-source">
-                    <span class="taxon-source-prefix">{{ L('来源于', 'from') }}</span>
-                    <button v-if="row.sourceLitId && hasLit(row.sourceLitId)" type="button" class="taxon-citation-link" :title="citationTitle(row.sourceLitId)" @click.stop="openLiterature(row.sourceLitId)">{{ citationLabel(row.sourceLitId) }}</button>
-                    <span v-else-if="row.sourceLitId" class="lit-id-code">{{ row.sourceLitId }}</span>
-                    <span v-else class="taxon-source-fallback">{{ sourceFallbackLabel(row) }}</span>
-                  </div>
-                </div>
+              <div class="taxon-sample-row" v-for="row in directSamples" :key="'direct-' + row.key">
+                <button type="button" class="taxon-sample-voucher" :title="sampleChipTitle(row)" @click="openSample(row.id)">
+                  <span class="sample-voucher-text">{{ voucherSummary(row.sample) || row.sample.collector || L('无凭证标本', 'No voucher') }}</span>
+                  <span v-if="row.typeStatus" class="tag sm accent taxon-sample-type-inline">{{ typeStatusLabel(row.typeStatus) }}</span>
+                </button>
               </div>
             </div>
             <div v-if="directImageItems.length" class="taxon-modal-media-block">
@@ -1070,22 +1179,11 @@
             </h3>
             <p class="form-hint taxon-content-hint">{{ aggregateSampleHint }}</p>
             <div v-if="aggregatedSamples.length" class="taxon-sample-links">
-              <div class="taxon-sample-row taxon-sample-aggregate-row" v-for="row in aggregatedSamples" :key="row.key">
-                <button type="button" class="sample-id-ring" :title="row.id" :aria-label="L('复制 SMPid：', 'Copy SMPid: ') + row.id" @click.stop="copySampleId(row.id)">SMP</button>
-                <div class="taxon-sample-row-main">
-                  <button v-if="row.descendant && row.taxonRecord" type="button" class="tag sm taxon-descendant-tag taxon-sample-descendant-tag" :title="L('打开该种', 'Open this species')" @click.stop="openTaxon(row.taxonRecord)">{{ row.taxonName }}</button>
-                  <button type="button" class="taxon-sample-voucher" :title="sampleRowTitle(row)" @click="openSample(row.id)">
-                    <span class="sample-voucher-text">{{ voucherSummary(row.sample) || row.sample.collector || L('无凭证标本', 'No voucher') }}</span>
-                    <span v-if="row.typeStatus" class="tag sm accent taxon-type-status-tag">{{ typeStatusLabel(row.typeStatus) }}</span>
-                  </button>
-                  <div class="taxon-sample-source">
-                    <span class="taxon-source-prefix">{{ L('来源于', 'from') }}</span>
-                    <button v-if="row.sourceLitId && hasLit(row.sourceLitId)" type="button" class="taxon-citation-link" :title="citationTitle(row.sourceLitId)" @click.stop="openLiterature(row.sourceLitId)">{{ citationLabel(row.sourceLitId) }}</button>
-                    <span v-else-if="row.sourceLitId" class="lit-id-code">{{ row.sourceLitId }}</span>
-                    <span v-else class="taxon-source-fallback">{{ sourceFallbackLabel(row) }}</span>
-                    <span v-if="row.sourceKind && row.sourceKind !== 'direct'" class="taxon-source-kind">{{ sourceKindLabel(row.sourceKind) }}</span>
-                  </div>
-                </div>
+              <div class="taxon-sample-row" v-for="row in aggregatedSamples" :key="row.key">
+                <button type="button" class="taxon-sample-voucher" :title="sampleChipTitle(row)" @click="openSample(row.id)">
+                  <span class="sample-voucher-text">{{ voucherSummary(row.sample) || row.sample.collector || L('无凭证标本', 'No voucher') }}</span>
+                  <span v-if="row.typeStatus" class="tag sm accent taxon-sample-type-inline">{{ typeStatusLabel(row.typeStatus) }}</span>
+                </button>
               </div>
             </div>
             <p v-else class="state-line taxon-content-empty">{{ L('暂无来自被继承项目或延伸 CR / RD 的叠加 SMPid。', 'No aggregated SMPid from inherited entries or extending CRs / RDs yet.') }}</p>
