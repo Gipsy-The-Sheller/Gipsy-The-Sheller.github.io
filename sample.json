@@ -6074,10 +6074,13 @@
     "altitude": "",
     "bioproject": "",
     "biosample": "",
-    "images": [],
+    "images": [
+      "https://jconch.net/public/journals/11/submission_196_197_coverImage_en_US.png"
+    ],
     "verbatim_locality": "Shangyue Mountain [上月山], Xiangshan District [象山区], Guilin City, Guangxi",
     "description": "",
     "contributors": [
+      "C-0001",
       "C-0002"
     ],
     "provenance": [
@@ -6085,6 +6088,19 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-26T07:53:15.765Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T20:02:46.285Z",
+        "fields": [
+          "images"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T20:02:51.429Z"
       }
     ]
   },
@@ -8004,7 +8020,9 @@
     "altitude": 2300,
     "bioproject": "",
     "biosample": "",
-    "images": [],
+    "images": [
+      "https://jconch.net/public/journals/11/submission_194_195_coverImage_en_US.png"
+    ],
     "description": "",
     "id": "SMP-74e1df37-c1e7-4b39-9dfa-2a6e1cb10437",
     "contributors": [
@@ -8036,6 +8054,19 @@
         "contributor_id": "C-0001",
         "action": "verify",
         "at": "2026-12-30T00:11:37.396Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2026-12-31T20:01:30.200Z",
+        "fields": [
+          "images"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T20:01:36.104Z"
       }
     ]
   },
@@ -10111,6 +10142,1430 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-31T03:59:54.708Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-615e5369-a415-46c3-92ad-0b59744e4346",
+    "country": "China",
+    "province": "湖南省",
+    "verbatim_locality": "Dalupu Town [大路铺镇], Jianghua Yao Autonomous County [江华瑶族自治县], Yongzhou City [永州市], Hunan Province [湖南省]",
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "YG 2601001"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 25.0305555556,
+    "longitude": 111.5188888889,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://www.researchgate.net/profile/Zhongguang-Chen/publication/401911643/figure/fig1/AS:11431282004168254@1773372110542/Shells-of-the-newly-described-and-similar-species-A-Atractophaedusa-lui-sp-nov-NCUMB_W640.jpg",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "w": 0.7631,
+          "h": 0.5127
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-07c953ac-dd23-45fe-9cd8-77ac1de02bb7",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T06:37:47.828Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T06:37:54.226Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-615e5369-a415-46c3-92ad-0b59744e4346",
+    "country": "China",
+    "province": "湖南省",
+    "verbatim_locality": "Dalupu Town [大路铺镇], Jianghua Yao Autonomous County [江华瑶族自治县], Yongzhou City [永州市], Hunan Province [湖南省]",
+    "voucher": [
+      {
+        "institution": "INST-ef33c953-4a9d-4517-9f92-809f084ce06a",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 25.0305555556,
+    "longitude": 111.5188888889,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-08dbc630-1bbe-4b1f-8cec-956434e20a9f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T06:40:52.015Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T06:40:57.431Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1e5fd04a-da52-49aa-87d2-73d0a0471dae",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Wangjiaao [王家坳], Xisaishan District [西塞山区], Huangshi City [黄石市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-ef33c953-4a9d-4517-9f92-809f084ce06a",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jun-Jie Xu, Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 30.1725,
+    "longitude": 115.0577777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-11741bb5-19f8-419e-9f2c-b90203b3a4e1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T07:14:42.497Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:15:12.730Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 202985"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-18358771-31a9-4d23-a728-43209c466acc",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:17:12.600Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:17:15.665Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://www.researchgate.net/profile/Zhongguang-Chen/publication/401911643/figure/fig5/AS:11431282004197536@1773372111987/Shells-of-the-newly-described-and-similar-species-A-B-Probosciphaedusa-gongjini-sp_W640.jpg",
+        "crop": {
+          "x": 0.6841,
+          "y": 0.0155,
+          "w": 0.1527,
+          "h": 0.5723
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-23df75b4-1a29-4683-b49e-53cc484a0569",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T09:36:01.256Z",
+        "fields": [
+          "images"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:23:25.631Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:36:06.590Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17572"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-312c7e5c-856a-478b-b7be-e06cbc0becde",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:21:30.193Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:21:47.195Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 202981"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-346078d5-b89d-4876-b047-0244b052ee32",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:15:55.336Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:15:57.682Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-3a3bc69b-f28b-4429-981b-815ba650653f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:24:25.235Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:24:28.162Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17576"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-46cc078c-416a-44ca-ac6c-eadc24b17350",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:23:05.674Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:23:08.168Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17574"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-54977ec2-0070-479c-a53c-5ffcc146744f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:22:25.127Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:22:27.910Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 202984"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-6048d342-33c6-44a0-bd7d-5ece600f72aa",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:16:57.851Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:17:00.453Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 202980"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-60b56b0e-6d4e-4d2a-bb4e-aa0a5f10c497",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:15:40.812Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:15:44.013Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17575"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-6102d0f7-d746-4b77-944a-98171af6129b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:22:38.334Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:22:40.884Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-737f85e8-e687-49d9-8d26-252063537017",
+    "country": "China",
+    "province": "四川省",
+    "verbatim_locality": "Kehe Village [可河村], Huidong County [会东县], Liangshan Yi Autonomous Prefecture [凉山彝族自治州], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "local people",
+    "latitude": 26.4172222222,
+    "longitude": 102.5811111111,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-62a70c1d-1486-4388-ab6d-ca9fd1fd824b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:45:12.530Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:45:14.921Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-615e5369-a415-46c3-92ad-0b59744e4346",
+    "country": "China",
+    "province": "湖南省",
+    "verbatim_locality": "Dalupu Town [大路铺镇], Jianghua Yao Autonomous County [江华瑶族自治县], Yongzhou City [永州市], Hunan Province [湖南省]",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17577"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 25.0305555556,
+    "longitude": 111.5188888889,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-66f4c7d8-cf91-4d37-8534-d41bfe0a4d7e",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T06:39:46.735Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:22:46.993Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1e5fd04a-da52-49aa-87d2-73d0a0471dae",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Wangjiaao [王家坳], Xisaishan District [西塞山区], Huangshi City [黄石市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "YG 2601002"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Jun-Jie Xu, Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 30.1725,
+    "longitude": 115.0577777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://www.researchgate.net/profile/Zhongguang-Chen/publication/401911643/figure/fig1/AS:11431282004168254@1773372110542/Shells-of-the-newly-described-and-similar-species-A-Atractophaedusa-lui-sp-nov-NCUMB_W640.jpg",
+        "crop": {
+          "x": 0.0072,
+          "y": 0.4873,
+          "w": 0.7631,
+          "h": 0.5127
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-6ed88d74-e0ef-4662-8c31-1d4b06e5c5a4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T07:11:12.564Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:11:15.170Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1e5fd04a-da52-49aa-87d2-73d0a0471dae",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Wangjiaao [王家坳], Xisaishan District [西塞山区], Huangshi City [黄石市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 206988"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jun-Jie Xu, Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 30.1725,
+    "longitude": 115.0577777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-711a57c4-b956-4db5-9db1-c204b442e951",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T07:12:20.973Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:12:25.361Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-737f85e8-e687-49d9-8d26-252063537017",
+    "country": "China",
+    "province": "四川省",
+    "verbatim_locality": "Kehe Village [可河村], Huidong County [会东县], Liangshan Yi Autonomous Prefecture [凉山彝族自治州], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "YG 2601004"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "local people",
+    "latitude": 26.4172222222,
+    "longitude": 102.5811111111,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://www.researchgate.net/profile/Zhongguang-Chen/publication/401911643/figure/fig5/AS:11431282004197536@1773372111987/Shells-of-the-newly-described-and-similar-species-A-B-Probosciphaedusa-gongjini-sp_W640.jpg",
+        "crop": {
+          "x": 0.015,
+          "y": 0.5973,
+          "w": 0.985,
+          "h": 0.4027
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-79bede92-f906-4773-ab2d-ee44ea86343f",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T09:38:10.870Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:35:13.978Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:38:16.863Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-737f85e8-e687-49d9-8d26-252063537017",
+    "country": "China",
+    "province": "四川省",
+    "verbatim_locality": "Kehe Village [可河村], Huidong County [会东县], Liangshan Yi Autonomous Prefecture [凉山彝族自治州], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "local people",
+    "latitude": 26.4172222222,
+    "longitude": 102.5811111111,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-8596e6d4-b4d9-4d8f-819d-5bd7cfec0ce6",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T09:45:23.933Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:44:10.760Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:45:25.065Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1e5fd04a-da52-49aa-87d2-73d0a0471dae",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Wangjiaao [王家坳], Xisaishan District [西塞山区], Huangshi City [黄石市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17580"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jun-Jie Xu, Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 30.1725,
+    "longitude": 115.0577777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-87a76a9b-d3ba-4035-86c5-1a2c01bf8eb2",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T07:13:23.114Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:13:28.164Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-737f85e8-e687-49d9-8d26-252063537017",
+    "country": "China",
+    "province": "四川省",
+    "verbatim_locality": "Kehe Village [可河村], Huidong County [会东县], Liangshan Yi Autonomous Prefecture [凉山彝族自治州], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17578"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "local people",
+    "latitude": 26.4172222222,
+    "longitude": 102.5811111111,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-89aa65b7-29a0-49f2-b611-cb41ff2bdb68",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:43:52.203Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:43:54.530Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-737f85e8-e687-49d9-8d26-252063537017",
+    "country": "China",
+    "province": "四川省",
+    "verbatim_locality": "Kehe Village [可河村], Huidong County [会东县], Liangshan Yi Autonomous Prefecture [凉山彝族自治州], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-ef33c953-4a9d-4517-9f92-809f084ce06a",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "local people",
+    "latitude": 26.4172222222,
+    "longitude": 102.5811111111,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-8d072ea3-eaa5-4e7a-831e-e16c3aae8606",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:44:53.556Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:44:55.905Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-ef33c953-4a9d-4517-9f92-809f084ce06a",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-8eb9ea99-fe12-4c6a-b21d-b49872128015",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:24:02.257Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:24:05.092Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17573"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-91f00f83-d938-4794-aa51-344186e650a2",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:21:39.871Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:21:42.437Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-737f85e8-e687-49d9-8d26-252063537017",
+    "country": "China",
+    "province": "四川省",
+    "verbatim_locality": "Kehe Village [可河村], Huidong County [会东县], Liangshan Yi Autonomous Prefecture [凉山彝族自治州], Sichuan Province [四川省], China",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 206987"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "local people",
+    "latitude": 26.4172222222,
+    "longitude": 102.5811111111,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-95eaad30-a732-41fd-addc-261a2c628473",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:43:26.984Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:43:29.980Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 202982"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-973da847-2884-4815-bacb-5303d006bf40",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:16:12.978Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:16:15.307Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1e5fd04a-da52-49aa-87d2-73d0a0471dae",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Wangjiaao [王家坳], Xisaishan District [西塞山区], Huangshi City [黄石市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17579"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jun-Jie Xu, Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 30.1725,
+    "longitude": 115.0577777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-98e8ff71-6b32-4311-bf86-43da7e9ca5d0",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T07:13:07.819Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:13:40.959Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1e5fd04a-da52-49aa-87d2-73d0a0471dae",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Wangjiaao [王家坳], Xisaishan District [西塞山区], Huangshi City [黄石市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 206989"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jun-Jie Xu, Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 30.1725,
+    "longitude": 115.0577777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-a0f988d6-70cf-4ae4-a1ff-652ba559ccd1",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T07:12:38.970Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:13:39.666Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1e5fd04a-da52-49aa-87d2-73d0a0471dae",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Wangjiaao [王家坳], Xisaishan District [西塞山区], Huangshi City [黄石市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jun-Jie Xu, Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 30.1725,
+    "longitude": 115.0577777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://www.researchgate.net/profile/Zhongguang-Chen/publication/401911643/figure/fig1/AS:11431282004168254@1773372110542/Shells-of-the-newly-described-and-similar-species-A-Atractophaedusa-lui-sp-nov-NCUMB_W640.jpg",
+        "crop": {
+          "x": 0.7643,
+          "y": 0.5318,
+          "w": 0.1815,
+          "h": 0.4682
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-baa2e04b-aadd-494a-ad25-aed9c0c351d4",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T07:14:21.622Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:15:09.660Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-615e5369-a415-46c3-92ad-0b59744e4346",
+    "country": "China",
+    "province": "湖南省",
+    "verbatim_locality": "Dalupu Town [大路铺镇], Jianghua Yao Autonomous County [江华瑶族自治县], Yongzhou City [永州市], Hunan Province [湖南省]",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 25.0305555556,
+    "longitude": 111.5188888889,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-be8f3818-f639-48a0-843d-04d2894800f3",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T06:58:01.486Z",
+        "fields": [
+          "voucher"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T06:41:37.590Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:03:36.213Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-615e5369-a415-46c3-92ad-0b59744e4346",
+    "country": "China",
+    "province": "湖南省",
+    "verbatim_locality": "Dalupu Town [大路铺镇], Jianghua Yao Autonomous County [江华瑶族自治县], Yongzhou City [永州市], Hunan Province [湖南省]",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 202986"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 25.0305555556,
+    "longitude": 111.5188888889,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-c47dfde4-6972-44c5-ac0a-e09980e9e57d",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T06:38:41.404Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:22:06.177Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-33963d20-182c-441e-80fd-f97d94a080e7",
+        "number": "TM 202983"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-c6209301-9727-4d38-b103-c61a54b99829",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:16:42.007Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:16:44.815Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-1e5fd04a-da52-49aa-87d2-73d0a0471dae",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Wangjiaao [王家坳], Xisaishan District [西塞山区], Huangshi City [黄石市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-ff6e5158-9b18-459e-b896-b75f7f7d00d8",
+        "number": "17580"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Jun-Jie Xu, Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 30.1725,
+    "longitude": 115.0577777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-d1a5e449-5bc7-47ce-a4b6-7b05d3934e22",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T07:14:56.186Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:14:59.761Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-615e5369-a415-46c3-92ad-0b59744e4346",
+    "country": "China",
+    "province": "湖南省",
+    "verbatim_locality": "Dalupu Town [大路铺镇], Jianghua Yao Autonomous County [江华瑶族自治县], Yongzhou City [永州市], Hunan Province [湖南省]",
+    "voucher": [
+      {
+        "institution": "INST-6bfb9bc0-2d53-4f39-b160-46ed09b86eb0",
+        "number": ""
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen",
+    "latitude": 25.0305555556,
+    "longitude": 111.5188888889,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-d4fc88d5-b104-468a-aa3d-13c6f2c95730",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T06:40:20.344Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T06:40:24.169Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-8be0d3cc-a25f-46f0-ab3e-8110398ac206",
+        "number": "YG 261003"
+      }
+    ],
+    "type_status": "holotype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [
+      {
+        "url": "https://www.researchgate.net/profile/Zhongguang-Chen/publication/401911643/figure/fig5/AS:11431282004197536@1773372111987/Shells-of-the-newly-described-and-similar-species-A-B-Probosciphaedusa-gongjini-sp_W640.jpg",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "w": 0.6882,
+          "h": 0.5949
+        }
+      }
+    ],
+    "description": "",
+    "id": "SMP-f59216ec-d7e6-4aa5-be8d-658df6b9873b",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:14:14.191Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:14:17.209Z"
+      }
+    ]
+  },
+  {
+    "tax_id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "country": "China",
+    "province": "湖北省",
+    "verbatim_locality": "Yushan Cave [雨扇洞], Xianan District [咸安区], Xianning  City [咸宁市], Hubei Province [湖北省], China",
+    "voucher": [
+      {
+        "institution": "INST-47dcb02c-74fc-44e5-952d-723ff8f7959c",
+        "number": "17571"
+      }
+    ],
+    "type_status": "paratype",
+    "collector": "Zhong-Guang Chen & Chen-Yu Fei",
+    "latitude": 29.7547222222,
+    "longitude": 114.3127777778,
+    "altitude": "",
+    "bioproject": "",
+    "biosample": "",
+    "images": [],
+    "description": "",
+    "id": "SMP-f6c4b804-a61d-4762-a26b-05861291a0b5",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T09:21:16.523Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T09:21:19.609Z"
       }
     ]
   }

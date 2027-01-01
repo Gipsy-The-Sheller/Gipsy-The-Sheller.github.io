@@ -848,5 +848,77 @@
         "at": "2026-12-31T04:35:13.760Z"
       }
     ]
+  },
+  {
+    "name": "Fan Li",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-5226244a-5e84-4f9a-bec9-c66a421e2eea",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T20:06:12.562Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T20:06:15.524Z"
+      }
+    ]
+  },
+  {
+    "name": "Zhi-Jie Xu",
+    "full_name": "徐志杰",
+    "aliases": [],
+    "orcid": "https://orcid.org/0009-0003-3855-0921",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-76173f38-a6be-45a0-8f30-1a0a38419b67",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T20:07:31.288Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T20:07:33.305Z"
+      }
+    ]
+  },
+  {
+    "name": "Shan Li",
+    "full_name": "",
+    "aliases": [],
+    "orcid": "",
+    "zoobank": "",
+    "notes": "",
+    "id": "AUTH-9e1145a1-a010-4a0c-8b93-6f7cd8b74409",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T20:06:26.245Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T20:06:27.785Z"
+      }
+    ]
   }
 ]

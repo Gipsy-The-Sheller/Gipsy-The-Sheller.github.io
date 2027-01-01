@@ -2750,7 +2750,7 @@
     "id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
     "name": "Synprosphyma",
     "level": "Genus",
-    "type": "higher taxon",
+    "type": "new taxon",
     "lit_id": "LIT-5f76e88c-ac5a-5cdb-9c6d-cfa4138a383c",
     "parent_tax_id": "TAX-2971eada-fe10-5a86-82e2-fc9bb7548f45",
     "description": "",
@@ -2773,6 +2773,7 @@
     "valid_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
     "chinese_name": "瘤管螺属",
     "contributors": [
+      "C-0001",
       "C-0002"
     ],
     "provenance": [
@@ -2783,8 +2784,34 @@
         "fields": [
           "chinese_name"
         ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T09:26:34.719Z",
+        "fields": [
+          "type"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T09:26:37.804Z",
+        "fields": [
+          "type_species_mode"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T09:26:42.158Z",
+        "fields": [
+          "type_species_id"
+        ]
       }
-    ]
+    ],
+    "type_species_mode": "monotypy",
+    "type_species_id": "TAX-4720599a-ffd2-57af-87de-e88df90e85f7"
   },
   {
     "id": "TAX-f5afb3d7-2499-5414-bc0b-acd731a93d35",
@@ -31470,6 +31497,182 @@
         "contributor_id": "C-0002",
         "action": "create",
         "at": "2026-12-31T09:58:15.523Z"
+      }
+    ]
+  },
+  {
+    "name": "Euphaedusa qiuying",
+    "chinese_name": "湫潆真管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Chen et al., 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:0A0CF753-70C9-4D01-AB55-A2D133A0E599",
+    "lit_id": "LIT-0a6ec088-2f95-434c-89bc-4b6d80c9e011",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-867323b2-3193-5f57-abd9-4da8409a3424",
+    "description": "Shell  slender  fusiform,  dextral,  thin-walled,  fragile,   brownish   grey,   with   10½–12   whorls.   Whorls   opaque,  with  narrow,  dense  ribs.  Apex  narrow.  Aperture  pro jecting, narrow, oblong. Peristome thin, expanded, and reflexed,  without  palatal  serration.  Superior  lamella  weak,  highest  at  position  near  its  outer  end,  extending  to  peri-stome  margin.  Inferior  lamella  weak,  close  to  inferior  la-mella, descending to near peristome margin. Principal plica long,  beginning  ventrally  and  ending  near  aperture.  Pala-tal  plicae  one,  short,  lateral,  slightly  curved,  close  to  principal  plica.  Clausilium  plate  not  visible  within  aperture  in  oblique view. Ovoviviparous,  1  or  2  unborn  juveniles  were  found  in  each of three pregnant adult individuals.\n\nShell  measurements.  Holotype:  shell  height  18.7  mm,  width 3.3 mm; aperture height 3.4 mm, width 2.7 mm. Paratypes: shell height 16.4–18.6 mm, width 3.2–3.5 mm; aper-ture height 3.2–3.6 mm, width 2.6–2.8 mm.",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-1e5fd04a-da52-49aa-87d2-73d0a0471dae",
+    "genus": "Euphaedusa",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T07:15:46.085Z",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T07:16:08.692Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T20:17:03.012Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:16:11.265Z"
+      }
+    ]
+  },
+  {
+    "name": "Atractophaedusa lui",
+    "chinese_name": "鹿氏箭管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Chen et al., 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:8AA9B5C5-FA59-42BE-9FEC-3D1C4B64A306",
+    "lit_id": "LIT-0a6ec088-2f95-434c-89bc-4b6d80c9e011",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-fb5bdfb2-500d-53c4-b1e7-b245e70de2d8",
+    "description": "Shell entire, cylindrical, sinistral, thick-walled, solid,  reddish  brown,  with  6¼–7  whorls.  Whorls  translu-cent, with narrow, dense growth lines. Apex broad. Aperture projecting,  narrow,  oblong.  Peristome  strongly  doubled,  thick,  expanded,  and  reflexed,  without  palatal  serration.  Superior lamella strong, highest near its outer end, extend-ing to peristome margin. Inferior and subcolumellar lamella weak, descending to near peristome margin. Principal plica long,  beginning  ventrally  and  ending  near  aperture.  Palatal  plicae 4 or 5, short, lateral, nearly straight or slightly curved. Clausilium plate not visible within aperture in oblique view.\n\nShell measurements. Holotype: shell height 19.3 mm, width 5.5 mm; aperture height 5.2  mm, width 4.2 mm. Paratypes: shell height 16.4–20.2 mm, width 5.3–5.6 mm; aperture height 5.0–5.3 mm, width 3.9–4.2 mm.",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-615e5369-a415-46c3-92ad-0b59744e4346",
+    "genus": "Atractophaedusa",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T07:26:56.591Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T20:14:51.535Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:26:56.806Z"
+      }
+    ]
+  },
+  {
+    "name": "Synprosphyma xihuashida",
+    "chinese_name": "西华师大瘤管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Chen et al., 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:946AD849-2597-4CF7-A3B7-4A49B6468768",
+    "lit_id": "LIT-0a6ec088-2f95-434c-89bc-4b6d80c9e011",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-1a18c92c-8566-5baa-b2e3-b6f202626be9",
+    "description": "Shell  fusiform,  sinistral,  thick-walled,  solid,  light  brown,  with  a  strong  basal  crest;  whorls  9½–10½.  Whorls  translucent,  with  narrow,  dense  ribs.  Apex  broad.  Aperture   projecting,   narrow,   oblong.   Peristome   thick,   expanded  and  reflexed,  without  palatal  serration.  Superior  lamella  strong,  highest  at  near  its  outer  end,  extending  to  peristome margin. Weak inferior and subcolumellar lamella close, descending to near peristome margin. Principal plica short, beginning laterally and ending near aperture. Lunella short,  dorsal,  straight,  with  a  separate  lower  palatal  plica.  Clausilium plate not visible within aperture in oblique view.\n\nShell measurements. Holotype: shell height 17.5  mm, width 4.7 mm; aperture height 4.3 mm, width 3.8 mm. Para-types: shell height 16.3–18.8 mm, width 4.3–4.7 mm; aper-ture height 4.1–4.3 mm, width 3.3–3.8 mm.",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-737f85e8-e687-49d9-8d26-252063537017",
+    "genus": "Synprosphyma",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T07:32:43.573Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2027-01-01T06:02:09.648Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:32:45.663Z"
+      }
+    ]
+  },
+  {
+    "name": "Probosciphaedusa gongjin",
+    "chinese_name": "公瑾象管螺",
+    "level": "Species",
+    "type": "new taxon",
+    "rank": "",
+    "authority": "Chen et al. 2026",
+    "zoobank": "urn:lsid:zoobank.org:act:748D57C8-6733-43E9-A403-4C235F8FFAED",
+    "lit_id": "LIT-0a6ec088-2f95-434c-89bc-4b6d80c9e011",
+    "inherited_tax_id": "",
+    "verbatim_old_name": "",
+    "parent_tax_id": "TAX-f7ccf1c0-3084-5353-81ed-58539aefba63",
+    "description": "Shell slender-fusiform, sinistral, thick-walled, solid,  reddish  brown  in  juveniles  and  younger  adults,  pur-plish  black  in  mature  adults,  with  18–19½  whorls.  Basal  crest  strong.  Whorls  opaque,  with  narrow,  dense  growth lines.  Apex  broad.  Aperture  projecting,  narrow,  oblong.  Peristome strongly doubled, thick, expanded and reflexed, without  palatal  serration.  Superior  lamella  strong,  high-est  at  near  its  outer  end,  extending  to  peristome  margin.  Strong  inferior  and  subcolumellar  lamellae  closely  posi-tioned,  descending  to  peristome  margin.  Principal  plica  short, beginning laterally and ending near aperture. Lunella lateral,  slightly  curved.  Clausilium  plate  not  visible  within  aperture in oblique view.\n\nShell measurements. Holotype: shell height 26.2 mm, width 4.3 mm; aperture height 4.1 mm, width 3.2 mm. Paratypes: shell height 25.0–30.1 mm, shell width 4.0–4.5 mm; aperture height 3.9–4.2 mm, width 3.1–3.3 mm.",
+    "distribution": "",
+    "images": [],
+    "id": "TAX-d0cdc8c6-efbd-44ab-a0ba-6ad66d8d0088",
+    "genus": "Probosciphaedusa",
+    "family": "Clausiliidae",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "edit",
+        "at": "2027-01-01T07:31:54.391Z",
+        "fields": [
+          "description"
+        ]
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T20:20:48.504Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2027-01-01T07:31:56.418Z"
       }
     ]
   }

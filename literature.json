@@ -21260,5 +21260,36 @@
         "at": "2026-12-31T04:41:59.966Z"
       }
     ]
+  },
+  {
+    "title": "Four new species of door snail from China  (Gastropoda: Stylommatophora: Clausiliidae: Phaedusinae)",
+    "authors": "AUTH-d26e1de2-edba-4852-ba0a-26d585d7fc5a; AUTH-a79fc923-7757-44fe-ab2c-ca1d9604490f; AUTH-76173f38-a6be-45a0-8f30-1a0a38419b67; AUTH-5226244a-5e84-4f9a-bec9-c66a421e2eea; AUTH-9e1145a1-a010-4a0c-8b93-6f7cd8b74409",
+    "journal": "Journal of Conchology",
+    "year": 2026,
+    "volume": "45",
+    "issue": "5",
+    "pages": "814-821",
+    "article_number": "",
+    "doi": "https://doi.org/10.61733/jconch/4569",
+    "url": "https://jconch.net/index.php/jconch/article/view/202",
+    "zoobank": "urn:lsid:zoobank.org:pub:DB5EEC32-66BE-4DEC-9304-6C5889D4AC01",
+    "is_oa": true,
+    "abstract": "Four new species of Clausiliidae (Phaedusinae) are described from China, namely Atractophaedusa lui sp. nov. from Hunan, Euphaedusa qiuying sp. nov. and Probosciphaedusa gongjini sp. nov. from Hubei, and Synprosphyma xihuashida sp. nov. from Sichuan, based on comparative morphology. Atractophaedusa lui sp. nov. is most similar to A. takagii (H. Nordsieck, 2005), but it can be distinguished by its more slender shell, shallower palatal plicae, and the distant position of the peristome insertions. Euphaedusa qiuying sp. nov. is the first species of the genus with a dextral shell and can be distinguished from the congeners by the dextral, slender-fusiform, ribbed shell. Probosciphaedusa gongjini sp. nov. is the second species in its genus and can be distinguished from the type species by its more slender shell having more whorls and less prominent inferior and subcolumellar lamellae. Synprosphyma xihuashida sp. nov. is the first species of its genus with strong ribs and can be distinguished from its congeners by its small, ribbed shell with a straight lunella, which is separate from the lower palatal plica.",
+    "id": "LIT-0a6ec088-2f95-434c-89bc-4b6d80c9e011",
+    "contributors": [
+      "C-0001"
+    ],
+    "provenance": [
+      {
+        "contributor_id": "C-0001",
+        "action": "create",
+        "at": "2026-12-31T20:11:18.184Z"
+      },
+      {
+        "contributor_id": "C-0001",
+        "action": "verify",
+        "at": "2026-12-31T20:11:28.867Z"
+      }
+    ]
   }
 ]
